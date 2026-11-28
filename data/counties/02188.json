@@ -10,11 +10,18 @@
   "alerts": {
     "weather": [
       {
-        "event": "Extreme Cold Forecast",
-        "headline": "Apparent temperature expected to drop to -17.0°F in next 24h",
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued November 28 at 3:13AM AKST until November 28 at 12:00PM AKST by NWS Fairbanks AK",
         "severity": "Severe",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=67.0051&lon=-160.0211"
+        "urgency": "Expected",
+        "effective": "2026-11-28T03:13:00-09:00",
+        "expires": "2026-11-28T12:00:00-09:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5c76ca84f585f9ce7673b51b853b115e446c9691.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5c76ca84f585f9ce7673b51b853b115e446c9691.001.1"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -34,37 +41,38 @@
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.01,
-      "precip_probability_pct": 34,
-      "snow_in_24h": 0.15,
+      "precip_probability_pct": 57,
+      "snow_in_24h": 0.2,
       "ice_in_24h": 0.0,
-      "high_temp_f": 18.0,
-      "low_temp_f": -2.0,
-      "high_apparent_temp_f": 5.0,
-      "low_apparent_temp_f": -17.0,
-      "max_wind_mph": 29.9,
-      "max_wind_gust_mph": 35.7,
+      "high_temp_f": 24.0,
+      "low_temp_f": 8.0,
+      "high_apparent_temp_f": 16.0,
+      "low_apparent_temp_f": -9.0,
+      "max_wind_mph": 36.8,
+      "max_wind_gust_mph": 46.0,
       "thunder_probability_pct": null,
       "lightning_activity_level": null,
       "weather": [
         "light snow",
-        "heavy freezing spray"
+        "heavy freezing spray",
+        "moderate freezing spray"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 37,
+      "us_aqi": 38,
       "category": "Good",
       "aqi_24h_max": 39,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.2,
-      "pm10": 1.8,
-      "ozone": 79.0,
-      "nitrogen_dioxide": 0.0,
-      "observed_at": "2026-11-27T09:00",
+      "pm2_5": 0.7,
+      "pm10": 1.1,
+      "ozone": 82.0,
+      "nitrogen_dioxide": 0.1,
+      "observed_at": "2026-11-28T14:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-11-27",
-  "generated_at": "2026-11-27T09:54:02.323324+00:00"
+  "date": "2026-11-28",
+  "generated_at": "2026-11-28T14:23:21.844976+00:00"
 }

@@ -8,7 +8,22 @@
     "lon": -70.741942
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued November 28 at 5:50AM EST until November 30 at 3:00AM EST by NWS Boston/Norton MA",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "effective": "2026-11-28T05:50:00-05:00",
+        "expires": "2026-11-28T18:00:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.06beb1337194a5957f0017dbb3dc4ece4a103a21.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.06beb1337194a5957f0017dbb3dc4ece4a103a21.001.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -16,21 +31,7 @@
     "hazmat_incident": [],
     "road_closure": [],
     "wildfires": [],
-    "transit": [
-      {
-        "agency": "MBTA",
-        "agency_id": "mbta",
-        "route": "Boat-Lynn",
-        "system_outage": false,
-        "effect": "NO_SERVICE",
-        "header": "Lynn Ferry: All trips on Friday, November 27, are cancelled due to rough seas.",
-        "description": "",
-        "start": "2026-11-27T08:00:00+00:00",
-        "end": "2026-11-28T08:00:00+00:00",
-        "source": "https://www.mbta.com/alerts",
-        "url": "https://www.mbta.com/alerts"
-      }
-    ],
+    "transit": [],
     "amtrak": [],
     "aviation": [],
     "fema": [],
@@ -39,39 +40,38 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.79,
-      "precip_probability_pct": 100,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 8,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 62.0,
-      "low_temp_f": 47.0,
-      "high_apparent_temp_f": 62.0,
-      "low_apparent_temp_f": 42.0,
-      "max_wind_mph": 23.0,
-      "max_wind_gust_mph": 48.3,
-      "thunder_probability_pct": 12,
+      "high_temp_f": 51.0,
+      "low_temp_f": 41.0,
+      "high_apparent_temp_f": 51.0,
+      "low_apparent_temp_f": 35.0,
+      "max_wind_mph": 11.5,
+      "max_wind_gust_mph": 23.0,
+      "thunder_probability_pct": 10,
       "lightning_activity_level": null,
       "weather": [
-        "moderate rain",
-        "fog",
-        "light rain"
+        "light rain",
+        "moderate rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 38,
+      "us_aqi": 29,
       "category": "Good",
-      "aqi_24h_max": 43,
+      "aqi_24h_max": 34,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 2.2,
-      "pm10": 2.7,
-      "ozone": 63.0,
-      "nitrogen_dioxide": 5.5,
-      "observed_at": "2026-11-27T09:00",
+      "pm2_5": 2.4,
+      "pm10": 2.6,
+      "ozone": 27.0,
+      "nitrogen_dioxide": 10.2,
+      "observed_at": "2026-11-28T14:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-11-27",
-  "generated_at": "2026-11-27T09:54:02.323324+00:00"
+  "date": "2026-11-28",
+  "generated_at": "2026-11-28T14:23:21.844976+00:00"
 }

@@ -8,13 +8,35 @@
     "lon": -106.300025
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -4.0°F in next 24h",
+        "severity": "Severe",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=38.7346&lon=-106.3000"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
-    "road_closure": [],
+    "road_closure": [
+      {
+        "title": "2 killed in crash, highway closed in southern Colorado",
+        "url": "https://www.canoncitydailyrecord.com/2026/11/27/fatal-crash-colorado-96-pueblo/",
+        "domain": "canoncitydailyrecord.com",
+        "seendate": "20261128061500",
+        "is_new": true,
+        "sources": [
+          {
+            "url": "https://www.canoncitydailyrecord.com/2026/11/27/fatal-crash-colorado-96-pueblo/",
+            "domain": "canoncitydailyrecord.com"
+          }
+        ]
+      }
+    ],
     "wildfires": [
       {
         "title": "Willow",
@@ -42,40 +64,41 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 1,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 0.14,
+      "precip_probability_pct": 95,
+      "snow_in_24h": 2.2,
       "ice_in_24h": 0.0,
-      "high_temp_f": 34.0,
-      "low_temp_f": 21.0,
-      "high_apparent_temp_f": 22.0,
-      "low_apparent_temp_f": 5.0,
-      "max_wind_mph": 25.3,
-      "max_wind_gust_mph": 38.0,
-      "thunder_probability_pct": 5,
+      "high_temp_f": 26.0,
+      "low_temp_f": 14.0,
+      "high_apparent_temp_f": 10.0,
+      "low_apparent_temp_f": -4.0,
+      "max_wind_mph": 32.2,
+      "max_wind_gust_mph": 48.3,
+      "thunder_probability_pct": 7,
       "lightning_activity_level": null,
       "weather": [
-        "light snow showers"
+        "light snow showers",
+        "blowing snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 137,
-      "category": "Unhealthy for Sensitive Groups",
-      "aqi_24h_max": 153,
-      "aqi_24h_max_category": "Unhealthy",
-      "pm2_5": 47.8,
-      "pm10": 50.9,
-      "ozone": 73.0,
-      "nitrogen_dioxide": 10.5,
-      "observed_at": "2026-11-27T09:00",
+      "us_aqi": 75,
+      "category": "Moderate",
+      "aqi_24h_max": 100,
+      "aqi_24h_max_category": "Moderate",
+      "pm2_5": 10.4,
+      "pm10": 11.0,
+      "ozone": 89.0,
+      "nitrogen_dioxide": 3.3,
+      "observed_at": "2026-11-28T14:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-11-27",
-  "generated_at": "2026-11-27T09:54:02.323324+00:00"
+  "date": "2026-11-28",
+  "generated_at": "2026-11-28T14:23:21.844976+00:00"
 }

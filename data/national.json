@@ -1,7 +1,7 @@
 {
   "schema_version": "1.8",
-  "generated_at": "2026-11-27T09:54:02.323324+00:00",
-  "date": "2026-11-27",
+  "generated_at": "2026-11-28T14:23:21.844976+00:00",
+  "date": "2026-11-28",
   "data_windows": {
     "national.cdc_han": "7d",
     "national.cdc_outbreaks": "active (CDC US-based outbreaks, workplace-relevant)",
@@ -13,13 +13,13 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 316
+      "counties_with_alerts": 174
     },
     "weather_nws_forecast": {
-      "status": "ok",
+      "status": "partial",
       "counties_queried": 3222,
-      "counties_with_conditions": 3222,
-      "counties_over_threshold": 32,
+      "counties_with_conditions": 1222,
+      "counties_over_threshold": 10,
       "retries_used": 0,
       "retry_budget_exhausted": false
     },
@@ -30,49 +30,49 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 78,
+      "counties_with_matches": 54,
       "items_pre_llm": {
-        "protest": 5,
-        "utility_outage": 128,
-        "transit_disruption": 1,
+        "protest": 18,
+        "utility_outage": 77,
+        "transit_disruption": 0,
         "service_provider_outage": 0,
         "hazmat_incident": 0,
-        "road_closure": 5
+        "road_closure": 11
       }
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 71,
+      "counties_with_matches": 41,
       "items_post_llm": {
-        "protest": 1,
-        "utility_outage": 117,
+        "protest": 5,
+        "utility_outage": 59,
         "transit_disruption": 0,
         "service_provider_outage": 0,
         "hazmat_incident": 0,
-        "road_closure": 5
+        "road_closure": 10
       },
-      "unique_articles": 35,
-      "calls_used": 35,
+      "unique_articles": 30,
+      "calls_used": 30,
       "cap": 300,
       "cap_hit": false
     },
     "wildfires_nifc": {
       "status": "ok",
-      "counties_with_alerts": 109
+      "counties_with_alerts": 100
     },
     "transit": {
-      "status": "partial",
+      "status": "ok",
       "agencies_total": 11,
-      "agencies_ok": 10,
+      "agencies_ok": 11,
       "agencies_skipped": 0,
-      "items_total": 5,
-      "counties_with_alerts": 16,
+      "items_total": 1,
+      "counties_with_alerts": 10,
       "agencies": [
         {
           "id": "mbta",
           "name": "MBTA",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "id": "mta-subway",
@@ -96,7 +96,7 @@
           "id": "path",
           "name": "PATH",
           "status": "ok",
-          "items": 2
+          "items": 0
         },
         {
           "id": "bart",
@@ -119,7 +119,7 @@
         {
           "id": "metra",
           "name": "Metra",
-          "status": "fetch_failed",
+          "status": "ok",
           "items": 0
         },
         {
@@ -132,13 +132,13 @@
           "id": "njtransit-rail-rss",
           "name": "NJ Transit Rail",
           "status": "ok",
-          "items": 2
+          "items": 1
         }
       ]
     },
     "fema": {
       "status": "ok",
-      "counties_with_alerts": 8
+      "counties_with_alerts": 14
     },
     "disease_cdc_han": {
       "status": "ok",
@@ -168,7 +168,7 @@
     },
     "service_status": {
       "status": "partial",
-      "active_incidents": 7,
+      "active_incidents": 4,
       "providers_ok": 26,
       "providers_total": 27,
       "providers": [
@@ -254,7 +254,7 @@
           "key": "docusign",
           "name": "DocuSign",
           "status": "ok",
-          "items": 2
+          "items": 0
         },
         {
           "key": "cisco_meraki",
@@ -272,7 +272,7 @@
           "key": "rapid7",
           "name": "Rapid7",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "servicenow",
@@ -350,7 +350,7 @@
     ],
     "partial": [
       "service_status",
-      "transit"
+      "weather_nws_forecast"
     ],
     "skipped": []
   },
@@ -669,34 +669,12 @@
     {
       "provider": "Anthropic",
       "key": "anthropic",
-      "title": "Partially Degraded Service",
-      "impact": "minor",
-      "status": "active",
-      "started": "",
-      "updated": "",
-      "url": "https://status.anthropic.com",
-      "source": "provider status page"
-    },
-    {
-      "provider": "DocuSign",
-      "key": "docusign",
-      "title": "Insight (Seal) Release 8.6.0.2 on December 10, 2026 at 03:00 UTC (Rel 6319)",
+      "title": "Claude for Microsoft 365 add-in missing for some users",
       "impact": "major",
-      "status": "scheduled",
-      "started": "2026-11-21T08:51:05.42562Z",
-      "updated": "2026-11-26T17:21:59.405941Z",
-      "url": "https://health.docusign.com/status/incidents?id=e4ef30329fcc54bb5009068382e7b4a9",
-      "source": "provider status page"
-    },
-    {
-      "provider": "DocuSign",
-      "key": "docusign",
-      "title": "Insight (Seal) Release 8.6.0.2 on December 8, 2026 at 03:00 UTC (Rel 6318)",
-      "impact": "major",
-      "status": "scheduled",
-      "started": "2026-11-21T08:40:04.48064Z",
-      "updated": "2026-11-26T17:18:39.997991Z",
-      "url": "https://health.docusign.com/status/incidents?id=767b0ca8fd03cfa8fc427c351cc139c7",
+      "status": "monitoring",
+      "started": "2026-11-24T00:10:40.012Z",
+      "updated": "2026-11-27T19:48:22.177Z",
+      "url": "https://stspg.io/ffdq2qfv8frk",
       "source": "provider status page"
     },
     {
@@ -708,17 +686,6 @@
       "started": "",
       "updated": "",
       "url": "https://status.paloaltonetworks.com",
-      "source": "provider status page"
-    },
-    {
-      "provider": "Rapid7",
-      "key": "rapid7",
-      "title": "Service Under Maintenance",
-      "impact": "maintenance",
-      "status": "active",
-      "started": "",
-      "updated": "",
-      "url": "https://status.rapid7.com",
       "source": "provider status page"
     },
     {
