@@ -8,7 +8,23 @@
     "lon": -115.014398
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Winter Storm Watch",
+        "headline": "Winter Storm Watch issued November 29 at 12:59AM PST until December 2 at 4:00PM PST by NWS Las Vegas NV",
+        "severity": "Severe",
+        "urgency": "Future",
+        "effective": "2026-11-29T00:59:00-08:00",
+        "expires": "2026-11-29T14:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dfca52e269345104b521733eef22085c53d41620.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dfca52e269345104b521733eef22085c53d41620.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dfca52e269345104b521733eef22085c53d41620.002.1"
+        ],
+        "count": 2
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,22 +38,42 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
-    "forecast": null,
+    "forecast": {
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 1,
+      "snow_in_24h": 0.0,
+      "ice_in_24h": 0.0,
+      "high_temp_f": 70.0,
+      "low_temp_f": 37.0,
+      "high_apparent_temp_f": 70.0,
+      "low_apparent_temp_f": 31.0,
+      "max_wind_mph": 13.8,
+      "max_wind_gust_mph": 28.8,
+      "thunder_probability_pct": 14,
+      "lightning_activity_level": null,
+      "weather": [
+        "light rain showers",
+        "thunderstorms",
+        "moderate rain showers"
+      ],
+      "window": "next 24h",
+      "source": "nws_gridpoint"
+    },
     "air_quality": {
-      "us_aqi": 18,
+      "us_aqi": 47,
       "category": "Good",
-      "aqi_24h_max": 37,
-      "aqi_24h_max_category": "Good",
-      "pm2_5": 2.4,
-      "pm10": 2.5,
-      "ozone": 18.0,
-      "nitrogen_dioxide": 19.8,
-      "observed_at": "2026-11-28T14:00",
+      "aqi_24h_max": 55,
+      "aqi_24h_max_category": "Moderate",
+      "pm2_5": 13.2,
+      "pm10": 14.3,
+      "ozone": 53.0,
+      "nitrogen_dioxide": 16.5,
+      "observed_at": "2026-11-29T14:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-11-28",
-  "generated_at": "2026-11-28T14:23:21.844976+00:00"
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T14:24:39.927276+00:00"
 }

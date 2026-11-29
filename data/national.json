@@ -1,7 +1,7 @@
 {
   "schema_version": "1.8",
-  "generated_at": "2026-11-28T14:23:21.844976+00:00",
-  "date": "2026-11-28",
+  "generated_at": "2026-11-29T14:24:39.927276+00:00",
+  "date": "2026-11-29",
   "data_windows": {
     "national.cdc_han": "7d",
     "national.cdc_outbreaks": "active (CDC US-based outbreaks, workplace-relevant)",
@@ -13,13 +13,13 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 174
+      "counties_with_alerts": 167
     },
     "weather_nws_forecast": {
-      "status": "partial",
+      "status": "ok",
       "counties_queried": 3222,
-      "counties_with_conditions": 1222,
-      "counties_over_threshold": 10,
+      "counties_with_conditions": 3222,
+      "counties_over_threshold": 90,
       "retries_used": 0,
       "retry_budget_exhausted": false
     },
@@ -30,29 +30,29 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 54,
+      "counties_with_matches": 14,
       "items_pre_llm": {
-        "protest": 18,
-        "utility_outage": 77,
+        "protest": 12,
+        "utility_outage": 3,
         "transit_disruption": 0,
         "service_provider_outage": 0,
         "hazmat_incident": 0,
-        "road_closure": 11
+        "road_closure": 4
       }
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 41,
+      "counties_with_matches": 11,
       "items_post_llm": {
         "protest": 5,
-        "utility_outage": 59,
+        "utility_outage": 3,
         "transit_disruption": 0,
         "service_provider_outage": 0,
         "hazmat_incident": 0,
-        "road_closure": 10
+        "road_closure": 4
       },
-      "unique_articles": 30,
-      "calls_used": 30,
+      "unique_articles": 12,
+      "calls_used": 12,
       "cap": 300,
       "cap_hit": false
     },
@@ -138,7 +138,7 @@
     },
     "fema": {
       "status": "ok",
-      "counties_with_alerts": 14
+      "counties_with_alerts": 19
     },
     "disease_cdc_han": {
       "status": "ok",
@@ -340,8 +340,8 @@
   "run_health": {
     "overall": "degraded",
     "counts": {
-      "ok": 12,
-      "partial": 2,
+      "ok": 13,
+      "partial": 1,
       "failed": 1,
       "skipped": 0
     },
@@ -349,8 +349,7 @@
       "amtrak"
     ],
     "partial": [
-      "service_status",
-      "weather_nws_forecast"
+      "service_status"
     ],
     "skipped": []
   },
@@ -669,12 +668,12 @@
     {
       "provider": "Anthropic",
       "key": "anthropic",
-      "title": "Claude for Microsoft 365 add-in missing for some users",
-      "impact": "major",
-      "status": "monitoring",
-      "started": "2026-11-24T00:10:40.012Z",
-      "updated": "2026-11-27T19:48:22.177Z",
-      "url": "https://stspg.io/ffdq2qfv8frk",
+      "title": "Partially Degraded Service",
+      "impact": "minor",
+      "status": "active",
+      "started": "",
+      "updated": "",
+      "url": "https://status.anthropic.com",
       "source": "provider status page"
     },
     {

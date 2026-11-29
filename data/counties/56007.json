@@ -10,34 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued November 28 at 12:33AM MST until November 28 at 9:00PM MST by NWS Cheyenne WY",
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -5.0°F in next 24h",
         "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-11-28T00:33:00-07:00",
-        "expires": "2026-11-28T17:15:00-07:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d13bf4f83a74ea66f071c6695070b5e0fcdbc020.002.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d13bf4f83a74ea66f071c6695070b5e0fcdbc020.002.1",
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d13bf4f83a74ea66f071c6695070b5e0fcdbc020.001.1"
-        ],
-        "count": 2
-      },
-      {
-        "event": "High Wind Warning",
-        "headline": "High Wind Warning issued November 28 at 12:26AM MST until November 28 at 8:00PM MST by NWS Cheyenne WY",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-11-28T00:26:00-07:00",
-        "expires": "2026-11-28T17:00:00-07:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.711df73b76a81d5548c7636716c871c455531991.002.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.711df73b76a81d5548c7636716c871c455531991.002.1",
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.711df73b76a81d5548c7636716c871c455531991.001.1"
-        ],
-        "count": 2
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=41.2743&lon=-106.9332"
       }
     ],
     "protest": [],
@@ -53,22 +30,40 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 1,
   "conditions": {
-    "forecast": null,
+    "forecast": {
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 20,
+      "snow_in_24h": 0.2,
+      "ice_in_24h": 0.0,
+      "high_temp_f": 36.0,
+      "low_temp_f": 10.0,
+      "high_apparent_temp_f": 24.0,
+      "low_apparent_temp_f": -5.0,
+      "max_wind_mph": 35.7,
+      "max_wind_gust_mph": 52.9,
+      "thunder_probability_pct": 3,
+      "lightning_activity_level": null,
+      "weather": [
+        "light snow showers"
+      ],
+      "window": "next 24h",
+      "source": "nws_gridpoint"
+    },
     "air_quality": {
-      "us_aqi": 39,
+      "us_aqi": 34,
       "category": "Good",
-      "aqi_24h_max": 51,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 1.2,
-      "pm10": 1.8,
-      "ozone": 87.0,
-      "nitrogen_dioxide": 0.9,
-      "observed_at": "2026-11-28T14:00",
+      "aqi_24h_max": 41,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 0.4,
+      "pm10": 0.6,
+      "ozone": 77.0,
+      "nitrogen_dioxide": 1.0,
+      "observed_at": "2026-11-29T14:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-11-28",
-  "generated_at": "2026-11-28T14:23:21.844976+00:00"
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T14:24:39.927276+00:00"
 }

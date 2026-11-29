@@ -10,18 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued November 28 at 1:33AM MST until November 28 at 12:00PM MST by NWS Billings MT",
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -1.0°F in next 24h",
         "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-11-28T01:33:00-07:00",
-        "expires": "2026-11-28T12:00:00-07:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b000af86ded0906195d8c638d2564da88fbdadd8.001.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b000af86ded0906195d8c638d2564da88fbdadd8.001.1"
-        ],
-        "count": 1
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=45.4631&lon=-110.5349"
       }
     ],
     "protest": [],
@@ -39,20 +32,38 @@
   },
   "alert_count": 1,
   "conditions": {
-    "forecast": null,
+    "forecast": {
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 17,
+      "snow_in_24h": 0.0,
+      "ice_in_24h": 0.0,
+      "high_temp_f": 30.0,
+      "low_temp_f": 15.0,
+      "high_apparent_temp_f": 20.0,
+      "low_apparent_temp_f": -1.0,
+      "max_wind_mph": 20.7,
+      "max_wind_gust_mph": 35.7,
+      "thunder_probability_pct": null,
+      "lightning_activity_level": null,
+      "weather": [
+        "light snow showers"
+      ],
+      "window": "next 24h",
+      "source": "nws_gridpoint"
+    },
     "air_quality": {
       "us_aqi": 37,
       "category": "Good",
-      "aqi_24h_max": 41,
+      "aqi_24h_max": 40,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.6,
-      "pm10": 0.7,
-      "ozone": 89.0,
-      "nitrogen_dioxide": 1.4,
-      "observed_at": "2026-11-28T14:00",
+      "pm2_5": 2.1,
+      "pm10": 2.7,
+      "ozone": 82.0,
+      "nitrogen_dioxide": 1.2,
+      "observed_at": "2026-11-29T14:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-11-28",
-  "generated_at": "2026-11-28T14:23:21.844976+00:00"
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T14:24:39.927276+00:00"
 }
