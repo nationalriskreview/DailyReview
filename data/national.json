@@ -1,7 +1,7 @@
 {
   "schema_version": "1.8",
-  "generated_at": "2026-11-29T14:24:39.927276+00:00",
-  "date": "2026-11-29",
+  "generated_at": "2026-11-30T17:10:30.897341+00:00",
+  "date": "2026-11-30",
   "data_windows": {
     "national.cdc_han": "7d",
     "national.cdc_outbreaks": "active (CDC US-based outbreaks, workplace-relevant)",
@@ -13,13 +13,13 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 167
+      "counties_with_alerts": 199
     },
     "weather_nws_forecast": {
       "status": "ok",
       "counties_queried": 3222,
       "counties_with_conditions": 3222,
-      "counties_over_threshold": 90,
+      "counties_over_threshold": 27,
       "retries_used": 0,
       "retry_budget_exhausted": false
     },
@@ -30,29 +30,29 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 14,
+      "counties_with_matches": 43,
       "items_pre_llm": {
-        "protest": 12,
-        "utility_outage": 3,
+        "protest": 32,
+        "utility_outage": 21,
         "transit_disruption": 0,
         "service_provider_outage": 0,
-        "hazmat_incident": 0,
+        "hazmat_incident": 3,
         "road_closure": 4
       }
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 11,
+      "counties_with_matches": 27,
       "items_post_llm": {
-        "protest": 5,
-        "utility_outage": 3,
+        "protest": 18,
+        "utility_outage": 13,
         "transit_disruption": 0,
         "service_provider_outage": 0,
         "hazmat_incident": 0,
-        "road_closure": 4
+        "road_closure": 2
       },
-      "unique_articles": 12,
-      "calls_used": 12,
+      "unique_articles": 34,
+      "calls_used": 34,
       "cap": 300,
       "cap_hit": false
     },
@@ -65,8 +65,8 @@
       "agencies_total": 11,
       "agencies_ok": 11,
       "agencies_skipped": 0,
-      "items_total": 1,
-      "counties_with_alerts": 10,
+      "items_total": 2,
+      "counties_with_alerts": 19,
       "agencies": [
         {
           "id": "mbta",
@@ -90,7 +90,7 @@
           "id": "mta-mnr",
           "name": "MTA Metro-North Railroad",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "id": "path",
@@ -150,8 +150,8 @@
     },
     "disease_wastewater": {
       "status": "ok",
-      "positive_samples": 1,
-      "counties_with_detections": 1
+      "positive_samples": 13,
+      "counties_with_detections": 9
     },
     "nndss_notifiable": {
       "status": "ok",
@@ -168,7 +168,7 @@
     },
     "service_status": {
       "status": "partial",
-      "active_incidents": 4,
+      "active_incidents": 5,
       "providers_ok": 26,
       "providers_total": 27,
       "providers": [
@@ -212,7 +212,7 @@
           "key": "zoom",
           "name": "Zoom",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "openai",
@@ -663,6 +663,17 @@
       "started": "",
       "updated": "",
       "url": "https://www.cloudflarestatus.com",
+      "source": "provider status page"
+    },
+    {
+      "provider": "Zoom",
+      "key": "zoom",
+      "title": "Service Under Maintenance",
+      "impact": "maintenance",
+      "status": "active",
+      "started": "",
+      "updated": "",
+      "url": "https://status.zoom.us",
       "source": "provider status page"
     },
     {
