@@ -10,18 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued November 30 at 4:26AM AKST until December 1 at 6:00AM AKST by NWS Fairbanks AK",
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -19.0°F in next 24h",
         "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-11-30T04:26:00-09:00",
-        "expires": "2026-11-30T16:00:00-09:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eb02a28bf220735ea6717a8bdb58561584257a22.002.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eb02a28bf220735ea6717a8bdb58561584257a22.002.1"
-        ],
-        "count": 1
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=65.3757&lon=-151.5779"
       }
     ],
     "protest": [],
@@ -40,16 +33,16 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 31,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 0.02,
+      "precip_probability_pct": 33,
+      "snow_in_24h": 0.3,
       "ice_in_24h": 0.0,
-      "high_temp_f": 10.0,
-      "low_temp_f": -9.0,
-      "high_apparent_temp_f": 8.0,
-      "low_apparent_temp_f": -20.0,
-      "max_wind_mph": 12.7,
-      "max_wind_gust_mph": 21.9,
+      "high_temp_f": 12.0,
+      "low_temp_f": -6.0,
+      "high_apparent_temp_f": 12.0,
+      "low_apparent_temp_f": -19.0,
+      "max_wind_mph": 10.4,
+      "max_wind_gust_mph": 16.1,
       "thunder_probability_pct": null,
       "lightning_activity_level": null,
       "weather": [
@@ -59,18 +52,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 37,
+      "us_aqi": 36,
       "category": "Good",
-      "aqi_24h_max": 37,
+      "aqi_24h_max": 36,
       "aqi_24h_max_category": "Good",
       "pm2_5": 0.8,
-      "pm10": 1.2,
-      "ozone": 80.0,
-      "nitrogen_dioxide": 0.0,
-      "observed_at": "2026-11-30T16:00",
+      "pm10": 1.1,
+      "ozone": 76.0,
+      "nitrogen_dioxide": 0.1,
+      "observed_at": "2026-12-02T06:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-11-30",
-  "generated_at": "2026-11-30T17:10:30.897341+00:00"
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02T07:06:27.175397+00:00"
 }
