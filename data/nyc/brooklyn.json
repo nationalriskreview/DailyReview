@@ -1,7 +1,7 @@
 {
   "schema_version": "1.8",
-  "generated_at": "2026-12-02T07:06:27.175397+00:00",
-  "date": "2026-12-02",
+  "generated_at": "2026-12-03T09:15:03.031522+00:00",
+  "date": "2026-12-03",
   "borough": "Brooklyn",
   "slug": "brooklyn",
   "fips": "36047",
@@ -17,41 +17,55 @@
     "wildfires": [],
     "transit": [],
     "amtrak": [],
-    "aviation": [],
+    "aviation": [
+      {
+        "kind": "airport_closure",
+        "code": "LGA",
+        "name": "LaGuardia",
+        "city": "New York",
+        "state": "NY",
+        "reason": "!LGA 12/026 LGA AD AP CLSD EXC HEL 30MIN \rPPR 718-533-3700 2612030705-2612031100",
+        "start": "Dec 03 at 07:05 UTC.",
+        "reopen": "Dec 03 at 11:00 UTC.",
+        "source": "FAA NAS Status",
+        "url": "https://nasstatus.faa.gov/"
+      }
+    ],
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.04,
+      "precip_in_24h": 0.0,
       "precip_probability_pct": 99,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 48.0,
-      "low_temp_f": 37.0,
-      "high_apparent_temp_f": 45.0,
-      "low_apparent_temp_f": 35.0,
-      "max_wind_mph": 13.8,
-      "max_wind_gust_mph": 18.4,
+      "high_temp_f": 56.0,
+      "low_temp_f": 42.0,
+      "high_apparent_temp_f": 56.0,
+      "low_apparent_temp_f": 38.0,
+      "max_wind_mph": 9.2,
+      "max_wind_gust_mph": 15.0,
       "thunder_probability_pct": 12,
       "lightning_activity_level": null,
       "weather": [
-        "light rain"
+        "light rain",
+        "light rain showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 58,
+      "us_aqi": 95,
       "category": "Moderate",
-      "aqi_24h_max": 82,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 30.2,
-      "pm10": 30.4,
+      "aqi_24h_max": 107,
+      "aqi_24h_max_category": "Unhealthy for Sensitive Groups",
+      "pm2_5": 39.7,
+      "pm10": 40.9,
       "ozone": 0.0,
-      "nitrogen_dioxide": 55.6,
-      "observed_at": "2026-12-02T06:00",
+      "nitrogen_dioxide": 56.3,
+      "observed_at": "2026-12-03T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },

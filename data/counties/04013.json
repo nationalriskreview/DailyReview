@@ -10,18 +10,20 @@
   "alerts": {
     "weather": [
       {
-        "event": "Severe Thunderstorm Warning",
-        "headline": "Severe Thunderstorm Warning issued December 1 at 11:45PM MST until December 2 at 12:15AM MST by NWS Phoenix AZ",
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 2 at 10:18PM MST until December 3 at 11:00AM MST by NWS Phoenix AZ",
         "severity": "Severe",
-        "urgency": "Immediate",
-        "effective": "2026-12-01T23:45:00-07:00",
-        "expires": "2026-12-02T00:15:00-07:00",
+        "urgency": "Expected",
+        "effective": "2026-12-02T18:10:00-07:00",
+        "expires": "2026-12-03T11:00:00-07:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7ec0f897d3e97e6562e46038514ec97fd5dca845.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e0db387c93cce15d059e9519741e65d1491ecad0.001.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7ec0f897d3e97e6562e46038514ec97fd5dca845.001.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e0db387c93cce15d059e9519741e65d1491ecad0.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.602356593b1997135c8851b5c5698dc13e6e650a.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8516e5efae8de959d51d0577283492480e6135a3.001.1"
         ],
-        "count": 1
+        "count": 3
       }
     ],
     "protest": [],
@@ -40,41 +42,40 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 1.12,
-      "precip_probability_pct": 100,
+      "precip_in_24h": 0.07,
+      "precip_probability_pct": 20,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 79.0,
-      "low_temp_f": 52.0,
-      "high_apparent_temp_f": 79.0,
-      "low_apparent_temp_f": 52.0,
-      "max_wind_mph": 27.6,
-      "max_wind_gust_mph": 42.6,
-      "thunder_probability_pct": 28,
+      "high_temp_f": 66.0,
+      "low_temp_f": 46.0,
+      "high_apparent_temp_f": 66.0,
+      "low_apparent_temp_f": 46.0,
+      "max_wind_mph": 5.8,
+      "max_wind_gust_mph": 11.5,
+      "thunder_probability_pct": 11,
       "lightning_activity_level": null,
       "weather": [
-        "blowing dust",
         "light rain showers",
-        "heavy thunderstorms",
-        "moderate rain showers",
-        "thunderstorms"
+        "fog",
+        "thunderstorms",
+        "frost"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 56,
-      "category": "Moderate",
-      "aqi_24h_max": 56,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 3.7,
-      "pm10": 9.7,
-      "ozone": 76.0,
-      "nitrogen_dioxide": 0.5,
-      "observed_at": "2026-12-02T06:00",
+      "us_aqi": 27,
+      "category": "Good",
+      "aqi_24h_max": 33,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 2.2,
+      "pm10": 4.9,
+      "ozone": 39.0,
+      "nitrogen_dioxide": 7.2,
+      "observed_at": "2026-12-03T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-02",
-  "generated_at": "2026-12-02T07:06:27.175397+00:00"
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T09:15:03.031522+00:00"
 }
