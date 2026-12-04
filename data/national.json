@@ -1,7 +1,7 @@
 {
   "schema_version": "1.8",
-  "generated_at": "2026-12-03T09:15:03.031522+00:00",
-  "date": "2026-12-03",
+  "generated_at": "2026-12-04T16:14:01.968598+00:00",
+  "date": "2026-12-04",
   "data_windows": {
     "national.cdc_han": "7d",
     "national.cdc_outbreaks": "active (CDC US-based outbreaks, workplace-relevant)",
@@ -13,13 +13,13 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 150
+      "counties_with_alerts": 131
     },
     "weather_nws_forecast": {
       "status": "ok",
       "counties_queried": 3222,
       "counties_with_conditions": 3222,
-      "counties_over_threshold": 50,
+      "counties_over_threshold": 24,
       "retries_used": 0,
       "retry_budget_exhausted": false
     },
@@ -30,35 +30,35 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 43,
+      "counties_with_matches": 35,
       "items_pre_llm": {
-        "protest": 50,
-        "utility_outage": 0,
-        "transit_disruption": 0,
+        "protest": 24,
+        "utility_outage": 5,
+        "transit_disruption": 2,
         "service_provider_outage": 0,
-        "hazmat_incident": 2,
-        "road_closure": 11
+        "hazmat_incident": 5,
+        "road_closure": 9
       }
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 15,
+      "counties_with_matches": 25,
       "items_post_llm": {
-        "protest": 12,
-        "utility_outage": 0,
-        "transit_disruption": 0,
+        "protest": 14,
+        "utility_outage": 5,
+        "transit_disruption": 2,
         "service_provider_outage": 0,
-        "hazmat_incident": 0,
-        "road_closure": 8
+        "hazmat_incident": 4,
+        "road_closure": 5
       },
-      "unique_articles": 34,
-      "calls_used": 34,
+      "unique_articles": 33,
+      "calls_used": 33,
       "cap": 300,
       "cap_hit": false
     },
     "wildfires_nifc": {
       "status": "ok",
-      "counties_with_alerts": 103
+      "counties_with_alerts": 77
     },
     "transit": {
       "status": "ok",
@@ -138,7 +138,7 @@
     },
     "fema": {
       "status": "ok",
-      "counties_with_alerts": 42
+      "counties_with_alerts": 82
     },
     "disease_cdc_han": {
       "status": "ok",
@@ -150,8 +150,8 @@
     },
     "disease_wastewater": {
       "status": "ok",
-      "positive_samples": 4,
-      "counties_with_detections": 2
+      "positive_samples": 2,
+      "counties_with_detections": 1
     },
     "nndss_notifiable": {
       "status": "ok",
@@ -163,12 +163,12 @@
     },
     "aviation_faa": {
       "status": "ok",
-      "national_items": 1,
-      "counties_with_alerts": 16
+      "national_items": 0,
+      "counties_with_alerts": 0
     },
     "service_status": {
       "status": "partial",
-      "active_incidents": 2,
+      "active_incidents": 4,
       "providers_ok": 26,
       "providers_total": 27,
       "providers": [
@@ -212,7 +212,7 @@
           "key": "zoom",
           "name": "Zoom",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "openai",
@@ -254,7 +254,7 @@
           "key": "docusign",
           "name": "DocuSign",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "cisco_meraki",
@@ -667,30 +667,39 @@
     }
   ],
   "amtrak_advisories": [],
-  "faa_advisories": [
-    {
-      "kind": "airport_closure",
-      "code": "LGA",
-      "name": "LaGuardia",
-      "city": "New York",
-      "state": "NY",
-      "reason": "!LGA 12/026 LGA AD AP CLSD EXC HEL 30MIN \rPPR 718-533-3700 2612030705-2612031100",
-      "start": "Dec 03 at 07:05 UTC.",
-      "reopen": "Dec 03 at 11:00 UTC.",
-      "source": "FAA NAS Status",
-      "url": "https://nasstatus.faa.gov/"
-    }
-  ],
+  "faa_advisories": [],
   "service_outages": [
     {
       "provider": "Cloudflare",
       "key": "cloudflare",
-      "title": "Network Performance Issues in Dallas–Fort Worth",
+      "title": "Elevated R2 latency for North America region",
       "impact": "minor",
-      "status": "monitoring",
-      "started": "2026-12-02T18:57:36.914Z",
-      "updated": "2026-12-02T19:48:04.087Z",
-      "url": "https://www.cloudflarestatus.com/incidents/90i6uc320kvj",
+      "status": "investigating",
+      "started": "2026-12-04T15:36:29.188Z",
+      "updated": "2026-12-04T15:44:46.500Z",
+      "url": "https://www.cloudflarestatus.com/incidents/9g6zesv79jq6",
+      "source": "provider status page"
+    },
+    {
+      "provider": "Zoom",
+      "key": "zoom",
+      "title": "Service Under Maintenance",
+      "impact": "maintenance",
+      "status": "active",
+      "started": "",
+      "updated": "",
+      "url": "https://status.zoom.us",
+      "source": "provider status page"
+    },
+    {
+      "provider": "DocuSign",
+      "key": "docusign",
+      "title": "Insight (Seal) Release 8.6.0.2 on December 8, 2026 at 03:00 UTC (Rel 6318)",
+      "impact": "major",
+      "status": "canceled",
+      "started": "2026-11-21T08:40:04.48064Z",
+      "updated": "2026-12-03T23:53:21.198983Z",
+      "url": "https://health.docusign.com/status/incidents?id=767b0ca8fd03cfa8fc427c351cc139c7",
       "source": "provider status page"
     },
     {

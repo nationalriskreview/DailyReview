@@ -8,7 +8,37 @@
     "lon": -105.721883
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 4 at 1:28AM MST until December 6 at 11:00AM MST by NWS Cheyenne WY",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-04T01:28:00-07:00",
+        "expires": "2026-12-04T17:00:00-07:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9c489028f2836fe1b3ab0aa72810cab59ec3dd68.002.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9c489028f2836fe1b3ab0aa72810cab59ec3dd68.002.2",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9c489028f2836fe1b3ab0aa72810cab59ec3dd68.001.2"
+        ],
+        "count": 2
+      },
+      {
+        "event": "Winter Storm Watch",
+        "headline": "Winter Storm Watch issued December 4 at 1:28AM MST until December 6 at 11:00AM MST by NWS Cheyenne WY",
+        "severity": "Severe",
+        "urgency": "Future",
+        "effective": "2026-12-04T01:28:00-07:00",
+        "expires": "2026-12-04T17:00:00-07:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9c489028f2836fe1b3ab0aa72810cab59ec3dd68.005.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9c489028f2836fe1b3ab0aa72810cab59ec3dd68.005.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,41 +52,42 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.05,
       "precip_probability_pct": 53,
-      "snow_in_24h": 0.4,
+      "snow_in_24h": 0.05,
       "ice_in_24h": 0.0,
-      "high_temp_f": 45.0,
-      "low_temp_f": 26.0,
-      "high_apparent_temp_f": 41.0,
-      "low_apparent_temp_f": 22.0,
-      "max_wind_mph": 11.5,
-      "max_wind_gust_mph": 17.3,
+      "high_temp_f": 42.0,
+      "low_temp_f": 24.0,
+      "high_apparent_temp_f": 37.0,
+      "low_apparent_temp_f": 16.0,
+      "max_wind_mph": 13.8,
+      "max_wind_gust_mph": 20.7,
       "thunder_probability_pct": 4,
       "lightning_activity_level": null,
       "weather": [
         "light snow showers",
-        "light rain showers"
+        "light rain showers",
+        "fog"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 32,
+      "us_aqi": 38,
       "category": "Good",
-      "aqi_24h_max": 36,
+      "aqi_24h_max": 44,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 9.5,
-      "pm10": 10.4,
-      "ozone": 53.0,
-      "nitrogen_dioxide": 3.3,
-      "observed_at": "2026-12-03T09:00",
+      "pm2_5": 2.0,
+      "pm10": 2.1,
+      "ozone": 82.0,
+      "nitrogen_dioxide": 1.8,
+      "observed_at": "2026-12-04T16:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-03",
-  "generated_at": "2026-12-03T09:15:03.031522+00:00"
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T16:14:01.968598+00:00"
 }

@@ -8,7 +8,23 @@
     "lon": -88.988755
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 4 at 6:51AM CST until December 4 at 10:30AM CST by NWS Mobile AL",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-04T06:49:00-06:00",
+        "expires": "2026-12-04T10:30:00-06:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.817fa482c3d320b65b5d733d0dd006135362019c.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.817fa482c3d320b65b5d733d0dd006135362019c.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ae9a4b9b67b79d0129ef37dfc964e22a9b89ac74.001.1"
+        ],
+        "count": 2
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,40 +38,43 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 11,
+      "precip_in_24h": 1.49,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 77.0,
-      "low_temp_f": 48.0,
-      "high_apparent_temp_f": 77.0,
-      "low_apparent_temp_f": 48.0,
-      "max_wind_mph": 11.5,
-      "max_wind_gust_mph": 21.9,
-      "thunder_probability_pct": 11,
+      "high_temp_f": 81.0,
+      "low_temp_f": 69.0,
+      "high_apparent_temp_f": 85.0,
+      "low_apparent_temp_f": 69.0,
+      "max_wind_mph": 16.1,
+      "max_wind_gust_mph": 38.0,
+      "thunder_probability_pct": 28,
       "lightning_activity_level": null,
       "weather": [
-        "fog"
+        "light rain showers",
+        "thunderstorms",
+        "fog",
+        "moderate rain showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 49,
+      "us_aqi": 27,
       "category": "Good",
       "aqi_24h_max": 50,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 10.0,
-      "pm10": 11.8,
-      "ozone": 66.0,
-      "nitrogen_dioxide": 6.0,
-      "observed_at": "2026-12-03T09:00",
+      "pm2_5": 1.5,
+      "pm10": 2.0,
+      "ozone": 54.0,
+      "nitrogen_dioxide": 1.3,
+      "observed_at": "2026-12-04T16:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-03",
-  "generated_at": "2026-12-03T09:15:03.031522+00:00"
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T16:14:01.968598+00:00"
 }
