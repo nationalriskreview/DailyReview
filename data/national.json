@@ -1,7 +1,7 @@
 {
   "schema_version": "1.8",
-  "generated_at": "2026-12-04T16:14:01.968598+00:00",
-  "date": "2026-12-04",
+  "generated_at": "2026-12-05T09:12:42.002444+00:00",
+  "date": "2026-12-05",
   "data_windows": {
     "national.cdc_han": "7d",
     "national.cdc_outbreaks": "active (CDC US-based outbreaks, workplace-relevant)",
@@ -13,13 +13,13 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 131
+      "counties_with_alerts": 122
     },
     "weather_nws_forecast": {
       "status": "ok",
       "counties_queried": 3222,
       "counties_with_conditions": 3222,
-      "counties_over_threshold": 24,
+      "counties_over_threshold": 17,
       "retries_used": 0,
       "retry_budget_exhausted": false
     },
@@ -30,29 +30,29 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 35,
+      "counties_with_matches": 22,
       "items_pre_llm": {
-        "protest": 24,
-        "utility_outage": 5,
-        "transit_disruption": 2,
+        "protest": 13,
+        "utility_outage": 2,
+        "transit_disruption": 0,
         "service_provider_outage": 0,
-        "hazmat_incident": 5,
-        "road_closure": 9
+        "hazmat_incident": 6,
+        "road_closure": 4
       }
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 25,
+      "counties_with_matches": 7,
       "items_post_llm": {
-        "protest": 14,
-        "utility_outage": 5,
-        "transit_disruption": 2,
+        "protest": 4,
+        "utility_outage": 0,
+        "transit_disruption": 0,
         "service_provider_outage": 0,
-        "hazmat_incident": 4,
-        "road_closure": 5
+        "hazmat_incident": 0,
+        "road_closure": 3
       },
-      "unique_articles": 33,
-      "calls_used": 33,
+      "unique_articles": 16,
+      "calls_used": 16,
       "cap": 300,
       "cap_hit": false
     },
@@ -65,14 +65,14 @@
       "agencies_total": 11,
       "agencies_ok": 11,
       "agencies_skipped": 0,
-      "items_total": 0,
-      "counties_with_alerts": 0,
+      "items_total": 1,
+      "counties_with_alerts": 5,
       "agencies": [
         {
           "id": "mbta",
           "name": "MBTA",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "id": "mta-subway",
@@ -168,7 +168,7 @@
     },
     "service_status": {
       "status": "partial",
-      "active_incidents": 4,
+      "active_incidents": 5,
       "providers_ok": 26,
       "providers_total": 27,
       "providers": [
@@ -218,7 +218,7 @@
           "key": "openai",
           "name": "OpenAI",
           "status": "ok",
-          "items": 0
+          "items": 2
         },
         {
           "key": "anthropic",
@@ -254,7 +254,7 @@
           "key": "docusign",
           "name": "DocuSign",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "cisco_meraki",
@@ -672,12 +672,12 @@
     {
       "provider": "Cloudflare",
       "key": "cloudflare",
-      "title": "Elevated R2 latency for North America region",
+      "title": "Partially Degraded Service",
       "impact": "minor",
-      "status": "investigating",
-      "started": "2026-12-04T15:36:29.188Z",
-      "updated": "2026-12-04T15:44:46.500Z",
-      "url": "https://www.cloudflarestatus.com/incidents/9g6zesv79jq6",
+      "status": "active",
+      "started": "",
+      "updated": "",
+      "url": "https://www.cloudflarestatus.com",
       "source": "provider status page"
     },
     {
@@ -692,14 +692,25 @@
       "source": "provider status page"
     },
     {
-      "provider": "DocuSign",
-      "key": "docusign",
-      "title": "Insight (Seal) Release 8.6.0.2 on December 8, 2026 at 03:00 UTC (Rel 6318)",
-      "impact": "major",
-      "status": "canceled",
-      "started": "2026-11-21T08:40:04.48064Z",
-      "updated": "2026-12-03T23:53:21.198983Z",
-      "url": "https://health.docusign.com/status/incidents?id=767b0ca8fd03cfa8fc427c351cc139c7",
+      "provider": "OpenAI",
+      "key": "openai",
+      "title": "Elevated error rates in the Agents API",
+      "impact": "minor",
+      "status": "monitoring",
+      "started": "2026-12-04T22:46:18Z",
+      "updated": "2026-12-05T00:29:23Z",
+      "url": "https://status.openai.com",
+      "source": "provider status page"
+    },
+    {
+      "provider": "OpenAI",
+      "key": "openai",
+      "title": "Intermittent errors starting and resuming Codex Cloud tasks",
+      "impact": "none",
+      "status": "monitoring",
+      "started": "2026-12-04T19:10:39Z",
+      "updated": "2026-12-04T19:40:22Z",
+      "url": "https://status.openai.com",
       "source": "provider status page"
     },
     {
