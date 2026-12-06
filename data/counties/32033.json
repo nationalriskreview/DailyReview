@@ -10,19 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 4 at 8:50AM PST until December 5 at 10:00AM PST by NWS Elko NV",
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -5.0°F in next 24h",
         "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-04T08:50:00-08:00",
-        "expires": "2026-12-05T00:00:00-08:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46a19a4f7bfc6d6b4a68dbb3c5997bd21e09cd9c.003.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46a19a4f7bfc6d6b4a68dbb3c5997bd21e09cd9c.003.1",
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46a19a4f7bfc6d6b4a68dbb3c5997bd21e09cd9c.001.1"
-        ],
-        "count": 2
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=38.9628&lon=-114.9006"
       }
     ],
     "protest": [],
@@ -41,39 +33,35 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.31,
-      "precip_probability_pct": 98,
-      "snow_in_24h": 4.9,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 9,
+      "snow_in_24h": 0.1,
       "ice_in_24h": 0.0,
       "high_temp_f": 32.0,
-      "low_temp_f": 18.0,
-      "high_apparent_temp_f": 25.0,
-      "low_apparent_temp_f": 1.0,
-      "max_wind_mph": 25.3,
-      "max_wind_gust_mph": 40.3,
-      "thunder_probability_pct": 2,
+      "low_temp_f": 10.0,
+      "high_apparent_temp_f": 29.0,
+      "low_apparent_temp_f": -5.0,
+      "max_wind_mph": 16.1,
+      "max_wind_gust_mph": 20.7,
+      "thunder_probability_pct": 1,
       "lightning_activity_level": null,
-      "weather": [
-        "light snow showers",
-        "blowing snow",
-        "moderate snow showers"
-      ],
+      "weather": [],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 38,
+      "us_aqi": 37,
       "category": "Good",
-      "aqi_24h_max": 39,
+      "aqi_24h_max": 40,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.2,
-      "pm10": 0.2,
-      "ozone": 82.0,
-      "nitrogen_dioxide": 1.5,
-      "observed_at": "2026-12-05T09:00",
+      "pm2_5": 0.6,
+      "pm10": 0.6,
+      "ozone": 76.0,
+      "nitrogen_dioxide": 3.6,
+      "observed_at": "2026-12-06T08:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-05",
-  "generated_at": "2026-12-05T09:12:42.002444+00:00"
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T09:05:58.761226+00:00"
 }

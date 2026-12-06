@@ -8,7 +8,36 @@
     "lon": -103.475723
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 5 at 11:41PM MST until December 6 at 2:00PM MST by NWS Albuquerque NM",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-05T23:41:00-07:00",
+        "expires": "2026-12-06T07:00:00-07:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7da8b7f575cb37d0c157c66900b2020736f35484.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7da8b7f575cb37d0c157c66900b2020736f35484.001.1"
+        ],
+        "count": 1
+      },
+      {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 5 at 11:24PM MST until December 6 at 6:00AM MST by NWS Albuquerque NM",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-05T23:24:00-07:00",
+        "expires": "2026-12-06T06:00:00-07:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99905eab3566675cfaaba460a907169bd2cfa4ae.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99905eab3566675cfaaba460a907169bd2cfa4ae.001.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,40 +51,41 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.01,
-      "precip_probability_pct": 50,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 0.22,
+      "precip_probability_pct": 79,
+      "snow_in_24h": 0.1,
       "ice_in_24h": 0.0,
-      "high_temp_f": 54.0,
-      "low_temp_f": 33.0,
-      "high_apparent_temp_f": 54.0,
-      "low_apparent_temp_f": 27.0,
-      "max_wind_mph": 19.6,
-      "max_wind_gust_mph": 27.6,
-      "thunder_probability_pct": 3,
+      "high_temp_f": 44.0,
+      "low_temp_f": 29.0,
+      "high_apparent_temp_f": 37.0,
+      "low_apparent_temp_f": 12.0,
+      "max_wind_mph": 39.1,
+      "max_wind_gust_mph": 55.2,
+      "thunder_probability_pct": 9,
       "lightning_activity_level": null,
       "weather": [
-        "light rain showers"
+        "light rain showers",
+        "light snow showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 23,
+      "us_aqi": 30,
       "category": "Good",
-      "aqi_24h_max": 35,
+      "aqi_24h_max": 41,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 2.4,
-      "pm10": 3.1,
-      "ozone": 35.0,
-      "nitrogen_dioxide": 4.9,
-      "observed_at": "2026-12-05T09:00",
+      "pm2_5": 0.7,
+      "pm10": 1.0,
+      "ozone": 93.0,
+      "nitrogen_dioxide": 0.8,
+      "observed_at": "2026-12-06T08:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-05",
-  "generated_at": "2026-12-05T09:12:42.002444+00:00"
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T09:05:58.761226+00:00"
 }
