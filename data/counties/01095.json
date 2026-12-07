@@ -10,11 +10,18 @@
   "alerts": {
     "weather": [
       {
-        "event": "Heavy Precipitation Forecast",
-        "headline": "~1.0\" rain expected in next 24h",
-        "severity": "Moderate",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=34.3096&lon=-86.3217"
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 6 at 9:23PM CST until December 8 at 3:00PM CST by NWS Huntsville AL",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-06T21:23:00-06:00",
+        "expires": "2026-12-07T09:30:00-06:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0be199caeea0614e4ff893ff2cf87e0decb8c2c8.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0be199caeea0614e4ff893ff2cf87e0decb8c2c8.001.1"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -33,40 +40,37 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 1.04,
-      "precip_probability_pct": 99,
+      "precip_in_24h": 0.01,
+      "precip_probability_pct": 42,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 70.0,
-      "low_temp_f": 60.0,
-      "high_apparent_temp_f": 70.0,
-      "low_apparent_temp_f": 60.0,
-      "max_wind_mph": 15.0,
-      "max_wind_gust_mph": 28.8,
-      "thunder_probability_pct": 38,
+      "high_temp_f": 65.0,
+      "low_temp_f": 42.0,
+      "high_apparent_temp_f": 65.0,
+      "low_apparent_temp_f": 38.0,
+      "max_wind_mph": 12.7,
+      "max_wind_gust_mph": 27.6,
+      "thunder_probability_pct": 9,
       "lightning_activity_level": null,
       "weather": [
-        "light rain showers",
-        "thunderstorms",
-        "heavy thunderstorms",
-        "moderate rain showers"
+        "light rain showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 35,
+      "us_aqi": 27,
       "category": "Good",
-      "aqi_24h_max": 36,
+      "aqi_24h_max": 40,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 4.5,
-      "pm10": 4.8,
-      "ozone": 63.0,
-      "nitrogen_dioxide": 2.6,
-      "observed_at": "2026-12-06T08:00",
+      "pm2_5": 1.3,
+      "pm10": 1.4,
+      "ozone": 66.0,
+      "nitrogen_dioxide": 2.4,
+      "observed_at": "2026-12-07T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-06",
-  "generated_at": "2026-12-06T09:05:58.761226+00:00"
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T09:59:53.000106+00:00"
 }

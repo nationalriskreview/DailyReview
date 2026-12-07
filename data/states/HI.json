@@ -1,10 +1,10 @@
 {
   "schema_version": "1.8",
-  "generated_at": "2026-12-06T09:05:58.761226+00:00",
-  "date": "2026-12-06",
+  "generated_at": "2026-12-07T09:59:53.000106+00:00",
+  "date": "2026-12-07",
   "state": "HI",
   "counties_total": 5,
-  "counties_with_alerts": 0,
+  "counties_with_alerts": 3,
   "counties": {
     "15001": {
       "fips": "15001",
@@ -28,16 +28,16 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.68,
-          "precip_probability_pct": 90,
+          "precip_in_24h": 0.46,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 69.0,
-          "low_temp_f": 45.0,
-          "high_apparent_temp_f": 69.0,
-          "low_apparent_temp_f": 37.0,
-          "max_wind_mph": 28.8,
-          "max_wind_gust_mph": 38.0,
+          "high_temp_f": 68.0,
+          "low_temp_f": 44.0,
+          "high_apparent_temp_f": 68.0,
+          "low_apparent_temp_f": 38.0,
+          "max_wind_mph": 32.2,
+          "max_wind_gust_mph": 41.4,
           "thunder_probability_pct": null,
           "lightning_activity_level": null,
           "weather": [
@@ -52,10 +52,10 @@
           "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
           "pm2_5": 2.1,
-          "pm10": 3.2,
-          "ozone": 55.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-06T08:00",
+          "pm10": 3.4,
+          "ozone": 67.0,
+          "nitrogen_dioxide": 0.8,
+          "observed_at": "2026-12-07T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -65,7 +65,22 @@
       "name": "Honolulu County",
       "state": "HI",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "High Surf Warning",
+            "headline": "High Surf Warning issued December 6 at 3:44PM HST until December 8 at 6:00PM HST by NWS Honolulu HI",
+            "severity": "Moderate",
+            "urgency": "Expected",
+            "effective": "2026-12-06T15:44:00-10:00",
+            "expires": "2026-12-07T04:45:00-10:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.002.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.002.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -79,35 +94,37 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 7,
+          "precip_probability_pct": 13,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 84.0,
-          "low_temp_f": 74.0,
-          "high_apparent_temp_f": 86.0,
-          "low_apparent_temp_f": 74.0,
-          "max_wind_mph": 19.6,
-          "max_wind_gust_mph": 27.6,
+          "high_temp_f": 86.0,
+          "low_temp_f": 73.0,
+          "high_apparent_temp_f": 89.0,
+          "low_apparent_temp_f": 73.0,
+          "max_wind_mph": 28.8,
+          "max_wind_gust_mph": 41.4,
           "thunder_probability_pct": null,
           "lightning_activity_level": null,
-          "weather": [],
+          "weather": [
+            "moderate rain showers"
+          ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 54,
+          "us_aqi": 51,
           "category": "Moderate",
-          "aqi_24h_max": 54,
+          "aqi_24h_max": 55,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.4,
-          "pm10": 16.2,
-          "ozone": 76.0,
-          "nitrogen_dioxide": 0.1,
-          "observed_at": "2026-12-06T08:00",
+          "pm2_5": 13.3,
+          "pm10": 22.9,
+          "ozone": 84.0,
+          "nitrogen_dioxide": 0.2,
+          "observed_at": "2026-12-07T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -135,15 +152,15 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 19,
+          "precip_probability_pct": 24,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 78.0,
           "low_temp_f": 73.0,
           "high_apparent_temp_f": 78.0,
           "low_apparent_temp_f": 73.0,
-          "max_wind_mph": 31.1,
-          "max_wind_gust_mph": 40.3,
+          "max_wind_mph": 33.4,
+          "max_wind_gust_mph": 43.7,
           "thunder_probability_pct": null,
           "lightning_activity_level": null,
           "weather": [
@@ -153,15 +170,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 54,
+          "us_aqi": 51,
           "category": "Moderate",
-          "aqi_24h_max": 54,
+          "aqi_24h_max": 56,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.6,
-          "pm10": 15.0,
-          "ozone": 73.0,
+          "pm2_5": 13.0,
+          "pm10": 22.6,
+          "ozone": 84.0,
           "nitrogen_dioxide": 0.1,
-          "observed_at": "2026-12-06T08:00",
+          "observed_at": "2026-12-07T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -171,7 +188,22 @@
       "name": "Kauai County",
       "state": "HI",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "High Surf Warning",
+            "headline": "High Surf Warning issued December 6 at 3:44PM HST until December 8 at 6:00PM HST by NWS Honolulu HI",
+            "severity": "Moderate",
+            "urgency": "Expected",
+            "effective": "2026-12-06T15:44:00-10:00",
+            "expires": "2026-12-07T04:45:00-10:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.002.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.002.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -185,19 +217,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 6,
+          "precip_probability_pct": 16,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 85.0,
-          "low_temp_f": 66.0,
-          "high_apparent_temp_f": 87.0,
-          "low_apparent_temp_f": 66.0,
-          "max_wind_mph": 16.1,
-          "max_wind_gust_mph": 21.9,
+          "high_temp_f": 86.0,
+          "low_temp_f": 65.0,
+          "high_apparent_temp_f": 88.0,
+          "low_apparent_temp_f": 65.0,
+          "max_wind_mph": 15.0,
+          "max_wind_gust_mph": 20.7,
           "thunder_probability_pct": null,
           "lightning_activity_level": null,
           "weather": [
@@ -207,15 +239,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 42,
+          "us_aqi": 32,
           "category": "Good",
-          "aqi_24h_max": 43,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.3,
-          "pm10": 8.4,
-          "ozone": 57.0,
-          "nitrogen_dioxide": 0.7,
-          "observed_at": "2026-12-06T08:00",
+          "pm2_5": 6.6,
+          "pm10": 10.7,
+          "ozone": 64.0,
+          "nitrogen_dioxide": 0.6,
+          "observed_at": "2026-12-07T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -225,7 +257,38 @@
       "name": "Maui County",
       "state": "HI",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "High Surf Warning",
+            "headline": "High Surf Warning issued December 6 at 3:44PM HST until December 8 at 6:00PM HST by NWS Honolulu HI",
+            "severity": "Moderate",
+            "urgency": "Expected",
+            "effective": "2026-12-06T15:44:00-10:00",
+            "expires": "2026-12-07T04:45:00-10:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.002.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.002.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.aed8b6bf6e7b8244aae2afaad3ebdf7eff2f27fe.001.2"
+            ],
+            "count": 2
+          },
+          {
+            "event": "Red Flag Warning",
+            "headline": "Red Flag Warning issued December 6 at 3:14PM HST until December 8 at 6:00PM HST by NWS Honolulu HI",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-06T15:14:00-10:00",
+            "expires": "2026-12-07T05:15:00-10:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99f0ac035ec2ecc19ffa7cf246070f83f5b40898.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99f0ac035ec2ecc19ffa7cf246070f83f5b40898.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99f0ac035ec2ecc19ffa7cf246070f83f5b40898.002.1"
+            ],
+            "count": 2
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -239,19 +302,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 17,
+          "precip_in_24h": 0.02,
+          "precip_probability_pct": 18,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 70.0,
-          "low_temp_f": 62.0,
-          "high_apparent_temp_f": 70.0,
-          "low_apparent_temp_f": 62.0,
-          "max_wind_mph": 24.2,
-          "max_wind_gust_mph": 34.5,
+          "high_temp_f": 71.0,
+          "low_temp_f": 61.0,
+          "high_apparent_temp_f": 71.0,
+          "low_apparent_temp_f": 61.0,
+          "max_wind_mph": 31.1,
+          "max_wind_gust_mph": 44.9,
           "thunder_probability_pct": null,
           "lightning_activity_level": null,
           "weather": [
@@ -261,15 +324,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 48,
+          "us_aqi": 38,
           "category": "Good",
-          "aqi_24h_max": 48,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 6.6,
-          "pm10": 11.4,
-          "ozone": 71.0,
-          "nitrogen_dioxide": 0.4,
-          "observed_at": "2026-12-06T08:00",
+          "aqi_24h_max": 51,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 9.7,
+          "pm10": 16.7,
+          "ozone": 83.0,
+          "nitrogen_dioxide": 0.3,
+          "observed_at": "2026-12-07T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }

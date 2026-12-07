@@ -10,18 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 5 at 6:54PM MST until December 6 at 5:00PM MST by NWS Denver CO",
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -5.0°F in next 24h",
         "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-05T18:54:00-07:00",
-        "expires": "2026-12-06T06:00:00-07:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.05fc44a50663046295818e3e78c73b76c208925f.002.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.05fc44a50663046295818e3e78c73b76c208925f.002.1"
-        ],
-        "count": 1
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=39.6446&lon=-104.3317"
       }
     ],
     "protest": [],
@@ -40,41 +33,37 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.51,
-      "precip_probability_pct": 94,
-      "snow_in_24h": 6.2,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 9,
+      "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 36.0,
-      "low_temp_f": 25.0,
-      "high_apparent_temp_f": 27.0,
-      "low_apparent_temp_f": 10.0,
-      "max_wind_mph": 25.3,
-      "max_wind_gust_mph": 38.0,
-      "thunder_probability_pct": 3,
+      "high_temp_f": 41.0,
+      "low_temp_f": 10.0,
+      "high_apparent_temp_f": 41.0,
+      "low_apparent_temp_f": -5.0,
+      "max_wind_mph": 12.7,
+      "max_wind_gust_mph": 20.7,
+      "thunder_probability_pct": 1,
       "lightning_activity_level": null,
       "weather": [
-        "light snow",
-        "heavy fog",
-        "fog",
-        "blowing snow",
-        "moderate snow"
+        "light snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 33,
+      "us_aqi": 37,
       "category": "Good",
-      "aqi_24h_max": 37,
-      "aqi_24h_max_category": "Good",
-      "pm2_5": 3.6,
-      "pm10": 4.6,
-      "ozone": 67.0,
-      "nitrogen_dioxide": 4.9,
-      "observed_at": "2026-12-06T08:00",
+      "aqi_24h_max": 54,
+      "aqi_24h_max_category": "Moderate",
+      "pm2_5": 11.5,
+      "pm10": 12.5,
+      "ozone": 54.0,
+      "nitrogen_dioxide": 28.0,
+      "observed_at": "2026-12-07T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-06",
-  "generated_at": "2026-12-06T09:05:58.761226+00:00"
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T09:59:53.000106+00:00"
 }

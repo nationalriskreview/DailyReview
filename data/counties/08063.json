@@ -10,18 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 6 at 1:05AM MST until December 6 at 8:00PM MST by NWS Goodland KS",
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -3.0°F in next 24h",
         "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-06T01:05:00-07:00",
-        "expires": "2026-12-06T17:15:00-07:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.69284974da79948906547a7f75b6d6eb4d3b71f1.001.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.69284974da79948906547a7f75b6d6eb4d3b71f1.001.1"
-        ],
-        "count": 1
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=39.3053&lon=-102.6030"
       }
     ],
     "protest": [],
@@ -40,41 +33,35 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.43,
-      "precip_probability_pct": 82,
-      "snow_in_24h": 3.1,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 5,
+      "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 37.0,
-      "low_temp_f": 21.0,
-      "high_apparent_temp_f": 30.0,
-      "low_apparent_temp_f": 9.0,
-      "max_wind_mph": 34.5,
-      "max_wind_gust_mph": 44.9,
-      "thunder_probability_pct": 4,
+      "high_temp_f": 44.0,
+      "low_temp_f": 11.0,
+      "high_apparent_temp_f": 40.0,
+      "low_apparent_temp_f": -3.0,
+      "max_wind_mph": 15.0,
+      "max_wind_gust_mph": 23.0,
+      "thunder_probability_pct": null,
       "lightning_activity_level": null,
-      "weather": [
-        "fog",
-        "light rain showers",
-        "light snow showers",
-        "blowing snow",
-        "light snow"
-      ],
+      "weather": [],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 27,
+      "us_aqi": 34,
       "category": "Good",
-      "aqi_24h_max": 29,
+      "aqi_24h_max": 36,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.4,
-      "pm10": 0.5,
-      "ozone": 42.0,
-      "nitrogen_dioxide": 2.0,
-      "observed_at": "2026-12-06T08:00",
+      "pm2_5": 3.6,
+      "pm10": 5.0,
+      "ozone": 67.0,
+      "nitrogen_dioxide": 2.9,
+      "observed_at": "2026-12-07T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-06",
-  "generated_at": "2026-12-06T09:05:58.761226+00:00"
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T09:59:53.000106+00:00"
 }
