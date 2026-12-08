@@ -10,21 +10,28 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Watch",
-        "headline": "Winter Storm Watch issued December 6 at 8:37PM PST until December 9 at 4:00AM PST by NWS Seattle WA",
-        "severity": "Severe",
-        "urgency": "Future",
-        "effective": "2026-12-06T20:37:00-08:00",
-        "expires": "2026-12-07T04:30:00-08:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2feba37ee6372141ec08ef1c0415591281df09f2.001.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2feba37ee6372141ec08ef1c0415591281df09f2.001.1"
-        ],
-        "count": 1
+        "event": "Heavy Precipitation Forecast",
+        "headline": "~1.7\" rain expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=48.4933&lon=-121.8158"
       }
     ],
-    "protest": [],
+    "protest": [
+      {
+        "title": "Labor Council to protest at Olympia, Centralia WinCo Foods stores in support of boycott",
+        "url": "http://www.chronline.com/stories/labor-council-to-protest-at-olympia-centralia-winco-foods-stores-in-support-of-boycott,412949",
+        "domain": "chronline.com",
+        "seendate": "20261208053000",
+        "is_new": true,
+        "sources": [
+          {
+            "url": "http://www.chronline.com/stories/labor-council-to-protest-at-olympia-centralia-winco-foods-stores-in-support-of-boycott,412949",
+            "domain": "chronline.com"
+          }
+        ]
+      }
+    ],
     "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
@@ -37,41 +44,44 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.11,
-      "precip_probability_pct": 84,
+      "precip_in_24h": 1.71,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 42.0,
-      "low_temp_f": 38.0,
-      "high_apparent_temp_f": 42.0,
-      "low_apparent_temp_f": 38.0,
-      "max_wind_mph": 5.8,
-      "max_wind_gust_mph": 8.1,
-      "thunder_probability_pct": 1,
+      "high_temp_f": 44.0,
+      "low_temp_f": 41.0,
+      "high_apparent_temp_f": 41.0,
+      "low_apparent_temp_f": 34.0,
+      "max_wind_mph": 13.8,
+      "max_wind_gust_mph": 29.9,
+      "thunder_probability_pct": 19,
       "lightning_activity_level": null,
       "weather": [
         "light rain",
-        "light snow"
+        "moderate rain",
+        "moderate rain showers",
+        "thunderstorms",
+        "light rain showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 29,
+      "us_aqi": 30,
       "category": "Good",
-      "aqi_24h_max": 32,
+      "aqi_24h_max": 31,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 3.0,
-      "pm10": 3.2,
-      "ozone": 61.0,
-      "nitrogen_dioxide": 4.8,
-      "observed_at": "2026-12-07T09:00",
+      "pm2_5": 1.8,
+      "pm10": 2.2,
+      "ozone": 65.0,
+      "nitrogen_dioxide": 3.5,
+      "observed_at": "2026-12-08T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-07",
-  "generated_at": "2026-12-07T09:59:53.000106+00:00"
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T12:06:39.086986+00:00"
 }

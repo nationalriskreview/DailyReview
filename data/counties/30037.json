@@ -8,7 +8,23 @@
     "lon": -109.174586
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 8 at 12:17AM MST until December 9 at 6:00PM MST by NWS Billings MT",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-08T00:17:00-07:00",
+        "expires": "2026-12-09T00:30:00-07:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.facfb60857e892af102a1c967c256ae8e11c6187.002.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.facfb60857e892af102a1c967c256ae8e11c6187.002.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.facfb60857e892af102a1c967c256ae8e11c6187.001.2"
+        ],
+        "count": 2
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,38 +38,41 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 1,
+      "precip_probability_pct": 2,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 44.0,
+      "high_temp_f": 46.0,
       "low_temp_f": 28.0,
-      "high_apparent_temp_f": 35.0,
-      "low_apparent_temp_f": 16.0,
-      "max_wind_mph": 23.0,
-      "max_wind_gust_mph": 36.8,
+      "high_apparent_temp_f": 38.0,
+      "low_apparent_temp_f": 15.0,
+      "max_wind_mph": 24.2,
+      "max_wind_gust_mph": 35.7,
       "thunder_probability_pct": 1,
       "lightning_activity_level": null,
-      "weather": [],
+      "weather": [
+        "light rain showers",
+        "light snow showers"
+      ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 34,
+      "us_aqi": 36,
       "category": "Good",
-      "aqi_24h_max": 37,
+      "aqi_24h_max": 38,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 5.1,
-      "pm10": 7.1,
+      "pm2_5": 1.5,
+      "pm10": 2.2,
       "ozone": 80.0,
-      "nitrogen_dioxide": 0.9,
-      "observed_at": "2026-12-07T09:00",
+      "nitrogen_dioxide": 0.6,
+      "observed_at": "2026-12-08T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-07",
-  "generated_at": "2026-12-07T09:59:53.000106+00:00"
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T12:06:39.086986+00:00"
 }

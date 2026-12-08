@@ -10,11 +10,20 @@
   "alerts": {
     "weather": [
       {
-        "event": "Extreme Cold Forecast",
-        "headline": "Apparent temperature expected to drop to -4.0°F in next 24h",
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 8 at 12:58AM MST until December 9 at 2:00PM MST by NWS Cheyenne WY",
         "severity": "Severe",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=41.2928&lon=-104.6604"
+        "urgency": "Expected",
+        "effective": "2026-12-08T00:58:00-07:00",
+        "expires": "2026-12-08T17:00:00-07:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.97f1f5b08388478f3c64dfc50177b4fb5b8da9eb.002.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.97f1f5b08388478f3c64dfc50177b4fb5b8da9eb.002.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.97f1f5b08388478f3c64dfc50177b4fb5b8da9eb.003.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.97f1f5b08388478f3c64dfc50177b4fb5b8da9eb.004.1"
+        ],
+        "count": 3
       }
     ],
     "protest": [],
@@ -34,15 +43,15 @@
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 7,
+      "precip_probability_pct": 6,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 37.0,
-      "low_temp_f": 11.0,
-      "high_apparent_temp_f": 29.0,
-      "low_apparent_temp_f": -4.0,
-      "max_wind_mph": 13.8,
-      "max_wind_gust_mph": 19.6,
+      "high_temp_f": 35.0,
+      "low_temp_f": 17.0,
+      "high_apparent_temp_f": 25.0,
+      "low_apparent_temp_f": 5.0,
+      "max_wind_mph": 18.4,
+      "max_wind_gust_mph": 26.5,
       "thunder_probability_pct": 1,
       "lightning_activity_level": null,
       "weather": [],
@@ -50,18 +59,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 35,
+      "us_aqi": 38,
       "category": "Good",
-      "aqi_24h_max": 40,
+      "aqi_24h_max": 41,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 2.7,
-      "pm10": 3.6,
-      "ozone": 80.0,
-      "nitrogen_dioxide": 7.8,
-      "observed_at": "2026-12-07T09:00",
+      "pm2_5": 5.8,
+      "pm10": 7.4,
+      "ozone": 85.0,
+      "nitrogen_dioxide": 6.0,
+      "observed_at": "2026-12-08T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-07",
-  "generated_at": "2026-12-07T09:59:53.000106+00:00"
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T12:06:39.086986+00:00"
 }
