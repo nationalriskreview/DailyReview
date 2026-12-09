@@ -1,7 +1,7 @@
 {
   "schema_version": "1.8",
-  "generated_at": "2026-12-08T12:06:39.086986+00:00",
-  "date": "2026-12-08",
+  "generated_at": "2026-12-09T13:05:00.081461+00:00",
+  "date": "2026-12-09",
   "data_windows": {
     "national.cdc_han": "7d",
     "national.cdc_outbreaks": "active (CDC US-based outbreaks, workplace-relevant)",
@@ -13,13 +13,13 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 117
+      "counties_with_alerts": 148
     },
     "weather_nws_forecast": {
       "status": "ok",
       "counties_queried": 3222,
       "counties_with_conditions": 3222,
-      "counties_over_threshold": 62,
+      "counties_over_threshold": 45,
       "retries_used": 0,
       "retry_budget_exhausted": false
     },
@@ -30,35 +30,35 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 61,
+      "counties_with_matches": 66,
       "items_pre_llm": {
-        "protest": 51,
-        "utility_outage": 23,
+        "protest": 70,
+        "utility_outage": 7,
         "transit_disruption": 0,
         "service_provider_outage": 0,
-        "hazmat_incident": 0,
-        "road_closure": 24
+        "hazmat_incident": 5,
+        "road_closure": 9
       }
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 32,
+      "counties_with_matches": 34,
       "items_post_llm": {
-        "protest": 18,
-        "utility_outage": 4,
+        "protest": 23,
+        "utility_outage": 6,
         "transit_disruption": 0,
         "service_provider_outage": 0,
-        "hazmat_incident": 0,
-        "road_closure": 13
+        "hazmat_incident": 5,
+        "road_closure": 6
       },
-      "unique_articles": 46,
-      "calls_used": 46,
+      "unique_articles": 47,
+      "calls_used": 47,
       "cap": 300,
       "cap_hit": false
     },
     "wildfires_nifc": {
       "status": "ok",
-      "counties_with_alerts": 48
+      "counties_with_alerts": 42
     },
     "transit": {
       "status": "ok",
@@ -150,8 +150,8 @@
     },
     "disease_wastewater": {
       "status": "ok",
-      "positive_samples": 1,
-      "counties_with_detections": 1
+      "positive_samples": 0,
+      "counties_with_detections": 0
     },
     "nndss_notifiable": {
       "status": "ok",
@@ -168,7 +168,7 @@
     },
     "service_status": {
       "status": "partial",
-      "active_incidents": 7,
+      "active_incidents": 3,
       "providers_ok": 26,
       "providers_total": 27,
       "providers": [
@@ -236,7 +236,7 @@
           "key": "slack",
           "name": "Slack",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "dropbox",
@@ -254,7 +254,7 @@
           "key": "docusign",
           "name": "DocuSign",
           "status": "ok",
-          "items": 4
+          "items": 0
         },
         {
           "key": "cisco_meraki",
@@ -308,7 +308,7 @@
           "key": "x9tz",
           "name": "x9tz",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "r3wn",
@@ -681,47 +681,14 @@
       "source": "provider status page"
     },
     {
-      "provider": "DocuSign",
-      "key": "docusign",
-      "title": "Maintenance for Insight (Seal) customers on December 23, 2026 at 03:00 UTC (Maint 6418)",
-      "impact": "major",
-      "status": "scheduled",
-      "started": "2026-12-04T21:53:41.572806Z",
-      "updated": "2026-12-07T17:43:26.465296Z",
-      "url": "https://health.docusign.com/status/incidents?id=af0f8dcf25c497fe7e83c8b45e75bca2",
-      "source": "provider status page"
-    },
-    {
-      "provider": "DocuSign",
-      "key": "docusign",
-      "title": "Maintenance for Insight (Seal) customers on December 22, 2026 at 01:00 UTC (Maint 6417)",
-      "impact": "major",
-      "status": "scheduled",
-      "started": "2026-12-04T21:47:50.004158Z",
-      "updated": "2026-12-07T17:43:20.355421Z",
-      "url": "https://health.docusign.com/status/incidents?id=920db0f45689a49b1cb145d20f9ce621",
-      "source": "provider status page"
-    },
-    {
-      "provider": "DocuSign",
-      "key": "docusign",
-      "title": "Maintenance for Insight (Seal) customers on December 21, 2026 at 03:00 UTC (Maint 6416)",
-      "impact": "major",
-      "status": "scheduled",
-      "started": "2026-12-04T21:42:33.62686Z",
-      "updated": "2026-12-07T17:43:12.412634Z",
-      "url": "https://health.docusign.com/status/incidents?id=e3b7d55e8721ef4aa2ba6cb67636c355",
-      "source": "provider status page"
-    },
-    {
-      "provider": "DocuSign",
-      "key": "docusign",
-      "title": "Maintenance for CLM S2.US customers on December 20, 2026 at 03:00 UTC (Maint 6397)",
-      "impact": "major",
-      "status": "scheduled",
-      "started": "2026-12-03T18:39:35.795693Z",
-      "updated": "2026-12-07T17:42:04.297361Z",
-      "url": "https://health.docusign.com/status/incidents?id=8a6f483aacff3b7fe56ef762a0ed8103",
+      "provider": "Slack",
+      "key": "slack",
+      "title": "Hybrid Post-Quantum Encryption Updates",
+      "impact": "notice",
+      "status": "active",
+      "started": "2026-12-08T14:21:22-08:00",
+      "updated": "2026-12-08T14:21:22-08:00",
+      "url": "https://slack-status.com/2026-12/fba5a1806dc01de1",
       "source": "provider status page"
     },
     {
@@ -734,14 +701,6 @@
       "updated": "",
       "url": "https://status.paloaltonetworks.com",
       "source": "provider status page"
-    },
-    {
-      "provider": "x9tz",
-      "impact": "minor",
-      "active_incidents": 1,
-      "status": "active",
-      "coded": true,
-      "source": "provider status page (coded)"
     }
   ]
 }
