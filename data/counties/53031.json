@@ -8,7 +8,22 @@
     "lon": -123.527057
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Heavy Precipitation Forecast",
+        "headline": "~1.5\" rain expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=47.8057&lon=-123.5271"
+      },
+      {
+        "event": "Heavy Snow Forecast",
+        "headline": "~8.0\" snow expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=47.8057&lon=-123.5271"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,42 +37,44 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.89,
+      "precip_in_24h": 1.46,
       "precip_probability_pct": 100,
-      "snow_in_24h": 0.0,
+      "snow_in_24h": 8.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 43.0,
-      "low_temp_f": 34.0,
-      "high_apparent_temp_f": 35.0,
-      "low_apparent_temp_f": 28.0,
+      "high_temp_f": 40.0,
+      "low_temp_f": 29.0,
+      "high_apparent_temp_f": 31.0,
+      "low_apparent_temp_f": 20.0,
       "max_wind_mph": 19.6,
-      "max_wind_gust_mph": 43.7,
-      "thunder_probability_pct": 5,
+      "max_wind_gust_mph": 44.9,
+      "thunder_probability_pct": 15,
       "lightning_activity_level": null,
       "weather": [
+        "moderate rain",
         "light snow",
-        "light rain",
-        "moderate rain"
+        "moderate rain showers",
+        "light snow showers",
+        "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 38,
+      "us_aqi": 37,
       "category": "Good",
-      "aqi_24h_max": 38,
+      "aqi_24h_max": 39,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.7,
-      "pm10": 1.0,
-      "ozone": 80.0,
-      "nitrogen_dioxide": 1.4,
-      "observed_at": "2026-12-09T12:00",
+      "pm2_5": 0.1,
+      "pm10": 0.2,
+      "ozone": 88.0,
+      "nitrogen_dioxide": 0.7,
+      "observed_at": "2026-12-10T20:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-09",
-  "generated_at": "2026-12-09T13:05:00.081461+00:00"
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T21:12:24.337815+00:00"
 }
