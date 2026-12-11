@@ -1,7 +1,7 @@
 {
   "schema_version": "1.8",
-  "generated_at": "2026-12-10T21:12:24.337815+00:00",
-  "date": "2026-12-10",
+  "generated_at": "2026-12-11T11:06:23.930525+00:00",
+  "date": "2026-12-11",
   "data_windows": {
     "national.cdc_han": "7d",
     "national.cdc_outbreaks": "active (CDC US-based outbreaks, workplace-relevant)",
@@ -13,13 +13,13 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 138
+      "counties_with_alerts": 142
     },
     "weather_nws_forecast": {
       "status": "ok",
       "counties_queried": 3222,
       "counties_with_conditions": 3222,
-      "counties_over_threshold": 27,
+      "counties_over_threshold": 29,
       "retries_used": 0,
       "retry_budget_exhausted": false
     },
@@ -30,29 +30,29 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 77,
+      "counties_with_matches": 38,
       "items_pre_llm": {
-        "protest": 101,
-        "utility_outage": 4,
-        "transit_disruption": 1,
+        "protest": 43,
+        "utility_outage": 0,
+        "transit_disruption": 4,
         "service_provider_outage": 0,
-        "hazmat_incident": 2,
-        "road_closure": 23
+        "hazmat_incident": 1,
+        "road_closure": 10
       }
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 35,
+      "counties_with_matches": 38,
       "items_post_llm": {
-        "protest": 33,
-        "utility_outage": 4,
-        "transit_disruption": 0,
+        "protest": 43,
+        "utility_outage": 0,
+        "transit_disruption": 4,
         "service_provider_outage": 0,
-        "hazmat_incident": 0,
-        "road_closure": 15
+        "hazmat_incident": 1,
+        "road_closure": 10
       },
-      "unique_articles": 69,
-      "calls_used": 69,
+      "unique_articles": 30,
+      "calls_used": 30,
       "cap": 300,
       "cap_hit": false
     },
@@ -168,7 +168,7 @@
     },
     "service_status": {
       "status": "partial",
-      "active_incidents": 3,
+      "active_incidents": 6,
       "providers_ok": 26,
       "providers_total": 27,
       "providers": [
@@ -254,7 +254,7 @@
           "key": "docusign",
           "name": "DocuSign",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "cisco_meraki",
@@ -272,7 +272,7 @@
           "key": "rapid7",
           "name": "Rapid7",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "servicenow",
@@ -308,7 +308,7 @@
           "key": "x9tz",
           "name": "x9tz",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "r3wn",
@@ -657,12 +657,23 @@
     {
       "provider": "Cloudflare",
       "key": "cloudflare",
-      "title": "Increased HTTP Errors in a few locations in the Middle East and Africa",
+      "title": "Partially Degraded Service",
+      "impact": "minor",
+      "status": "active",
+      "started": "",
+      "updated": "",
+      "url": "https://www.cloudflarestatus.com",
+      "source": "provider status page"
+    },
+    {
+      "provider": "DocuSign",
+      "key": "docusign",
+      "title": "NA3 Service Degradation During SQL Scaling Activity (Incident 6474)",
       "impact": "minor",
       "status": "identified",
-      "started": "2026-12-10T14:57:27.599Z",
-      "updated": "2026-12-10T18:07:37.418Z",
-      "url": "https://www.cloudflarestatus.com/incidents/fcxza02y1yhq",
+      "started": "2026-12-11T08:37:37.928452Z",
+      "updated": "2026-12-11T08:37:38.020411Z",
+      "url": "https://health.docusign.com/status/incidents?id=e6d772d54bc37b9b2e81e9911635e810",
       "source": "provider status page"
     },
     {
@@ -677,8 +688,27 @@
       "source": "provider status page"
     },
     {
+      "provider": "Rapid7",
+      "key": "rapid7",
+      "title": "Service Under Maintenance",
+      "impact": "maintenance",
+      "status": "active",
+      "started": "",
+      "updated": "",
+      "url": "https://status.rapid7.com",
+      "source": "provider status page"
+    },
+    {
       "provider": "q7v2",
       "impact": "major",
+      "active_incidents": 1,
+      "status": "active",
+      "coded": true,
+      "source": "provider status page (coded)"
+    },
+    {
+      "provider": "x9tz",
+      "impact": "maintenance",
       "active_incidents": 1,
       "status": "active",
       "coded": true,
