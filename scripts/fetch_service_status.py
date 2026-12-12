@@ -24,6 +24,8 @@ pseudonymized by 4-char code):
   - html_alt_table : service table with status-icon alt text (e.g. FedLine).
   - statuscast : StatusCast SSR summary cards.
   - atom_feed  : Atom status feed; non-resolution entry updated within 24h.
+  - statuspage_atom : Statuspage `history.atom`, for pages whose JSON API is
+                 closed; latest update status not Resolved/Completed.
   - sorryapp   : SorryApp `/api/v1/components` (non-operational components).
   - docusign_health : DocuSign health center `incidents.json` (unresolved
                  only; component-state fallback).
@@ -344,6 +346,48 @@ def _check_atom_feed(p: dict) -> list[dict]:
     return out
 
 
+_STATUSPAGE_DONE = ("resolved", "completed", "postmortem")
+
+
+def _check_statuspage_atom(p: dict) -> list[dict]:
+    """Atlassian Statuspage `history.atom`, for pages whose JSON API is closed
+    (Datadog's `/api/v2/*.json` returns 403 since late October 2026).
+
+    Each entry is one incident: the title is the incident name, and the
+    content lists its updates newest first, each led by a bolded status
+    ("Investigating", "Monitoring", "Resolved", ...). An entry updated within
+    the window whose newest status is not a closing one is active.
+    """
+    raw = _http_get(f"{p['url'].rstrip('/')}/history.atom")
+    if raw is None:
+        raise RuntimeError("fetch failed")
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        raise RuntimeError("unparseable feed")
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    out = []
+    for e in root.findall(".//a:entry", ns):
+        title = (e.findtext("a:title", namespaces=ns) or "").strip()
+        upd = (e.findtext("a:updated", namespaces=ns) or "").strip()
+        if not title or not _is_recent(upd):
+            continue
+        content = e.findtext("a:content", namespaces=ns) or ""
+        latest = BeautifulSoup(content, "html.parser").find("strong")
+        latest_status = latest.get_text(strip=True).lower() if latest else ""
+        if latest_status.startswith(_STATUSPAGE_DONE):
+            continue
+        is_maint = (e.find("a:category[@term='maintenance']", ns) is not None
+                    or "maintenance" in title.lower())
+        link = e.find("a:link", ns)
+        out.append(_incident(
+            p["name"], p["key"], title=title,
+            impact="maintenance" if is_maint else "minor",
+            status=latest_status or "active", updated=upd,
+            url=(link.get("href") if link is not None else "") or p["url"]))
+    return out
+
+
 def _check_sorryapp(p: dict) -> list[dict]:
     """SorryApp status page — poll its JSON components API; flag any component
     whose state is not operational."""
@@ -440,6 +484,7 @@ _HANDLERS = {
     "html_alt_table": _check_html_alt_table,
     "statuscast": _check_statuscast,
     "atom_feed": _check_atom_feed,
+    "statuspage_atom": _check_statuspage_atom,
     "sorryapp": _check_sorryapp,
     "docusign_health": _check_docusign_health,
 }

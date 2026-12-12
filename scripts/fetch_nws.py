@@ -41,6 +41,12 @@ C_TO_F = lambda c: (c * 9/5) + 32
 NWS_MAX_ATTEMPTS = int(os.environ.get("NWS_MAX_ATTEMPTS", "3"))
 NWS_RETRY_BACKOFF_SEC = float(os.environ.get("NWS_RETRY_BACKOFF_SEC", "2"))
 NWS_RETRY_BUDGET = int(os.environ.get("NWS_RETRY_BUDGET", "1000"))
+# Counties still without data after the first pass are fetched again, at lower
+# concurrency after a pause. On 2026-11-10 and 11-28 about 2,000 counties
+# failed with no retries used, i.e. with responses the retry loop treats as
+# final; a second, gentler pass recovers that whatever the cause.
+NWS_SECOND_PASS_DELAY_SEC = float(os.environ.get("NWS_SECOND_PASS_DELAY_SEC", "60"))
+NWS_SECOND_PASS_CONCURRENCY = int(os.environ.get("NWS_SECOND_PASS_CONCURRENCY", "5"))
 
 log = logging.getLogger(__name__)
 
@@ -174,6 +180,12 @@ class _RetryBudget:
     def __init__(self, retries: int):
         self.remaining = retries
         self.used = 0
+        # Final outcome of every request that gave no data, by kind
+        # (http_404, http_503, timeout, ...), reported in run health.
+        self.errors: dict[str, int] = {}
+
+    def note_error(self, kind: str) -> None:
+        self.errors[kind] = self.errors.get(kind, 0) + 1
 
     def take(self) -> bool:
         if self.remaining <= 0:
@@ -193,22 +205,34 @@ async def _fetch_json(
     answer, not a transient failure, and return None without retrying.
     """
     headers = {"User-Agent": USER_AGENT, "Accept": "application/geo+json"}
+    last = "unknown"
     for attempt in range(NWS_MAX_ATTEMPTS):
         if attempt:
             if not (budget and budget.take()):
-                return None
+                break
             await asyncio.sleep(NWS_RETRY_BACKOFF_SEC * attempt)
         try:
             async with session.get(url, headers=headers,
                                    timeout=aiohttp.ClientTimeout(total=30)) as r:
-                if r.status == 429 or r.status >= 500:
+                # 403 included: api.weather.gov's CDN answers throttled
+                # clients with 403 rather than 429.
+                if r.status in (403, 429) or r.status >= 500:
+                    last = f"http_{r.status}"
                     continue
                 if r.status != 200:
+                    if budget:
+                        budget.note_error(f"http_{r.status}")
                     return None
-                return await r.json()
-        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError):
-            # ValueError: a 200 with a truncated/garbled JSON body.
-            continue
+                return await r.json(content_type=None)
+        except asyncio.TimeoutError:
+            last = "timeout"
+        except aiohttp.ClientError as e:
+            last = type(e).__name__
+        except ValueError:
+            # A 200 with a truncated/garbled JSON body.
+            last = "bad_json"
+    if budget:
+        budget.note_error(last)
     return None
 
 
@@ -525,22 +549,44 @@ async def fetch_forecasts_for_counties(
     failed after retries) are simply absent. If `stats` is given, it is filled
     with `retries_used` and `retry_budget_exhausted`.
     """
-    sem = asyncio.Semaphore(concurrency)
+    counties = list(counties)
     budget = _RetryBudget(NWS_RETRY_BUDGET)
     results: dict[str, dict] = {}
 
-    async with aiohttp.ClientSession() as session:
-        async def worker(county):
-            async with sem:
-                res = await fetch_county_forecast(session, county, budget)
-                if res["forecast"] is not None or res["alerts"]:
-                    results[county["fips"]] = res
+    async def run_pass(batch: list[dict], limit: int) -> None:
+        sem = asyncio.Semaphore(limit)
+        async with aiohttp.ClientSession() as session:
+            async def worker(county):
+                async with sem:
+                    res = await fetch_county_forecast(session, county, budget)
+                    if res["forecast"] is not None or res["alerts"]:
+                        results[county["fips"]] = res
 
-        await asyncio.gather(*(worker(c) for c in counties))
+            await asyncio.gather(*(worker(c) for c in batch))
+
+    await run_pass(counties, concurrency)
+    first_pass_errors = dict(budget.errors)
+    missing = [c for c in counties
+               if (results.get(c["fips"]) or {}).get("forecast") is None]
+    recovered = 0
+    if missing:
+        log.warning("Forecast: %d/%d counties without data after first pass "
+                    "(errors: %s); second pass in %.0fs at concurrency %d",
+                    len(missing), len(counties), first_pass_errors,
+                    NWS_SECOND_PASS_DELAY_SEC, NWS_SECOND_PASS_CONCURRENCY)
+        await asyncio.sleep(NWS_SECOND_PASS_DELAY_SEC)
+        await run_pass(missing, NWS_SECOND_PASS_CONCURRENCY)
+        recovered = sum(1 for c in missing
+                        if (results.get(c["fips"]) or {}).get("forecast") is not None)
+        log.info("Forecast: second pass recovered %d/%d counties",
+                 recovered, len(missing))
     if budget.used:
         log.info("Forecast: %d transient-failure retries (budget %d)",
                  budget.used, NWS_RETRY_BUDGET)
     if stats is not None:
         stats["retries_used"] = budget.used
         stats["retry_budget_exhausted"] = budget.remaining <= 0
+        stats["first_pass_errors"] = first_pass_errors
+        stats["second_pass_counties"] = len(missing)
+        stats["second_pass_recovered"] = recovered
     return results

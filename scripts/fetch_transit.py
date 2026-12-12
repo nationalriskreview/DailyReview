@@ -21,6 +21,7 @@ import logging
 import os
 import re
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -29,6 +30,8 @@ log = logging.getLogger(__name__)
 
 REFERENCE_DIR = Path(__file__).resolve().parent.parent / "reference"
 HTTP_TIMEOUT = 30
+HTTP_ATTEMPTS = 2
+HTTP_RETRY_DELAY_SEC = 10
 USER_AGENT = os.environ.get(
     "USER_AGENT",
     "DailyReview/1.0 (https://github.com/nationalriskreview/DailyReview)",
@@ -150,19 +153,31 @@ def load_agencies() -> list[dict]:
 
 
 def _http_get(url: str, headers: dict | None = None) -> bytes | None:
+    """GET; one retry after a pause on network errors, timeouts, 429 and 5xx
+    (Metra and PATH fail intermittently). Other HTTP errors are final."""
     req = urllib.request.Request(url)
     req.add_header("User-Agent", USER_AGENT)
     for k, v in (headers or {}).items():
         req.add_header(k, v)
-    try:
-        with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as resp:
-            if resp.status != 200:
-                log.warning("Transit fetch %s -> HTTP %d", url, resp.status)
+    for attempt in range(HTTP_ATTEMPTS):
+        try:
+            with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as resp:
+                if resp.status != 200:
+                    log.warning("Transit fetch %s -> HTTP %d", url, resp.status)
+                    return None
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            retryable = e.code == 429 or e.code >= 500
+            log.warning("Transit fetch %s: %s (attempt %d/%d)",
+                        url, e, attempt + 1, HTTP_ATTEMPTS)
+            if not retryable:
                 return None
-            return resp.read()
-    except Exception as e:
-        log.warning("Transit fetch %s: %s", url, e)
-        return None
+        except Exception as e:
+            log.warning("Transit fetch %s: %s (attempt %d/%d)",
+                        url, e, attempt + 1, HTTP_ATTEMPTS)
+        if attempt + 1 < HTTP_ATTEMPTS:
+            time.sleep(HTTP_RETRY_DELAY_SEC)
+    return None
 
 
 def _is_active(active_periods, now_ts: int) -> bool:

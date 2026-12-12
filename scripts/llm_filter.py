@@ -9,9 +9,13 @@ Sized for Gemini Flash free tier:
   - 1500 RPD (we cap at MAX_CALLS_PER_RUN)
   - 1M TPD   (our typical prompt+response is ~600 tokens)
 
-Gracefully degrades: if GEMINI_API_KEY is unset or any call fails, the
-input is passed through unchanged with a log warning. The pipeline never
-fails because of this filter.
+Gracefully degrades: if GEMINI_API_KEY is unset or a call fails (after
+retrying 429/5xx), that article is passed through unchanged (fail-open). The
+pipeline never fails because of this filter, but every unverified article is
+counted (`errors`, `unverified_articles`, `error_kinds`) so run health shows
+partial/failed instead of a clean "ok" over unfiltered output. After
+MAX_CONSECUTIVE_ERRORS failures in a row (quota exhausted, model retired, key
+revoked) the remaining articles are not attempted.
 """
 
 from __future__ import annotations
@@ -33,6 +37,9 @@ ENDPOINT = (
 DELAY_BETWEEN_CALLS = float(os.environ.get("GEMINI_DELAY_SEC", "4.5"))
 MAX_CALLS_PER_RUN = int(os.environ.get("GEMINI_MAX_CALLS", "300"))
 HTTP_TIMEOUT = 30
+MAX_ATTEMPTS = int(os.environ.get("GEMINI_MAX_ATTEMPTS", "3"))
+RETRY_BACKOFF_SEC = float(os.environ.get("GEMINI_RETRY_BACKOFF_SEC", "10"))
+MAX_CONSECUTIVE_ERRORS = int(os.environ.get("GEMINI_MAX_CONSECUTIVE_ERRORS", "10"))
 
 CATEGORY_DEFINITIONS = {
     "protest": (
@@ -102,7 +109,15 @@ def _build_prompt(category: str, article: dict) -> str:
     )
 
 
-def _call_gemini(prompt: str) -> str | None:
+class GeminiError(Exception):
+    """A call that produced no usable verdict; `kind` is a short label for stats."""
+
+    def __init__(self, kind: str, detail: str = ""):
+        super().__init__(f"{kind}: {detail}" if detail else kind)
+        self.kind = kind
+
+
+def _call_gemini_once(prompt: str) -> str:
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.0, "maxOutputTokens": 10},
@@ -119,19 +134,41 @@ def _call_gemini(prompt: str) -> str | None:
             payload = json.loads(resp.read())
     except urllib.error.HTTPError as e:
         body_text = e.read().decode("utf-8", errors="replace")[:300]
-        log.warning("Gemini HTTPError %d: %s", e.code, body_text)
-        return None
-    except Exception as e:
-        log.warning("Gemini fetch error: %s", e)
-        return None
+        raise GeminiError(f"http_{e.code}", body_text) from e
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        raise GeminiError("network", str(e)) from e
+    except json.JSONDecodeError as e:
+        raise GeminiError("bad_json", str(e)) from e
 
     candidates = payload.get("candidates") or []
     if not candidates:
-        return None
+        reason = (payload.get("promptFeedback") or {}).get("blockReason", "")
+        raise GeminiError("no_candidates", reason)
     parts = (candidates[0].get("content") or {}).get("parts") or []
-    if not parts:
-        return None
-    return ((parts[0].get("text") or "").strip().upper())
+    text = ((parts[0].get("text") or "") if parts else "").strip().upper()
+    if not text:
+        raise GeminiError("empty_response", candidates[0].get("finishReason", ""))
+    return text
+
+
+def _retryable(err: GeminiError) -> bool:
+    return err.kind in ("http_429", "network", "bad_json") or (
+        err.kind.startswith("http_5"))
+
+
+def _call_gemini(prompt: str) -> str:
+    """YES/NO text from Gemini; retries rate limits, 5xx and network errors.
+    Raises GeminiError when no verdict could be obtained."""
+    for attempt in range(MAX_ATTEMPTS):
+        try:
+            return _call_gemini_once(prompt)
+        except GeminiError as e:
+            if attempt + 1 >= MAX_ATTEMPTS or not _retryable(e):
+                log.warning("Gemini call failed (%s), attempt %d/%d",
+                            e, attempt + 1, MAX_ATTEMPTS)
+                raise
+            time.sleep(RETRY_BACKOFF_SEC * (attempt + 1))
+    raise GeminiError("unreachable")
 
 
 def _article_key(category: str, art: dict) -> tuple[str, str]:
@@ -164,19 +201,40 @@ def filter_gdelt_results(
 
     log.info("LLM filter: %d unique articles to classify (model=%s)", len(unique), MODEL)
 
-    # 2. Classify each unique article once, up to the per-run cap (fail-open).
+    # 2. Classify each unique article once, up to the per-run cap (fail-open:
+    #    an article with no verdict is kept, and counted as unverified).
     verdicts: dict[tuple[str, str], bool] = {}
     calls_used = 0
     cap_hit = False
+    errors = 0
+    consecutive_errors = 0
+    aborted = False
+    error_kinds: dict[str, int] = {}
+    unverified = 0
     for key, art in unique.items():
         category = art["_category"]
         if calls_used >= MAX_CALLS_PER_RUN:
             cap_hit = True
-            verdicts[key] = True  # cap reached: keep unclassified (fail-open)
+        if cap_hit or aborted:
+            verdicts[key] = True
+            unverified += 1
             continue
-        answer = _call_gemini(_build_prompt(category, art))
         calls_used += 1
-        verdicts[key] = True if answer is None else answer.startswith("YES")
+        try:
+            answer = _call_gemini(_build_prompt(category, art))
+            verdicts[key] = answer.startswith("YES")
+            consecutive_errors = 0
+        except GeminiError as e:
+            verdicts[key] = True
+            unverified += 1
+            errors += 1
+            consecutive_errors += 1
+            error_kinds[e.kind] = error_kinds.get(e.kind, 0) + 1
+            if consecutive_errors >= MAX_CONSECUTIVE_ERRORS:
+                aborted = True
+                log.error("LLM filter: %d consecutive Gemini failures (last: %s); "
+                          "passing the remaining articles through unverified",
+                          consecutive_errors, e)
         time.sleep(DELAY_BETWEEN_CALLS)
 
     # 3. Rebuild the per-county structure, applying each article's verdict.
@@ -202,13 +260,18 @@ def filter_gdelt_results(
         len(unique), calls_used, total_in, total_kept, pass_rate,
     )
     if cap_hit:
-        log.warning(
-            "LLM filter: hit GEMINI_MAX_CALLS=%d; %d unique articles passed through unfiltered",
-            MAX_CALLS_PER_RUN, len(unique) - calls_used,
-        )
+        log.warning("LLM filter: hit GEMINI_MAX_CALLS=%d", MAX_CALLS_PER_RUN)
+    if unverified:
+        log.warning("LLM filter: %d of %d unique articles passed through unverified "
+                    "(errors: %s)", unverified, len(unique), error_kinds or "none")
     return filtered, {
         "unique_articles": len(unique),
         "calls_used": calls_used,
         "cap": MAX_CALLS_PER_RUN,
         "cap_hit": cap_hit,
+        "errors": errors,
+        "error_kinds": error_kinds,
+        "aborted_after_consecutive_errors": aborted,
+        "unverified_articles": unverified,
+        "verified_articles": len(unique) - unverified,
     }

@@ -152,16 +152,16 @@ def fetch_faa_advisories() -> tuple[list[dict], dict[str, list[dict]]]:
     airports = _load_airports()
     log.info("FAA: airport allowlist has %d entries", len(airports))
 
+    # Raise rather than return empty: an unreadable feed must report the
+    # source as failed, not as an "ok" day with no closures or ground stops.
     xml_bytes = _http_get(FAA_URL)
     if not xml_bytes:
-        log.warning("FAA: feed fetch failed")
-        return [], {}
+        raise RuntimeError("FAA NAS status feed fetch failed")
 
     try:
         root = ET.fromstring(xml_bytes)
     except ET.ParseError as e:
-        log.warning("FAA: XML parse failed: %s", e)
-        return [], {}
+        raise RuntimeError(f"FAA NAS status feed unparseable: {e}") from e
 
     closures = _parse_closures(root)
     ground_stops = _parse_ground_stops(root)

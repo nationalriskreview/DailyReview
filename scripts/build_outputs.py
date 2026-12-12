@@ -11,7 +11,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
-SCHEMA_VERSION = "1.8"
+SCHEMA_VERSION = "1.9"
 
 log = logging.getLogger(__name__)
 
@@ -186,8 +186,13 @@ def _compute_run_health(data_sources: dict) -> dict:
     run missing a source is not a healthy run. Skips stay in their own bucket
     (not folded into `partial`) so a monitor can tell "not configured" from
     "tried and broke", but both break `overall == "ok"`.
+
+    `disabled` is different: a collector deliberately switched off because its
+    upstream has no usable source (e.g. Amtrak, CDC HAN). It is listed so a
+    consumer can see the gap, but doesn't affect `overall`; otherwise a known,
+    permanent gap would keep every run "degraded" and hide new failures.
     """
-    ok, partial, failed, skipped = [], [], [], []
+    ok, partial, failed, skipped, disabled = [], [], [], [], []
     for name, info in (data_sources or {}).items():
         status = (info or {}).get("status", "unknown")
         if status == "ok":
@@ -198,6 +203,8 @@ def _compute_run_health(data_sources: dict) -> dict:
             skipped.append(name)
         elif status == "failed":
             failed.append(name)
+        elif status == "disabled":
+            disabled.append(name)
         else:  # unknown/unexpected — surface it rather than hide it
             partial.append(name)
 
@@ -213,10 +220,12 @@ def _compute_run_health(data_sources: dict) -> dict:
         "counts": {
             "ok": len(ok), "partial": len(partial),
             "failed": len(failed), "skipped": len(skipped),
+            "disabled": len(disabled),
         },
         "failed": sorted(failed),
         "partial": sorted(partial),
         "skipped": sorted(skipped),
+        "disabled": sorted(disabled),
     }
 
 

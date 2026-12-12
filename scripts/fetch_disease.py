@@ -27,6 +27,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 
 from bs4 import BeautifulSoup
 
@@ -50,6 +51,15 @@ CDC_OUTBREAK_KEYWORDS = (
     "measles", "tuberculosis", " tb ", "meningococcal", "meningitis",
     "legionel", "legionnaires",
 )
+# The outbreaks feed carries evergreen landing pages (e.g. "Measles Outbreaks
+# 2025", dated 2025-01-01) next to dated outbreak notices. Drop anything whose
+# pubDate is older than this, so a year-old page isn't republished every day.
+CDC_OUTBREAK_MAX_AGE_DAYS = int(os.environ.get("CDC_OUTBREAK_MAX_AGE_DAYS", "90"))
+# CDC refreshes the NWSS dataset with a lag of days, so a window counted back
+# from *today* drains to zero between refreshes. The window is counted back
+# from the newest sample in the dataset instead; past this lag the source is
+# reported partial (stale).
+NWSS_MAX_LAG_DAYS = int(os.environ.get("NWSS_MAX_LAG_DAYS", "14"))
 HTTP_TIMEOUT = 30
 
 log = logging.getLogger(__name__)
@@ -74,13 +84,17 @@ def _strip_html(s: str) -> str:
     return BeautifulSoup(s, "html.parser").get_text(" ", strip=True)
 
 
+def cdc_han_enabled() -> bool:
+    return bool(CDC_HAN_URL)
+
+
 def _fetch_cdc_han_sync() -> list[dict]:
+    """Raises on fetch failure. Callers check cdc_han_enabled() first."""
     if not CDC_HAN_URL:
-        log.warning("CDC_HAN_URL not set; skipping CDC HAN.")
         return []
     html = _http_get(CDC_HAN_URL)
     if not html:
-        return []
+        raise RuntimeError("CDC HAN page fetch failed")
     soup = BeautifulSoup(html, "html.parser")
     items: list[dict] = []
     for link in soup.find_all("a", href=True):
@@ -119,13 +133,13 @@ def _fetch_cdc_outbreaks_sync() -> list[dict]:
     so there is no feedparser/lxml dependency."""
     text = _http_get(CDC_OUTBREAKS_RSS_URL)
     if not text:
-        return []
+        raise RuntimeError("CDC outbreaks feed fetch failed")
     try:
         root = ET.fromstring(text)
-    except ET.ParseError:
-        log.warning("CDC outbreaks feed returned unparseable XML")
-        return []
+    except ET.ParseError as e:
+        raise RuntimeError(f"CDC outbreaks feed unparseable: {e}") from e
 
+    cutoff = datetime.now(timezone.utc) - timedelta(days=CDC_OUTBREAK_MAX_AGE_DAYS)
     items: list[dict] = []
     for item in root.iter("item"):
         title = _strip_html(item.findtext("title") or "")
@@ -134,23 +148,49 @@ def _fetch_cdc_outbreaks_sync() -> list[dict]:
         t = f" {title.lower()} "
         if not any(k in t for k in CDC_OUTBREAK_KEYWORDS):
             continue
+        published = (item.findtext("pubDate") or "").strip()
+        try:
+            pub_dt = parsedate_to_datetime(published)
+        except (TypeError, ValueError):
+            pub_dt = None
+        if pub_dt is not None and pub_dt.tzinfo is None:
+            pub_dt = pub_dt.replace(tzinfo=timezone.utc)
+        if pub_dt is None or pub_dt < cutoff:
+            continue
         items.append({
             "title": title,
             "url": (item.findtext("link") or "").strip() or CDC_OUTBREAKS_RSS_URL,
-            "published": (item.findtext("pubDate") or "").strip(),
+            "published": published,
             "summary": _strip_html(item.findtext("description") or "")[:500],
             "source": "CDC Outbreaks (US-based)",
         })
     return items
 
 
-async def fetch_national() -> dict[str, list[dict]]:
+async def fetch_national() -> dict[str, list[dict] | BaseException]:
+    """{"cdc_han": [...], "cdc_outbreaks": [...]}; a source that failed holds
+    its exception instead of a list, so each can be reported independently."""
     loop = asyncio.get_event_loop()
     han, outbreaks = await asyncio.gather(
         loop.run_in_executor(None, _fetch_cdc_han_sync),
         loop.run_in_executor(None, _fetch_cdc_outbreaks_sync),
+        return_exceptions=True,
     )
     return {"cdc_han": han, "cdc_outbreaks": outbreaks}
+
+
+def _fetch_wastewater_latest_date() -> str:
+    """Newest sample_collect_date in the dataset (any result), YYYY-MM-DD."""
+    params = urllib.parse.urlencode({"$select": "max(sample_collect_date) AS latest"})
+    text = _http_get(f"{NWSS_MEASLES_URL}?{params}")
+    if text is None:
+        raise RuntimeError("CDC NWSS wastewater fetch failed")
+    try:
+        latest = (json.loads(text)[0].get("latest") or "")[:10]
+        datetime.strptime(latest, "%Y-%m-%d")
+    except (json.JSONDecodeError, IndexError, KeyError, AttributeError, ValueError) as e:
+        raise RuntimeError(f"CDC NWSS wastewater: no latest sample date ({e!r})") from e
+    return latest
 
 
 def _fetch_wastewater_rows(since: str) -> list[dict]:
@@ -187,17 +227,21 @@ def _fetch_wastewater_rows(since: str) -> list[dict]:
 
 
 async def fetch_county_disease(stats: dict | None = None) -> dict[str, list[dict]]:
-    """CDC NWSS wastewater measles detections from the last 14 days.
+    """CDC NWSS wastewater measles detections from the 14 days ending at the
+    dataset's newest sample (not today: CDC publishes with a lag of days).
 
     One entry per county: a sewershed can serve several counties (the dataset
     lists them comma-separated), and a county can have several positive
     samples (multiple sites or days). Mirroring the weather consolidation, the
     entry reports the most recent sample, `count` positive samples, and every
     sample's record link in `urls`. If `stats` is given, it is filled with
-    `positive_samples`.
+    `positive_samples`, `data_through` (newest sample date in the dataset),
+    `window_start` and `lag_days` (today minus `data_through`).
     """
-    since = (datetime.now(timezone.utc) - timedelta(days=NWSS_WINDOW_DAYS)).date().isoformat()
     loop = asyncio.get_event_loop()
+    latest = await loop.run_in_executor(None, _fetch_wastewater_latest_date)
+    latest_d = datetime.strptime(latest, "%Y-%m-%d").date()
+    since = (latest_d - timedelta(days=NWSS_WINDOW_DAYS)).isoformat()
     rows = await loop.run_in_executor(None, _fetch_wastewater_rows, since)
 
     samples: dict[str, list[tuple[str, str]]] = {}
@@ -233,4 +277,7 @@ async def fetch_county_disease(stats: dict | None = None) -> dict[str, list[dict
 
     if stats is not None:
         stats["positive_samples"] = len(rows)
+        stats["data_through"] = latest
+        stats["window_start"] = since
+        stats["lag_days"] = (datetime.now(timezone.utc).date() - latest_d).days
     return by_county

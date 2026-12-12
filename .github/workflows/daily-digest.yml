@@ -1,12 +1,14 @@
 name: Daily National Risk Digest
 
 "on":
-  # GitHub starts scheduled runs late (often hours) and sometimes drops them,
-  # so trigger every two hours and let the gate job run the collection once
-  # per Pacific day — normally 00:00-03:00 Pacific. Odd UTC hours put on-time
-  # triggers at 00:17/02:17 PDT and 01:17 PST. See scripts/schedule_gate.py.
+  # GitHub starts scheduled runs late (often hours) and drops most of them
+  # (Nov-Dec 2026: only 1-4 of 12 two-hourly triggers ran per day, and on
+  # 2026-12-02 none ran during the Pacific day). So trigger hourly and let the
+  # gate job run the collection once per Pacific day — normally 00:00-03:00
+  # Pacific; skipped triggers cost one ~10s gate job. See
+  # scripts/schedule_gate.py.
   schedule:
-    - cron: '17 1-23/2 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch: {}
 
 permissions:

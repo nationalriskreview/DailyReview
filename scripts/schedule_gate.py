@@ -2,15 +2,15 @@
 """Decide whether this workflow trigger should run the nightly collection.
 
 GitHub's `schedule` triggers are best-effort: they routinely start hours late
-(4-12h at times) and are occasionally dropped. So the workflow fires every two
-hours and this gate runs the collection once per Pacific day, on the first
+(4-12h at times) and are often dropped. So the workflow fires every hour
+and this gate runs the collection once per Pacific day, on the first
 trigger that lands after midnight Pacific:
 
   - workflow_dispatch          -> always run (manual runs bypass the gate)
   - digest already generated   -> skip (one run per Pacific day)
     today (Pacific)
   - collect already attempted  -> skip; a persistently failing run must not
-    MAX_ATTEMPTS_PER_DAY times    burn BigQuery/Gemini quota every two hours
+    MAX_ATTEMPTS_PER_DAY times    burn BigQuery/Gemini quota every hour
   - otherwise                  -> run; "in_window" before WINDOW_END_HOUR,
                                   "catch_up" after (late data beats no data)
 

@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import logging
+import os
 import sys
 import time
 from pathlib import Path
@@ -28,7 +29,9 @@ from fetch_gdelt import collect_gdelt_by_county, GDELT_CATEGORIES
 from fetch_wildfires import fetch_wildfires_by_county
 from fetch_transit import fetch_transit_by_county
 from fetch_fema import fetch_fema_by_county
-from fetch_disease import fetch_national, fetch_county_disease
+from fetch_disease import (
+    fetch_national, fetch_county_disease, cdc_han_enabled, NWSS_MAX_LAG_DAYS,
+)
 from fetch_nndss import fetch_notifiable_disease_alerts
 from fetch_amtrak import fetch_amtrak_advisories
 from fetch_faa import fetch_faa_advisories
@@ -114,6 +117,9 @@ async def run(limit: int | None = None, skip_gdelt: bool = False) -> int:
             "counties_over_threshold": len(forecast_by_fips),
             "retries_used": forecast_stats.get("retries_used", 0),
             "retry_budget_exhausted": forecast_stats.get("retry_budget_exhausted", False),
+            "first_pass_errors": forecast_stats.get("first_pass_errors", {}),
+            "second_pass_counties": forecast_stats.get("second_pass_counties", 0),
+            "second_pass_recovered": forecast_stats.get("second_pass_recovered", 0),
         }
         if fc_status == "failed":
             data_sources["weather_nws_forecast"]["error"] = \
@@ -186,9 +192,19 @@ async def run(limit: int | None = None, skip_gdelt: bool = False) -> int:
                 for buckets in gdelt_by_fips.values():
                     for k in cat_totals_post:
                         cat_totals_post[k] += len(buckets.get(k, []))
-                # partial when the per-run call cap left some articles unfiltered
+                # Unverified articles (call cap, Gemini errors) were passed
+                # through unfiltered: partial, or failed if none was verified.
+                unverified = llm_stats.get("unverified_articles", 0)
+                if llm_stats.get("skipped_reason"):
+                    llm_status = "skipped"
+                elif unverified and not llm_stats.get("verified_articles"):
+                    llm_status = "failed"
+                elif unverified:
+                    llm_status = "partial"
+                else:
+                    llm_status = "ok"
                 data_sources["llm_filter_gemini"] = {
-                    "status": "partial" if llm_stats.get("cap_hit") else "ok",
+                    "status": llm_status,
                     "counties_with_matches": len(gdelt_by_fips),
                     "items_post_llm": cat_totals_post,
                     **llm_stats,
@@ -287,19 +303,25 @@ async def run(limit: int | None = None, skip_gdelt: bool = False) -> int:
         return_exceptions=True,
     )
     if isinstance(national_res, BaseException):
-        log.error("CDC HAN/outbreaks fetch failed (continuing with empty): %s", national_res)
-        national = {"cdc_han": [], "cdc_outbreaks": []}
-        err = _truncate_error(national_res)
-        data_sources["disease_cdc_han"] = {"status": "failed", "error": err}
-        data_sources["disease_cdc_outbreaks"] = {"status": "failed", "error": err}
-    else:
-        national = national_res
-        data_sources["disease_cdc_han"] = {
-            "status": "ok", "items": len(national.get("cdc_han", [])),
-        }
-        data_sources["disease_cdc_outbreaks"] = {
-            "status": "ok", "items": len(national.get("cdc_outbreaks", [])),
-        }
+        national_res = {"cdc_han": national_res, "cdc_outbreaks": national_res}
+    national = {}
+    for key, source in (("cdc_han", "disease_cdc_han"),
+                        ("cdc_outbreaks", "disease_cdc_outbreaks")):
+        res = national_res.get(key, [])
+        if key == "cdc_han" and not cdc_han_enabled():
+            # CDC retired the HAN landing page; no replacement target is set.
+            national[key] = []
+            data_sources[source] = {
+                "status": "disabled",
+                "reason": "CDC_HAN_URL not set (CDC retired the HAN landing page)",
+            }
+        elif isinstance(res, BaseException):
+            log.error("%s fetch failed (continuing with empty): %s", source, res)
+            national[key] = []
+            data_sources[source] = {"status": "failed", "error": _truncate_error(res)}
+        else:
+            national[key] = res
+            data_sources[source] = {"status": "ok", "items": len(res)}
     if isinstance(ww_res, BaseException):
         log.error("Wastewater fetch failed (continuing with empty): %s", ww_res)
         disease_by_fips = {}
@@ -308,11 +330,19 @@ async def run(limit: int | None = None, skip_gdelt: bool = False) -> int:
         }
     else:
         disease_by_fips = ww_res
+        lag = ww_stats.get("lag_days")
+        stale = lag is not None and lag > NWSS_MAX_LAG_DAYS
         data_sources["disease_wastewater"] = {
-            "status": "ok",
+            "status": "partial" if stale else "ok",
             "positive_samples": ww_stats.get("positive_samples", 0),
             "counties_with_detections": len(disease_by_fips),
+            "data_through": ww_stats.get("data_through"),
+            "window_start": ww_stats.get("window_start"),
+            "lag_days": lag,
         }
+        if stale:
+            data_sources["disease_wastewater"]["error"] = (
+                f"CDC NWSS data is {lag} days old (limit {NWSS_MAX_LAG_DAYS})")
     log.info("Disease: %d HAN, %d CDC outbreaks, %d counties with detections",
              len(national.get("cdc_han", [])),
              len(national.get("cdc_outbreaks", [])),
@@ -337,27 +367,42 @@ async def run(limit: int | None = None, skip_gdelt: bool = False) -> int:
     national["notifiable_disease_alerts"] = nndss_alerts
 
     # --- Amtrak ---
-    log.info("Amtrak: scraping passenger advisories + building route map")
-    try:
-        amtrak_stats: dict = {}
-        amtrak_national, amtrak_by_fips = await asyncio.get_event_loop().run_in_executor(
-            None, lambda: fetch_amtrak_advisories(counties, stats=amtrak_stats)
-        )
-        log.info("Amtrak: %d active advisor(y/ies), %d counties tagged",
-                 len(amtrak_national), len(amtrak_by_fips))
-        data_sources["amtrak"] = {
-            "status": "partial" if amtrak_stats.get("partial") else "ok",
-            "national_items": len(amtrak_national),
-            "counties_with_alerts": len(amtrak_by_fips),
-        }
-        if amtrak_stats.get("partial"):
-            data_sources["amtrak"]["error"] = amtrak_stats["partial"]
-    except Exception as e:
-        log.error("Amtrak fetch failed (continuing with empty): %s", e)
+    # Off by default: amtrak.com blocks automated access (HTTP 403, bot
+    # protection) and Amtrak publishes no official alerts feed. Reporting it as
+    # failed every day kept run_health permanently "degraded", which hid new
+    # failures. Set AMTRAK_ENABLED=true to collect again once a sanctioned
+    # source exists.
+    amtrak_enabled = os.environ.get("AMTRAK_ENABLED", "").lower() in ("1", "true", "yes")
+    if not amtrak_enabled:
+        log.info("Amtrak: disabled (AMTRAK_ENABLED not set)")
         amtrak_national, amtrak_by_fips = [], {}
         data_sources["amtrak"] = {
-            "status": "failed", "error": _truncate_error(e),
+            "status": "disabled",
+            "reason": "amtrak.com blocks automated access (HTTP 403) and Amtrak "
+                      "publishes no official alerts feed",
         }
+    else:
+        log.info("Amtrak: scraping passenger advisories + building route map")
+        try:
+            amtrak_stats: dict = {}
+            amtrak_national, amtrak_by_fips = await asyncio.get_event_loop().run_in_executor(
+                None, lambda: fetch_amtrak_advisories(counties, stats=amtrak_stats)
+            )
+            log.info("Amtrak: %d active advisor(y/ies), %d counties tagged",
+                     len(amtrak_national), len(amtrak_by_fips))
+            data_sources["amtrak"] = {
+                "status": "partial" if amtrak_stats.get("partial") else "ok",
+                "national_items": len(amtrak_national),
+                "counties_with_alerts": len(amtrak_by_fips),
+            }
+            if amtrak_stats.get("partial"):
+                data_sources["amtrak"]["error"] = amtrak_stats["partial"]
+        except Exception as e:
+            log.error("Amtrak fetch failed (continuing with empty): %s", e)
+            amtrak_national, amtrak_by_fips = [], {}
+            data_sources["amtrak"] = {
+                "status": "failed", "error": _truncate_error(e),
+            }
     national["amtrak_advisories"] = amtrak_national
 
     # --- FAA ---
