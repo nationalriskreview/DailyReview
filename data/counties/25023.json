@@ -8,7 +8,23 @@
     "lon": -70.741942
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 13 at 12:06PM EST until December 15 at 8:00AM EST by NWS Boston/Norton MA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-13T12:06:00-05:00",
+        "expires": "2026-12-14T01:15:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.869072deb6137f06a11b5a0c335df4b442bbdb3f.001.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.869072deb6137f06a11b5a0c335df4b442bbdb3f.001.2",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.869072deb6137f06a11b5a0c335df4b442bbdb3f.002.2"
+        ],
+        "count": 2
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,22 +38,42 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
-    "forecast": null,
+    "forecast": {
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 5,
+      "snow_in_24h": 0.0,
+      "ice_in_24h": 0.0,
+      "high_temp_f": 55.0,
+      "low_temp_f": 41.0,
+      "high_apparent_temp_f": 55.0,
+      "low_apparent_temp_f": 38.0,
+      "max_wind_mph": 9.2,
+      "max_wind_gust_mph": 18.4,
+      "thunder_probability_pct": 6,
+      "lightning_activity_level": null,
+      "weather": [
+        "light rain",
+        "fog",
+        "moderate rain"
+      ],
+      "window": "next 24h",
+      "source": "nws_gridpoint"
+    },
     "air_quality": {
-      "us_aqi": 34,
-      "category": "Good",
-      "aqi_24h_max": 52,
+      "us_aqi": 58,
+      "category": "Moderate",
+      "aqi_24h_max": 59,
       "aqi_24h_max_category": "Moderate",
-      "pm2_5": 12.0,
-      "pm10": 12.3,
-      "ozone": 4.0,
-      "nitrogen_dioxide": 46.7,
-      "observed_at": "2026-12-13T05:00",
+      "pm2_5": 7.4,
+      "pm10": 9.2,
+      "ozone": 47.0,
+      "nitrogen_dioxide": 12.0,
+      "observed_at": "2026-12-13T21:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
   "date": "2026-12-13",
-  "generated_at": "2026-12-13T05:56:22.822485+00:00"
+  "generated_at": "2026-12-13T22:10:43.504721+00:00"
 }

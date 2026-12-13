@@ -8,7 +8,15 @@
     "lon": -110.682961
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -18.0°F in next 24h",
+        "severity": "Severe",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=42.2300&lon=-110.6830"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,22 +30,42 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
-    "forecast": null,
+    "forecast": {
+      "precip_in_24h": 0.06,
+      "precip_probability_pct": 88,
+      "snow_in_24h": 1.2,
+      "ice_in_24h": 0.0,
+      "high_temp_f": 22.0,
+      "low_temp_f": -1.0,
+      "high_apparent_temp_f": 15.0,
+      "low_apparent_temp_f": -18.0,
+      "max_wind_mph": 20.7,
+      "max_wind_gust_mph": 36.8,
+      "thunder_probability_pct": 3,
+      "lightning_activity_level": null,
+      "weather": [
+        "blowing snow",
+        "light snow showers",
+        "light snow"
+      ],
+      "window": "next 24h",
+      "source": "nws_gridpoint"
+    },
     "air_quality": {
-      "us_aqi": 36,
+      "us_aqi": 37,
       "category": "Good",
       "aqi_24h_max": 38,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.9,
-      "pm10": 2.2,
-      "ozone": 76.0,
-      "nitrogen_dioxide": 1.5,
-      "observed_at": "2026-12-13T05:00",
+      "pm2_5": 1.2,
+      "pm10": 1.6,
+      "ozone": 85.0,
+      "nitrogen_dioxide": 0.3,
+      "observed_at": "2026-12-13T22:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
   "date": "2026-12-13",
-  "generated_at": "2026-12-13T05:56:22.822485+00:00"
+  "generated_at": "2026-12-13T22:10:43.504721+00:00"
 }

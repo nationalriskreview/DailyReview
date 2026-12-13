@@ -8,7 +8,15 @@
     "lon": -82.816666
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Heavy Precipitation Forecast",
+        "headline": "~1.5\" rain expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=35.2101&lon=-82.8167"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,22 +30,42 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
-    "forecast": null,
+    "forecast": {
+      "precip_in_24h": 1.5,
+      "precip_probability_pct": 100,
+      "snow_in_24h": 0.0,
+      "ice_in_24h": 0.0,
+      "high_temp_f": 51.0,
+      "low_temp_f": 34.0,
+      "high_apparent_temp_f": 51.0,
+      "low_apparent_temp_f": 34.0,
+      "max_wind_mph": 5.8,
+      "max_wind_gust_mph": 16.1,
+      "thunder_probability_pct": 10,
+      "lightning_activity_level": null,
+      "weather": [
+        "light rain",
+        "fog",
+        "moderate rain"
+      ],
+      "window": "next 24h",
+      "source": "nws_gridpoint"
+    },
     "air_quality": {
-      "us_aqi": 35,
+      "us_aqi": 32,
       "category": "Good",
-      "aqi_24h_max": 46,
+      "aqi_24h_max": 33,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 9.2,
-      "pm10": 10.6,
-      "ozone": 47.0,
-      "nitrogen_dioxide": 9.9,
-      "observed_at": "2026-12-13T05:00",
+      "pm2_5": 7.4,
+      "pm10": 9.4,
+      "ozone": 64.0,
+      "nitrogen_dioxide": 4.6,
+      "observed_at": "2026-12-13T21:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
   "date": "2026-12-13",
-  "generated_at": "2026-12-13T05:56:22.822485+00:00"
+  "generated_at": "2026-12-13T22:10:43.504721+00:00"
 }

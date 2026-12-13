@@ -1,6 +1,6 @@
 {
   "schema_version": "1.9",
-  "generated_at": "2026-12-13T05:56:22.822485+00:00",
+  "generated_at": "2026-12-13T22:10:43.504721+00:00",
   "date": "2026-12-13",
   "data_windows": {
     "national.cdc_han": "7d",
@@ -13,20 +13,19 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 190
+      "counties_with_alerts": 286
     },
     "weather_nws_forecast": {
-      "status": "partial",
+      "status": "ok",
       "counties_queried": 3222,
-      "counties_with_conditions": 836,
-      "counties_over_threshold": 77,
-      "retries_used": 1000,
-      "retry_budget_exhausted": true,
+      "counties_with_conditions": 3222,
+      "counties_over_threshold": 437,
+      "retries_used": 4,
+      "retry_budget_exhausted": false,
       "first_pass_errors": {
-        "http_404": 2,
-        "http_403": 2657
+        "http_404": 2
       },
-      "second_pass_counties": 2386,
+      "second_pass_counties": 0,
       "second_pass_recovered": 0
     },
     "air_quality_open_meteo": {
@@ -36,36 +35,36 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 32,
+      "counties_with_matches": 45,
       "items_pre_llm": {
-        "protest": 110,
+        "protest": 194,
         "utility_outage": 0,
         "transit_disruption": 0,
         "service_provider_outage": 0,
         "hazmat_incident": 2,
-        "road_closure": 5
+        "road_closure": 8
       }
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 27,
+      "counties_with_matches": 32,
       "items_post_llm": {
-        "protest": 38,
+        "protest": 53,
         "utility_outage": 0,
         "transit_disruption": 0,
         "service_provider_outage": 0,
         "hazmat_incident": 2,
         "road_closure": 4
       },
-      "unique_articles": 42,
-      "calls_used": 42,
+      "unique_articles": 93,
+      "calls_used": 93,
       "cap": 300,
       "cap_hit": false,
       "errors": 0,
       "error_kinds": {},
       "aborted_after_consecutive_errors": false,
       "unverified_articles": 0,
-      "verified_articles": 42
+      "verified_articles": 93
     },
     "wildfires_nifc": {
       "status": "ok",
@@ -76,7 +75,7 @@
       "agencies_total": 11,
       "agencies_ok": 11,
       "agencies_skipped": 0,
-      "items_total": 6,
+      "items_total": 9,
       "counties_with_alerts": 3,
       "agencies": [
         {
@@ -107,7 +106,7 @@
           "id": "path",
           "name": "PATH",
           "status": "ok",
-          "items": 6
+          "items": 9
         },
         {
           "id": "bart",
@@ -177,12 +176,12 @@
     },
     "aviation_faa": {
       "status": "ok",
-      "national_items": 0,
-      "counties_with_alerts": 0
+      "national_items": 1,
+      "counties_with_alerts": 8
     },
     "service_status": {
       "status": "ok",
-      "active_incidents": 4,
+      "active_incidents": 7,
       "providers_ok": 27,
       "providers_total": 27,
       "providers": [
@@ -196,7 +195,7 @@
           "key": "azure",
           "name": "Microsoft Azure",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "gcp",
@@ -220,19 +219,19 @@
           "key": "datadog",
           "name": "Datadog",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "zoom",
           "name": "Zoom",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "openai",
           "name": "OpenAI",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "anthropic",
@@ -256,7 +255,7 @@
           "key": "dropbox",
           "name": "Dropbox",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "atlassian",
@@ -352,18 +351,16 @@
     }
   },
   "run_health": {
-    "overall": "degraded",
+    "overall": "ok",
     "counts": {
-      "ok": 12,
-      "partial": 1,
+      "ok": 13,
+      "partial": 0,
       "failed": 0,
       "skipped": 0,
       "disabled": 2
     },
     "failed": [],
-    "partial": [
-      "weather_nws_forecast"
-    ],
+    "partial": [],
     "skipped": [],
     "disabled": [
       "amtrak",
@@ -661,8 +658,31 @@
     }
   ],
   "amtrak_advisories": [],
-  "faa_advisories": [],
+  "faa_advisories": [
+    {
+      "kind": "ground_stop",
+      "code": "IAH",
+      "name": "George Bush Intercontinental",
+      "city": "Houston",
+      "state": "TX",
+      "reason": "thunderstorms",
+      "end": "4:45 pm CST",
+      "source": "FAA NAS Status",
+      "url": "https://nasstatus.faa.gov/"
+    }
+  ],
   "service_outages": [
+    {
+      "provider": "Microsoft Azure",
+      "key": "azure",
+      "title": "Azure Storage experiencing issues across multiple regions",
+      "impact": "",
+      "status": "",
+      "started": "Sun, 13 Dec 2026 18:00:00 Z",
+      "updated": "",
+      "url": "https://azure.status.microsoft/en-us/status/",
+      "source": "provider status page"
+    },
     {
       "provider": "Cloudflare",
       "key": "cloudflare",
@@ -675,14 +695,36 @@
       "source": "provider status page"
     },
     {
-      "provider": "Zoom",
-      "key": "zoom",
-      "title": "Service Under Maintenance",
-      "impact": "maintenance",
-      "status": "active",
+      "provider": "Datadog",
+      "key": "datadog",
+      "title": "Delayed Azure Resource updates",
+      "impact": "minor",
+      "status": "investigating",
       "started": "",
-      "updated": "",
-      "url": "https://status.zoom.us",
+      "updated": "2026-12-13T20:19:47Z",
+      "url": "https://status.datadoghq.com/2b693a0a-b5ef-4865-ba1e-8d1e019e4dc4",
+      "source": "provider status page"
+    },
+    {
+      "provider": "OpenAI",
+      "key": "openai",
+      "title": "Elevated error rates in ChatGPT, Codex",
+      "impact": "minor",
+      "status": "monitoring",
+      "started": "2026-12-13T21:43:07Z",
+      "updated": "2026-12-13T21:56:13Z",
+      "url": "https://status.openai.com",
+      "source": "provider status page"
+    },
+    {
+      "provider": "Dropbox",
+      "key": "dropbox",
+      "title": "Dropbox is not working as expected for some users as part of Microsoft365 integration.",
+      "impact": "none",
+      "status": "identified",
+      "started": "2026-12-13T09:17:27.852Z",
+      "updated": "2026-12-13T20:34:49.676Z",
+      "url": "https://stspg.io/c53gqz3zvbg8",
       "source": "provider status page"
     },
     {

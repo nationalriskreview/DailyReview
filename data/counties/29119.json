@@ -8,7 +8,22 @@
     "lon": -94.343716
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 13 at 12:59PM CST until December 14 at 6:00PM CST by NWS Springfield MO",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-13T12:59:00-06:00",
+        "expires": "2026-12-14T01:00:00-06:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cc3eb99b74abde170d7f3ea68557d95e5e3e34a1.001.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cc3eb99b74abde170d7f3ea68557d95e5e3e34a1.001.2"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,22 +37,43 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
-    "forecast": null,
+    "forecast": {
+      "precip_in_24h": 0.63,
+      "precip_probability_pct": 97,
+      "snow_in_24h": 3.93,
+      "ice_in_24h": 0.0,
+      "high_temp_f": 48.0,
+      "low_temp_f": 30.0,
+      "high_apparent_temp_f": 43.0,
+      "low_apparent_temp_f": 20.0,
+      "max_wind_mph": 13.8,
+      "max_wind_gust_mph": 24.2,
+      "thunder_probability_pct": 5,
+      "lightning_activity_level": null,
+      "weather": [
+        "light rain showers",
+        "light snow showers",
+        "moderate rain showers",
+        "moderate snow showers"
+      ],
+      "window": "next 24h",
+      "source": "nws_gridpoint"
+    },
     "air_quality": {
-      "us_aqi": 25,
+      "us_aqi": 23,
       "category": "Good",
       "aqi_24h_max": 32,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 4.4,
-      "pm10": 5.5,
-      "ozone": 52.0,
-      "nitrogen_dioxide": 3.3,
-      "observed_at": "2026-12-13T05:00",
+      "pm2_5": 2.7,
+      "pm10": 3.2,
+      "ozone": 56.0,
+      "nitrogen_dioxide": 2.8,
+      "observed_at": "2026-12-13T21:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
   "date": "2026-12-13",
-  "generated_at": "2026-12-13T05:56:22.822485+00:00"
+  "generated_at": "2026-12-13T22:10:43.504721+00:00"
 }

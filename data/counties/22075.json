@@ -8,7 +8,15 @@
     "lon": -89.576068
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Heavy Precipitation Forecast",
+        "headline": "~2.0\" rain expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=29.2824&lon=-89.5761"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -19,7 +27,7 @@
         "url": "https://www.wdsu.com/article/dow-hahnville-on-site-incident-st-charles-parish/74685401",
         "domain": "wdsu.com",
         "seendate": "20261213030000",
-        "is_new": true,
+        "is_new": false,
         "sources": [
           {
             "url": "https://www.wdsu.com/article/dow-hahnville-on-site-incident-st-charles-parish/74685401",
@@ -36,22 +44,43 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 2,
   "conditions": {
-    "forecast": null,
+    "forecast": {
+      "precip_in_24h": 1.97,
+      "precip_probability_pct": 97,
+      "snow_in_24h": 0.0,
+      "ice_in_24h": 0.0,
+      "high_temp_f": 70.0,
+      "low_temp_f": 62.0,
+      "high_apparent_temp_f": 70.0,
+      "low_apparent_temp_f": 62.0,
+      "max_wind_mph": 23.0,
+      "max_wind_gust_mph": 29.9,
+      "thunder_probability_pct": 39,
+      "lightning_activity_level": null,
+      "weather": [
+        "moderate rain showers",
+        "thunderstorms",
+        "fog",
+        "light rain showers"
+      ],
+      "window": "next 24h",
+      "source": "nws_gridpoint"
+    },
     "air_quality": {
-      "us_aqi": 42,
+      "us_aqi": 41,
       "category": "Good",
-      "aqi_24h_max": 51,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 9.3,
-      "pm10": 15.1,
-      "ozone": 92.0,
-      "nitrogen_dioxide": 0.9,
-      "observed_at": "2026-12-13T05:00",
+      "aqi_24h_max": 47,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 1.7,
+      "pm10": 2.4,
+      "ozone": 86.0,
+      "nitrogen_dioxide": 1.2,
+      "observed_at": "2026-12-13T21:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
   "date": "2026-12-13",
-  "generated_at": "2026-12-13T05:56:22.822485+00:00"
+  "generated_at": "2026-12-13T22:10:43.504721+00:00"
 }
