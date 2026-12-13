@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.8",
-  "generated_at": "2026-12-11T11:06:23.930525+00:00",
-  "date": "2026-12-11",
+  "schema_version": "1.9",
+  "generated_at": "2026-12-13T05:56:22.822485+00:00",
+  "date": "2026-12-13",
   "data_windows": {
     "national.cdc_han": "7d",
     "national.cdc_outbreaks": "active (CDC US-based outbreaks, workplace-relevant)",
@@ -13,15 +13,21 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 142
+      "counties_with_alerts": 190
     },
     "weather_nws_forecast": {
-      "status": "ok",
+      "status": "partial",
       "counties_queried": 3222,
-      "counties_with_conditions": 3222,
-      "counties_over_threshold": 29,
-      "retries_used": 0,
-      "retry_budget_exhausted": false
+      "counties_with_conditions": 836,
+      "counties_over_threshold": 77,
+      "retries_used": 1000,
+      "retry_budget_exhausted": true,
+      "first_pass_errors": {
+        "http_404": 2,
+        "http_403": 2657
+      },
+      "second_pass_counties": 2386,
+      "second_pass_recovered": 0
     },
     "air_quality_open_meteo": {
       "status": "ok",
@@ -30,43 +36,48 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 38,
+      "counties_with_matches": 32,
       "items_pre_llm": {
-        "protest": 43,
+        "protest": 110,
         "utility_outage": 0,
-        "transit_disruption": 4,
+        "transit_disruption": 0,
         "service_provider_outage": 0,
-        "hazmat_incident": 1,
-        "road_closure": 10
+        "hazmat_incident": 2,
+        "road_closure": 5
       }
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 38,
+      "counties_with_matches": 27,
       "items_post_llm": {
-        "protest": 43,
+        "protest": 38,
         "utility_outage": 0,
-        "transit_disruption": 4,
+        "transit_disruption": 0,
         "service_provider_outage": 0,
-        "hazmat_incident": 1,
-        "road_closure": 10
+        "hazmat_incident": 2,
+        "road_closure": 4
       },
-      "unique_articles": 30,
-      "calls_used": 30,
+      "unique_articles": 42,
+      "calls_used": 42,
       "cap": 300,
-      "cap_hit": false
+      "cap_hit": false,
+      "errors": 0,
+      "error_kinds": {},
+      "aborted_after_consecutive_errors": false,
+      "unverified_articles": 0,
+      "verified_articles": 42
     },
     "wildfires_nifc": {
       "status": "ok",
-      "counties_with_alerts": 45
+      "counties_with_alerts": 30
     },
     "transit": {
       "status": "ok",
       "agencies_total": 11,
       "agencies_ok": 11,
       "agencies_skipped": 0,
-      "items_total": 0,
-      "counties_with_alerts": 0,
+      "items_total": 6,
+      "counties_with_alerts": 3,
       "agencies": [
         {
           "id": "mbta",
@@ -96,7 +107,7 @@
           "id": "path",
           "name": "PATH",
           "status": "ok",
-          "items": 0
+          "items": 6
         },
         {
           "id": "bart",
@@ -141,25 +152,28 @@
       "counties_with_alerts": 85
     },
     "disease_cdc_han": {
-      "status": "ok",
-      "items": 0
+      "status": "disabled",
+      "reason": "CDC_HAN_URL not set (CDC retired the HAN landing page)"
     },
     "disease_cdc_outbreaks": {
       "status": "ok",
-      "items": 1
+      "items": 0
     },
     "disease_wastewater": {
       "status": "ok",
-      "positive_samples": 0,
-      "counties_with_detections": 0
+      "positive_samples": 12,
+      "counties_with_detections": 9,
+      "data_through": "2026-12-08",
+      "window_start": "2026-11-24",
+      "lag_days": 5
     },
     "nndss_notifiable": {
       "status": "ok",
       "alerts": 19
     },
     "amtrak": {
-      "status": "failed",
-      "error": "RuntimeError: advisories page unavailable (HTTP Error 403: Forbidden)"
+      "status": "disabled",
+      "reason": "amtrak.com blocks automated access (HTTP 403) and Amtrak publishes no official alerts feed"
     },
     "aviation_faa": {
       "status": "ok",
@@ -167,9 +181,9 @@
       "counties_with_alerts": 0
     },
     "service_status": {
-      "status": "partial",
-      "active_incidents": 6,
-      "providers_ok": 26,
+      "status": "ok",
+      "active_incidents": 4,
+      "providers_ok": 27,
       "providers_total": 27,
       "providers": [
         {
@@ -205,14 +219,14 @@
         {
           "key": "datadog",
           "name": "Datadog",
-          "status": "fetch_failed",
+          "status": "ok",
           "items": 0
         },
         {
           "key": "zoom",
           "name": "Zoom",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "openai",
@@ -254,7 +268,7 @@
           "key": "docusign",
           "name": "DocuSign",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "cisco_meraki",
@@ -272,7 +286,7 @@
           "key": "rapid7",
           "name": "Rapid7",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "servicenow",
@@ -308,7 +322,7 @@
           "key": "x9tz",
           "name": "x9tz",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "r3wn",
@@ -340,29 +354,24 @@
   "run_health": {
     "overall": "degraded",
     "counts": {
-      "ok": 13,
+      "ok": 12,
       "partial": 1,
-      "failed": 1,
-      "skipped": 0
+      "failed": 0,
+      "skipped": 0,
+      "disabled": 2
     },
-    "failed": [
-      "amtrak"
-    ],
+    "failed": [],
     "partial": [
-      "service_status"
+      "weather_nws_forecast"
     ],
-    "skipped": []
+    "skipped": [],
+    "disabled": [
+      "amtrak",
+      "disease_cdc_han"
+    ]
   },
   "cdc_han": [],
-  "cdc_outbreaks": [
-    {
-      "title": "Measles Outbreaks 2025",
-      "url": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=285676&c=396725",
-      "published": "Wed, 01 Jan 2025 13:10:00 GMT",
-      "summary": "Measles Outbreaks 2025",
-      "source": "CDC Outbreaks (US-based)"
-    }
-  ],
+  "cdc_outbreaks": [],
   "notifiable_disease_alerts": [
     {
       "state": "Maine",
@@ -666,14 +675,14 @@
       "source": "provider status page"
     },
     {
-      "provider": "DocuSign",
-      "key": "docusign",
-      "title": "NA3 Service Degradation During SQL Scaling Activity (Incident 6474)",
-      "impact": "minor",
-      "status": "identified",
-      "started": "2026-12-11T08:37:37.928452Z",
-      "updated": "2026-12-11T08:37:38.020411Z",
-      "url": "https://health.docusign.com/status/incidents?id=e6d772d54bc37b9b2e81e9911635e810",
+      "provider": "Zoom",
+      "key": "zoom",
+      "title": "Service Under Maintenance",
+      "impact": "maintenance",
+      "status": "active",
+      "started": "",
+      "updated": "",
+      "url": "https://status.zoom.us",
       "source": "provider status page"
     },
     {
@@ -688,27 +697,8 @@
       "source": "provider status page"
     },
     {
-      "provider": "Rapid7",
-      "key": "rapid7",
-      "title": "Service Under Maintenance",
-      "impact": "maintenance",
-      "status": "active",
-      "started": "",
-      "updated": "",
-      "url": "https://status.rapid7.com",
-      "source": "provider status page"
-    },
-    {
       "provider": "q7v2",
       "impact": "major",
-      "active_incidents": 1,
-      "status": "active",
-      "coded": true,
-      "source": "provider status page (coded)"
-    },
-    {
-      "provider": "x9tz",
-      "impact": "maintenance",
       "active_incidents": 1,
       "status": "active",
       "coded": true,

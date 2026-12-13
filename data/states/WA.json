@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.8",
-  "generated_at": "2026-12-11T11:06:23.930525+00:00",
-  "date": "2026-12-11",
+  "schema_version": "1.9",
+  "generated_at": "2026-12-13T05:56:22.822485+00:00",
+  "date": "2026-12-13",
   "state": "WA",
   "counties_total": 39,
-  "counties_with_alerts": 21,
+  "counties_with_alerts": 13,
   "counties": {
     "53001": {
       "fips": "53001",
@@ -27,36 +27,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 49,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 24.0,
-          "max_wind_mph": 20.7,
-          "max_wind_gust_mph": 34.5,
-          "thunder_probability_pct": 2,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 32,
+          "us_aqi": 25,
           "category": "Good",
-          "aqi_24h_max": 32,
+          "aqi_24h_max": 28,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.8,
-          "pm10": 0.9,
-          "ozone": 62.0,
-          "nitrogen_dioxide": 1.7,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 1.6,
+          "pm10": 1.8,
+          "ozone": 52.0,
+          "nitrogen_dioxide": 3.7,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -66,7 +47,22 @@
       "name": "Asotin County",
       "state": "WA",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 12 at 12:08PM PST until December 14 at 4:00AM PST by NWS Spokane WA",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-12T12:08:00-08:00",
+            "expires": "2026-12-13T01:15:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de7179d0971037397009343974d8c547d3839d5a.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de7179d0971037397009343974d8c547d3839d5a.001.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -87,7 +83,7 @@
             "is_new_today": false,
             "incident_begin": "2026-07-23T00:00:00.000Z",
             "incident_end": "2026-08-25T00:00:00.000Z",
-            "designated_area": "Asotin (County)",
+            "designated_area": "Asotin County",
             "fema_declaration_string": "DR-4959-WA",
             "source": "https://www.fema.gov/disaster/4959",
             "url": "https://www.fema.gov/disaster/4959"
@@ -95,38 +91,19 @@
         ],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 2,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.05,
-          "precip_probability_pct": 87,
-          "snow_in_24h": 0.1,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 37.0,
-          "low_temp_f": 28.0,
-          "high_apparent_temp_f": 26.0,
-          "low_apparent_temp_f": 18.0,
-          "max_wind_mph": 24.2,
-          "max_wind_gust_mph": 39.1,
-          "thunder_probability_pct": 5,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 35,
+          "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 38,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.8,
-          "pm10": 1.3,
-          "ozone": 77.0,
-          "nitrogen_dioxide": 0.3,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 1.3,
+          "pm10": 1.5,
+          "ozone": 49.0,
+          "nitrogen_dioxide": 2.2,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -152,35 +129,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 6,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 37.0,
-          "high_apparent_temp_f": 38.0,
-          "low_apparent_temp_f": 28.0,
-          "max_wind_mph": 26.5,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 33,
+          "us_aqi": 25,
           "category": "Good",
-          "aqi_24h_max": 34,
+          "aqi_24h_max": 27,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.6,
-          "pm10": 0.7,
-          "ozone": 66.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 5.8,
+          "pm10": 6.1,
+          "ozone": 30.0,
+          "nitrogen_dioxide": 15.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -190,22 +149,7 @@
       "name": "Chelan County",
       "state": "WA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 10 at 10:29PM PST until December 11 at 10:00PM PST by NWS Spokane WA",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T22:29:00-08:00",
-            "expires": "2026-12-11T16:15:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9cfe6d411a158ecfcae392f42ad62b60c56c2d9.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9cfe6d411a158ecfcae392f42ad62b60c56c2d9.001.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -226,7 +170,7 @@
             "is_new_today": false,
             "incident_begin": "2026-07-23T00:00:00.000Z",
             "incident_end": "2026-08-25T00:00:00.000Z",
-            "designated_area": "Chelan (County)",
+            "designated_area": "Chelan County",
             "fema_declaration_string": "DR-4959-WA",
             "source": "https://www.fema.gov/disaster/4959",
             "url": "https://www.fema.gov/disaster/4959"
@@ -234,37 +178,19 @@
         ],
         "disease": []
       },
-      "alert_count": 2,
+      "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.17,
-          "precip_probability_pct": 84,
-          "snow_in_24h": 2.1,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 29.0,
-          "low_temp_f": 23.0,
-          "high_apparent_temp_f": 17.0,
-          "low_apparent_temp_f": 11.0,
-          "max_wind_mph": 20.7,
-          "max_wind_gust_mph": 33.4,
-          "thunder_probability_pct": 6,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
           "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.2,
-          "pm10": 0.2,
-          "ozone": 72.0,
-          "nitrogen_dioxide": 2.1,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 1.1,
+          "pm10": 1.5,
+          "ozone": 77.0,
+          "nitrogen_dioxide": 1.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -290,36 +216,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.17,
-          "precip_probability_pct": 89,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 25.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 11,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 33,
+          "us_aqi": 30,
           "category": "Good",
-          "aqi_24h_max": 41,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.7,
-          "pm10": 1.3,
-          "ozone": 73.0,
-          "nitrogen_dioxide": 0.3,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 0.9,
+          "pm10": 1.2,
+          "ozone": 66.0,
+          "nitrogen_dioxide": 1.0,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -329,22 +236,7 @@
       "name": "Clark County",
       "state": "WA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 10 at 11:22PM PST until December 11 at 10:00PM PST by NWS Portland OR",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T23:22:00-08:00",
-            "expires": "2026-12-11T11:15:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2193306ddb47e8dfdfa7150464a55bbc7fdbd04a.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2193306ddb47e8dfdfa7150464a55bbc7fdbd04a.001.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -358,40 +250,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.58,
-          "precip_probability_pct": 96,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 43.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 41.0,
-          "low_apparent_temp_f": 31.0,
-          "max_wind_mph": 9.2,
-          "max_wind_gust_mph": 20.7,
-          "thunder_probability_pct": 16,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "thunderstorms",
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 29,
+          "us_aqi": 46,
           "category": "Good",
-          "aqi_24h_max": 33,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 1.7,
-          "pm10": 2.1,
-          "ozone": 64.0,
-          "nitrogen_dioxide": 3.0,
-          "observed_at": "2026-12-11T11:00",
+          "aqi_24h_max": 51,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 14.7,
+          "pm10": 15.6,
+          "ozone": 9.0,
+          "nitrogen_dioxide": 46.7,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -401,7 +272,22 @@
       "name": "Columbia County",
       "state": "WA",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 12 at 9:23PM PST until December 14 at 4:00AM PST by NWS Pendleton OR",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-12T21:23:00-08:00",
+            "expires": "2026-12-13T07:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ece98843efed652233fbf5f0e2644cf6f8e643b8.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ece98843efed652233fbf5f0e2644cf6f8e643b8.001.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -422,7 +308,7 @@
             "is_new_today": false,
             "incident_begin": "2026-07-23T00:00:00.000Z",
             "incident_end": "2026-08-25T00:00:00.000Z",
-            "designated_area": "Columbia (County)",
+            "designated_area": "Columbia County",
             "fema_declaration_string": "DR-4959-WA",
             "source": "https://www.fema.gov/disaster/4959",
             "url": "https://www.fema.gov/disaster/4959"
@@ -430,38 +316,19 @@
         ],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 2,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.12,
-          "precip_probability_pct": 96,
-          "snow_in_24h": 0.03,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 21.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 38.0,
-          "thunder_probability_pct": 5,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 34,
+          "us_aqi": 30,
           "category": "Good",
-          "aqi_24h_max": 34,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.8,
-          "pm10": 1.3,
-          "ozone": 71.0,
-          "nitrogen_dioxide": 0.8,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 2.9,
+          "pm10": 3.3,
+          "ozone": 67.0,
+          "nitrogen_dioxide": 1.5,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -471,22 +338,7 @@
       "name": "Cowlitz County",
       "state": "WA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 10 at 11:22PM PST until December 11 at 10:00PM PST by NWS Portland OR",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T23:22:00-08:00",
-            "expires": "2026-12-11T11:15:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2193306ddb47e8dfdfa7150464a55bbc7fdbd04a.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2193306ddb47e8dfdfa7150464a55bbc7fdbd04a.001.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -500,41 +352,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.58,
-          "precip_probability_pct": 98,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 37.0,
-          "low_apparent_temp_f": 31.0,
-          "max_wind_mph": 5.8,
-          "max_wind_gust_mph": 16.1,
-          "thunder_probability_pct": 16,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "thunderstorms",
-            "light rain",
-            "light snow",
-            "fog"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 32,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 38,
+          "aqi_24h_max": 47,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.8,
-          "pm10": 2.5,
-          "ozone": 69.0,
-          "nitrogen_dioxide": 2.9,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 10.7,
+          "pm10": 11.9,
+          "ozone": 34.0,
+          "nitrogen_dioxide": 23.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -565,7 +395,7 @@
             "is_new_today": false,
             "incident_begin": "2026-07-23T00:00:00.000Z",
             "incident_end": "2026-08-25T00:00:00.000Z",
-            "designated_area": "Douglas (County)",
+            "designated_area": "Douglas County",
             "fema_declaration_string": "DR-4959-WA",
             "source": "https://www.fema.gov/disaster/4959",
             "url": "https://www.fema.gov/disaster/4959"
@@ -575,36 +405,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 4,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 38.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 32.0,
-          "low_apparent_temp_f": 19.0,
-          "max_wind_mph": 24.2,
-          "max_wind_gust_mph": 38.0,
-          "thunder_probability_pct": 2,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 35,
+          "us_aqi": 25,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 27,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.7,
-          "pm10": 0.9,
-          "ozone": 71.0,
-          "nitrogen_dioxide": 0.9,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 3.3,
+          "pm10": 3.7,
+          "ozone": 50.0,
+          "nitrogen_dioxide": 6.6,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -635,7 +446,7 @@
             "is_new_today": false,
             "incident_begin": "2026-07-23T00:00:00.000Z",
             "incident_end": "2026-08-25T00:00:00.000Z",
-            "designated_area": "Ferry (County)",
+            "designated_area": "Ferry County",
             "fema_declaration_string": "DR-4959-WA",
             "source": "https://www.fema.gov/disaster/4959",
             "url": "https://www.fema.gov/disaster/4959"
@@ -645,36 +456,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.04,
-          "precip_probability_pct": 70,
-          "snow_in_24h": 0.3,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 31.0,
-          "low_temp_f": 22.0,
-          "high_apparent_temp_f": 24.0,
-          "low_apparent_temp_f": 15.0,
-          "max_wind_mph": 10.4,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 36,
+          "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.8,
-          "pm10": 1.2,
-          "ozone": 70.0,
-          "nitrogen_dioxide": 0.8,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 3.5,
+          "pm10": 3.9,
+          "ozone": 52.0,
+          "nitrogen_dioxide": 3.3,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -700,35 +492,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 22,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 39.0,
-          "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 20.7,
-          "max_wind_gust_mph": 34.5,
-          "thunder_probability_pct": 2,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 33,
+          "us_aqi": 26,
           "category": "Good",
-          "aqi_24h_max": 33,
+          "aqi_24h_max": 29,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.7,
-          "pm10": 1.0,
-          "ozone": 66.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 4.0,
+          "pm10": 4.2,
+          "ozone": 50.0,
+          "nitrogen_dioxide": 6.0,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -738,7 +512,22 @@
       "name": "Garfield County",
       "state": "WA",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 12 at 12:08PM PST until December 14 at 4:00AM PST by NWS Spokane WA",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-12T12:08:00-08:00",
+            "expires": "2026-12-13T01:15:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de7179d0971037397009343974d8c547d3839d5a.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de7179d0971037397009343974d8c547d3839d5a.001.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -752,38 +541,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.1,
-          "precip_probability_pct": 96,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 27.0,
-          "low_apparent_temp_f": 18.0,
-          "max_wind_mph": 38.0,
-          "max_wind_gust_mph": 61.0,
-          "thunder_probability_pct": 5,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 35,
+          "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 35,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.8,
-          "pm10": 1.3,
-          "ozone": 72.0,
-          "nitrogen_dioxide": 0.5,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 1.5,
+          "pm10": 1.8,
+          "ozone": 62.0,
+          "nitrogen_dioxide": 1.7,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -814,7 +584,7 @@
             "is_new_today": false,
             "incident_begin": "2026-07-23T00:00:00.000Z",
             "incident_end": "2026-08-25T00:00:00.000Z",
-            "designated_area": "Grant (County)",
+            "designated_area": "Grant County",
             "fema_declaration_string": "DR-4959-WA",
             "source": "https://www.fema.gov/disaster/4959",
             "url": "https://www.fema.gov/disaster/4959"
@@ -824,36 +594,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 7,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 39.0,
-          "low_apparent_temp_f": 25.0,
-          "max_wind_mph": 19.6,
-          "max_wind_gust_mph": 31.1,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 33,
+          "us_aqi": 22,
           "category": "Good",
-          "aqi_24h_max": 35,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.0,
-          "pm10": 1.3,
-          "ozone": 60.0,
-          "nitrogen_dioxide": 1.4,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 7.0,
+          "pm10": 7.3,
+          "ozone": 33.0,
+          "nitrogen_dioxide": 14.1,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -879,37 +630,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.18,
-          "precip_probability_pct": 87,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 37.0,
-          "high_apparent_temp_f": 43.0,
-          "low_apparent_temp_f": 34.0,
-          "max_wind_mph": 8.1,
-          "max_wind_gust_mph": 17.3,
-          "thunder_probability_pct": 17,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "thunderstorms",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 33,
+          "us_aqi": 21,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 2.0,
-          "pm10": 3.3,
-          "ozone": 72.0,
-          "nitrogen_dioxide": 0.5,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 4.9,
+          "pm10": 5.8,
+          "ozone": 42.0,
+          "nitrogen_dioxide": 4.0,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -935,35 +666,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.14,
-          "precip_probability_pct": 81,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 43.0,
-          "low_apparent_temp_f": 35.0,
-          "max_wind_mph": 12.7,
-          "max_wind_gust_mph": 19.6,
-          "thunder_probability_pct": 9,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 29,
+          "us_aqi": 25,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 27,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.1,
-          "pm10": 1.3,
-          "ozone": 59.0,
-          "nitrogen_dioxide": 2.3,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 3.7,
+          "pm10": 4.3,
+          "ozone": 50.0,
+          "nitrogen_dioxide": 6.8,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -989,36 +702,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.12,
-          "precip_probability_pct": 93,
-          "snow_in_24h": 2.4,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 32.0,
-          "low_temp_f": 28.0,
-          "high_apparent_temp_f": 26.0,
-          "low_apparent_temp_f": 20.0,
-          "max_wind_mph": 10.4,
-          "max_wind_gust_mph": 20.7,
-          "thunder_probability_pct": 10,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "moderate snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 34,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.4,
-          "pm10": 0.7,
-          "ozone": 74.0,
-          "nitrogen_dioxide": 0.7,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 0.9,
+          "pm10": 1.2,
+          "ozone": 73.0,
+          "nitrogen_dioxide": 1.5,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1028,22 +722,7 @@
       "name": "King County",
       "state": "WA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 10 at 3:23PM PST until December 11 at 10:00PM PST by NWS Seattle WA",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T15:23:00-08:00",
-            "expires": "2026-12-11T04:00:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c065a8a0341abe4c5277f73b2bc548bdc0163ca.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c065a8a0341abe4c5277f73b2bc548bdc0163ca.001.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1057,38 +736,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.24,
-          "precip_probability_pct": 88,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 37.0,
-          "low_temp_f": 35.0,
-          "high_apparent_temp_f": 37.0,
-          "low_apparent_temp_f": 25.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 33.4,
-          "thunder_probability_pct": 10,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 32,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 37,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.5,
-          "pm10": 1.9,
-          "ozone": 69.0,
-          "nitrogen_dioxide": 3.0,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 7.3,
+          "pm10": 8.7,
+          "ozone": 57.0,
+          "nitrogen_dioxide": 12.8,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1114,36 +774,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 34,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 44.0,
-          "low_apparent_temp_f": 35.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 17.3,
-          "thunder_probability_pct": 7,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "fog"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 32,
+          "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 37,
+          "aqi_24h_max": 32,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.1,
-          "pm10": 1.5,
-          "ozone": 66.0,
-          "nitrogen_dioxide": 2.1,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 3.6,
+          "pm10": 4.1,
+          "ozone": 54.0,
+          "nitrogen_dioxide": 8.6,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1169,36 +810,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 42,
-          "snow_in_24h": 0.1,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 37.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 26.0,
-          "low_apparent_temp_f": 16.0,
-          "max_wind_mph": 27.6,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 5,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 38,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.3,
-          "pm10": 0.5,
-          "ozone": 78.0,
-          "nitrogen_dioxide": 0.6,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 2.6,
+          "pm10": 3.3,
+          "ozone": 73.0,
+          "nitrogen_dioxide": 3.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1224,36 +846,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.1,
-          "precip_probability_pct": 72,
-          "snow_in_24h": 0.3,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 38.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 27.0,
-          "low_apparent_temp_f": 18.0,
-          "max_wind_mph": 24.2,
-          "max_wind_gust_mph": 42.6,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 33,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 35,
+          "aqi_24h_max": 31,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.2,
-          "pm10": 0.2,
-          "ozone": 67.0,
-          "nitrogen_dioxide": 1.6,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 1.9,
+          "pm10": 2.4,
+          "ozone": 52.0,
+          "nitrogen_dioxide": 4.9,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1263,22 +866,7 @@
       "name": "Lewis County",
       "state": "WA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 10 at 3:23PM PST until December 11 at 10:00PM PST by NWS Seattle WA",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T15:23:00-08:00",
-            "expires": "2026-12-11T04:00:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c065a8a0341abe4c5277f73b2bc548bdc0163ca.002.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c065a8a0341abe4c5277f73b2bc548bdc0163ca.002.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1292,38 +880,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.67,
-          "precip_probability_pct": 99,
-          "snow_in_24h": 0.8,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 36.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 25.3,
-          "thunder_probability_pct": 14,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 34,
+          "us_aqi": 32,
           "category": "Good",
-          "aqi_24h_max": 38,
+          "aqi_24h_max": 34,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.8,
-          "pm10": 1.1,
-          "ozone": 69.0,
-          "nitrogen_dioxide": 2.1,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 3.3,
+          "pm10": 4.2,
+          "ozone": 61.0,
+          "nitrogen_dioxide": 4.2,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1349,36 +918,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 48,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 29.0,
-          "low_apparent_temp_f": 20.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 41.4,
-          "thunder_probability_pct": 2,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 34,
+          "us_aqi": 25,
           "category": "Good",
-          "aqi_24h_max": 34,
+          "aqi_24h_max": 28,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.0,
-          "pm10": 1.2,
-          "ozone": 64.0,
-          "nitrogen_dioxide": 1.4,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 1.8,
+          "pm10": 2.0,
+          "ozone": 47.0,
+          "nitrogen_dioxide": 3.8,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1388,22 +938,7 @@
       "name": "Mason County",
       "state": "WA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Flood Warning",
-            "headline": "Flood Warning issued December 10 at 11:25PM PST until December 11 at 10:00PM PST by NWS Seattle WA",
-            "severity": "Severe",
-            "urgency": "Immediate",
-            "effective": "2026-12-10T23:25:00-08:00",
-            "expires": "2026-12-11T08:30:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2ddff54e69af7bb8f10e457d58c9dd89c6df3b7f.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2ddff54e69af7bb8f10e457d58c9dd89c6df3b7f.001.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1417,38 +952,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.08,
-          "precip_probability_pct": 63,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 41.0,
-          "low_apparent_temp_f": 28.0,
-          "max_wind_mph": 19.6,
-          "max_wind_gust_mph": 25.3,
-          "thunder_probability_pct": 8,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "fog"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 34,
+          "us_aqi": 44,
           "category": "Good",
-          "aqi_24h_max": 38,
+          "aqi_24h_max": 44,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.1,
-          "pm10": 1.8,
-          "ozone": 73.0,
-          "nitrogen_dioxide": 0.8,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 6.4,
+          "pm10": 7.6,
+          "ozone": 48.0,
+          "nitrogen_dioxide": 7.3,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1479,7 +995,7 @@
             "is_new_today": false,
             "incident_begin": "2026-07-23T00:00:00.000Z",
             "incident_end": "2026-08-25T00:00:00.000Z",
-            "designated_area": "Okanogan (County)",
+            "designated_area": "Okanogan County",
             "fema_declaration_string": "DR-4959-WA",
             "source": "https://www.fema.gov/disaster/4959",
             "url": "https://www.fema.gov/disaster/4959"
@@ -1489,36 +1005,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.02,
-          "precip_probability_pct": 39,
-          "snow_in_24h": 0.2,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 37.0,
-          "low_temp_f": 19.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 11.0,
-          "max_wind_mph": 17.3,
-          "max_wind_gust_mph": 27.6,
-          "thunder_probability_pct": 7,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 34,
+          "us_aqi": 24,
           "category": "Good",
-          "aqi_24h_max": 35,
+          "aqi_24h_max": 28,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.8,
-          "pm10": 1.1,
-          "ozone": 65.0,
-          "nitrogen_dioxide": 1.5,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 2.0,
+          "pm10": 2.6,
+          "ozone": 48.0,
+          "nitrogen_dioxide": 3.2,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1544,38 +1041,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.2,
-          "precip_probability_pct": 93,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 40.0,
-          "low_apparent_temp_f": 35.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 20.7,
-          "thunder_probability_pct": 19,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "thunderstorms",
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 34,
+          "us_aqi": 24,
           "category": "Good",
-          "aqi_24h_max": 39,
+          "aqi_24h_max": 32,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.5,
-          "pm10": 2.4,
-          "ozone": 74.0,
-          "nitrogen_dioxide": 0.6,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 4.0,
+          "pm10": 5.6,
+          "ozone": 49.0,
+          "nitrogen_dioxide": 4.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1601,36 +1077,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.05,
-          "precip_probability_pct": 96,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 37.0,
-          "low_temp_f": 26.0,
-          "high_apparent_temp_f": 30.0,
-          "low_apparent_temp_f": 20.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 24.2,
-          "thunder_probability_pct": 5,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 36,
+          "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.3,
-          "pm10": 1.7,
-          "ozone": 72.0,
-          "nitrogen_dioxide": 0.9,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 2.0,
+          "pm10": 2.2,
+          "ozone": 51.0,
+          "nitrogen_dioxide": 3.9,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1640,22 +1097,7 @@
       "name": "Pierce County",
       "state": "WA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 10 at 3:23PM PST until December 11 at 10:00PM PST by NWS Seattle WA",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T15:23:00-08:00",
-            "expires": "2026-12-11T04:00:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c065a8a0341abe4c5277f73b2bc548bdc0163ca.002.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c065a8a0341abe4c5277f73b2bc548bdc0163ca.002.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1669,38 +1111,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.3,
-          "precip_probability_pct": 89,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 36.0,
-          "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 10,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 35,
+          "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 38,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.2,
-          "pm10": 1.7,
-          "ozone": 73.0,
-          "nitrogen_dioxide": 1.6,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 6.0,
+          "pm10": 6.9,
+          "ozone": 60.0,
+          "nitrogen_dioxide": 9.0,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1726,35 +1149,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 52,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 46.0,
-          "low_temp_f": 38.0,
-          "high_apparent_temp_f": 45.0,
-          "low_apparent_temp_f": 33.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 24.2,
-          "thunder_probability_pct": 5,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 36,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.5,
-          "pm10": 2.5,
-          "ozone": 78.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 4.2,
+          "pm10": 5.3,
+          "ozone": 62.0,
+          "nitrogen_dioxide": 6.5,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1764,22 +1169,7 @@
       "name": "Skagit County",
       "state": "WA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 10 at 3:23PM PST until December 11 at 10:00PM PST by NWS Seattle WA",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T15:23:00-08:00",
-            "expires": "2026-12-11T04:00:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c065a8a0341abe4c5277f73b2bc548bdc0163ca.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c065a8a0341abe4c5277f73b2bc548bdc0163ca.001.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1793,41 +1183,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.13,
-          "precip_probability_pct": 97,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 38.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 38.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 8.1,
-          "max_wind_gust_mph": 17.3,
-          "thunder_probability_pct": 15,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "light snow showers",
-            "thunderstorms",
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 30,
+          "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 32,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.3,
-          "pm10": 0.3,
-          "ozone": 59.0,
-          "nitrogen_dioxide": 5.5,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 5.0,
+          "pm10": 6.2,
+          "ozone": 65.0,
+          "nitrogen_dioxide": 5.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1837,22 +1205,7 @@
       "name": "Skamania County",
       "state": "WA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 10 at 11:22PM PST until December 11 at 10:00PM PST by NWS Portland OR",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T23:22:00-08:00",
-            "expires": "2026-12-11T11:15:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2193306ddb47e8dfdfa7150464a55bbc7fdbd04a.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2193306ddb47e8dfdfa7150464a55bbc7fdbd04a.001.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1866,39 +1219,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.64,
-          "precip_probability_pct": 99,
-          "snow_in_24h": 7.17,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 32.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 25.0,
-          "low_apparent_temp_f": 21.0,
-          "max_wind_mph": 16.1,
-          "max_wind_gust_mph": 34.5,
-          "thunder_probability_pct": 14,
-          "lightning_activity_level": null,
-          "weather": [
-            "moderate snow showers",
-            "moderate snow",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 33,
+          "us_aqi": 32,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 34,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.2,
-          "pm10": 0.3,
-          "ozone": 68.0,
-          "nitrogen_dioxide": 2.5,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 1.1,
+          "pm10": 1.3,
+          "ozone": 59.0,
+          "nitrogen_dioxide": 7.6,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1908,22 +1241,7 @@
       "name": "Snohomish County",
       "state": "WA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 10 at 3:23PM PST until December 11 at 10:00PM PST by NWS Seattle WA",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T15:23:00-08:00",
-            "expires": "2026-12-11T04:00:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c065a8a0341abe4c5277f73b2bc548bdc0163ca.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c065a8a0341abe4c5277f73b2bc548bdc0163ca.001.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1937,40 +1255,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.87,
-          "precip_probability_pct": 98,
-          "snow_in_24h": 10.7,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 32.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 30.0,
-          "low_apparent_temp_f": 20.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 21.9,
-          "thunder_probability_pct": 14,
-          "lightning_activity_level": null,
-          "weather": [
-            "heavy snow",
-            "moderate snow",
-            "light snow",
-            "fog"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
           "us_aqi": 33,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 34,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.6,
-          "pm10": 0.8,
-          "ozone": 69.0,
-          "nitrogen_dioxide": 3.2,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 3.7,
+          "pm10": 4.4,
+          "ozone": 65.0,
+          "nitrogen_dioxide": 6.5,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2001,7 +1298,7 @@
             "is_new_today": false,
             "incident_begin": "2026-07-23T00:00:00.000Z",
             "incident_end": "2026-08-25T00:00:00.000Z",
-            "designated_area": "Spokane (County)",
+            "designated_area": "Spokane County",
             "fema_declaration_string": "DR-4959-WA",
             "source": "https://www.fema.gov/disaster/4959",
             "url": "https://www.fema.gov/disaster/4959"
@@ -2011,36 +1308,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.03,
-          "precip_probability_pct": 88,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 42.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 32.0,
-          "low_apparent_temp_f": 24.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 32,
+          "us_aqi": 27,
           "category": "Good",
-          "aqi_24h_max": 32,
+          "aqi_24h_max": 30,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.9,
-          "pm10": 1.0,
-          "ozone": 66.0,
-          "nitrogen_dioxide": 2.0,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 2.3,
+          "pm10": 2.5,
+          "ozone": 50.0,
+          "nitrogen_dioxide": 6.9,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2071,7 +1349,7 @@
             "is_new_today": false,
             "incident_begin": "2026-07-23T00:00:00.000Z",
             "incident_end": "2026-08-25T00:00:00.000Z",
-            "designated_area": "Stevens (County)",
+            "designated_area": "Stevens County",
             "fema_declaration_string": "DR-4959-WA",
             "source": "https://www.fema.gov/disaster/4959",
             "url": "https://www.fema.gov/disaster/4959"
@@ -2081,37 +1359,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.02,
-          "precip_probability_pct": 80,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
-          "low_temp_f": 28.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 23.0,
-          "max_wind_mph": 16.1,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "freezing fog",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 36,
+          "us_aqi": 32,
           "category": "Good",
           "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.1,
-          "pm10": 1.5,
-          "ozone": 70.0,
-          "nitrogen_dioxide": 0.9,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 3.9,
+          "pm10": 4.3,
+          "ozone": 55.0,
+          "nitrogen_dioxide": 3.1,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2137,35 +1395,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.2,
-          "precip_probability_pct": 74,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 37.0,
-          "high_apparent_temp_f": 41.0,
-          "low_apparent_temp_f": 31.0,
-          "max_wind_mph": 10.4,
-          "max_wind_gust_mph": 17.3,
-          "thunder_probability_pct": 11,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 34,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 38,
+          "aqi_24h_max": 30,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.2,
-          "pm10": 1.8,
-          "ozone": 72.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 5.3,
+          "pm10": 6.2,
+          "ozone": 54.0,
+          "nitrogen_dioxide": 7.6,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2191,38 +1431,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.38,
-          "precip_probability_pct": 96,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 43.0,
-          "low_temp_f": 37.0,
-          "high_apparent_temp_f": 39.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 19.6,
-          "thunder_probability_pct": 18,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "thunderstorms",
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 34,
+          "us_aqi": 24,
           "category": "Good",
-          "aqi_24h_max": 39,
+          "aqi_24h_max": 32,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.5,
-          "pm10": 2.4,
-          "ozone": 74.0,
-          "nitrogen_dioxide": 0.6,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 4.0,
+          "pm10": 5.6,
+          "ozone": 49.0,
+          "nitrogen_dioxide": 4.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2232,72 +1451,18 @@
       "name": "Walla Walla County",
       "state": "WA",
       "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 0,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 47,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 46.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 37.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 5,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 33,
-          "category": "Good",
-          "aqi_24h_max": 33,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 0.8,
-          "pm10": 1.2,
-          "ozone": 68.0,
-          "nitrogen_dioxide": 1.2,
-          "observed_at": "2026-12-11T11:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "53073": {
-      "fips": "53073",
-      "name": "Whatcom County",
-      "state": "WA",
-      "alerts": {
         "weather": [
           {
             "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 10 at 3:23PM PST until December 11 at 10:00PM PST by NWS Seattle WA",
+            "headline": "Winter Storm Warning issued December 12 at 9:23PM PST until December 14 at 4:00AM PST by NWS Pendleton OR",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-10T15:23:00-08:00",
-            "expires": "2026-12-11T04:00:00-08:00",
+            "effective": "2026-12-12T21:23:00-08:00",
+            "expires": "2026-12-13T07:00:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c065a8a0341abe4c5277f73b2bc548bdc0163ca.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ece98843efed652233fbf5f0e2644cf6f8e643b8.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c065a8a0341abe4c5277f73b2bc548bdc0163ca.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ece98843efed652233fbf5f0e2644cf6f8e643b8.001.1"
             ],
             "count": 1
           }
@@ -2317,36 +1482,53 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.16,
-          "precip_probability_pct": 95,
-          "snow_in_24h": 3.9,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 25.0,
-          "low_temp_f": 21.0,
-          "high_apparent_temp_f": 21.0,
-          "low_apparent_temp_f": 8.0,
-          "max_wind_mph": 24.2,
-          "max_wind_gust_mph": 40.3,
-          "thunder_probability_pct": 13,
-          "lightning_activity_level": null,
-          "weather": [
-            "moderate snow",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 33,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 37,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.5,
-          "pm10": 0.6,
-          "ozone": 67.0,
-          "nitrogen_dioxide": 3.7,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 3.6,
+          "pm10": 3.9,
+          "ozone": 62.0,
+          "nitrogen_dioxide": 2.9,
+          "observed_at": "2026-12-13T05:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "53073": {
+      "fips": "53073",
+      "name": "Whatcom County",
+      "state": "WA",
+      "alerts": {
+        "weather": [],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 0,
+      "conditions": {
+        "forecast": null,
+        "air_quality": {
+          "us_aqi": 32,
+          "category": "Good",
+          "aqi_24h_max": 33,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 3.4,
+          "pm10": 3.9,
+          "ozone": 65.0,
+          "nitrogen_dioxide": 4.8,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2377,7 +1559,7 @@
             "is_new_today": false,
             "incident_begin": "2026-07-23T00:00:00.000Z",
             "incident_end": "2026-08-25T00:00:00.000Z",
-            "designated_area": "Whitman (County)",
+            "designated_area": "Whitman County",
             "fema_declaration_string": "DR-4959-WA",
             "source": "https://www.fema.gov/disaster/4959",
             "url": "https://www.fema.gov/disaster/4959"
@@ -2387,36 +1569,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.05,
-          "precip_probability_pct": 94,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 42.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 32.0,
-          "low_apparent_temp_f": 25.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 40.3,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 33,
+          "us_aqi": 27,
           "category": "Good",
-          "aqi_24h_max": 33,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.6,
-          "pm10": 0.8,
-          "ozone": 68.0,
-          "nitrogen_dioxide": 1.0,
-          "observed_at": "2026-12-11T11:00",
+          "pm2_5": 1.6,
+          "pm10": 1.9,
+          "ozone": 58.0,
+          "nitrogen_dioxide": 2.2,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2426,15 +1589,7 @@
       "name": "Yakima County",
       "state": "WA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Snow Forecast",
-            "headline": "~9.4\" snow expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=46.4566&lon=-121.1997"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -2455,7 +1610,7 @@
             "is_new_today": false,
             "incident_begin": "2026-07-23T00:00:00.000Z",
             "incident_end": "2026-08-25T00:00:00.000Z",
-            "designated_area": "Yakima (County)",
+            "designated_area": "Yakima County",
             "fema_declaration_string": "DR-4959-WA",
             "source": "https://www.fema.gov/disaster/4959",
             "url": "https://www.fema.gov/disaster/4959"
@@ -2463,40 +1618,19 @@
         ],
         "disease": []
       },
-      "alert_count": 2,
+      "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.57,
-          "precip_probability_pct": 92,
-          "snow_in_24h": 9.4,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 23.0,
-          "high_apparent_temp_f": 41.0,
-          "low_apparent_temp_f": 10.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 50.6,
-          "thunder_probability_pct": 7,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow",
-            "moderate snow",
-            "heavy snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 35,
-          "category": "Good",
-          "aqi_24h_max": 37,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 0.7,
-          "pm10": 0.7,
-          "ozone": 71.0,
-          "nitrogen_dioxide": 1.4,
-          "observed_at": "2026-12-11T11:00",
+          "us_aqi": 57,
+          "category": "Moderate",
+          "aqi_24h_max": 58,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 18.9,
+          "pm10": 19.6,
+          "ozone": 57.0,
+          "nitrogen_dioxide": 11.7,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }

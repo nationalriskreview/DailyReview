@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.8",
+  "schema_version": "1.9",
   "fips": "08021",
   "name": "Conejos County",
   "state": "CO",
@@ -8,7 +8,15 @@
     "lon": -106.176447
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -7.0°F in next 24h",
+        "severity": "Severe",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=37.2134&lon=-106.1764"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,40 +30,38 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 1,
+      "precip_probability_pct": 3,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 45.0,
-      "low_temp_f": 19.0,
-      "high_apparent_temp_f": 39.0,
-      "low_apparent_temp_f": 12.0,
-      "max_wind_mph": 27.6,
-      "max_wind_gust_mph": 47.2,
+      "high_temp_f": 26.0,
+      "low_temp_f": 6.0,
+      "high_apparent_temp_f": 20.0,
+      "low_apparent_temp_f": -7.0,
+      "max_wind_mph": 20.7,
+      "max_wind_gust_mph": 39.1,
       "thunder_probability_pct": 1,
       "lightning_activity_level": null,
-      "weather": [
-        "light snow showers"
-      ],
+      "weather": [],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 42,
+      "us_aqi": 47,
       "category": "Good",
-      "aqi_24h_max": 50,
+      "aqi_24h_max": 48,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 10.7,
-      "pm10": 11.4,
-      "ozone": 64.0,
-      "nitrogen_dioxide": 2.7,
-      "observed_at": "2026-12-11T10:00",
+      "pm2_5": 2.9,
+      "pm10": 3.8,
+      "ozone": 91.0,
+      "nitrogen_dioxide": 1.6,
+      "observed_at": "2026-12-13T05:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T11:06:23.930525+00:00"
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T05:56:22.822485+00:00"
 }

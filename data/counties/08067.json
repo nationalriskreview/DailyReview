@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.8",
+  "schema_version": "1.9",
   "fips": "08067",
   "name": "La Plata County",
   "state": "CO",
@@ -8,7 +8,15 @@
     "lon": -107.839718
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -4.0°F in next 24h",
+        "severity": "Severe",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=37.2874&lon=-107.8397"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,19 +30,19 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 9,
+      "precip_probability_pct": 2,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 45.0,
-      "low_temp_f": 23.0,
-      "high_apparent_temp_f": 42.0,
-      "low_apparent_temp_f": 17.0,
-      "max_wind_mph": 5.8,
-      "max_wind_gust_mph": 15.0,
+      "high_temp_f": 32.0,
+      "low_temp_f": 10.0,
+      "high_apparent_temp_f": 23.0,
+      "low_apparent_temp_f": -4.0,
+      "max_wind_mph": 11.5,
+      "max_wind_gust_mph": 24.2,
       "thunder_probability_pct": 1,
       "lightning_activity_level": null,
       "weather": [],
@@ -42,18 +50,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 51,
-      "category": "Moderate",
-      "aqi_24h_max": 55,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 14.3,
-      "pm10": 15.8,
-      "ozone": 80.0,
-      "nitrogen_dioxide": 5.2,
-      "observed_at": "2026-12-11T10:00",
+      "us_aqi": 42,
+      "category": "Good",
+      "aqi_24h_max": 47,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 3.2,
+      "pm10": 4.2,
+      "ozone": 81.0,
+      "nitrogen_dioxide": 4.3,
+      "observed_at": "2026-12-13T05:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T11:06:23.930525+00:00"
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T05:56:22.822485+00:00"
 }

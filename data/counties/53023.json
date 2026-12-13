@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.8",
+  "schema_version": "1.9",
   "fips": "53023",
   "name": "Garfield County",
   "state": "WA",
@@ -8,7 +8,22 @@
     "lon": -117.536705
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 12 at 12:08PM PST until December 14 at 4:00AM PST by NWS Spokane WA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-12T12:08:00-08:00",
+        "expires": "2026-12-13T01:15:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de7179d0971037397009343974d8c547d3839d5a.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de7179d0971037397009343974d8c547d3839d5a.001.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,41 +37,22 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
-    "forecast": {
-      "precip_in_24h": 0.1,
-      "precip_probability_pct": 96,
-      "snow_in_24h": 0.0,
-      "ice_in_24h": 0.0,
-      "high_temp_f": 40.0,
-      "low_temp_f": 31.0,
-      "high_apparent_temp_f": 27.0,
-      "low_apparent_temp_f": 18.0,
-      "max_wind_mph": 38.0,
-      "max_wind_gust_mph": 61.0,
-      "thunder_probability_pct": 5,
-      "lightning_activity_level": null,
-      "weather": [
-        "light rain",
-        "light snow"
-      ],
-      "window": "next 24h",
-      "source": "nws_gridpoint"
-    },
+    "forecast": null,
     "air_quality": {
-      "us_aqi": 35,
+      "us_aqi": 31,
       "category": "Good",
-      "aqi_24h_max": 35,
+      "aqi_24h_max": 37,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.8,
-      "pm10": 1.3,
-      "ozone": 72.0,
-      "nitrogen_dioxide": 0.5,
-      "observed_at": "2026-12-11T11:00",
+      "pm2_5": 1.5,
+      "pm10": 1.8,
+      "ozone": 62.0,
+      "nitrogen_dioxide": 1.7,
+      "observed_at": "2026-12-13T05:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T11:06:23.930525+00:00"
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T05:56:22.822485+00:00"
 }

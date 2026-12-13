@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.8",
+  "schema_version": "1.9",
   "fips": "53013",
   "name": "Columbia County",
   "state": "WA",
@@ -8,7 +8,22 @@
     "lon": -117.911634
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 12 at 9:23PM PST until December 14 at 4:00AM PST by NWS Pendleton OR",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-12T21:23:00-08:00",
+        "expires": "2026-12-13T07:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ece98843efed652233fbf5f0e2644cf6f8e643b8.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ece98843efed652233fbf5f0e2644cf6f8e643b8.001.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -29,7 +44,7 @@
         "is_new_today": false,
         "incident_begin": "2026-07-23T00:00:00.000Z",
         "incident_end": "2026-08-25T00:00:00.000Z",
-        "designated_area": "Columbia (County)",
+        "designated_area": "Columbia County",
         "fema_declaration_string": "DR-4959-WA",
         "source": "https://www.fema.gov/disaster/4959",
         "url": "https://www.fema.gov/disaster/4959"
@@ -37,41 +52,22 @@
     ],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 2,
   "conditions": {
-    "forecast": {
-      "precip_in_24h": 0.12,
-      "precip_probability_pct": 96,
-      "snow_in_24h": 0.03,
-      "ice_in_24h": 0.0,
-      "high_temp_f": 44.0,
-      "low_temp_f": 33.0,
-      "high_apparent_temp_f": 35.0,
-      "low_apparent_temp_f": 21.0,
-      "max_wind_mph": 25.3,
-      "max_wind_gust_mph": 38.0,
-      "thunder_probability_pct": 5,
-      "lightning_activity_level": null,
-      "weather": [
-        "light rain",
-        "light snow"
-      ],
-      "window": "next 24h",
-      "source": "nws_gridpoint"
-    },
+    "forecast": null,
     "air_quality": {
-      "us_aqi": 34,
+      "us_aqi": 30,
       "category": "Good",
-      "aqi_24h_max": 34,
+      "aqi_24h_max": 35,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.8,
-      "pm10": 1.3,
-      "ozone": 71.0,
-      "nitrogen_dioxide": 0.8,
-      "observed_at": "2026-12-11T11:00",
+      "pm2_5": 2.9,
+      "pm10": 3.3,
+      "ozone": 67.0,
+      "nitrogen_dioxide": 1.5,
+      "observed_at": "2026-12-13T05:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T11:06:23.930525+00:00"
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T05:56:22.822485+00:00"
 }

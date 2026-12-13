@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.8",
+  "schema_version": "1.9",
   "fips": "08119",
   "name": "Teller County",
   "state": "CO",
@@ -8,7 +8,15 @@
     "lon": -105.187365
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -8.0°F in next 24h",
+        "severity": "Severe",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=38.8700&lon=-105.1874"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,40 +30,40 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 2,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 0.01,
+      "precip_probability_pct": 39,
+      "snow_in_24h": 0.2,
       "ice_in_24h": 0.0,
-      "high_temp_f": 41.0,
-      "low_temp_f": 23.0,
-      "high_apparent_temp_f": 33.0,
-      "low_apparent_temp_f": 12.0,
-      "max_wind_mph": 18.4,
-      "max_wind_gust_mph": 34.5,
-      "thunder_probability_pct": 3,
+      "high_temp_f": 19.0,
+      "low_temp_f": 0.0,
+      "high_apparent_temp_f": 13.0,
+      "low_apparent_temp_f": -8.0,
+      "max_wind_mph": 10.4,
+      "max_wind_gust_mph": 19.6,
+      "thunder_probability_pct": 1,
       "lightning_activity_level": null,
       "weather": [
-        "light snow showers"
+        "light snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 37,
+      "us_aqi": 39,
       "category": "Good",
       "aqi_24h_max": 43,
       "aqi_24h_max_category": "Good",
       "pm2_5": 7.2,
-      "pm10": 8.4,
-      "ozone": 80.0,
-      "nitrogen_dioxide": 2.6,
-      "observed_at": "2026-12-11T10:00",
+      "pm10": 8.1,
+      "ozone": 63.0,
+      "nitrogen_dioxide": 21.0,
+      "observed_at": "2026-12-13T05:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T11:06:23.930525+00:00"
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T05:56:22.822485+00:00"
 }

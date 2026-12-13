@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.8",
+  "schema_version": "1.9",
   "fips": "08033",
   "name": "Dolores County",
   "state": "CO",
@@ -8,7 +8,15 @@
     "lon": -108.506219
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -8.0°F in next 24h",
+        "severity": "Severe",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=37.7338&lon=-108.5062"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,40 +30,38 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 14,
+      "precip_probability_pct": 6,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 41.0,
-      "low_temp_f": 19.0,
-      "high_apparent_temp_f": 34.0,
-      "low_apparent_temp_f": 9.0,
-      "max_wind_mph": 15.0,
-      "max_wind_gust_mph": 32.2,
+      "high_temp_f": 24.0,
+      "low_temp_f": 3.0,
+      "high_apparent_temp_f": 14.0,
+      "low_apparent_temp_f": -8.0,
+      "max_wind_mph": 11.5,
+      "max_wind_gust_mph": 23.0,
       "thunder_probability_pct": 1,
       "lightning_activity_level": null,
-      "weather": [
-        "light snow showers"
-      ],
+      "weather": [],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 39,
+      "us_aqi": 42,
       "category": "Good",
-      "aqi_24h_max": 45,
+      "aqi_24h_max": 43,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 7.0,
-      "pm10": 8.6,
-      "ozone": 90.0,
+      "pm2_5": 2.2,
+      "pm10": 3.2,
+      "ozone": 83.0,
       "nitrogen_dioxide": 2.0,
-      "observed_at": "2026-12-11T10:00",
+      "observed_at": "2026-12-13T05:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T11:06:23.930525+00:00"
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T05:56:22.822485+00:00"
 }

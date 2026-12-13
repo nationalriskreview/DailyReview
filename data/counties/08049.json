@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.8",
+  "schema_version": "1.9",
   "fips": "08049",
   "name": "Grand County",
   "state": "CO",
@@ -8,7 +8,15 @@
     "lon": -106.110837
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -10.0°F in next 24h",
+        "severity": "Severe",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=40.1131&lon=-106.1108"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,41 +30,40 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 77,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 0.02,
+      "precip_probability_pct": 29,
+      "snow_in_24h": 0.5,
       "ice_in_24h": 0.0,
-      "high_temp_f": 39.0,
-      "low_temp_f": 12.0,
-      "high_apparent_temp_f": 30.0,
-      "low_apparent_temp_f": 1.0,
-      "max_wind_mph": 20.7,
-      "max_wind_gust_mph": 39.1,
-      "thunder_probability_pct": 1,
+      "high_temp_f": 22.0,
+      "low_temp_f": 0.0,
+      "high_apparent_temp_f": 8.0,
+      "low_apparent_temp_f": -10.0,
+      "max_wind_mph": 16.1,
+      "max_wind_gust_mph": 25.3,
+      "thunder_probability_pct": 4,
       "lightning_activity_level": null,
       "weather": [
-        "light snow",
-        "blowing snow"
+        "light snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 42,
+      "us_aqi": 40,
       "category": "Good",
-      "aqi_24h_max": 45,
-      "aqi_24h_max_category": "Good",
-      "pm2_5": 5.3,
-      "pm10": 6.7,
-      "ozone": 93.0,
-      "nitrogen_dioxide": 1.6,
-      "observed_at": "2026-12-11T10:00",
+      "aqi_24h_max": 58,
+      "aqi_24h_max_category": "Moderate",
+      "pm2_5": 15.8,
+      "pm10": 16.7,
+      "ozone": 77.0,
+      "nitrogen_dioxide": 4.9,
+      "observed_at": "2026-12-13T05:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T11:06:23.930525+00:00"
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T05:56:22.822485+00:00"
 }

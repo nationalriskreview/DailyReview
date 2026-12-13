@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.8",
+  "schema_version": "1.9",
   "fips": "12091",
   "name": "Okaloosa County",
   "state": "FL",
@@ -8,7 +8,15 @@
     "lon": -86.59108
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Heavy Precipitation Forecast",
+        "headline": "~1.1\" rain expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=30.6143&lon=-86.5911"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,42 +30,41 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
+      "precip_in_24h": 1.11,
       "precip_probability_pct": 98,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 61.0,
-      "low_temp_f": 37.0,
-      "high_apparent_temp_f": 61.0,
-      "low_apparent_temp_f": 32.0,
-      "max_wind_mph": 11.5,
-      "max_wind_gust_mph": 17.3,
-      "thunder_probability_pct": 23,
+      "high_temp_f": 68.0,
+      "low_temp_f": 55.0,
+      "high_apparent_temp_f": 68.0,
+      "low_apparent_temp_f": 55.0,
+      "max_wind_mph": 18.4,
+      "max_wind_gust_mph": 33.4,
+      "thunder_probability_pct": 11,
       "lightning_activity_level": null,
       "weather": [
         "light rain showers",
-        "moderate rain showers",
-        "thunderstorms"
+        "moderate rain showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 45,
+      "us_aqi": 32,
       "category": "Good",
-      "aqi_24h_max": 45,
+      "aqi_24h_max": 38,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 6.5,
-      "pm10": 6.9,
-      "ozone": 50.0,
-      "nitrogen_dioxide": 3.6,
-      "observed_at": "2026-12-11T10:00",
+      "pm2_5": 5.8,
+      "pm10": 7.4,
+      "ozone": 71.0,
+      "nitrogen_dioxide": 2.5,
+      "observed_at": "2026-12-13T05:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T11:06:23.930525+00:00"
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T05:56:22.822485+00:00"
 }

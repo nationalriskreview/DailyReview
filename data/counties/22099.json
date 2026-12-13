@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.8",
+  "schema_version": "1.9",
   "fips": "22099",
   "name": "St. Martin Parish",
   "state": "LA",
@@ -8,27 +8,21 @@
     "lon": -91.611481
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Heavy Precipitation Forecast",
+        "headline": "~1.4\" rain expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=30.1214&lon=-91.6115"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
-    "road_closure": [
-      {
-        "title": "I-10 East Closed at I-49 in Lafayette After Basin Bridge Crash",
-        "url": "https://gator995.com/ixp/34/p/i10-east-closed-i49-lafayette-basin/",
-        "domain": "gator995.com",
-        "seendate": "20261211001500",
-        "is_new": true,
-        "sources": [
-          {
-            "url": "https://gator995.com/ixp/34/p/i10-east-closed-i49-lafayette-basin/",
-            "domain": "gator995.com"
-          }
-        ]
-      }
-    ],
+    "road_closure": [],
     "wildfires": [],
     "transit": [],
     "amtrak": [],
@@ -39,37 +33,39 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 98,
+      "precip_in_24h": 1.35,
+      "precip_probability_pct": 93,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 64.0,
-      "low_temp_f": 35.0,
-      "high_apparent_temp_f": 64.0,
-      "low_apparent_temp_f": 34.0,
-      "max_wind_mph": 8.1,
-      "max_wind_gust_mph": 13.8,
-      "thunder_probability_pct": 33,
+      "high_temp_f": 71.0,
+      "low_temp_f": 62.0,
+      "high_apparent_temp_f": 71.0,
+      "low_apparent_temp_f": 62.0,
+      "max_wind_mph": 11.5,
+      "max_wind_gust_mph": 18.4,
+      "thunder_probability_pct": 48,
       "lightning_activity_level": null,
       "weather": [
-        "frost"
+        "moderate rain showers",
+        "thunderstorms",
+        "light rain showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 40,
+      "us_aqi": 38,
       "category": "Good",
-      "aqi_24h_max": 54,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 4.9,
-      "pm10": 5.2,
-      "ozone": 50.0,
-      "nitrogen_dioxide": 4.3,
-      "observed_at": "2026-12-11T10:00",
+      "aqi_24h_max": 42,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 4.5,
+      "pm10": 5.9,
+      "ozone": 79.0,
+      "nitrogen_dioxide": 2.9,
+      "observed_at": "2026-12-13T05:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T11:06:23.930525+00:00"
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T05:56:22.822485+00:00"
 }

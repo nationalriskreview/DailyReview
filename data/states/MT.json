@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.8",
-  "generated_at": "2026-12-11T11:06:23.930525+00:00",
-  "date": "2026-12-11",
+  "schema_version": "1.9",
+  "generated_at": "2026-12-13T05:56:22.822485+00:00",
+  "date": "2026-12-13",
   "state": "MT",
   "counties_total": 56,
-  "counties_with_alerts": 17,
+  "counties_with_alerts": 13,
   "counties": {
     "30001": {
       "fips": "30001",
@@ -13,11 +13,19 @@
       "alerts": {
         "weather": [
           {
-            "event": "Extreme Cold Forecast",
-            "headline": "Apparent temperature expected to drop to -3.0°F in next 24h",
+            "event": "Winter Storm Watch",
+            "headline": "Winter Storm Watch issued December 12 at 2:04PM MST until December 14 at 11:00AM MST by NWS Great Falls MT",
             "severity": "Severe",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=45.4935&lon=-112.8929"
+            "urgency": "Future",
+            "effective": "2026-12-12T14:04:00-07:00",
+            "expires": "2026-12-13T05:00:00-07:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.005.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.005.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.004.1"
+            ],
+            "count": 2
           }
         ],
         "protest": [],
@@ -35,37 +43,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.27,
-          "precip_probability_pct": 92,
-          "snow_in_24h": 4.43,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 32.0,
-          "low_temp_f": 10.0,
-          "high_apparent_temp_f": 19.0,
-          "low_apparent_temp_f": -3.0,
-          "max_wind_mph": 27.6,
-          "max_wind_gust_mph": 49.5,
-          "thunder_probability_pct": 4,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "moderate snow",
-            "blowing snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 32,
+          "us_aqi": 35,
           "category": "Good",
-          "aqi_24h_max": 39,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 2.9,
-          "pm10": 4.5,
-          "ozone": 73.0,
-          "nitrogen_dioxide": 1.4,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.1,
+          "pm10": 1.4,
+          "ozone": 64.0,
+          "nitrogen_dioxide": 2.1,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -91,36 +79,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.04,
-          "precip_probability_pct": 51,
-          "snow_in_24h": 0.1,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 49.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 43.0,
-          "low_apparent_temp_f": 18.0,
-          "max_wind_mph": 36.8,
-          "max_wind_gust_mph": 52.9,
-          "thunder_probability_pct": 2,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "light snow showers"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 24,
+          "us_aqi": 36,
           "category": "Good",
           "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.9,
-          "pm10": 6.3,
-          "ozone": 66.0,
-          "nitrogen_dioxide": 0.8,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.4,
+          "pm10": 1.7,
+          "ozone": 72.0,
+          "nitrogen_dioxide": 1.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -130,18 +99,54 @@
       "name": "Blaine County",
       "state": "MT",
       "alerts": {
+        "weather": [],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 0,
+      "conditions": {
+        "forecast": null,
+        "air_quality": {
+          "us_aqi": 36,
+          "category": "Good",
+          "aqi_24h_max": 38,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 1.1,
+          "pm10": 1.6,
+          "ozone": 68.0,
+          "nitrogen_dioxide": 1.1,
+          "observed_at": "2026-12-13T05:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "30007": {
+      "fips": "30007",
+      "name": "Broadwater County",
+      "state": "MT",
+      "alerts": {
         "weather": [
           {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 10 at 11:21PM MST until December 11 at 2:00PM MST by NWS Great Falls MT",
+            "event": "Winter Storm Watch",
+            "headline": "Winter Storm Watch issued December 12 at 2:04PM MST until December 14 at 11:00AM MST by NWS Great Falls MT",
             "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T23:21:00-07:00",
-            "expires": "2026-12-11T14:00:00-07:00",
+            "urgency": "Future",
+            "effective": "2026-12-12T14:04:00-07:00",
+            "expires": "2026-12-13T05:00:00-07:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.003.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.001.2",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.003.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.001.2"
             ],
             "count": 1
           }
@@ -161,91 +166,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 26,
-          "snow_in_24h": 0.1,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 46.0,
-          "low_temp_f": 26.0,
-          "high_apparent_temp_f": 40.0,
-          "low_apparent_temp_f": 10.0,
-          "max_wind_mph": 38.0,
-          "max_wind_gust_mph": 51.8,
-          "thunder_probability_pct": 2,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 30,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.9,
-          "pm10": 6.4,
-          "ozone": 74.0,
-          "nitrogen_dioxide": 0.6,
-          "observed_at": "2026-12-11T10:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "30007": {
-      "fips": "30007",
-      "name": "Broadwater County",
-      "state": "MT",
-      "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 0,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.06,
-          "precip_probability_pct": 64,
-          "snow_in_24h": 0.3,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
-          "low_temp_f": 27.0,
-          "high_apparent_temp_f": 29.0,
-          "low_apparent_temp_f": 18.0,
-          "max_wind_mph": 20.7,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 26,
-          "category": "Good",
-          "aqi_24h_max": 39,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 7.1,
-          "pm10": 10.6,
-          "ozone": 64.0,
-          "nitrogen_dioxide": 2.5,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 5.5,
+          "pm10": 5.9,
+          "ozone": 72.0,
+          "nitrogen_dioxide": 2.7,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -271,37 +202,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.02,
-          "precip_probability_pct": 23,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 31.0,
-          "low_apparent_temp_f": 21.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 38.0,
-          "thunder_probability_pct": 2,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "light snow showers",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 38,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 10.1,
-          "pm10": 15.4,
-          "ozone": 89.0,
-          "nitrogen_dioxide": 0.8,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.7,
+          "pm10": 2.1,
+          "ozone": 70.0,
+          "nitrogen_dioxide": 2.0,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -327,37 +238,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 36,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 37.0,
-          "low_apparent_temp_f": 19.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 32.2,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "light snow showers",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 24,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 33,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.5,
-          "pm10": 7.6,
-          "ozone": 59.0,
-          "nitrogen_dioxide": 1.0,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.2,
+          "pm10": 1.7,
+          "ozone": 79.0,
+          "nitrogen_dioxide": 0.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -383,36 +274,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.05,
-          "precip_probability_pct": 38,
-          "snow_in_24h": 0.63,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 28.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 14.0,
-          "max_wind_mph": 32.2,
-          "max_wind_gust_mph": 41.4,
-          "thunder_probability_pct": 4,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 34,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 39,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.7,
-          "pm10": 6.9,
-          "ozone": 80.0,
-          "nitrogen_dioxide": 0.9,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.6,
+          "pm10": 3.9,
+          "ozone": 78.0,
+          "nitrogen_dioxide": 1.0,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -422,22 +294,7 @@
       "name": "Chouteau County",
       "state": "MT",
       "alerts": {
-        "weather": [
-          {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 10 at 11:21PM MST until December 11 at 2:00PM MST by NWS Great Falls MT",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T23:21:00-07:00",
-            "expires": "2026-12-11T14:00:00-07:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.003.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.003.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -451,37 +308,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.02,
-          "precip_probability_pct": 26,
-          "snow_in_24h": 0.17,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 38.0,
-          "low_apparent_temp_f": 18.0,
-          "max_wind_mph": 27.6,
-          "max_wind_gust_mph": 40.3,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 32,
+          "us_aqi": 33,
           "category": "Good",
           "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 3.6,
-          "pm10": 4.4,
-          "ozone": 79.0,
-          "nitrogen_dioxide": 0.7,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.4,
+          "pm10": 1.7,
+          "ozone": 65.0,
+          "nitrogen_dioxide": 1.5,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -507,37 +346,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 23,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 37.0,
-          "low_apparent_temp_f": 20.0,
-          "max_wind_mph": 21.9,
-          "max_wind_gust_mph": 34.5,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "light snow showers",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 20,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 33,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.7,
-          "pm10": 5.0,
-          "ozone": 36.0,
-          "nitrogen_dioxide": 2.1,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.3,
+          "pm10": 1.7,
+          "ozone": 77.0,
+          "nitrogen_dioxide": 0.6,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -563,35 +382,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 6,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 42.0,
-          "low_temp_f": 27.0,
-          "high_apparent_temp_f": 32.0,
-          "low_apparent_temp_f": 11.0,
-          "max_wind_mph": 28.8,
-          "max_wind_gust_mph": 38.0,
-          "thunder_probability_pct": null,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 27,
+          "us_aqi": 34,
           "category": "Good",
           "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 2.9,
-          "pm10": 4.2,
-          "ozone": 57.0,
-          "nitrogen_dioxide": 0.9,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.4,
+          "pm10": 3.9,
+          "ozone": 72.0,
+          "nitrogen_dioxide": 1.0,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -617,36 +418,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 9,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 43.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 14.0,
-          "max_wind_mph": 27.6,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 23,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 33,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.4,
-          "pm10": 5.2,
-          "ozone": 44.0,
-          "nitrogen_dioxide": 1.9,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 2.7,
+          "pm10": 3.2,
+          "ozone": 74.0,
+          "nitrogen_dioxide": 0.9,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -656,15 +438,7 @@
       "name": "Deer Lodge County",
       "state": "MT",
       "alerts": {
-        "weather": [
-          {
-            "event": "Extreme Cold Forecast",
-            "headline": "Apparent temperature expected to drop to -10.0°F in next 24h",
-            "severity": "Severe",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=46.0947&lon=-113.1416"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -678,40 +452,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.27,
-          "precip_probability_pct": 97,
-          "snow_in_24h": 4.77,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 30.0,
-          "low_temp_f": 10.0,
-          "high_apparent_temp_f": 16.0,
-          "low_apparent_temp_f": -10.0,
-          "max_wind_mph": 38.0,
-          "max_wind_gust_mph": 62.1,
-          "thunder_probability_pct": 4,
-          "lightning_activity_level": null,
-          "weather": [
-            "blowing snow",
-            "light snow",
-            "heavy snow",
-            "moderate snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 41,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 42,
+          "aqi_24h_max": 39,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.9,
-          "pm10": 2.8,
-          "ozone": 92.0,
-          "nitrogen_dioxide": 0.4,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.2,
+          "pm10": 1.5,
+          "ozone": 76.0,
+          "nitrogen_dioxide": 0.9,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -737,35 +490,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 15,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 37.0,
-          "low_apparent_temp_f": 17.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 33.4,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow showers"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 23,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 30,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.4,
-          "pm10": 7.1,
-          "ozone": 50.0,
-          "nitrogen_dioxide": 1.1,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 2.0,
+          "pm10": 2.5,
+          "ozone": 77.0,
+          "nitrogen_dioxide": 0.7,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -775,22 +510,7 @@
       "name": "Fergus County",
       "state": "MT",
       "alerts": {
-        "weather": [
-          {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 10 at 11:21PM MST until December 11 at 5:00PM MST by NWS Great Falls MT",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T23:21:00-07:00",
-            "expires": "2026-12-11T16:00:00-07:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.002.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.002.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -804,39 +524,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.08,
-          "precip_probability_pct": 47,
-          "snow_in_24h": 1.17,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 46.0,
-          "low_temp_f": 21.0,
-          "high_apparent_temp_f": 39.0,
-          "low_apparent_temp_f": 3.0,
-          "max_wind_mph": 35.7,
-          "max_wind_gust_mph": 51.8,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "blowing snow",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 35,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 39,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 8.9,
-          "pm10": 13.0,
-          "ozone": 84.0,
-          "nitrogen_dioxide": 0.7,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.0,
+          "pm10": 1.3,
+          "ozone": 72.0,
+          "nitrogen_dioxide": 0.9,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -862,39 +562,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.36,
-          "precip_probability_pct": 98,
-          "snow_in_24h": 4.1,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 47.0,
-          "low_temp_f": 19.0,
-          "high_apparent_temp_f": 41.0,
-          "low_apparent_temp_f": 5.0,
-          "max_wind_mph": 36.8,
-          "max_wind_gust_mph": 61.0,
-          "thunder_probability_pct": 7,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "blowing snow",
-            "moderate snow",
-            "light rain",
-            "moderate rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
           "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 37,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.7,
-          "pm10": 1.0,
-          "ozone": 82.0,
-          "nitrogen_dioxide": 0.8,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.2,
+          "pm10": 3.6,
+          "ozone": 76.0,
+          "nitrogen_dioxide": 1.7,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -904,7 +582,23 @@
       "name": "Gallatin County",
       "state": "MT",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Winter Storm Watch",
+            "headline": "Winter Storm Watch issued December 12 at 2:04PM MST until December 14 at 11:00AM MST by NWS Great Falls MT",
+            "severity": "Severe",
+            "urgency": "Future",
+            "effective": "2026-12-12T14:04:00-07:00",
+            "expires": "2026-12-13T05:00:00-07:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.001.2",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.001.2",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.005.1"
+            ],
+            "count": 2
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -918,39 +612,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.22,
-          "precip_probability_pct": 83,
-          "snow_in_24h": 3.13,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
-          "low_temp_f": 22.0,
-          "high_apparent_temp_f": 29.0,
-          "low_apparent_temp_f": 12.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 41.4,
-          "thunder_probability_pct": 4,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow",
-            "moderate snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 37,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 39,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 9.3,
-          "pm10": 14.8,
-          "ozone": 83.0,
-          "nitrogen_dioxide": 1.5,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.7,
+          "pm10": 4.0,
+          "ozone": 70.0,
+          "nitrogen_dioxide": 4.3,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -976,36 +650,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 10,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 47.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 40.0,
-          "low_apparent_temp_f": 16.0,
-          "max_wind_mph": 28.8,
-          "max_wind_gust_mph": 38.0,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 28,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.1,
-          "pm10": 7.4,
-          "ozone": 62.0,
-          "nitrogen_dioxide": 1.1,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.1,
+          "pm10": 1.6,
+          "ozone": 75.0,
+          "nitrogen_dioxide": 0.6,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1018,17 +673,18 @@
         "weather": [
           {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 10 at 11:21PM MST until December 11 at 2:00PM MST by NWS Great Falls MT",
+            "headline": "High Wind Warning issued December 12 at 11:48AM MST until December 13 at 1:00PM MST by NWS Great Falls MT",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-10T23:21:00-07:00",
-            "expires": "2026-12-11T14:00:00-07:00",
+            "effective": "2026-12-12T11:48:00-07:00",
+            "expires": "2026-12-13T03:00:00-07:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fb76cd3b1327bd2183ce4e3b7fff0c621d718e34.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fb76cd3b1327bd2183ce4e3b7fff0c621d718e34.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fb76cd3b1327bd2183ce4e3b7fff0c621d718e34.002.1"
             ],
-            "count": 1
+            "count": 2
           }
         ],
         "protest": [],
@@ -1046,36 +702,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.08,
-          "precip_probability_pct": 64,
-          "snow_in_24h": 0.97,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
-          "low_temp_f": 25.0,
-          "high_apparent_temp_f": 28.0,
-          "low_apparent_temp_f": 9.0,
-          "max_wind_mph": 31.1,
-          "max_wind_gust_mph": 54.1,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 38,
+          "us_aqi": 35,
           "category": "Good",
-          "aqi_24h_max": 38,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.6,
-          "pm10": 0.9,
-          "ozone": 80.0,
-          "nitrogen_dioxide": 0.7,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.2,
+          "pm10": 3.6,
+          "ozone": 76.0,
+          "nitrogen_dioxide": 1.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1088,15 +725,15 @@
         "weather": [
           {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 10 at 11:31PM MST until December 11 at 5:00PM MST by NWS Billings MT",
+            "headline": "High Wind Warning issued December 12 at 6:30PM MST until December 13 at 9:00PM MST by NWS Billings MT",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-10T23:31:00-07:00",
-            "expires": "2026-12-11T17:00:00-07:00",
+            "effective": "2026-12-12T18:30:00-07:00",
+            "expires": "2026-12-13T18:30:00-07:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.494238a55cc6a0d237e62de7912972cf5ef593f5.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dae11ae0779618207c9459a94b7f74bc0b8e7081.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.494238a55cc6a0d237e62de7912972cf5ef593f5.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dae11ae0779618207c9459a94b7f74bc0b8e7081.001.1"
             ],
             "count": 1
           }
@@ -1116,35 +753,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 38,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
-          "low_temp_f": 28.0,
-          "high_apparent_temp_f": 33.0,
-          "low_apparent_temp_f": 17.0,
-          "max_wind_mph": 36.8,
-          "max_wind_gust_mph": 48.3,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow showers"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 31,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 39,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 9.1,
-          "pm10": 15.3,
-          "ozone": 77.0,
-          "nitrogen_dioxide": 1.0,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.1,
+          "pm10": 3.4,
+          "ozone": 73.0,
+          "nitrogen_dioxide": 1.1,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1170,37 +789,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.19,
-          "precip_probability_pct": 98,
-          "snow_in_24h": 3.37,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 36.0,
-          "low_temp_f": 18.0,
-          "high_apparent_temp_f": 25.0,
-          "low_apparent_temp_f": 6.0,
-          "max_wind_mph": 27.6,
-          "max_wind_gust_mph": 48.3,
-          "thunder_probability_pct": 5,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "moderate snow",
-            "blowing snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 40,
+          "us_aqi": 35,
           "category": "Good",
-          "aqi_24h_max": 42,
+          "aqi_24h_max": 39,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.1,
-          "pm10": 1.8,
-          "ozone": 91.0,
-          "nitrogen_dioxide": 0.3,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.3,
+          "pm10": 1.6,
+          "ozone": 74.0,
+          "nitrogen_dioxide": 1.0,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1210,22 +809,7 @@
       "name": "Hill County",
       "state": "MT",
       "alerts": {
-        "weather": [
-          {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 10 at 11:21PM MST until December 11 at 2:00PM MST by NWS Great Falls MT",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T23:21:00-07:00",
-            "expires": "2026-12-11T14:00:00-07:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.003.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.003.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1239,37 +823,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 20,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
-          "low_temp_f": 28.0,
-          "high_apparent_temp_f": 32.0,
-          "low_apparent_temp_f": 16.0,
-          "max_wind_mph": 32.2,
-          "max_wind_gust_mph": 41.4,
-          "thunder_probability_pct": 2,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 28,
+          "us_aqi": 34,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 3.7,
-          "pm10": 4.6,
-          "ozone": 71.0,
-          "nitrogen_dioxide": 0.8,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.2,
+          "pm10": 1.5,
+          "ozone": 58.0,
+          "nitrogen_dioxide": 1.8,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1295,36 +861,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.06,
-          "precip_probability_pct": 74,
-          "snow_in_24h": 0.93,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 32.0,
-          "low_temp_f": 18.0,
-          "high_apparent_temp_f": 19.0,
-          "low_apparent_temp_f": 3.0,
-          "max_wind_mph": 27.6,
-          "max_wind_gust_mph": 44.9,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "blowing snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 28,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.9,
-          "pm10": 9.0,
-          "ozone": 70.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 4.8,
+          "pm10": 5.1,
+          "ozone": 63.0,
+          "nitrogen_dioxide": 3.0,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1334,22 +881,7 @@
       "name": "Judith Basin County",
       "state": "MT",
       "alerts": {
-        "weather": [
-          {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 10 at 11:21PM MST until December 11 at 5:00PM MST by NWS Great Falls MT",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-10T23:21:00-07:00",
-            "expires": "2026-12-11T16:00:00-07:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.002.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.002.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1363,39 +895,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.11,
-          "precip_probability_pct": 64,
-          "snow_in_24h": 1.27,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 43.0,
-          "low_temp_f": 22.0,
-          "high_apparent_temp_f": 33.0,
-          "low_apparent_temp_f": 6.0,
-          "max_wind_mph": 39.1,
-          "max_wind_gust_mph": 51.8,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "light rain",
-            "blowing snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 38,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 7.2,
-          "pm10": 11.2,
-          "ozone": 85.0,
-          "nitrogen_dioxide": 0.7,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 2.5,
+          "pm10": 2.8,
+          "ozone": 78.0,
+          "nitrogen_dioxide": 0.9,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1421,36 +933,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.11,
-          "precip_probability_pct": 53,
-          "snow_in_24h": 0.97,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 20.0,
-          "max_wind_mph": 33.4,
-          "max_wind_gust_mph": 46.0,
-          "thunder_probability_pct": 7,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 37,
+          "us_aqi": 35,
           "category": "Good",
-          "aqi_24h_max": 38,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.9,
-          "pm10": 1.3,
-          "ozone": 82.0,
-          "nitrogen_dioxide": 0.6,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.3,
+          "pm10": 3.7,
+          "ozone": 74.0,
+          "nitrogen_dioxide": 2.3,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1462,19 +955,32 @@
       "alerts": {
         "weather": [
           {
+            "event": "Winter Storm Watch",
+            "headline": "Winter Storm Watch issued December 12 at 2:04PM MST until December 14 at 11:00AM MST by NWS Great Falls MT",
+            "severity": "Severe",
+            "urgency": "Future",
+            "effective": "2026-12-12T14:04:00-07:00",
+            "expires": "2026-12-13T05:00:00-07:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.001.2",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.001.2"
+            ],
+            "count": 1
+          },
+          {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 10 at 11:21PM MST until December 11 at 2:00PM MST by NWS Great Falls MT",
+            "headline": "High Wind Warning issued December 12 at 11:48AM MST until December 13 at 1:00PM MST by NWS Great Falls MT",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-10T23:21:00-07:00",
-            "expires": "2026-12-11T16:00:00-07:00",
+            "effective": "2026-12-12T11:48:00-07:00",
+            "expires": "2026-12-13T03:00:00-07:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fb76cd3b1327bd2183ce4e3b7fff0c621d718e34.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.004.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fb76cd3b1327bd2183ce4e3b7fff0c621d718e34.001.1"
             ],
-            "count": 2
+            "count": 1
           }
         ],
         "protest": [],
@@ -1490,39 +996,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 2,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.19,
-          "precip_probability_pct": 67,
-          "snow_in_24h": 2.63,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 38.0,
-          "low_temp_f": 23.0,
-          "high_apparent_temp_f": 28.0,
-          "low_apparent_temp_f": 6.0,
-          "max_wind_mph": 34.5,
-          "max_wind_gust_mph": 54.1,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "blowing snow",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 38,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 39,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.1,
-          "pm10": 1.7,
-          "ozone": 88.0,
-          "nitrogen_dioxide": 0.6,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 2.4,
+          "pm10": 2.7,
+          "ozone": 79.0,
+          "nitrogen_dioxide": 0.9,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1548,36 +1034,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 21,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 36.0,
-          "low_temp_f": 26.0,
-          "high_apparent_temp_f": 28.0,
-          "low_apparent_temp_f": 13.0,
-          "max_wind_mph": 26.5,
-          "max_wind_gust_mph": 38.0,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 32,
+          "us_aqi": 33,
           "category": "Good",
-          "aqi_24h_max": 37,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.2,
-          "pm10": 1.7,
-          "ozone": 81.0,
-          "nitrogen_dioxide": 0.4,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 2.7,
+          "pm10": 3.0,
+          "ozone": 68.0,
+          "nitrogen_dioxide": 1.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1603,36 +1070,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.14,
-          "precip_probability_pct": 97,
-          "snow_in_24h": 0.7,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 35.0,
-          "low_temp_f": 22.0,
-          "high_apparent_temp_f": 25.0,
-          "low_apparent_temp_f": 14.0,
-          "max_wind_mph": 18.4,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 6,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 36,
+          "us_aqi": 34,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 34,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.7,
-          "pm10": 2.1,
-          "ozone": 81.0,
-          "nitrogen_dioxide": 1.0,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.2,
+          "pm10": 3.5,
+          "ozone": 68.0,
+          "nitrogen_dioxide": 3.3,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1658,35 +1106,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 4,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 43.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 16.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 34.5,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 26,
+          "us_aqi": 35,
           "category": "Good",
-          "aqi_24h_max": 35,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.6,
-          "pm10": 5.4,
-          "ozone": 56.0,
-          "nitrogen_dioxide": 1.2,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 2.7,
+          "pm10": 3.2,
+          "ozone": 73.0,
+          "nitrogen_dioxide": 0.9,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1696,7 +1126,22 @@
       "name": "Madison County",
       "state": "MT",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Winter Storm Watch",
+            "headline": "Winter Storm Watch issued December 12 at 2:04PM MST until December 14 at 11:00AM MST by NWS Great Falls MT",
+            "severity": "Severe",
+            "urgency": "Future",
+            "effective": "2026-12-12T14:04:00-07:00",
+            "expires": "2026-12-13T05:00:00-07:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.005.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.005.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1710,39 +1155,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.13,
-          "precip_probability_pct": 82,
-          "snow_in_24h": 2.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 33.0,
-          "low_temp_f": 18.0,
-          "high_apparent_temp_f": 19.0,
-          "low_apparent_temp_f": 5.0,
-          "max_wind_mph": 28.8,
-          "max_wind_gust_mph": 43.7,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "blowing snow",
-            "light snow",
-            "moderate snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 39,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 39,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.1,
-          "pm10": 8.0,
-          "ozone": 82.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.3,
+          "pm10": 1.6,
+          "ozone": 73.0,
+          "nitrogen_dioxide": 0.9,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1752,7 +1177,22 @@
       "name": "Meagher County",
       "state": "MT",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Winter Storm Watch",
+            "headline": "Winter Storm Watch issued December 12 at 2:04PM MST until December 14 at 11:00AM MST by NWS Great Falls MT",
+            "severity": "Severe",
+            "urgency": "Future",
+            "effective": "2026-12-12T14:04:00-07:00",
+            "expires": "2026-12-13T05:00:00-07:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.001.2",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4098ec7449e19aa8808c321f7f7cf47846ebdeb.001.2"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1766,39 +1206,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.08,
-          "precip_probability_pct": 71,
-          "snow_in_24h": 1.17,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 36.0,
-          "low_temp_f": 21.0,
-          "high_apparent_temp_f": 24.0,
-          "low_apparent_temp_f": 5.0,
-          "max_wind_mph": 26.5,
-          "max_wind_gust_mph": 44.9,
-          "thunder_probability_pct": 4,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "blowing snow",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 39,
+          "us_aqi": 38,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 9.4,
-          "pm10": 14.9,
-          "ozone": 86.0,
-          "nitrogen_dioxide": 1.1,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 6.9,
+          "pm10": 7.2,
+          "ozone": 77.0,
+          "nitrogen_dioxide": 1.6,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1824,38 +1244,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.39,
-          "precip_probability_pct": 96,
-          "snow_in_24h": 5.73,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 37.0,
-          "low_temp_f": 21.0,
-          "high_apparent_temp_f": 28.0,
-          "low_apparent_temp_f": 11.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 44.9,
-          "thunder_probability_pct": 6,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow",
-            "moderate snow",
-            "blowing snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 38,
+          "us_aqi": 35,
           "category": "Good",
-          "aqi_24h_max": 39,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.3,
-          "pm10": 0.4,
-          "ozone": 82.0,
-          "nitrogen_dioxide": 0.6,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.1,
+          "pm10": 1.4,
+          "ozone": 71.0,
+          "nitrogen_dioxide": 1.3,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1865,15 +1264,7 @@
       "name": "Missoula County",
       "state": "MT",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Snow Forecast",
-            "headline": "~6.0\" snow expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=47.0273&lon=-113.8927"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1887,40 +1278,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.38,
-          "precip_probability_pct": 88,
-          "snow_in_24h": 6.03,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 30.0,
-          "low_temp_f": 16.0,
-          "high_apparent_temp_f": 18.0,
-          "low_apparent_temp_f": 1.0,
-          "max_wind_mph": 39.1,
-          "max_wind_gust_mph": 62.1,
-          "thunder_probability_pct": 6,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "heavy snow",
-            "blowing snow",
-            "moderate snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
           "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 39,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 0.9,
-          "pm10": 1.2,
-          "ozone": 85.0,
-          "nitrogen_dioxide": 0.5,
-          "observed_at": "2026-12-11T10:00",
+          "aqi_24h_max": 52,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 7.1,
+          "pm10": 7.5,
+          "ozone": 73.0,
+          "nitrogen_dioxide": 3.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1946,35 +1316,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 17,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 42.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 33.0,
-          "low_apparent_temp_f": 20.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 35.7,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow showers"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 30,
+          "us_aqi": 37,
           "category": "Good",
           "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.4,
-          "pm10": 8.0,
-          "ozone": 69.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.1,
+          "pm10": 1.3,
+          "ozone": 70.0,
+          "nitrogen_dioxide": 0.8,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2000,38 +1352,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.27,
-          "precip_probability_pct": 97,
-          "snow_in_24h": 4.37,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 37.0,
-          "low_temp_f": 17.0,
-          "high_apparent_temp_f": 25.0,
-          "low_apparent_temp_f": 2.0,
-          "max_wind_mph": 26.5,
-          "max_wind_gust_mph": 46.0,
-          "thunder_probability_pct": 5,
-          "lightning_activity_level": null,
-          "weather": [
-            "blowing snow",
-            "light snow showers",
-            "heavy snow showers",
-            "moderate snow showers"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 41,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 41,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 11.4,
-          "pm10": 18.3,
-          "ozone": 90.0,
-          "nitrogen_dioxide": 1.2,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.3,
+          "pm10": 3.7,
+          "ozone": 78.0,
+          "nitrogen_dioxide": 2.1,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2057,36 +1388,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 12,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 43.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 17.0,
-          "max_wind_mph": 27.6,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 31,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 37,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 8.1,
-          "pm10": 11.3,
-          "ozone": 77.0,
-          "nitrogen_dioxide": 0.5,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 0.9,
+          "pm10": 1.2,
+          "ozone": 69.0,
+          "nitrogen_dioxide": 0.8,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2096,22 +1408,7 @@
       "name": "Phillips County",
       "state": "MT",
       "alerts": {
-        "weather": [
-          {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 11 at 2:43AM MST until December 11 at 6:00PM MST by NWS Glasgow MT",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-11T02:43:00-07:00",
-            "expires": "2026-12-11T18:00:00-07:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e311790b626e3b3ce47ac97d9afe26f737fa83c5.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e311790b626e3b3ce47ac97d9afe26f737fa83c5.001.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -2125,38 +1422,19 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 15,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 26.0,
-          "high_apparent_temp_f": 38.0,
-          "low_apparent_temp_f": 10.0,
-          "max_wind_mph": 36.8,
-          "max_wind_gust_mph": 43.7,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 26,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.8,
-          "pm10": 6.3,
-          "ozone": 64.0,
-          "nitrogen_dioxide": 0.8,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.6,
+          "pm10": 2.1,
+          "ozone": 71.0,
+          "nitrogen_dioxide": 1.2,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2169,17 +1447,18 @@
         "weather": [
           {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 10 at 11:21PM MST until December 11 at 2:00PM MST by NWS Great Falls MT",
+            "headline": "High Wind Warning issued December 12 at 11:48AM MST until December 13 at 1:00PM MST by NWS Great Falls MT",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-10T23:21:00-07:00",
-            "expires": "2026-12-11T14:00:00-07:00",
+            "effective": "2026-12-12T11:48:00-07:00",
+            "expires": "2026-12-13T03:00:00-07:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fb76cd3b1327bd2183ce4e3b7fff0c621d718e34.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fb76cd3b1327bd2183ce4e3b7fff0c621d718e34.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fb76cd3b1327bd2183ce4e3b7fff0c621d718e34.002.1"
             ],
-            "count": 1
+            "count": 2
           }
         ],
         "protest": [],
@@ -2197,36 +1476,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.03,
-          "precip_probability_pct": 46,
-          "snow_in_24h": 0.3,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 42.0,
-          "low_temp_f": 27.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 14.0,
-          "max_wind_mph": 31.1,
-          "max_wind_gust_mph": 47.2,
-          "thunder_probability_pct": 2,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 39,
+          "us_aqi": 35,
           "category": "Good",
-          "aqi_24h_max": 39,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.9,
-          "pm10": 1.3,
-          "ozone": 80.0,
-          "nitrogen_dioxide": 0.6,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.0,
+          "pm10": 3.3,
+          "ozone": 76.0,
+          "nitrogen_dioxide": 1.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2252,37 +1512,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 19,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 24.0,
-          "max_wind_mph": 21.9,
-          "max_wind_gust_mph": 33.4,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "light snow showers",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 20,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 34,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.3,
-          "pm10": 5.6,
-          "ozone": 48.0,
-          "nitrogen_dioxide": 1.2,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 0.9,
+          "pm10": 1.3,
+          "ozone": 77.0,
+          "nitrogen_dioxide": 0.6,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2308,36 +1548,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.12,
-          "precip_probability_pct": 91,
-          "snow_in_24h": 1.27,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 38.0,
-          "low_temp_f": 25.0,
-          "high_apparent_temp_f": 32.0,
-          "low_apparent_temp_f": 13.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 48.3,
-          "thunder_probability_pct": 4,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 35,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.3,
-          "pm10": 1.9,
-          "ozone": 91.0,
-          "nitrogen_dioxide": 0.4,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.7,
+          "pm10": 4.0,
+          "ozone": 77.0,
+          "nitrogen_dioxide": 1.4,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2363,36 +1584,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 14,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 17.0,
-          "max_wind_mph": 24.2,
-          "max_wind_gust_mph": 32.2,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 22,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 34,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.1,
-          "pm10": 4.6,
-          "ozone": 41.0,
-          "nitrogen_dioxide": 2.0,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.7,
+          "pm10": 2.1,
+          "ozone": 77.0,
+          "nitrogen_dioxide": 0.6,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2418,36 +1620,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.12,
-          "precip_probability_pct": 97,
-          "snow_in_24h": 2.07,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
-          "low_temp_f": 20.0,
-          "high_apparent_temp_f": 28.0,
-          "low_apparent_temp_f": 10.0,
-          "max_wind_mph": 31.1,
-          "max_wind_gust_mph": 50.6,
-          "thunder_probability_pct": 7,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "blowing snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 41,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 42,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
           "pm2_5": 1.3,
-          "pm10": 2.2,
-          "ozone": 92.0,
-          "nitrogen_dioxide": 0.3,
-          "observed_at": "2026-12-11T10:00",
+          "pm10": 1.6,
+          "ozone": 74.0,
+          "nitrogen_dioxide": 0.9,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2473,35 +1656,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 7,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 15.0,
-          "max_wind_mph": 26.5,
-          "max_wind_gust_mph": 35.7,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 25,
+          "us_aqi": 34,
           "category": "Good",
-          "aqi_24h_max": 32,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.0,
-          "pm10": 5.0,
-          "ozone": 48.0,
-          "nitrogen_dioxide": 1.8,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.1,
+          "pm10": 3.6,
+          "ozone": 72.0,
+          "nitrogen_dioxide": 0.8,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2527,35 +1692,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 5,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 15.0,
-          "max_wind_mph": 26.5,
-          "max_wind_gust_mph": 35.7,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 24,
+          "us_aqi": 34,
           "category": "Good",
-          "aqi_24h_max": 33,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 3.0,
-          "pm10": 4.1,
-          "ozone": 51.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.1,
+          "pm10": 3.5,
+          "ozone": 72.0,
+          "nitrogen_dioxide": 1.0,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2581,37 +1728,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 32,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 46.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 41.0,
-          "low_apparent_temp_f": 20.0,
-          "max_wind_mph": 24.2,
-          "max_wind_gust_mph": 39.1,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "light snow showers",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 23,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.6,
-          "pm10": 7.7,
-          "ozone": 59.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 0.9,
+          "pm10": 1.3,
+          "ozone": 74.0,
+          "nitrogen_dioxide": 0.6,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2637,38 +1764,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.39,
-          "precip_probability_pct": 99,
-          "snow_in_24h": 5.6,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 33.0,
-          "low_temp_f": 17.0,
-          "high_apparent_temp_f": 19.0,
-          "low_apparent_temp_f": 2.0,
-          "max_wind_mph": 33.4,
-          "max_wind_gust_mph": 56.4,
-          "thunder_probability_pct": 6,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "blowing snow",
-            "heavy snow",
-            "moderate snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 35,
+          "us_aqi": 34,
           "category": "Good",
           "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.7,
-          "pm10": 0.8,
-          "ozone": 80.0,
-          "nitrogen_dioxide": 0.8,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.4,
+          "pm10": 1.9,
+          "ozone": 68.0,
+          "nitrogen_dioxide": 2.0,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2694,35 +1800,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 5,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 36.0,
-          "low_apparent_temp_f": 15.0,
-          "max_wind_mph": 31.1,
-          "max_wind_gust_mph": 40.3,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 25,
+          "us_aqi": 34,
           "category": "Good",
-          "aqi_24h_max": 33,
+          "aqi_24h_max": 34,
           "aqi_24h_max_category": "Good",
           "pm2_5": 2.3,
-          "pm10": 3.0,
-          "ozone": 49.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-11T10:00",
+          "pm10": 2.6,
+          "ozone": 73.0,
+          "nitrogen_dioxide": 1.0,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2748,36 +1836,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.04,
-          "precip_probability_pct": 85,
-          "snow_in_24h": 0.6,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 34.0,
-          "low_temp_f": 21.0,
-          "high_apparent_temp_f": 22.0,
-          "low_apparent_temp_f": 8.0,
-          "max_wind_mph": 29.9,
-          "max_wind_gust_mph": 51.8,
-          "thunder_probability_pct": 4,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "blowing snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
           "us_aqi": 35,
           "category": "Good",
-          "aqi_24h_max": 42,
+          "aqi_24h_max": 39,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.3,
-          "pm10": 6.2,
-          "ozone": 89.0,
-          "nitrogen_dioxide": 0.9,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 5.8,
+          "pm10": 6.1,
+          "ozone": 68.0,
+          "nitrogen_dioxide": 3.5,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2803,36 +1872,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.03,
-          "precip_probability_pct": 53,
-          "snow_in_24h": 0.1,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 37.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 31.0,
-          "low_apparent_temp_f": 15.0,
-          "max_wind_mph": 36.8,
-          "max_wind_gust_mph": 50.6,
-          "thunder_probability_pct": 2,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow showers",
-            "light rain showers"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 32,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 39,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 8.2,
-          "pm10": 12.1,
-          "ozone": 76.0,
-          "nitrogen_dioxide": 1.4,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 3.5,
+          "pm10": 4.0,
+          "ozone": 71.0,
+          "nitrogen_dioxide": 1.8,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2845,15 +1895,15 @@
         "weather": [
           {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 10 at 11:31PM MST until December 11 at 5:00PM MST by NWS Billings MT",
+            "headline": "High Wind Warning issued December 12 at 6:30PM MST until December 13 at 9:00PM MST by NWS Billings MT",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-10T23:31:00-07:00",
-            "expires": "2026-12-11T17:00:00-07:00",
+            "effective": "2026-12-12T18:30:00-07:00",
+            "expires": "2026-12-13T18:30:00-07:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.494238a55cc6a0d237e62de7912972cf5ef593f5.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dae11ae0779618207c9459a94b7f74bc0b8e7081.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.494238a55cc6a0d237e62de7912972cf5ef593f5.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dae11ae0779618207c9459a94b7f74bc0b8e7081.001.1"
             ],
             "count": 1
           }
@@ -2873,36 +1923,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.05,
-          "precip_probability_pct": 68,
-          "snow_in_24h": 0.2,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 43.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 36.0,
-          "low_apparent_temp_f": 16.0,
-          "max_wind_mph": 39.1,
-          "max_wind_gust_mph": 49.5,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "light snow showers"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 37,
+          "us_aqi": 38,
           "category": "Good",
-          "aqi_24h_max": 41,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 11.8,
-          "pm10": 18.9,
-          "ozone": 84.0,
-          "nitrogen_dioxide": 1.5,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 5.5,
+          "pm10": 5.9,
+          "ozone": 78.0,
+          "nitrogen_dioxide": 1.6,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2915,15 +1946,15 @@
         "weather": [
           {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 10 at 11:21PM MST until December 11 at 2:00PM MST by NWS Great Falls MT",
+            "headline": "High Wind Warning issued December 12 at 11:48AM MST until December 13 at 1:00PM MST by NWS Great Falls MT",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-10T23:21:00-07:00",
-            "expires": "2026-12-11T14:00:00-07:00",
+            "effective": "2026-12-12T11:48:00-07:00",
+            "expires": "2026-12-13T03:00:00-07:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fb76cd3b1327bd2183ce4e3b7fff0c621d718e34.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fb76cd3b1327bd2183ce4e3b7fff0c621d718e34.001.1"
             ],
             "count": 1
           }
@@ -2943,36 +1974,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.03,
-          "precip_probability_pct": 30,
-          "snow_in_24h": 0.4,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 42.0,
-          "low_temp_f": 26.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 14.0,
-          "max_wind_mph": 28.8,
-          "max_wind_gust_mph": 44.9,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 39,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 39,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.0,
-          "pm10": 1.5,
-          "ozone": 83.0,
-          "nitrogen_dioxide": 0.5,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 1.3,
+          "pm10": 1.6,
+          "ozone": 76.0,
+          "nitrogen_dioxide": 0.9,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2985,15 +1997,15 @@
         "weather": [
           {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 10 at 11:21PM MST until December 11 at 2:00PM MST by NWS Great Falls MT",
+            "headline": "High Wind Warning issued December 12 at 11:48AM MST until December 13 at 1:00PM MST by NWS Great Falls MT",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-10T23:21:00-07:00",
-            "expires": "2026-12-11T14:00:00-07:00",
+            "effective": "2026-12-12T11:48:00-07:00",
+            "expires": "2026-12-13T03:00:00-07:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fb76cd3b1327bd2183ce4e3b7fff0c621d718e34.002.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.934bff3f71e8a2f472a7401c507a387c82b35f97.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fb76cd3b1327bd2183ce4e3b7fff0c621d718e34.002.1"
             ],
             "count": 1
           }
@@ -3013,36 +2025,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 24,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
-          "low_temp_f": 26.0,
-          "high_apparent_temp_f": 32.0,
-          "low_apparent_temp_f": 14.0,
-          "max_wind_mph": 28.8,
-          "max_wind_gust_mph": 44.9,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 35,
+          "us_aqi": 32,
           "category": "Good",
-          "aqi_24h_max": 37,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.9,
-          "pm10": 1.3,
-          "ozone": 80.0,
-          "nitrogen_dioxide": 0.6,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 4.2,
+          "pm10": 4.7,
+          "ozone": 70.0,
+          "nitrogen_dioxide": 1.8,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3068,36 +2061,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 26,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 39.0,
-          "low_apparent_temp_f": 23.0,
-          "max_wind_mph": 21.9,
-          "max_wind_gust_mph": 33.4,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers",
-            "light snow showers"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 24,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.3,
-          "pm10": 7.2,
-          "ozone": 56.0,
-          "nitrogen_dioxide": 1.7,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 0.8,
+          "pm10": 1.1,
+          "ozone": 73.0,
+          "nitrogen_dioxide": 0.6,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3123,36 +2097,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 12,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 27.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 11.0,
-          "max_wind_mph": 32.2,
-          "max_wind_gust_mph": 42.6,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 26,
+          "us_aqi": 35,
           "category": "Good",
-          "aqi_24h_max": 35,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.2,
-          "pm10": 5.9,
-          "ozone": 59.0,
-          "nitrogen_dioxide": 0.9,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 2.7,
+          "pm10": 3.2,
+          "ozone": 71.0,
+          "nitrogen_dioxide": 1.2,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3165,15 +2120,15 @@
         "weather": [
           {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 10 at 11:31PM MST until December 11 at 5:00PM MST by NWS Billings MT",
+            "headline": "High Wind Warning issued December 12 at 6:30PM MST until December 13 at 9:00PM MST by NWS Billings MT",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-10T23:31:00-07:00",
-            "expires": "2026-12-11T17:00:00-07:00",
+            "effective": "2026-12-12T18:30:00-07:00",
+            "expires": "2026-12-13T18:30:00-07:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.494238a55cc6a0d237e62de7912972cf5ef593f5.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dae11ae0779618207c9459a94b7f74bc0b8e7081.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.494238a55cc6a0d237e62de7912972cf5ef593f5.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dae11ae0779618207c9459a94b7f74bc0b8e7081.001.1"
             ],
             "count": 1
           }
@@ -3193,37 +2148,17 @@
       },
       "alert_count": 1,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.02,
-          "precip_probability_pct": 65,
-          "snow_in_24h": 0.13,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 37.0,
-          "low_temp_f": 25.0,
-          "high_apparent_temp_f": 31.0,
-          "low_apparent_temp_f": 11.0,
-          "max_wind_mph": 48.3,
-          "max_wind_gust_mph": 64.4,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow showers",
-            "light rain showers",
-            "blowing snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 34,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 10.7,
-          "pm10": 17.3,
-          "ozone": 80.0,
-          "nitrogen_dioxide": 1.0,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 6.4,
+          "pm10": 6.8,
+          "ozone": 76.0,
+          "nitrogen_dioxide": 1.3,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3249,35 +2184,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 13,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 43.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 16.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 33.4,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 23,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 30,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.9,
-          "pm10": 6.4,
-          "ozone": 45.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 2.4,
+          "pm10": 2.9,
+          "ozone": 75.0,
+          "nitrogen_dioxide": 0.8,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3303,36 +2220,17 @@
       },
       "alert_count": 0,
       "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 18,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 39.0,
-          "low_apparent_temp_f": 24.0,
-          "max_wind_mph": 24.2,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 1,
-          "lightning_activity_level": null,
-          "weather": [
-            "light snow showers",
-            "light rain showers"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
+        "forecast": null,
         "air_quality": {
-          "us_aqi": 28,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 38,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.4,
-          "pm10": 7.2,
-          "ozone": 65.0,
-          "nitrogen_dioxide": 2.0,
-          "observed_at": "2026-12-11T10:00",
+          "pm2_5": 2.2,
+          "pm10": 2.5,
+          "ozone": 71.0,
+          "nitrogen_dioxide": 2.5,
+          "observed_at": "2026-12-13T05:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }

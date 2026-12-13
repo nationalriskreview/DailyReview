@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.8",
+  "schema_version": "1.9",
   "fips": "02100",
   "name": "Haines Borough",
   "state": "AK",
@@ -8,7 +8,22 @@
     "lon": -135.575791
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Heavy Precipitation Forecast",
+        "headline": "~1.4\" rain expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=59.0984&lon=-135.5758"
+      },
+      {
+        "event": "Heavy Snow Forecast",
+        "headline": "~22.2\" snow expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=59.0984&lon=-135.5758"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,40 +37,42 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.01,
-      "precip_probability_pct": 67,
-      "snow_in_24h": 0.27,
+      "precip_in_24h": 1.41,
+      "precip_probability_pct": 100,
+      "snow_in_24h": 22.23,
       "ice_in_24h": 0.0,
-      "high_temp_f": 20.0,
-      "low_temp_f": 12.0,
-      "high_apparent_temp_f": 9.0,
-      "low_apparent_temp_f": 0.0,
-      "max_wind_mph": 11.5,
-      "max_wind_gust_mph": 19.6,
+      "high_temp_f": 24.0,
+      "low_temp_f": 21.0,
+      "high_apparent_temp_f": 10.0,
+      "low_apparent_temp_f": 5.0,
+      "max_wind_mph": 32.2,
+      "max_wind_gust_mph": 44.9,
       "thunder_probability_pct": null,
       "lightning_activity_level": null,
       "weather": [
-        "light snow"
+        "light snow",
+        "heavy snow",
+        "moderate snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 30,
+      "us_aqi": 36,
       "category": "Good",
-      "aqi_24h_max": 34,
+      "aqi_24h_max": 39,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.7,
-      "pm10": 0.7,
-      "ozone": 64.0,
-      "nitrogen_dioxide": 1.9,
-      "observed_at": "2026-12-11T10:00",
+      "pm2_5": 0.8,
+      "pm10": 1.1,
+      "ozone": 83.0,
+      "nitrogen_dioxide": 0.9,
+      "observed_at": "2026-12-13T05:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T11:06:23.930525+00:00"
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T05:56:22.822485+00:00"
 }
