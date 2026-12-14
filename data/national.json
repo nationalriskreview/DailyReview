@@ -1,7 +1,7 @@
 {
   "schema_version": "1.9",
-  "generated_at": "2026-12-13T22:10:43.504721+00:00",
-  "date": "2026-12-13",
+  "generated_at": "2026-12-14T10:15:23.107671+00:00",
+  "date": "2026-12-14",
   "data_windows": {
     "national.cdc_han": "7d",
     "national.cdc_outbreaks": "active (CDC US-based outbreaks, workplace-relevant)",
@@ -13,14 +13,14 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 286
+      "counties_with_alerts": 282
     },
     "weather_nws_forecast": {
       "status": "ok",
       "counties_queried": 3222,
       "counties_with_conditions": 3222,
-      "counties_over_threshold": 437,
-      "retries_used": 4,
+      "counties_over_threshold": 480,
+      "retries_used": 3,
       "retry_budget_exhausted": false,
       "first_pass_errors": {
         "http_404": 2
@@ -35,47 +35,47 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 45,
+      "counties_with_matches": 26,
       "items_pre_llm": {
-        "protest": 194,
-        "utility_outage": 0,
+        "protest": 48,
+        "utility_outage": 3,
         "transit_disruption": 0,
-        "service_provider_outage": 0,
+        "service_provider_outage": 11,
         "hazmat_incident": 2,
-        "road_closure": 8
+        "road_closure": 4
       }
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 32,
+      "counties_with_matches": 11,
       "items_post_llm": {
-        "protest": 53,
-        "utility_outage": 0,
+        "protest": 6,
+        "utility_outage": 3,
         "transit_disruption": 0,
         "service_provider_outage": 0,
-        "hazmat_incident": 2,
-        "road_closure": 4
+        "hazmat_incident": 0,
+        "road_closure": 2
       },
-      "unique_articles": 93,
-      "calls_used": 93,
+      "unique_articles": 40,
+      "calls_used": 40,
       "cap": 300,
       "cap_hit": false,
       "errors": 0,
       "error_kinds": {},
       "aborted_after_consecutive_errors": false,
       "unverified_articles": 0,
-      "verified_articles": 93
+      "verified_articles": 40
     },
     "wildfires_nifc": {
       "status": "ok",
-      "counties_with_alerts": 30
+      "counties_with_alerts": 50
     },
     "transit": {
       "status": "ok",
       "agencies_total": 11,
       "agencies_ok": 11,
       "agencies_skipped": 0,
-      "items_total": 9,
+      "items_total": 1,
       "counties_with_alerts": 3,
       "agencies": [
         {
@@ -106,7 +106,7 @@
           "id": "path",
           "name": "PATH",
           "status": "ok",
-          "items": 9
+          "items": 1
         },
         {
           "id": "bart",
@@ -164,7 +164,7 @@
       "counties_with_detections": 9,
       "data_through": "2026-12-08",
       "window_start": "2026-11-24",
-      "lag_days": 5
+      "lag_days": 6
     },
     "nndss_notifiable": {
       "status": "ok",
@@ -177,11 +177,11 @@
     "aviation_faa": {
       "status": "ok",
       "national_items": 1,
-      "counties_with_alerts": 8
+      "counties_with_alerts": 1
     },
     "service_status": {
       "status": "ok",
-      "active_incidents": 7,
+      "active_incidents": 5,
       "providers_ok": 27,
       "providers_total": 27,
       "providers": [
@@ -195,7 +195,7 @@
           "key": "azure",
           "name": "Microsoft Azure",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "gcp",
@@ -219,7 +219,7 @@
           "key": "datadog",
           "name": "Datadog",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "zoom",
@@ -255,7 +255,7 @@
           "key": "dropbox",
           "name": "Dropbox",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "atlassian",
@@ -285,7 +285,7 @@
           "key": "rapid7",
           "name": "Rapid7",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "servicenow",
@@ -660,29 +660,19 @@
   "amtrak_advisories": [],
   "faa_advisories": [
     {
-      "kind": "ground_stop",
-      "code": "IAH",
-      "name": "George Bush Intercontinental",
-      "city": "Houston",
-      "state": "TX",
-      "reason": "thunderstorms",
-      "end": "4:45 pm CST",
+      "kind": "airport_closure",
+      "code": "SAN",
+      "name": "San Diego Intl",
+      "city": "San Diego",
+      "state": "CA",
+      "reason": "!SAN 12/055 SAN AD AP CLSD 2612140900-2612141400",
+      "start": "Dec 14 at 09:00 UTC.",
+      "reopen": "Dec 14 at 14:00 UTC.",
       "source": "FAA NAS Status",
       "url": "https://nasstatus.faa.gov/"
     }
   ],
   "service_outages": [
-    {
-      "provider": "Microsoft Azure",
-      "key": "azure",
-      "title": "Azure Storage experiencing issues across multiple regions",
-      "impact": "",
-      "status": "",
-      "started": "Sun, 13 Dec 2026 18:00:00 Z",
-      "updated": "",
-      "url": "https://azure.status.microsoft/en-us/status/",
-      "source": "provider status page"
-    },
     {
       "provider": "Cloudflare",
       "key": "cloudflare",
@@ -692,17 +682,6 @@
       "started": "",
       "updated": "",
       "url": "https://www.cloudflarestatus.com",
-      "source": "provider status page"
-    },
-    {
-      "provider": "Datadog",
-      "key": "datadog",
-      "title": "Delayed Azure Resource updates",
-      "impact": "minor",
-      "status": "investigating",
-      "started": "",
-      "updated": "2026-12-13T20:19:47Z",
-      "url": "https://status.datadoghq.com/2b693a0a-b5ef-4865-ba1e-8d1e019e4dc4",
       "source": "provider status page"
     },
     {
@@ -717,17 +696,6 @@
       "source": "provider status page"
     },
     {
-      "provider": "Dropbox",
-      "key": "dropbox",
-      "title": "Dropbox is not working as expected for some users as part of Microsoft365 integration.",
-      "impact": "none",
-      "status": "identified",
-      "started": "2026-12-13T09:17:27.852Z",
-      "updated": "2026-12-13T20:34:49.676Z",
-      "url": "https://stspg.io/c53gqz3zvbg8",
-      "source": "provider status page"
-    },
-    {
       "provider": "Palo Alto Networks",
       "key": "palo_alto",
       "title": "Partially Degraded Service",
@@ -736,6 +704,17 @@
       "started": "",
       "updated": "",
       "url": "https://status.paloaltonetworks.com",
+      "source": "provider status page"
+    },
+    {
+      "provider": "Rapid7",
+      "key": "rapid7",
+      "title": "Service Under Maintenance",
+      "impact": "maintenance",
+      "status": "active",
+      "started": "",
+      "updated": "",
+      "url": "https://status.rapid7.com",
       "source": "provider status page"
     },
     {

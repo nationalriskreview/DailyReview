@@ -8,7 +8,22 @@
     "lon": -67.609354
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 14 at 12:55AM EST until December 15 at 7:00AM EST by NWS Caribou ME",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-14T00:55:00-05:00",
+        "expires": "2026-12-14T15:00:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7aefa1d5b1d863325a185143d287970fd6c62cc9.001.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7aefa1d5b1d863325a185143d287970fd6c62cc9.001.2"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -22,40 +37,41 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 5,
+      "precip_in_24h": 0.02,
+      "precip_probability_pct": 18,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 42.0,
-      "low_temp_f": 30.0,
-      "high_apparent_temp_f": 38.0,
-      "low_apparent_temp_f": 29.0,
-      "max_wind_mph": 5.8,
-      "max_wind_gust_mph": 11.5,
+      "high_temp_f": 52.0,
+      "low_temp_f": 34.0,
+      "high_apparent_temp_f": 52.0,
+      "low_apparent_temp_f": 31.0,
+      "max_wind_mph": 10.4,
+      "max_wind_gust_mph": 20.7,
       "thunder_probability_pct": 6,
       "lightning_activity_level": null,
       "weather": [
-        "fog"
+        "fog",
+        "light rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 36,
+      "us_aqi": 30,
       "category": "Good",
       "aqi_24h_max": 36,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.9,
-      "pm10": 1.3,
-      "ozone": 75.0,
-      "nitrogen_dioxide": 0.9,
-      "observed_at": "2026-12-13T21:00",
+      "pm2_5": 4.5,
+      "pm10": 6.4,
+      "ozone": 64.0,
+      "nitrogen_dioxide": 0.5,
+      "observed_at": "2026-12-14T10:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-13",
-  "generated_at": "2026-12-13T22:10:43.504721+00:00"
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T10:15:23.107671+00:00"
 }

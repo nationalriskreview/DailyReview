@@ -10,8 +10,15 @@
   "alerts": {
     "weather": [
       {
+        "event": "Heavy Precipitation Forecast",
+        "headline": "~1.6\" rain expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=57.1125&lon=-133.0086"
+      },
+      {
         "event": "Heavy Snow Forecast",
-        "headline": "~6.0\" snow expected in next 24h",
+        "headline": "~10.4\" snow expected in next 24h",
         "severity": "Moderate",
         "source": "nws_forecast",
         "url": "https://forecast.weather.gov/MapClick.php?lat=57.1125&lon=-133.0086"
@@ -30,40 +37,43 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.64,
+      "precip_in_24h": 1.64,
       "precip_probability_pct": 100,
-      "snow_in_24h": 6.0,
+      "snow_in_24h": 10.4,
       "ice_in_24h": 0.0,
       "high_temp_f": 33.0,
-      "low_temp_f": 29.0,
-      "high_apparent_temp_f": 20.0,
-      "low_apparent_temp_f": 16.0,
-      "max_wind_mph": 28.8,
-      "max_wind_gust_mph": 48.3,
+      "low_temp_f": 28.0,
+      "high_apparent_temp_f": 18.0,
+      "low_apparent_temp_f": 13.0,
+      "max_wind_mph": 43.7,
+      "max_wind_gust_mph": 63.3,
       "thunder_probability_pct": null,
       "lightning_activity_level": null,
       "weather": [
-        "light snow"
+        "light snow",
+        "moderate rain",
+        "heavy rain",
+        "moderate snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 36,
+      "us_aqi": 38,
       "category": "Good",
       "aqi_24h_max": 39,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.3,
-      "pm10": 0.5,
-      "ozone": 77.0,
-      "nitrogen_dioxide": 0.2,
-      "observed_at": "2026-12-13T21:00",
+      "pm2_5": 0.1,
+      "pm10": 0.1,
+      "ozone": 83.0,
+      "nitrogen_dioxide": 0.1,
+      "observed_at": "2026-12-14T10:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-13",
-  "generated_at": "2026-12-13T22:10:43.504721+00:00"
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T10:15:23.107671+00:00"
 }
