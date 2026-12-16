@@ -1,6 +1,6 @@
 {
   "schema_version": "1.9",
-  "generated_at": "2026-12-16T04:04:36.664158+00:00",
+  "generated_at": "2026-12-16T15:52:18.990750+00:00",
   "date": "2026-12-16",
   "data_windows": {
     "national.cdc_han": "7d",
@@ -13,14 +13,14 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 303
+      "counties_with_alerts": 250
     },
     "weather_nws_forecast": {
       "status": "ok",
       "counties_queried": 3222,
       "counties_with_conditions": 3222,
-      "counties_over_threshold": 107,
-      "retries_used": 9,
+      "counties_over_threshold": 109,
+      "retries_used": 6,
       "retry_budget_exhausted": false,
       "first_pass_errors": {
         "http_404": 2
@@ -35,45 +35,45 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 22,
+      "counties_with_matches": 54,
       "items_pre_llm": {
-        "protest": 15,
+        "protest": 62,
         "utility_outage": 0,
-        "transit_disruption": 0,
-        "service_provider_outage": 0,
+        "transit_disruption": 1,
+        "service_provider_outage": 5,
         "hazmat_incident": 0,
-        "road_closure": 24
+        "road_closure": 32
       }
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 12,
+      "counties_with_matches": 18,
       "items_post_llm": {
-        "protest": 2,
+        "protest": 7,
         "utility_outage": 0,
         "transit_disruption": 0,
         "service_provider_outage": 0,
         "hazmat_incident": 0,
-        "road_closure": 23
+        "road_closure": 29
       },
-      "unique_articles": 21,
-      "calls_used": 21,
+      "unique_articles": 55,
+      "calls_used": 55,
       "cap": 300,
       "cap_hit": false,
       "errors": 0,
       "error_kinds": {},
       "aborted_after_consecutive_errors": false,
       "unverified_articles": 0,
-      "verified_articles": 21
+      "verified_articles": 55
     },
     "wildfires_nifc": {
       "status": "ok",
-      "counties_with_alerts": 37
+      "counties_with_alerts": 31
     },
     "transit": {
-      "status": "partial",
+      "status": "ok",
       "agencies_total": 11,
-      "agencies_ok": 10,
+      "agencies_ok": 11,
       "agencies_skipped": 0,
       "items_total": 0,
       "counties_with_alerts": 0,
@@ -129,7 +129,7 @@
         {
           "id": "metra",
           "name": "Metra",
-          "status": "fetch_failed",
+          "status": "ok",
           "items": 0
         },
         {
@@ -231,7 +231,7 @@
           "key": "openai",
           "name": "OpenAI",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "anthropic",
@@ -285,7 +285,7 @@
           "key": "rapid7",
           "name": "Rapid7",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "servicenow",
@@ -351,18 +351,16 @@
     }
   },
   "run_health": {
-    "overall": "degraded",
+    "overall": "ok",
     "counts": {
-      "ok": 12,
-      "partial": 1,
+      "ok": 13,
+      "partial": 0,
       "failed": 0,
       "skipped": 0,
       "disabled": 2
     },
     "failed": [],
-    "partial": [
-      "transit"
-    ],
+    "partial": [],
     "skipped": [],
     "disabled": [
       "amtrak",
@@ -685,17 +683,6 @@
       "source": "provider status page"
     },
     {
-      "provider": "OpenAI",
-      "key": "openai",
-      "title": "Some private plugin skills may not load in ChatGPT",
-      "impact": "minor",
-      "status": "identified",
-      "started": "2026-12-15T20:25:28Z",
-      "updated": "2026-12-16T01:56:12Z",
-      "url": "https://status.openai.com",
-      "source": "provider status page"
-    },
-    {
       "provider": "Slack",
       "key": "slack",
       "title": "Hybrid Post-Quantum Encryption Updates",
@@ -715,6 +702,17 @@
       "started": "2026-12-15T15:39:19.647Z",
       "updated": "2026-12-15T19:43:44.871Z",
       "url": "https://stspg.io/trkyyglpdvnz",
+      "source": "provider status page"
+    },
+    {
+      "provider": "Rapid7",
+      "key": "rapid7",
+      "title": "Service Under Maintenance",
+      "impact": "maintenance",
+      "status": "active",
+      "started": "",
+      "updated": "",
+      "url": "https://status.rapid7.com",
       "source": "provider status page"
     },
     {
