@@ -10,11 +10,18 @@
   "alerts": {
     "weather": [
       {
-        "event": "Heavy Precipitation Forecast",
-        "headline": "~1.1\" rain expected in next 24h",
-        "severity": "Moderate",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=39.6489&lon=-83.0528"
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 15 at 7:19PM EST until December 17 at 2:12AM EST by NWS Wilmington OH",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "effective": "2026-12-15T19:19:00-05:00",
+        "expires": "2026-12-16T07:30:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cbd967620f2a3460af7f019df0fb0a390e0bdef4.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cbd967620f2a3460af7f019df0fb0a390e0bdef4.001.1"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -33,38 +40,38 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 1.13,
-      "precip_probability_pct": 100,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 0.03,
+      "precip_probability_pct": 38,
+      "snow_in_24h": 0.3,
       "ice_in_24h": 0.0,
-      "high_temp_f": 57.0,
-      "low_temp_f": 44.0,
-      "high_apparent_temp_f": 57.0,
-      "low_apparent_temp_f": 43.0,
+      "high_temp_f": 35.0,
+      "low_temp_f": 24.0,
+      "high_apparent_temp_f": 28.0,
+      "low_apparent_temp_f": 18.0,
       "max_wind_mph": 9.2,
-      "max_wind_gust_mph": 19.6,
-      "thunder_probability_pct": 11,
+      "max_wind_gust_mph": 15.0,
+      "thunder_probability_pct": 1,
       "lightning_activity_level": null,
       "weather": [
-        "light rain",
-        "moderate rain"
+        "light snow",
+        "light snow showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 28,
+      "us_aqi": 29,
       "category": "Good",
-      "aqi_24h_max": 30,
+      "aqi_24h_max": 43,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 2.8,
-      "pm10": 3.1,
-      "ozone": 48.0,
-      "nitrogen_dioxide": 9.4,
-      "observed_at": "2026-12-14T10:00",
+      "pm2_5": 5.5,
+      "pm10": 6.5,
+      "ozone": 51.0,
+      "nitrogen_dioxide": 9.7,
+      "observed_at": "2026-12-16T03:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-14",
-  "generated_at": "2026-12-14T10:15:23.107671+00:00"
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T04:04:36.664158+00:00"
 }

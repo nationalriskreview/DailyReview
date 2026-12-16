@@ -10,11 +10,18 @@
   "alerts": {
     "weather": [
       {
-        "event": "Heavy Precipitation Forecast",
-        "headline": "~1.1\" rain expected in next 24h",
-        "severity": "Moderate",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=38.9120&lon=-86.0425"
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 15 at 10:46PM EST until December 17 at 5:48AM EST by NWS Indianapolis IN",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "effective": "2026-12-15T22:46:00-05:00",
+        "expires": "2026-12-16T12:00:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.62ee3fb6edda1efed8c487e9423ccfaeab977de5.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.62ee3fb6edda1efed8c487e9423ccfaeab977de5.001.1"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -33,38 +40,38 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 1.05,
-      "precip_probability_pct": 100,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 0.04,
+      "precip_probability_pct": 69,
+      "snow_in_24h": 0.6,
       "ice_in_24h": 0.0,
-      "high_temp_f": 45.0,
-      "low_temp_f": 36.0,
-      "high_apparent_temp_f": 44.0,
-      "low_apparent_temp_f": 29.0,
-      "max_wind_mph": 12.7,
-      "max_wind_gust_mph": 21.9,
-      "thunder_probability_pct": 8,
+      "high_temp_f": 38.0,
+      "low_temp_f": 24.0,
+      "high_apparent_temp_f": 37.0,
+      "low_apparent_temp_f": 24.0,
+      "max_wind_mph": 3.5,
+      "max_wind_gust_mph": 10.4,
+      "thunder_probability_pct": 7,
       "lightning_activity_level": null,
       "weather": [
-        "light rain",
-        "moderate rain"
+        "light snow showers",
+        "very_light snow showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 32,
+      "us_aqi": 28,
       "category": "Good",
-      "aqi_24h_max": 35,
+      "aqi_24h_max": 44,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 9.7,
-      "pm10": 9.7,
-      "ozone": 28.0,
-      "nitrogen_dioxide": 11.3,
-      "observed_at": "2026-12-14T10:00",
+      "pm2_5": 6.0,
+      "pm10": 7.0,
+      "ozone": 46.0,
+      "nitrogen_dioxide": 8.3,
+      "observed_at": "2026-12-16T03:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-14",
-  "generated_at": "2026-12-14T10:15:23.107671+00:00"
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T04:04:36.664158+00:00"
 }

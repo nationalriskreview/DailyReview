@@ -1,7 +1,7 @@
 {
   "schema_version": "1.9",
-  "generated_at": "2026-12-14T10:15:23.107671+00:00",
-  "date": "2026-12-14",
+  "generated_at": "2026-12-16T04:04:36.664158+00:00",
+  "date": "2026-12-16",
   "data_windows": {
     "national.cdc_han": "7d",
     "national.cdc_outbreaks": "active (CDC US-based outbreaks, workplace-relevant)",
@@ -13,14 +13,14 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 282
+      "counties_with_alerts": 303
     },
     "weather_nws_forecast": {
       "status": "ok",
       "counties_queried": 3222,
       "counties_with_conditions": 3222,
-      "counties_over_threshold": 480,
-      "retries_used": 3,
+      "counties_over_threshold": 107,
+      "retries_used": 9,
       "retry_budget_exhausted": false,
       "first_pass_errors": {
         "http_404": 2
@@ -35,48 +35,48 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 26,
+      "counties_with_matches": 22,
       "items_pre_llm": {
-        "protest": 48,
-        "utility_outage": 3,
+        "protest": 15,
+        "utility_outage": 0,
         "transit_disruption": 0,
-        "service_provider_outage": 11,
-        "hazmat_incident": 2,
-        "road_closure": 4
+        "service_provider_outage": 0,
+        "hazmat_incident": 0,
+        "road_closure": 24
       }
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 11,
+      "counties_with_matches": 12,
       "items_post_llm": {
-        "protest": 6,
-        "utility_outage": 3,
+        "protest": 2,
+        "utility_outage": 0,
         "transit_disruption": 0,
         "service_provider_outage": 0,
         "hazmat_incident": 0,
-        "road_closure": 2
+        "road_closure": 23
       },
-      "unique_articles": 40,
-      "calls_used": 40,
+      "unique_articles": 21,
+      "calls_used": 21,
       "cap": 300,
       "cap_hit": false,
       "errors": 0,
       "error_kinds": {},
       "aborted_after_consecutive_errors": false,
       "unverified_articles": 0,
-      "verified_articles": 40
+      "verified_articles": 21
     },
     "wildfires_nifc": {
       "status": "ok",
-      "counties_with_alerts": 50
+      "counties_with_alerts": 37
     },
     "transit": {
-      "status": "ok",
+      "status": "partial",
       "agencies_total": 11,
-      "agencies_ok": 11,
+      "agencies_ok": 10,
       "agencies_skipped": 0,
-      "items_total": 1,
-      "counties_with_alerts": 3,
+      "items_total": 0,
+      "counties_with_alerts": 0,
       "agencies": [
         {
           "id": "mbta",
@@ -106,7 +106,7 @@
           "id": "path",
           "name": "PATH",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "id": "bart",
@@ -129,7 +129,7 @@
         {
           "id": "metra",
           "name": "Metra",
-          "status": "ok",
+          "status": "fetch_failed",
           "items": 0
         },
         {
@@ -164,7 +164,7 @@
       "counties_with_detections": 9,
       "data_through": "2026-12-08",
       "window_start": "2026-11-24",
-      "lag_days": 6
+      "lag_days": 8
     },
     "nndss_notifiable": {
       "status": "ok",
@@ -176,12 +176,12 @@
     },
     "aviation_faa": {
       "status": "ok",
-      "national_items": 1,
-      "counties_with_alerts": 1
+      "national_items": 0,
+      "counties_with_alerts": 0
     },
     "service_status": {
       "status": "ok",
-      "active_incidents": 5,
+      "active_incidents": 6,
       "providers_ok": 27,
       "providers_total": 27,
       "providers": [
@@ -225,7 +225,7 @@
           "key": "zoom",
           "name": "Zoom",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "openai",
@@ -249,7 +249,7 @@
           "key": "slack",
           "name": "Slack",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "dropbox",
@@ -285,7 +285,7 @@
           "key": "rapid7",
           "name": "Rapid7",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "servicenow",
@@ -351,16 +351,18 @@
     }
   },
   "run_health": {
-    "overall": "ok",
+    "overall": "degraded",
     "counts": {
-      "ok": 13,
-      "partial": 0,
+      "ok": 12,
+      "partial": 1,
       "failed": 0,
       "skipped": 0,
       "disabled": 2
     },
     "failed": [],
-    "partial": [],
+    "partial": [
+      "transit"
+    ],
     "skipped": [],
     "disabled": [
       "amtrak",
@@ -658,20 +660,7 @@
     }
   ],
   "amtrak_advisories": [],
-  "faa_advisories": [
-    {
-      "kind": "airport_closure",
-      "code": "SAN",
-      "name": "San Diego Intl",
-      "city": "San Diego",
-      "state": "CA",
-      "reason": "!SAN 12/055 SAN AD AP CLSD 2612140900-2612141400",
-      "start": "Dec 14 at 09:00 UTC.",
-      "reopen": "Dec 14 at 14:00 UTC.",
-      "source": "FAA NAS Status",
-      "url": "https://nasstatus.faa.gov/"
-    }
-  ],
+  "faa_advisories": [],
   "service_outages": [
     {
       "provider": "Cloudflare",
@@ -685,36 +674,47 @@
       "source": "provider status page"
     },
     {
+      "provider": "Zoom",
+      "key": "zoom",
+      "title": "Service Degradation Affecting Inbound Calls for a subset of users with Zoom Contact Center",
+      "impact": "minor",
+      "status": "identified",
+      "started": "2026-12-15T10:26:27.000-08:00",
+      "updated": "2026-12-15T11:45:15.565-08:00",
+      "url": "https://stspg.io/4tpr1q19vhv8",
+      "source": "provider status page"
+    },
+    {
       "provider": "OpenAI",
       "key": "openai",
-      "title": "Elevated error rates in ChatGPT, Codex",
+      "title": "Some private plugin skills may not load in ChatGPT",
       "impact": "minor",
-      "status": "monitoring",
-      "started": "2026-12-13T21:43:07Z",
-      "updated": "2026-12-13T21:56:13Z",
+      "status": "identified",
+      "started": "2026-12-15T20:25:28Z",
+      "updated": "2026-12-16T01:56:12Z",
       "url": "https://status.openai.com",
+      "source": "provider status page"
+    },
+    {
+      "provider": "Slack",
+      "key": "slack",
+      "title": "Hybrid Post-Quantum Encryption Updates",
+      "impact": "notice",
+      "status": "active",
+      "started": "2026-12-08T14:21:22-08:00",
+      "updated": "2026-12-15T14:47:05-08:00",
+      "url": "https://slack-status.com/2026-12/fba5a1806dc01de1",
       "source": "provider status page"
     },
     {
       "provider": "Palo Alto Networks",
       "key": "palo_alto",
-      "title": "Partially Degraded Service",
+      "title": "Prisma Cloud Incident [APP3] - Delayed Updates",
       "impact": "minor",
-      "status": "active",
-      "started": "",
-      "updated": "",
-      "url": "https://status.paloaltonetworks.com",
-      "source": "provider status page"
-    },
-    {
-      "provider": "Rapid7",
-      "key": "rapid7",
-      "title": "Service Under Maintenance",
-      "impact": "maintenance",
-      "status": "active",
-      "started": "",
-      "updated": "",
-      "url": "https://status.rapid7.com",
+      "status": "monitoring",
+      "started": "2026-12-15T15:39:19.647Z",
+      "updated": "2026-12-15T19:43:44.871Z",
+      "url": "https://stspg.io/trkyyglpdvnz",
       "source": "provider status page"
     },
     {

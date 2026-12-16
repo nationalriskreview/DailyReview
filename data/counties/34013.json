@@ -8,7 +8,15 @@
     "lon": -74.246292
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Heavy Precipitation Forecast",
+        "headline": "~1.0\" rain expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=40.7874&lon=-74.2463"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -16,23 +24,7 @@
     "hazmat_incident": [],
     "road_closure": [],
     "wildfires": [],
-    "transit": [
-      {
-        "agency": "PATH",
-        "agency_id": "path",
-        "route": "ALL",
-        "system_outage": true,
-        "effect": "NO_SERVICE",
-        "header": "PATHAlert Update: Signal Problems",
-        "description": "09:22 PM: JSQ-33, HOB-33 suspended. NWK-WTC, HOB-WTC, JSQ-HOB operating. Maintenance dispatched to investigate a signal problem at 33 St. NJT rail and bus are cross honoring PATH at HOB, NWK, NYPS; HOB Bus #126, JSQ Bus # 125\nAlternate Travel: https://www.panynj.gov/path_alt",
-        "start": "2026-12-14T02:22:20.642000+00:00",
-        "end": "",
-        "source": "https://www.panynj.gov/path/en/alerts.html",
-        "url": "https://www.panynj.gov/path/en/alerts.html",
-        "message_id": "107712",
-        "template": "PATH - Signal Problem"
-      }
-    ],
+    "transit": [],
     "amtrak": [],
     "aviation": [],
     "fema": [],
@@ -41,38 +33,40 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.47,
+      "precip_in_24h": 1.01,
       "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 62.0,
+      "high_temp_f": 65.0,
       "low_temp_f": 44.0,
-      "high_apparent_temp_f": 62.0,
-      "low_apparent_temp_f": 43.0,
-      "max_wind_mph": 20.7,
-      "max_wind_gust_mph": 38.0,
-      "thunder_probability_pct": null,
+      "high_apparent_temp_f": 65.0,
+      "low_apparent_temp_f": 38.0,
+      "max_wind_mph": 11.5,
+      "max_wind_gust_mph": 20.7,
+      "thunder_probability_pct": 20,
       "lightning_activity_level": null,
       "weather": [
-        "light rain",
-        "moderate rain"
+        "light rain showers",
+        "fog",
+        "moderate rain showers",
+        "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 55,
-      "category": "Moderate",
-      "aqi_24h_max": 62,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 13.4,
-      "pm10": 17.1,
-      "ozone": 20.0,
-      "nitrogen_dioxide": 45.4,
-      "observed_at": "2026-12-14T10:00",
+      "us_aqi": 42,
+      "category": "Good",
+      "aqi_24h_max": 46,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 10.8,
+      "pm10": 11.0,
+      "ozone": 18.0,
+      "nitrogen_dioxide": 36.3,
+      "observed_at": "2026-12-16T03:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-14",
-  "generated_at": "2026-12-14T10:15:23.107671+00:00"
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T04:04:36.664158+00:00"
 }

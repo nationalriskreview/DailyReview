@@ -10,18 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 13 at 7:50PM AKST until December 14 at 3:00AM AKST by NWS Fairbanks AK",
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -45.0°F in next 24h",
         "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-13T19:50:00-09:00",
-        "expires": "2026-12-14T03:00:00-09:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eb8e71ae5baf5625183edb697d7dc6057a33607d.002.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eb8e71ae5baf5625183edb697d7dc6057a33607d.002.1"
-        ],
-        "count": 1
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=68.0096&lon=-153.4728"
       }
     ],
     "protest": [],
@@ -41,15 +34,15 @@
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.04,
-      "precip_probability_pct": 36,
-      "snow_in_24h": 0.8,
+      "precip_probability_pct": 60,
+      "snow_in_24h": 0.6,
       "ice_in_24h": 0.0,
-      "high_temp_f": 4.0,
-      "low_temp_f": -14.0,
-      "high_apparent_temp_f": -5.0,
-      "low_apparent_temp_f": -30.0,
+      "high_temp_f": -3.0,
+      "low_temp_f": -27.0,
+      "high_apparent_temp_f": -18.0,
+      "low_apparent_temp_f": -45.0,
       "max_wind_mph": 12.7,
-      "max_wind_gust_mph": 18.4,
+      "max_wind_gust_mph": 20.7,
       "thunder_probability_pct": null,
       "lightning_activity_level": null,
       "weather": [
@@ -59,18 +52,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 31,
+      "us_aqi": 33,
       "category": "Good",
       "aqi_24h_max": 34,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.2,
-      "pm10": 0.4,
-      "ozone": 70.0,
+      "pm2_5": 1.7,
+      "pm10": 2.4,
+      "ozone": 67.0,
       "nitrogen_dioxide": 0.0,
-      "observed_at": "2026-12-14T10:00",
+      "observed_at": "2026-12-16T03:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-14",
-  "generated_at": "2026-12-14T10:15:23.107671+00:00"
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T04:04:36.664158+00:00"
 }

@@ -10,11 +10,19 @@
   "alerts": {
     "weather": [
       {
-        "event": "Heavy Precipitation Forecast",
-        "headline": "~5.9\" rain expected in next 24h",
-        "severity": "Moderate",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=29.7235&lon=-82.7958"
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 15 at 11:23AM EST by NWS Jacksonville FL",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "effective": "2026-12-15T08:57:00-05:00",
+        "expires": "2026-12-16T11:30:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.38d7444306ecd5e9e643ee089347b0478366038f.004.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.38d7444306ecd5e9e643ee089347b0478366038f.004.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bc1f527c5b65c798c72eea5cd909a7803323266d.003.1"
+        ],
+        "count": 2
       }
     ],
     "protest": [],
@@ -33,40 +41,37 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 5.89,
-      "precip_probability_pct": 100,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 8,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 73.0,
-      "low_temp_f": 67.0,
-      "high_apparent_temp_f": 73.0,
-      "low_apparent_temp_f": 67.0,
-      "max_wind_mph": 16.1,
-      "max_wind_gust_mph": 24.2,
-      "thunder_probability_pct": 51,
+      "high_temp_f": 57.0,
+      "low_temp_f": 35.0,
+      "high_apparent_temp_f": 57.0,
+      "low_apparent_temp_f": 32.0,
+      "max_wind_mph": 12.7,
+      "max_wind_gust_mph": 20.7,
+      "thunder_probability_pct": 4,
       "lightning_activity_level": null,
       "weather": [
-        "heavy rain showers",
-        "heavy thunderstorms",
-        "moderate rain showers",
         "frost"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 33,
+      "us_aqi": 30,
       "category": "Good",
-      "aqi_24h_max": 34,
+      "aqi_24h_max": 33,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 2.4,
-      "pm10": 3.1,
-      "ozone": 63.0,
-      "nitrogen_dioxide": 1.6,
-      "observed_at": "2026-12-14T10:00",
+      "pm2_5": 1.9,
+      "pm10": 2.0,
+      "ozone": 61.0,
+      "nitrogen_dioxide": 2.0,
+      "observed_at": "2026-12-16T03:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-14",
-  "generated_at": "2026-12-14T10:15:23.107671+00:00"
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T04:04:36.664158+00:00"
 }
