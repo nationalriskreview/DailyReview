@@ -10,11 +10,18 @@
   "alerts": {
     "weather": [
       {
-        "event": "Extreme Cold Forecast",
-        "headline": "Apparent temperature expected to drop to -15.0°F in next 24h",
+        "event": "Winter Storm Watch",
+        "headline": "Winter Storm Watch issued December 17 at 11:27PM MST until December 20 at 11:00AM MST by NWS Riverton WY",
         "severity": "Severe",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=44.4924&lon=-110.1577"
+        "urgency": "Future",
+        "effective": "2026-12-17T23:27:00-07:00",
+        "expires": "2026-12-18T17:00:00-07:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a366541eccf0777094fe87e4ec4609a82bb8aa2e.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a366541eccf0777094fe87e4ec4609a82bb8aa2e.001.1"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -33,21 +40,21 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.03,
-      "precip_probability_pct": 37,
-      "snow_in_24h": 0.6,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 28,
+      "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 36.0,
-      "low_temp_f": 2.0,
-      "high_apparent_temp_f": 26.0,
-      "low_apparent_temp_f": -15.0,
-      "max_wind_mph": 26.5,
-      "max_wind_gust_mph": 39.1,
-      "thunder_probability_pct": 6,
+      "high_temp_f": 42.0,
+      "low_temp_f": 7.0,
+      "high_apparent_temp_f": 36.0,
+      "low_apparent_temp_f": -12.0,
+      "max_wind_mph": 29.9,
+      "max_wind_gust_mph": 49.5,
+      "thunder_probability_pct": 5,
       "lightning_activity_level": null,
       "weather": [
-        "light snow showers",
-        "light rain showers"
+        "light snow",
+        "light rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
@@ -55,16 +62,16 @@
     "air_quality": {
       "us_aqi": 40,
       "category": "Good",
-      "aqi_24h_max": 43,
+      "aqi_24h_max": 42,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.9,
-      "pm10": 2.8,
-      "ozone": 90.0,
-      "nitrogen_dioxide": 0.2,
-      "observed_at": "2026-12-17T11:00",
+      "pm2_5": 1.4,
+      "pm10": 2.0,
+      "ozone": 86.0,
+      "nitrogen_dioxide": 0.4,
+      "observed_at": "2026-12-18T08:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-17",
-  "generated_at": "2026-12-17T11:22:51.509446+00:00"
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T08:37:07.456965+00:00"
 }
