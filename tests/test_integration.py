@@ -234,6 +234,38 @@ class Backfill(TempEvents):
         self.assertEqual(seen_windows[-1], (datetime(2026, 12, 3, tzinfo=UTC),
                                             datetime(2026, 12, 3, 12, 0, tzinfo=UTC)))
 
+    def test_oversized_chunk_split_into_days(self):
+        self._live_start(datetime(2026, 12, 20, tzinfo=UTC))
+        windows = []
+
+        def fake_collect(a, b, cats, max_gb=None, client=None):
+            windows.append((a, b))
+            days = (b - a).days
+            arts = [_art(f"b{a.day}-{i}", f"Bank robbed number {i}", a + timedelta(hours=6))
+                    for i in range(2 * days)]
+            return ({"08031": {"bank_incident": arts}},
+                    {"rows": len(arts), "bytes_processed": 10, "row_limit_hit": False})
+        verdict = json.dumps({"match": True, "subtype": "robbery",
+                              "target_type": "financial_institution",
+                              "financial_institution": True, "violent": False,
+                              "fatalities": None, "injuries": None, "arrest": None,
+                              "event_date": None})
+        with mock.patch.object(backfill_events, "collect_gdelt_by_county", fake_collect), \
+             mock.patch.object(backfill_events, "estimate_bytes", return_value=10), \
+             mock.patch.object(backfill_events, "_build_client", return_value=None), \
+             mock.patch.object(llm_filter, "_call_gemini_once", return_value=verdict), \
+             redirect_stdout(io.StringIO()) as out:
+            # A 3-day chunk needs 6 calls > budget 5: split; days need 2 each.
+            backfill_events.main(["run", "--start", "2026-12-01", "--end", "2026-12-04",
+                                  "--categories", "bank_incident", "--chunk-days", "3",
+                                  "--max-llm-calls", "5"])
+        s = json.loads(out.getvalue())
+        self.assertEqual(s["chunks_split_into_days"], 1)
+        self.assertEqual(s["chunks_done"], 2)          # Dec 1, Dec 2 (4 calls)
+        self.assertEqual(s["resume_from"], "2026-12-03")
+        self.assertEqual(windows[0], (datetime(2026, 12, 1, tzinfo=UTC), datetime(2026, 12, 4, tzinfo=UTC)))
+        self.assertEqual(windows[1], (datetime(2026, 12, 1, tzinfo=UTC), datetime(2026, 12, 2, tzinfo=UTC)))
+
     def test_import_archive(self):
         live = datetime(2026, 12, 18, 8, 0, tzinfo=UTC)
         self._live_start(live)

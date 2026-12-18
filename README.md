@@ -210,7 +210,7 @@ Backfill and the daily run share the Gemini key's daily quota; keep `max_llm_cal
 
 **Scheduled continuation.** The workflow also runs daily at 11:07 Pacific (after the daily collection, whose Gemini quota resets at midnight Pacific) in `run` mode for the four threat categories from `SCHEDULE_START` (2025-12-01) to today, using up to `SCHEDULE_MAX_LLM_CALLS` (700) Gemini calls. Covered chunks are skipped, so it picks up where the previous day stopped; once history is complete it finds nothing to do. Both values are set at the top of the workflow.
 
-**Chunk size.** Each chunk also reads the GDELT partition of the day after it (rows are loaded just after their timestamp), so one-day chunks scan about twice the bytes of the days they cover. The default is 7-day chunks (`chunk_days`): the 12-month estimate drops from about 465 GB to about 270 GB.
+**Chunk size.** Each chunk also reads the GDELT partition of the day after it (rows are loaded just after their timestamp), so one-day chunks scan about twice the bytes of the days they cover. The default is 7-day chunks (`chunk_days`): the 12-month estimate drops from about 465 GB to about 270 GB. A chunk that needs more Gemini calls than a whole run's budget is retried one day at a time, so a busy week can't stall the schedule.
 
 ## Monthly rollup (`data/monthly/`)
 
@@ -235,7 +235,7 @@ Everything is at county, state and national level — no site or company data. T
 |---|---|---|
 | national | `financial_stress_index` (monthly mean; 0 = average), `unemployment_rate`, `cpi_inflation_yoy`, `consumer_sentiment`, `initial_jobless_claims` (weekly average), `credit_card_delinquency_rate`, `consumer_loan_delinquency_rate`, `mortgage_delinquency_rate` (quarterly) | FRED (STLFSI4, UNRATE, CPIAUCSL, UMCSENT, ICSA, DRCCLACBS, DRCLACBS, DRSFRMACBS) |
 | state | `unemployment_rate` (seasonally adjusted) | FRED `{ST}UR` |
-| county | `unemployment_rate` (not seasonally adjusted — flagged on the year-over-year change only) | BLS LAUS via the BLS API; needs the `BLS_API_KEY` secret (free registration at https://data.bls.gov/registrationEngine/). Without it the county measure is skipped and the manifest says so. |
+| county | `unemployment_rate` (not seasonally adjusted — flagged on the year-over-year change only) | BLS LAUS via the BLS API; needs the `BLS_API_KEY` secret (free registration at https://data.bls.gov/registrationEngine/). Without it the county measure is skipped and the manifest says so. BLS publishes no estimate for Kalawao County, HI (15005); it is listed as `not_published_by_bls`, not as missing. |
 
 BLS county data trails by about 1–2 months; the second roll-up of each month fills it in.
 

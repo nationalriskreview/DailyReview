@@ -49,6 +49,11 @@ BLS_SERIES_PAGE = "https://data.bls.gov/timeseries/{id}"
 HTTP_TIMEOUT = 60
 BLS_BATCH = 50          # series per request with a key (25 without)
 BLS_YEARS = 3           # years of county history requested (with a key: max 20)
+# County-equivalents in reference/counties.json for which BLS publishes no
+# LAUS estimates; not requested, and not counted as missing.
+BLS_UNPUBLISHED = {
+    "15005": "Kalawao County, HI: no separate LAUS estimates (included with Maui County)",
+}
 
 # measure -> (FRED id, frequency, unit, transform, description)
 NATIONAL_SERIES = {
@@ -229,6 +234,8 @@ def fetch_county_unemployment(fips_list: list[str], end_year: int,
     """-> ({fips: {m: rate}}, status). Skipped without a key unless the list
     fits the keyless allowance (handy for tests and small runs)."""
     api_key = api_key if api_key is not None else os.environ.get("BLS_API_KEY", "")
+    not_published = sorted(f for f in fips_list if f in BLS_UNPUBLISHED)
+    fips_list = [f for f in fips_list if f not in BLS_UNPUBLISHED]
     batch = BLS_BATCH if api_key else 25
     n_requests = -(-len(fips_list) // batch)
     if not api_key and n_requests > 20:
@@ -281,6 +288,7 @@ def fetch_county_unemployment(fips_list: list[str], end_year: int,
         "source": "BLS LAUS county unemployment rate (not seasonally adjusted)",
         "data_through": max((max(s) for s in out.values() if s), default=None),
         "counties_without_data": len(fips_list) - len(out),
+        "not_published_by_bls": not_published,
         "preliminary_months": sorted({m for ms in preliminary.values() for m in ms}),
     })
     if notes:

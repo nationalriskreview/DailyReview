@@ -142,7 +142,10 @@ def cmd_run(args) -> int:
     done, skipped, stop_reason, resume_from = [], 0, None, None
     totals = {"new": 0, "merged_url": 0, "merged_similar": 0, "new_by_category": {}}
 
-    for a, b in _chunks(start, end, args.chunk_days):
+    work = list(_chunks(start, end, args.chunk_days))
+    split = 0
+    while work:
+        a, b = work.pop(0)
         if event_log.is_covered(covered, a, b):
             skipped += 1
             continue
@@ -157,6 +160,14 @@ def cmd_run(args) -> int:
                                                   max_gb=args.max_gb, client=client)
         needed = len({(c, x.get("url") or x.get("title"))
                       for bk in by_fips.values() for c, xs in bk.items() for x in xs})
+        if needed > args.max_llm_calls and b - a > timedelta(days=1):
+            # Can never fit one run's budget: retry it one day at a time
+            # (else a scheduled run would stop at this chunk every day).
+            log.info("Chunk %s .. %s needs %d calls > the %d budget; splitting into days",
+                     a.date(), b.date(), needed, args.max_llm_calls)
+            work[:0] = list(_chunks(a, b, 1))
+            split += 1
+            continue
         if needed > calls_left:
             stop_reason, resume_from = (f"LLM budget: chunk needs {needed} calls, "
                                         f"{calls_left} left"), a
@@ -203,6 +214,7 @@ def cmd_run(args) -> int:
     _summary({"mode": "run", "categories": args.categories,
               "requested": [args.start, args.end], "history_end": end.isoformat(),
               "chunks_done": len(done), "chunks_already_covered": skipped,
+              "chunks_split_into_days": split,
               "llm_calls_left": calls_left, "stopped": stop_reason,
               "resume_from": resume_from.date().isoformat() if resume_from else None,
               "totals": totals,

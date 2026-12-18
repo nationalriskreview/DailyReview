@@ -232,6 +232,32 @@ class Sources(unittest.TestCase):
         self.assertEqual(st["status"], "skipped_no_auth")
         self.assertEqual(data, {})
 
+    def test_unpublished_county_not_requested(self):
+        sent = []
+
+        class Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return json.dumps({"status": "REQUEST_SUCCEEDED", "message": [], "Results": {
+                    "series": [{"seriesID": sid, "data": [{"year": "2026", "period": "M10",
+                                                           "value": "4.0", "footnotes": []}]}
+                               for sid in sent[-1]]}}).encode()
+
+        def fake(req, timeout):
+            sent.append(json.loads(req.data)["seriesid"])
+            return Resp()
+        with mock.patch.object(S.urllib.request, "urlopen", side_effect=fake), \
+                mock.patch.object(S.time, "sleep"):
+            data, st = S.fetch_county_unemployment(["06037", "15005"], 2026, api_key="k")
+        self.assertEqual(sent, [["LAUCN060370000000003"]])
+        self.assertEqual(st["status"], "ok")
+        self.assertEqual(st["not_published_by_bls"], ["15005"])
+
     def test_county_batches(self):
         sent = []
 
