@@ -1,0 +1,103 @@
+{
+  "_about": "County FIPS codes that GDELT (and other pre-2020 geocoders) still use but that no longer exist, mapped to the current county-equivalent in reference/counties.json. Each legacy code maps to ONE current code (`to`): a source can't place an event more precisely than the legacy county, and fanning it out to every overlapping area would inflate their counts. `overlaps` lists every current area the legacy county overlaps, for transparency.",
+  "connecticut_source": "U.S. Census Bureau, Connecticut county to planning region crosswalk (https://www2.census.gov/geo/docs/reference/ct_change/ct_cou_to_cousub_crosswalk.txt). `to` is the planning region holding the most of the legacy county's towns (county subdivisions); `overlaps` gives town counts.",
+  "legacy": {
+    "09001": {
+      "name": "Fairfield County, CT",
+      "to": "09190",
+      "overlaps": {
+        "09190": 17,
+        "09120": 7,
+        "09140": 1
+      }
+    },
+    "09003": {
+      "name": "Hartford County, CT",
+      "to": "09110",
+      "overlaps": {
+        "09110": 26,
+        "09160": 2,
+        "09140": 1
+      }
+    },
+    "09005": {
+      "name": "Litchfield County, CT",
+      "to": "09160",
+      "overlaps": {
+        "09160": 19,
+        "09140": 5,
+        "09190": 2
+      }
+    },
+    "09007": {
+      "name": "Middlesex County, CT",
+      "to": "09130",
+      "overlaps": {
+        "09130": 16
+      }
+    },
+    "09009": {
+      "name": "New Haven County, CT",
+      "to": "09170",
+      "overlaps": {
+        "09170": 16,
+        "09140": 12
+      }
+    },
+    "09011": {
+      "name": "New London County, CT",
+      "to": "09180",
+      "overlaps": {
+        "09180": 19,
+        "09130": 2,
+        "09150": 1
+      }
+    },
+    "09013": {
+      "name": "Tolland County, CT",
+      "to": "09110",
+      "overlaps": {
+        "09110": 12,
+        "09150": 1
+      }
+    },
+    "09015": {
+      "name": "Windham County, CT",
+      "to": "09150",
+      "overlaps": {
+        "09150": 14,
+        "09180": 1
+      }
+    },
+    "02261": {
+      "name": "Valdez-Cordova Census Area, AK (split 2019)",
+      "to": "02063",
+      "overlaps": {
+        "02063": null,
+        "02066": null
+      },
+      "note": "Split into Chugach (02063, includes Valdez and Cordova) and Copper River (02066); Chugach holds most of the population."
+    },
+    "02270": {
+      "name": "Wade Hampton Census Area, AK (renamed 2015)",
+      "to": "02158",
+      "overlaps": {
+        "02158": null
+      }
+    },
+    "46113": {
+      "name": "Shannon County, SD (renamed 2015)",
+      "to": "46102",
+      "overlaps": {
+        "46102": null
+      }
+    },
+    "51515": {
+      "name": "Bedford city, VA (merged 2013)",
+      "to": "51019",
+      "overlaps": {
+        "51019": null
+      }
+    }
+  }
+}

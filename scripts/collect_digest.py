@@ -28,7 +28,7 @@ from fetch_nws import (
 from fetch_airquality import fetch_air_quality_for_counties
 from fetch_gdelt import (
     collect_gdelt_by_county, GDELT_CATEGORIES, apply_threat_precedence,
-    restrict_to_since,
+    restrict_to_since, is_state_key,
 )
 import event_log
 from fetch_wildfires import fetch_wildfires_by_county
@@ -89,10 +89,11 @@ def _collect_gdelt_section(counties: list[dict], skip_gdelt: bool,
     gdelt_stats: dict = {}
     try:
         gdelt_by_fips, gdelt_stats = collect_gdelt_by_county(start, end)
-        log.info("GDELT: %d counties had matches", len(gdelt_by_fips))
+        log.info("GDELT: %d counties (+%d state-level keys) had matches",
+                 _county_count(gdelt_by_fips), len(gdelt_by_fips) - _county_count(gdelt_by_fips))
         data_sources["gdelt"] = {
             "status": "ok",
-            "counties_with_matches": len(gdelt_by_fips),
+            "counties_with_matches": _county_count(gdelt_by_fips),
             "items_pre_llm": _category_totals(gdelt_by_fips),
             **gdelt_stats,
             "gap_before_window": ({"start": win["gap_start"], "end": win["gap_end"]}
@@ -132,7 +133,7 @@ def _collect_gdelt_section(counties: list[dict], skip_gdelt: bool,
                 llm_status = "ok"
             data_sources["llm_filter_gemini"] = {
                 "status": llm_status,
-                "counties_with_matches": len(gdelt_by_fips),
+                "counties_with_matches": _county_count(gdelt_by_fips),
                 "items_post_llm": _category_totals(gdelt_by_fips),
                 "precedence_removed": removed,
                 **llm_stats,
@@ -196,6 +197,11 @@ def _collect_gdelt_section(counties: list[dict], skip_gdelt: bool,
 
     # The live feed reports the last 24h only.
     return restrict_to_since(gdelt_by_fips, end - event_log.LIVE_WINDOW)
+
+
+def _county_count(by_fips: dict) -> int:
+    """Keys that are counties (not `ST:` state-level placements)."""
+    return sum(1 for k in by_fips if not is_state_key(k))
 
 
 def _category_totals(by_fips: dict) -> dict[str, int]:

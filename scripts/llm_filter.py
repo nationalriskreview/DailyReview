@@ -48,6 +48,9 @@ RETRY_BACKOFF_SEC = float(os.environ.get("GEMINI_RETRY_BACKOFF_SEC", "10"))
 MAX_CONSECUTIVE_ERRORS = int(os.environ.get("GEMINI_MAX_CONSECUTIVE_ERRORS", "10"))
 MAX_OUTPUT_TOKENS = int(os.environ.get("GEMINI_MAX_OUTPUT_TOKENS", "256"))
 LOG_SAMPLES = int(os.environ.get("GDELT_LOG_SAMPLES", "5"))
+# A "match" whose event_date is more than this many days before publication
+# is coverage of an old incident (arrest, trial, sentencing): rejected as stale.
+STALE_EVENT_DAYS = int(os.environ.get("GEMINI_STALE_EVENT_DAYS", "14"))
 
 CATEGORY_DEFINITIONS = {
     "protest": (
@@ -210,10 +213,13 @@ def _build_prompt(category: str, article: dict) -> str:
         f"  URL: {url}\n"
         f"  Published: {_published(article)}\n\n"
         "Decide whether this article reports a real event matching that "
-        "definition, at a specific location in the United States, that is "
-        "recent relative to the publication time (happening now, within the "
-        "past few days, or scheduled for the next few days). match=false for "
-        "opinion/analysis, historical retrospectives, anniversaries, "
+        "definition, at a specific location in the United States, whose "
+        "underlying incident is recent relative to the publication time "
+        "(happening now, within the past 7 days, or scheduled for the next few "
+        "days). An arrest, charge, court hearing, or sentencing for an incident "
+        "that happened more than 7 days before publication is NOT a match — "
+        "the incident was already counted when it happened. match=false also "
+        "for opinion/analysis, historical retrospectives, anniversaries, "
         "planned-then-cancelled or resolved events, fiction, or unrelated topics.\n\n"
         "Reply with a JSON object only:\n"
         '  "match": true or false\n'
@@ -227,8 +233,10 @@ def _build_prompt(category: str, article: dict) -> str:
         '  "fatalities": number killed if the title states it, else null\n'
         '  "injuries": number injured if the title states it, else null\n'
         '  "arrest": true if an arrest or charge is reported, else null\n'
-        '  "event_date": the event date as YYYY-MM-DD if it can be determined, '
-        "else null\n"
+        '  "event_date": the date the underlying incident occurred (or is '
+        "scheduled), as YYYY-MM-DD, if it can be determined — for arrests or "
+        "court news, the date of the original incident, not of the arrest or "
+        "hearing; else null\n"
         "Base every field only on the title, domain, and URL; use null rather "
         "than guessing."
     )
@@ -385,6 +393,25 @@ def parse_verdict(category: str, text: str) -> dict:
     }
 
 
+def _published_date(article: dict):
+    s = article.get("seendate") or ""
+    try:
+        return date(int(s[0:4]), int(s[4:6]), int(s[6:8]))
+    except (ValueError, IndexError):
+        return None
+
+
+def is_stale(verdict: dict, article: dict) -> bool:
+    """True when the model matched an article whose underlying incident
+    (event_date) is more than STALE_EVENT_DAYS before publication."""
+    if not verdict.get("match") or not verdict.get("event_date"):
+        return False
+    pub = _published_date(article)
+    if pub is None:
+        return False
+    return (pub - date.fromisoformat(verdict["event_date"])).days > STALE_EVENT_DAYS
+
+
 def unverified_annotation(category: str) -> dict:
     return {
         "llm_verified": False,
@@ -439,7 +466,7 @@ def filter_gdelt_results(
     by_cat: dict[str, dict[str, int]] = {}
     for cat, _ in unique:
         by_cat.setdefault(cat, {"unique": 0, "verified_kept": 0, "rejected": 0,
-                                "unverified": 0})["unique"] += 1
+                                "rejected_stale": 0, "unverified": 0})["unique"] += 1
 
     # 2. Classify each unique article once, up to the per-run cap (fail-open:
     #    an article with no verdict is kept, and counted as unverified).
@@ -468,7 +495,10 @@ def filter_gdelt_results(
         calls_used += 1
         try:
             text = _call_gemini(_build_prompt(category, unique[key]))
-            verdicts[key] = parse_verdict(category, text)
+            v = parse_verdict(category, text)
+            if is_stale(v, unique[key]):
+                v = {**v, "match": False, "stale": True}
+            verdicts[key] = v
             consecutive_errors = 0
         except GeminiError as e:
             errors += 1
@@ -489,11 +519,14 @@ def filter_gdelt_results(
             s["unverified"] += 1
             continue
         s["verified_kept" if v["match"] else "rejected"] += 1
+        if v.get("stale"):
+            s["rejected_stale"] += 1
         # A few kept and rejected headlines per category, for tuning.
         n = logged.get((key[0], v["match"]), 0)
         if n < LOG_SAMPLES:
             logged[(key[0], v["match"])] = n + 1
-            log.info("LLM %s %s: %s | %s", key[0], "kept" if v["match"] else "rejected",
+            log.info("LLM %s %s: %s | %s", key[0],
+                     "kept" if v["match"] else ("rejected (stale)" if v.get("stale") else "rejected"),
                      unique[key].get("title", ""),
                      {k: v[k] for k in ("subtype", "target_type", "financial_institution",
                                         "violent", "fatalities", "event_date")})
@@ -543,6 +576,7 @@ def filter_gdelt_results(
         "unverified_articles": unverified,
         "verified_articles": len(unique) - unverified,
         "rejected_articles": sum(s["rejected"] for s in by_cat.values()),
+        "rejected_stale": sum(s["rejected_stale"] for s in by_cat.values()),
         "by_category": by_cat,
         "model": MODEL,
     }

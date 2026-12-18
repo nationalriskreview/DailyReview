@@ -47,6 +47,7 @@ import os
 import re
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Callable, Iterable
 
 log = logging.getLogger(__name__)
@@ -228,15 +229,42 @@ def _county_fips(state_postal: str, county_3digit: str) -> str | None:
     return f"{state_fips}{county_3digit}"
 
 
+_REFERENCE_DIR = Path(__file__).resolve().parent.parent / "reference"
+# Legacy county codes GDELT still emits (pre-2022 Connecticut counties,
+# renamed/merged counties) -> current code in reference/counties.json.
+LEGACY_FIPS = {k: v["to"] for k, v in json.loads(
+    (_REFERENCE_DIR / "legacy_fips.json").read_text())["legacy"].items()}
+KNOWN_FIPS = frozenset(c["fips"] for c in json.loads(
+    (_REFERENCE_DIR / "counties.json").read_text()))
+# Pseudo-key prefix for articles GDELT places in a US state but no county.
+# They are carried alongside county FIPS keys (`ST:TX`) so the LLM pass and
+# the incident log see them; the county outputs only look up real FIPS.
+STATE_KEY_PREFIX = "ST:"
+US_ADM1_PATTERN = re.compile(r"#US#US([A-Z]{2})#")
+
+
 def _extract_counties_from_locations(locations: str) -> set[str]:
+    """County FIPS named in GKG V2Locations, legacy codes mapped to current."""
     if not locations:
         return set()
     found: set[str] = set()
     for m in US_ADM2_PATTERN.finditer(locations):
         fips = _county_fips(m.group(1), m.group(2))
         if fips:
-            found.add(fips)
+            found.add(LEGACY_FIPS.get(fips, fips))
     return found
+
+
+def _extract_states_from_locations(locations: str) -> set[str]:
+    """US state postal codes named anywhere in GKG V2Locations."""
+    if not locations:
+        return set()
+    return {m.group(1) for m in US_ADM1_PATTERN.finditer(locations)
+            if m.group(1) in STATE_POSTAL_TO_FIPS}
+
+
+def is_state_key(key: str) -> bool:
+    return key.startswith(STATE_KEY_PREFIX)
 
 
 def _extract_title(extras: str) -> str:
@@ -316,9 +344,11 @@ def _title_passes_transit_disruption(title: str) -> bool:
 
 # Court/aftermath coverage of an older incident — not a new incident.
 _LEGAL_AFTERMATH = (
-    r"\b(?:sentenced|sentencing|pleads?|pleaded|convicted|conviction|verdict|"
-    r"trial|jury|lawsuit|sues|sued|settlement|anniversary|years after|years ago|"
-    r"documentary|podcast|movie|film)\b"
+    r"\b(?:sentence|sentences|sentenced|sentencing|pleads?|pleaded|convicted|"
+    r"conviction|verdict|trial|jury|lawsuit|sues|sued|settlement|anniversary|"
+    r"years after|years ago|life in prison|years in prison|prison sentence|"
+    r"learns? (?:his |her |their )?fate|gets \d+ years|documentary|podcast|"
+    r"movie|film)\b"
 )
 
 # --- bank_incident ---
@@ -792,8 +822,9 @@ def collect_gdelt_by_county(
     max_gb: float | None = None,
     client=None,
 ) -> tuple[dict[str, dict[str, list[dict]]], dict]:
-    """Run the GKG query for [start, end); return (FIPS -> {category:
-    [articles]}, stats).
+    """Run the GKG query for [start, end); return (key -> {category:
+    [articles]}, stats). Keys are county FIPS, or `ST:<postal>` for articles
+    GDELT places in a state but no county.
 
     Defaults to the 24 hours before now. Articles are US-sourced and
     same-title duplicates are merged (`sources`). `stats` reports rows
@@ -826,6 +857,8 @@ def collect_gdelt_by_county(
     per_cat: dict[str, dict[str, list[dict]]] = {c: defaultdict(list) for c in categories}
     seen: dict[tuple[str, str], set[str]] = defaultdict(set)
     passed = {c: 0 for c in categories}
+    no_location = {c: 0 for c in categories}
+    unknown_fips: set[str] = set()
     samples: dict[str, list[str]] = {c: [] for c in categories}
     for row in rows:
         title = clean_title(row.title)
@@ -835,15 +868,24 @@ def collect_gdelt_by_county(
         if not cats:
             continue
         counties = _extract_counties_from_locations(row.locations or "")
+        unknown = counties - KNOWN_FIPS
+        if unknown:
+            unknown_fips.update(unknown)
+        keys = counties
+        if not keys:
+            # No county: keep it at state level when GDELT names a US state.
+            keys = {STATE_KEY_PREFIX + st
+                    for st in _extract_states_from_locations(row.locations or "")}
         for cat in cats:
             passed[cat] += 1
             if len(samples[cat]) < LOG_SAMPLES and title not in samples[cat]:
                 samples[cat].append(title)
-            if not counties:
+            if not keys:
+                no_location[cat] += 1
                 continue
             article = _shape_article(row, title, now)
             url = article["url"]
-            for fips in counties:
+            for fips in keys:
                 if url and url in seen[(cat, fips)]:
                     continue
                 seen[(cat, fips)].add(url)
@@ -868,8 +910,17 @@ def collect_gdelt_by_county(
         "bytes_processed": bytes_processed,
         "titles_passed": passed,
         "counties_by_category": {
-            c: sum(1 for v in out.values() if v.get(c)) for c in categories},
+            c: sum(1 for k, v in out.items() if v.get(c) and not is_state_key(k))
+            for c in categories},
+        "state_only_by_category": {
+            c: sum(1 for k, v in out.items() if v.get(c) and is_state_key(k))
+            for c in categories},
+        "no_us_location": no_location,
+        "unknown_fips": sorted(unknown_fips)[:50],
     }
+    if unknown_fips:
+        log.warning("GDELT: %d county code(s) not in reference/counties.json: %s",
+                    len(unknown_fips), sorted(unknown_fips)[:20])
     for c in categories:
         log.info("GDELT %s: %d titles passed filter, %d counties",
                  c, passed[c], stats["counties_by_category"][c])

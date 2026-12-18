@@ -22,6 +22,10 @@ CDN alternative: `https://cdn.jsdelivr.net/gh/nationalriskreview/DailyReview@mai
 | `events/{YYYY-MM}.jsonl` | Permanent incident log for every GDELT category, one incident per line, from the start of the incident log (schema 2.0) onward. See [Incident log](#incident-log-dataevents). |
 | `events/coverage.json` | Which time windows each collection covered, per category, with statuses. |
 | `events/history/…` | The same, reconstructed for the time before the incident log began (GDELT backfill and an import of the old archive). |
+| `monthly/{YYYY-MM}/county.csv` · `state.csv` · `national.csv` | Monthly rollup per county / state / nation: incident counts (coverage-adjusted) and economic-stress measures, with month-on-month, year-on-year and baseline trend columns. See [Monthly rollup](#monthly-rollup-datamonthly). |
+| `monthly/{YYYY-MM}/outlook.csv` | Outlook rating per geography and category (Elevated / Stable / Lowered / Insufficient data) with the numbers behind it. |
+| `monthly/{YYYY-MM}/incidents.csv` · `manifest.json` | The month's incidents (one row each); sources, data-through dates, coverage and thresholds. |
+| `monthly/index.json` | Months available. |
 
 ## Categories
 
@@ -62,6 +66,8 @@ Each GDELT item is classified once by Gemini from its title, domain, URL and pub
 | `event_date` | Event date (`YYYY-MM-DD`) when determinable, else `null`. |
 
 The model is told to use `null` rather than guess; all fields come from the headline only, so treat counts as indicative.
+
+**Old incidents are not new incidents.** Coverage of an arrest, charge, court hearing or sentencing for an incident more than 7 days older than the article is rejected (the incident was counted when it happened). This is enforced three ways: title filters reject trial/sentencing wording for the threat categories; the prompt defines `event_date` as the date of the underlying incident and says to answer no when it is over 7 days old; and any match whose `event_date` is more than 14 days before publication is rejected as stale (`rejected_stale` in `llm_filter_gemini`).
 - **`wildfires`** — Active wildfires within 50 miles, sourced from **NIFC WFIGS** (the authoritative national wildland-fire feed). Surfaces incidents of type Wildfire or Complex that are ≥100 acres (`WILDFIRE_MIN_ACRES`) and not yet fully contained; prescribed/controlled burns are excluded. Categorized by `threat_level` (`Immediate` <15mi, `Vicinity` <50mi). Each entry includes `acreage`, `containment_pct`, `cause`, `incident_type` (`Wildfire`/`Complex`), `date` (discovery), the origin `state`, and a `source_url` (IRWIN incident record). Note: evacuation orders (mandatory/voluntary) are **not** included — there is no clean national machine-readable evacuation feed; NIFC carries containment/size but not evac status.
 - **`transit`** — Severe mass-transit outages from structured agency feeds: GTFS-Realtime alerts with `effect=NO_SERVICE` (active now, route-level scope, non-planned). Covers ~12 major US transit agency feeds (configured in `reference/transit_agencies.json`) — MTA NYC Subway, LIRR, and Metro-North; MBTA; NJ Transit Rail (public Rail Advisories RSS); PATH; WMATA; BART; Caltrain (via 511 SF Bay); CTA; Metra. MTA feeds tag every alert as `UNKNOWN_EFFECT`, so a text-based severity heuristic is used in their place (matches strike/system-wide/full-suspension language, rejects planned work and conditional notices). NJ Transit's RSS is filtered to strike/derailment/system-wide severity only; elevator/escalator/track-work entries are dropped. `system_outage: true` flags agency-wide shutdowns.
 - **`amtrak`** — Active Amtrak service-stoppage and full-station-closure advisories scraped from `amtrak.com/service-alerts-and-notices`, filtered to severity-only and fanned out per-county via Amtrak's static GTFS (passenger advisories → route stops → nearest county centroid; station advisories → station code → county). Surfaces only items where (a) the title indicates a service stoppage (strike/derailment/suspension/cancellation/shutdown) or full station closure, (b) the effective date range includes today, and (c) the route or station code can be matched in the GTFS map. Routine schedule adjustments, boarding changes, modified schedules, accessibility/equipment outages, baggage policy changes, and construction/renovation entries are dropped. Each entry has a `kind` field of `service_stoppage` or `station_closure`. The same severity-filtered list is exposed at `national.amtrak_advisories`. **Currently disabled:** amtrak.com blocks automated access to this page (HTTP 403, Akamai bot protection), and Amtrak publishes no official alerts feed, so the collector is switched off and `data_sources.amtrak` reports `disabled` with the reason. Set `AMTRAK_ENABLED=true` in the workflow to collect again once a sanctioned source exists.
@@ -180,7 +186,8 @@ Examples:
 
 The daily snapshots are not a reliable basis for counting over time: consecutive runs overlap or leave gaps, and one article is repeated in every county it names. The incident log is built for monthly and trend reporting:
 
-- **`events/{YYYY-MM}.jsonl`** — one JSON object per incident, filed by the Pacific date the article was first seen. Fields: `event_id`, `category`, the LLM fields above, `title`, `url`, `domain`, `sources`, `counties` (FIPS), `states`, `seen_at` (UTC), `date` (Pacific), `first_collected` / `last_collected`, `source` (`daily`, `backfill`, `archive_import`), `articles` (reports merged into it) and `merged_by`.
+- **`events/{YYYY-MM}.jsonl`** — one JSON object per incident, filed by the Pacific date the article was first seen. Fields: `event_id`, `category`, the LLM fields above, `title`, `url`, `domain`, `sources`, `counties` (FIPS), `states`, `geo_precision` (`county`, or `state` when GDELT placed the article in a state but no county — such incidents count toward state and national totals only), `seen_at` (UTC), `date` (Pacific), `first_collected` / `last_collected`, `source` (`daily`, `backfill`, `archive_import`), `articles` (reports merged into it) and `merged_by`.
+- **County codes.** GDELT still geocodes with retired county codes — notably Connecticut's eight pre-2022 counties, replaced by planning regions (09110–09190) in `reference/counties.json`, BLS and Census data. `reference/legacy_fips.json` maps each retired code to one current county-equivalent (for Connecticut, the planning region holding most of the old county's towns, per the Census Bureau crosswalk); the overlaps are listed there. Before this mapping, Connecticut GDELT items matched no county and were missing from the county outputs.
 - **De-duplication.** A report merges into an existing incident when it shares a source URL in the same category, or — conservatively — when it is in the same category, names an overlapping county, was first seen within 48 hours, has a compatible subtype and event date, and its title shares at least 3 significant words and half of the shorter title's significant words. Differently-worded reports of one incident can therefore stay separate; distinct incidents are not merged.
 - **Windows without gaps.** Each run's GDELT window starts where the previous successful window ended (and always covers the last 24 hours), up to 72 hours back. Hours lost beyond that are reported as `gap_before` in `coverage.json` and `gdelt.gap_before_window` in `data_sources`.
 - **`events/coverage.json`** — one entry per collection: `mode`, `window_start` / `window_end` (UTC, end exclusive), `categories`, `gdelt_status`, `llm_status`, rows and bytes scanned, new and merged incidents per category, and `gap_before`. To compute rates, count only incidents in windows whose `gdelt_status` is `ok`/`partial` and whose `categories` include the category; `llm_status: partial` means some incidents in that window are `llm_verified: false`.
@@ -200,6 +207,42 @@ Manual workflow running `scripts/backfill_events.py`:
 | `import-archive` | Imports `archive/` snapshots into `events/history/` (idempotent). | Free |
 
 Backfill and the daily run share the Gemini key's daily quota; keep `max_llm_calls` below the quota minus the daily run's usage (`llm_filter_gemini.calls_used`). The range end is clamped to the start of the daily incident log.
+
+## Monthly rollup (`data/monthly/`)
+
+`.github/workflows/monthly-rollup.yml` runs `scripts/monthly_rollup.py` on the 6th of each month for the two latest complete months (so every month is rolled up twice — the second pass picks up late economic data), and on demand for any months. It writes only `data/monthly/`. Months are Pacific calendar months; a re-run overwrites the month.
+
+Everything is at county, state and national level — no site or company data. To report on specific locations, filter `county.csv` to their county FIPS (`reference/counties.json`).
+
+**Files per month**
+
+- `county.csv`, `state.csv`, `national.csv` — long format, one row per geography × category × measure: `month, geo_level, geo_id, geo_name, state, category, measure, value, latest_value, latest_period, unit, period, coverage_ratio, prev_value, mom_change, yoy_value, yoy_change, rolling_12m_mean, baseline_mean, baseline_sd, baseline_months, z_score, flag, source`.
+  - Incident rows are written only when the measure is non-zero this month or in the baseline; a missing county row means zero for that category (check `coverage_ratio` in the manifest).
+  - `value` is this month's value (blank if not yet published); `latest_value` / `latest_period` give the most recent published value up to this month (e.g. last quarter for quarterly series).
+- `outlook.csv` — `rating`, `reason`, `recent_3m_mean`, `baseline_mean`, `baseline_sd`, `baseline_months`, `z_score`, `annual_rate`, `likelihood_hint`, `likelihood_label`, `period`.
+- `incidents.csv` — the month's incidents, one row each (category, subtype, target, LLM fields, counties, states, title, url, number of sources).
+- `manifest.json` — each source's status and data-through dates, incident-log coverage per category, verification counts, unknown county codes, thresholds and row counts.
+
+**Incident measures** (per category): `incidents` (confirmed: `llm_verified` true, or null for the archive import, whose verdicts weren't kept), `incidents_adjusted` (`incidents / coverage_ratio`; blank below 50% coverage), `incidents_unverified` (excluded from `incidents`), `incidents_financial_institution`, `incidents_violent`, `fatalities`, `injuries`, and `incidents:<subtype>`. A multi-county incident counts once in each county it names, once per state, and once nationally. `coverage_ratio` is the fraction of the month's hours covered by successful collections of that category (`events/coverage.json`, `events/history/coverage.json`).
+
+**Economic stress measures** (`category = economic_stress`):
+
+| Level | Measure | Source |
+|---|---|---|
+| national | `financial_stress_index` (monthly mean; 0 = average), `unemployment_rate`, `cpi_inflation_yoy`, `consumer_sentiment`, `initial_jobless_claims` (weekly average), `credit_card_delinquency_rate`, `consumer_loan_delinquency_rate`, `mortgage_delinquency_rate` (quarterly) | FRED (STLFSI4, UNRATE, CPIAUCSL, UMCSENT, ICSA, DRCCLACBS, DRCLACBS, DRSFRMACBS) |
+| state | `unemployment_rate` (seasonally adjusted) | FRED `{ST}UR` |
+| county | `unemployment_rate` (not seasonally adjusted — flagged on the year-over-year change only) | BLS LAUS via the BLS API; needs the `BLS_API_KEY` secret (free registration at https://data.bls.gov/registrationEngine/). Without it the county measure is skipped and the manifest says so. |
+
+BLS county data trails by about 1–2 months; the second roll-up of each month fills it in.
+
+**Trends and flags.** Trend statistics compare only months with at least 50% coverage. The baseline is the previous up-to-24 months (at least 6). `flag` is `elevated` when `z_score` ≥ 2 (and, for counts, the value is ≥ 3), or when ≥ 3 incidents follow an all-zero baseline; `lowered` when `z_score` ≤ −2. Flat count baselines use a Poisson spread (√mean).
+
+**Outlook ratings**
+
+- Incident categories: the last 3 months' mean of `incidents_adjusted` against the baseline before them (z of the 3-month mean ≥ 2 and ≥ 3 incidents → **Elevated**; ≤ −2 → **Lowered**; else **Stable**; fewer than 6 baseline months or incomplete recent coverage → **Insufficient data**). `likelihood_hint` maps the annualized incident rate to the LTA likelihood scale: ≥ 1/yr → 5 Expected, ≥ 1/3 → 4 Likely, ≥ 1/6 → 3 Possible, ≥ 1/10 → 2 Unlikely, else 1 Rare.
+- `economic_stress`: unemployment's 3-month average against the same 3 months a year earlier (≥ +0.5 pts → Elevated, ≤ −0.5 → Lowered; one missing month tolerated, e.g. October 2025, which BLS never published). Nationally, a financial stress index above 1.0 also makes it Elevated.
+
+All thresholds are constants at the top of `scripts/monthly_rollup.py` and are recorded in each manifest. History matters: incident ratings need 9 months of coverage (3 recent + 6 baseline), so they fill in as the incident log and its backfill grow.
 
 ## Schedule
 
@@ -230,6 +273,9 @@ Most workflow runs in the Actions tab therefore show the `collect` job as skippe
 - [FAA NAS Airport Status](https://nasstatus.faa.gov/api/airport-status-information) — XML feed; airport→service-area mapping in `reference/airports.json`
 - Provider status pages (Statuspage `/api/v2/summary.json`, Google Cloud `incidents.json`, AWS/Azure RSS, Slack API) — configured in `reference/service_providers.json`
 - [Gemini API](https://ai.google.dev/) — classification of GDELT articles (`GEMINI_MODEL`, default `gemini-3.1-flash-lite`)
+- [FRED](https://fred.stlouisfed.org/) — national and state economic series (keyless CSV download)
+- [BLS Public Data API](https://www.bls.gov/developers/) — county unemployment (LAUS)
+- [Census Bureau Connecticut crosswalk](https://www2.census.gov/geo/docs/reference/ct_change/) — legacy county → planning region (`reference/legacy_fips.json`)
 
 ## Tests
 

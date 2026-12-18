@@ -224,12 +224,17 @@ def _event_id(category: str, key: str) -> str:
     return hashlib.sha1(f"{category}|{key}".encode()).hexdigest()[:16]
 
 
-def _states(counties: list[str]) -> list[str]:
-    return sorted({_STATE_FIPS_TO_POSTAL.get(f[:2], f[:2]) for f in counties})
+STATE_KEY_PREFIX = "ST:"  # same as fetch_gdelt.STATE_KEY_PREFIX
 
 
-def _incident_row(category: str, art: dict, counties: set[str], collected_at: str,
+def _states(counties: list[str], extra=()) -> list[str]:
+    return sorted({_STATE_FIPS_TO_POSTAL.get(f[:2], f[:2]) for f in counties} | set(extra))
+
+
+def _incident_row(category: str, art: dict, keys: set[str], collected_at: str,
                   source: str) -> dict:
+    counties = {k for k in keys if not k.startswith(STATE_KEY_PREFIX)}
+    state_only = {k[len(STATE_KEY_PREFIX):] for k in keys if k.startswith(STATE_KEY_PREFIX)}
     seen = parse_seendate(art.get("seendate")) or parse_iso(collected_at)
     sources = [s for s in (art.get("sources") or []) if s.get("url")]
     if art.get("url") and not any(s["url"] == art["url"] for s in sources):
@@ -253,7 +258,9 @@ def _incident_row(category: str, art: dict, counties: set[str], collected_at: st
         "domain": art.get("domain", ""),
         "sources": sources,
         "counties": sorted(counties),
-        "states": _states(sorted(counties)),
+        "states": _states(sorted(counties), state_only),
+        # "county" when GDELT placed it in at least one county, else "state".
+        "geo_precision": "county" if counties else "state",
         "seen_at": _iso(seen) if seen else None,
         "date": pacific_date(seen) if seen else None,
         "first_collected": collected_at,
@@ -267,7 +274,8 @@ def _incident_row(category: str, art: dict, counties: set[str], collected_at: st
 def incidents_from_gdelt(by_fips: dict[str, dict[str, list[dict]]],
                          collected_at: str, source: str = "daily",
                          categories=None) -> list[dict]:
-    """County fan-out -> one row per (category, article), counties merged."""
+    """County fan-out -> one row per (category, article), counties merged.
+    Keys may be county FIPS or `ST:<postal>` (state-level placement)."""
     grouped: dict[tuple[str, str], dict] = {}
     counties: dict[tuple[str, str], set[str]] = defaultdict(set)
     for fips, buckets in by_fips.items():
@@ -338,7 +346,9 @@ def _merge(into: dict, new: dict, how: str) -> None:
     if new.get("url") and new["url"] not in have:
         into["sources"].append({"url": new["url"], "domain": new.get("domain", "")})
     into["counties"] = sorted(set(into["counties"]) | set(new["counties"]))
-    into["states"] = _states(into["counties"])
+    into["states"] = _states(into["counties"], set(into.get("states") or ())
+                             | set(new.get("states") or ()))
+    into["geo_precision"] = "county" if into["counties"] else "state"
     into["last_collected"] = max(into.get("last_collected") or "",
                                  new.get("last_collected") or "")
     if how == "similar":

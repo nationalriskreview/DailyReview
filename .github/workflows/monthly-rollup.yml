@@ -1,0 +1,94 @@
+name: Monthly Threat Rollup
+
+# County / state / national monthly rollup of the incident log and the
+# economic sources (scripts/monthly_rollup.py). Writes only data/monthly/,
+# which no other workflow touches.
+#
+# Scheduled on the 6th for the two latest complete months, so each month is
+# rolled up twice: once early, and again a month later when late economic
+# data (BLS county unemployment, quarterly delinquency) has been published.
+"on":
+  schedule:
+    - cron: '41 15 6 * *'
+  workflow_dispatch:
+    inputs:
+      months:
+        description: "Months to roll up, YYYY-MM separated by spaces (blank = the two latest complete months)"
+        type: string
+        default: ""
+      econ:
+        description: "Include the economic sources (FRED, BLS)"
+        type: boolean
+        default: true
+      publish:
+        description: "Commit and push data/monthly (off = artifact only)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monthly-rollup
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  rollup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Roll up
+        env:
+          MONTHS: ${{ inputs.months }}
+          ECON: ${{ github.event_name != 'workflow_dispatch' || inputs.econ }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+        run: |
+          args=()
+          if [ -n "$MONTHS" ]; then
+            read -r -a months <<< "$MONTHS"
+            args+=(--months "${months[@]}")
+          fi
+          if [ "$ECON" != "true" ]; then
+            args+=(--no-econ)
+          fi
+          python scripts/monthly_rollup.py "${args[@]}"
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: monthly-${{ github.run_id }}
+          path: data/monthly/
+          retention-days: 30
+
+      - name: Commit results
+        if: github.event_name != 'workflow_dispatch' || inputs.publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/monthly/
+          if git diff --staged --quiet; then
+            echo "No changes"; exit 0
+          fi
+          git commit -m "Monthly rollup $(ls -d data/monthly/*/ | tail -1 | xargs basename)"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 10
+          done
+          exit 1

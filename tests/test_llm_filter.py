@@ -164,6 +164,24 @@ class FilterRun(unittest.TestCase):
         self.assertEqual(st.get("response_schema"), "rejected_by_api")
         self.assertEqual(seen_schema[:2], [True, False])
 
+    def test_stale_event_rejected(self):
+        old = _verdict(event_date="2024-12-04")
+        recent = _verdict(event_date="2026-12-15")
+        future = _verdict(event_date="2026-12-20")
+        art = {"seendate": "20261217000000"}
+        self.assertTrue(L.is_stale(L.parse_verdict("bank_incident", old), art))
+        self.assertFalse(L.is_stale(L.parse_verdict("bank_incident", recent), art))
+        self.assertFalse(L.is_stale(L.parse_verdict("bank_incident", future), art))
+        self.assertFalse(L.is_stale(L.parse_verdict("bank_incident", _verdict(event_date=None)), art))
+
+        def fake(prompt):
+            return old if "Title: bank robbed" in prompt else _verdict()
+        with mock.patch.object(L, "_call_gemini_once", side_effect=fake):
+            out, st = L.filter_gdelt_results(self._data())
+        self.assertEqual(st["rejected_stale"], 1)
+        self.assertEqual(st["by_category"]["bank_incident"]["rejected_stale"], 1)
+        self.assertNotIn("bank_incident", {c for b in out.values() for c, xs in b.items() if xs})
+
     def test_no_api_key(self):
         with mock.patch.object(L, "API_KEY", ""):
             out, st = L.filter_gdelt_results(self._data())

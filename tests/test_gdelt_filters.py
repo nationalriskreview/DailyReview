@@ -55,6 +55,7 @@ NEGATIVE = {
         "Central bank raises interest rates amid inflation",
         "Bank of America reports record quarterly profit",
         "Man sentenced to 10 years for 2024 bank robbery",
+        "Kent man gets 50 years for leading armed cannabis shop, bank robberies",
         "Bank customers targeted by phishing scam",
         "Credit union opens new branch in Austin",
     ],
@@ -70,6 +71,8 @@ NEGATIVE = {
         "Executive compensation under shareholder scrutiny",
         "Ransomware attack hits company; CEO apologizes",
         "Founder's new startup targeted for acquisition",
+        "Luigi Mangione to learn fate for NYC killing of UnitedHealthcare CEO Brian Thompson",
+        "Judge could sentence Luigi Mangione to life in prison for killing UnitedHealthcare CEO",
         "Bank CEO targeted by activist investors over quarterly results",
     ],
     "online_threat": [
@@ -77,6 +80,7 @@ NEGATIVE = {
         "Phishing emails threaten account suspension",
         "City posts new parking rules online",
         "Man pleads guilty to posting threats in 2023",
+        "Judge could sentence man who posted threats online",
         "Hackers threaten to leak data",
     ],
 }
@@ -325,3 +329,45 @@ class CollectWithFakeClient(unittest.TestCase):
         for name in params:
             if name.startswith(("gate_", "reject_")):
                 self.assertIn("@" + name, captured["sql"])
+
+
+class Locations(unittest.TestCase):
+    def test_legacy_ct_county_mapped(self):
+        loc = "3#Stamford, Connecticut, United States#US#USCT#CT001#41.05#-73.54#123#"
+        self.assertEqual(g._extract_counties_from_locations(loc), {"09190"})
+        self.assertIn("09190", g.KNOWN_FIPS)
+        for old, new in g.LEGACY_FIPS.items():
+            self.assertIn(new, g.KNOWN_FIPS, old)
+            self.assertNotIn(old, g.KNOWN_FIPS)
+
+    def test_states(self):
+        loc = ("2#Texas, United States#US#USTX##31.1#-97.6#TX#;"
+               "1#United States#US#US##39.8#-98.5#US#")
+        self.assertEqual(g._extract_states_from_locations(loc), {"TX"})
+        self.assertEqual(g._extract_counties_from_locations(loc), set())
+
+    def test_state_only_article_kept_under_state_key(self):
+        from types import SimpleNamespace as NS
+        end = datetime(2026, 12, 18, 12, 0, tzinfo=timezone.utc)
+        seen = (end - timedelta(hours=1)).strftime("%Y%m%d%H%M%S")
+        rows = [NS(url="https://a.com/1", domain="a.com", themes="", orgs="",
+                   locations="2#Texas, United States#US#USTX##31.1#-97.6#TX#",
+                   date_int=seen, title="Man arrested for threatening CEO in Texas"),
+                NS(url="https://a.com/2", domain="a.com", themes="", orgs="",
+                   locations="1#United States#US#US##39.8#-98.5#US#",
+                   date_int=seen, title="Man arrested for threatening bank CEO")]
+
+        class Job:
+            total_bytes_processed = 1
+
+            def result(self):
+                return rows
+
+        class Client:
+            def query(self, sql, job_config=None):
+                return Job()
+        out, st = g.collect_gdelt_by_county(end - timedelta(hours=24), end, client=Client())
+        self.assertEqual(list(out), ["ST:TX"])
+        self.assertEqual(st["state_only_by_category"]["executive_threat"], 1)
+        self.assertEqual(st["counties_by_category"]["executive_threat"], 0)
+        self.assertEqual(st["no_us_location"]["executive_threat"], 1)

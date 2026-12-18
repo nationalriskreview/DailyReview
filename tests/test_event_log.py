@@ -186,6 +186,22 @@ class Incidents(unittest.TestCase):
         self.assertEqual(seen, sorted(seen))
         self.assertFalse(list(self.dir.glob("*.tmp")))
 
+    def test_state_level_incident(self):
+        a = _art("s1", "Man arrested for threatening CEO in Texas", self.t)
+        rows = self._rows({"ST:TX": {"executive_threat": [a]}, "48201": {"executive_threat": []}})
+        self.assertEqual(rows[0]["counties"], [])
+        self.assertEqual(rows[0]["states"], ["TX"])
+        self.assertEqual(rows[0]["geo_precision"], "state")
+        E.merge_into_log(rows, self.dir)
+        # The same URL later placed in a county: merged, precision upgraded.
+        b = dict(a)
+        st = E.merge_into_log(self._rows({"48201": {"executive_threat": [b]}}), self.dir)
+        self.assertEqual(st["merged_url"], 1)
+        r = E.load_month("2026-12", self.dir)[0]
+        self.assertEqual(r["counties"], ["48201"])
+        self.assertEqual(r["states"], ["TX"])
+        self.assertEqual(r["geo_precision"], "county")
+
     def test_coverage_roundtrip(self):
         cov = E.load_coverage(self.dir)
         self.assertEqual(cov["runs"], [])
