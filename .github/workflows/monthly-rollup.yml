@@ -17,7 +17,11 @@ name: Monthly Threat Rollup
         type: string
         default: ""
       econ:
-        description: "Include the economic sources (FRED, BLS)"
+        description: "Include FRED and BLS"
+        type: boolean
+        default: true
+      extra:
+        description: "Include city police, DOJ, Crowd Counting Consortium, U.S. Courts, FDIC, NTAS, annual context"
         type: boolean
         default: true
       publish:
@@ -38,7 +42,7 @@ env:
 jobs:
   rollup:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     permissions:
       contents: write
     steps:
@@ -58,7 +62,10 @@ jobs:
         env:
           MONTHS: ${{ inputs.months }}
           ECON: ${{ github.event_name != 'workflow_dispatch' || inputs.econ }}
+          EXTRA: ${{ github.event_name != 'workflow_dispatch' || inputs.extra }}
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          # Optional: raises Socrata (city police portals) rate limits.
+          SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
         run: |
           args=()
           if [ -n "$MONTHS" ]; then
@@ -67,6 +74,9 @@ jobs:
           fi
           if [ "$ECON" != "true" ]; then
             args+=(--no-econ)
+          fi
+          if [ "$EXTRA" != "true" ]; then
+            args+=(--no-extra)
           fi
           python scripts/monthly_rollup.py "${args[@]}"
 

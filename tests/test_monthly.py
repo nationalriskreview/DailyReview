@@ -326,7 +326,7 @@ class EndToEnd(unittest.TestCase):
             def fake_fetch(*a, **k):
                 raise AssertionError("no network in tests")
             with mock.patch.object(R, "MONTHLY_DIR", out):
-                R.run(["2026-11"], with_econ=False, out_dir=out, events_dirs=[ev, hist],
+                R.run(["2026-11"], with_econ=False, with_extra=False, out_dir=out, events_dirs=[ev, hist],
                       now=datetime(2026, 12, 18, tzinfo=UTC))
                 # Economic tables via rollup_month directly with fake econ.
                 counties = {c["fips"]: c for c in R.load_counties()}
@@ -375,7 +375,7 @@ class EndToEnd(unittest.TestCase):
 
     def test_refuses_incomplete_month(self):
         with self.assertRaises(SystemExit):
-            R.run(["2026-12"], with_econ=False, out_dir=Path(tempfile.mkdtemp()),
+            R.run(["2026-12"], with_econ=False, with_extra=False, out_dir=Path(tempfile.mkdtemp()),
                   events_dirs=[], now=datetime(2026, 12, 18, tzinfo=UTC))
 
 

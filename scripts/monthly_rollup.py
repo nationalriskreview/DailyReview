@@ -78,7 +78,8 @@ PACIFIC = ZoneInfo("America/Los_Angeles")
 # --- thresholds (also written to the manifest) ---
 MIN_COVERAGE = 0.5          # below this, incidents_adjusted is blank
 BASELINE_MONTHS = 24        # baseline: up to this many months before the target
-MIN_BASELINE_MONTHS = 6     # fewer -> no z-score, no flag, outlook "Insufficient data"
+MIN_BASELINE_MONTHS = 5     # fewer -> no z-score, no flag, outlook "Insufficient data"
+                            # (an outlook needs 3 recent + 5 baseline = 8 months)
 FLAG_Z = 2.0                # |z| at or above this flags elevated / lowered
 FLAG_MIN_COUNT = 3          # an incident count must be at least this to flag elevated
 OUTLOOK_Z = 2.0             # z of the 3-month mean vs baseline
@@ -95,18 +96,54 @@ INCIDENT_MEASURES = ("incidents", "incidents_adjusted", "incidents_unverified",
                      "incidents_financial_institution", "incidents_violent",
                      "fatalities", "injuries")
 
-CSV_COLUMNS = ["month", "geo_level", "geo_id", "geo_name", "state", "category", "measure",
+CSV_COLUMNS = ["month", "geo_level", "geo_id", "geo_name", "state", "report_section",
+               "category", "measure",
                "value", "latest_value", "latest_period", "unit", "period", "coverage_ratio", "prev_value", "mom_change",
                "yoy_value", "yoy_change", "rolling_12m_mean", "baseline_mean",
                "baseline_sd", "baseline_months", "z_score", "flag", "source"]
-OUTLOOK_COLUMNS = ["month", "geo_level", "geo_id", "geo_name", "state", "category",
-                   "rating", "reason", "recent_3m_mean", "baseline_mean", "baseline_sd",
+OUTLOOK_COLUMNS = ["month", "geo_level", "geo_id", "geo_name", "state", "report_section",
+                   "category", "basis", "rating", "reason", "recent_3m_mean", "baseline_mean", "baseline_sd",
                    "baseline_months", "z_score", "annual_rate", "likelihood_hint",
                    "likelihood_label", "period"]
 INCIDENT_COLUMNS = ["event_id", "date", "category", "subtype", "target_type",
                     "financial_institution", "violent", "fatalities", "injuries", "arrest",
                     "event_date", "llm_verified", "geo_precision", "counties", "states",
                     "title", "url", "sources", "articles", "source"]
+
+
+# The six monthly-report sections; every row carries one.
+SECTION_BANK = "Bank robberies & violent incidents"
+SECTION_WORKPLACE = "Workplace violence & active shooters"
+SECTION_EXECUTIVE = "Threats against executives"
+SECTION_UNREST = "Civil unrest & protests"
+SECTION_ONLINE = "Online threats & hostile activity"
+SECTION_ECONOMIC = "Economic & financial stress"
+SECTION_OTHER = "Operational disruptions (context)"
+
+
+def report_section(category: str, measure: str = "") -> str:
+    if category in ("bank_incident", "police_reported_crime"):
+        return SECTION_BANK
+    if category == "workplace_violence":
+        return SECTION_WORKPLACE
+    if category == "executive_threat" or measure == "doj_executive_threat_releases":
+        return SECTION_EXECUTIVE
+    if category in ("online_threat", "threat_prosecutions", "terrorism_advisory"):
+        return SECTION_ONLINE
+    if category == "protest":
+        return SECTION_UNREST
+    if category == "economic_stress":
+        return SECTION_ECONOMIC
+    return SECTION_OTHER
+
+
+_DIRECTIONS = {"N": "Northern", "S": "Southern", "E": "Eastern", "W": "Western",
+               "C": "Central", "M": "Middle"}
+
+
+def district_name(code: str) -> str:
+    st = state_full(code[:2])
+    return f"{_DIRECTIONS[code[2]]} District of {st}" if len(code) == 3 else f"District of {st}"
 
 
 # ---------------------------------------------------------------------------
@@ -365,6 +402,8 @@ def _geo_name(level: str, gid: str, counties: dict) -> tuple[str, str]:
         return c.get("name", gid), c.get("state", "")
     if level == "state":
         return state_full(gid), gid
+    if level == "district":
+        return district_name(gid), gid[:2]
     return "United States", ""
 
 
@@ -377,13 +416,16 @@ def _fmt(v):
 
 
 def rollup_month(m: str, rows: list[dict], coverage: dict, counties: dict,
-                 econ: dict) -> dict:
-    """Compute every table for month m. Returns {table: [row dicts]}."""
+                 econ: dict, extra: dict | None = None, context: dict | None = None) -> dict:
+    """Compute every table for month m. Returns {table: [row dicts]}.
+
+    `extra`: {(level, geo_id, category, measure): Series} from monthly_extra.
+    `context`: {"ntas": {...}, "annual": {...}} national context rows."""
     county_state = {f: c["state"] for f, c in counties.items()}
     raw = incident_series(rows, county_state)
     # Months considered: up to BASELINE_MONTHS+3 back (outlook baseline).
     months = [month_add(m, -k) for k in range(BASELINE_MONTHS + 3)]
-    tables = {"county": [], "state": [], "national": [], "outlook": []}
+    tables = {"county": [], "state": [], "district": [], "national": [], "outlook": []}
 
     # Zero-fill counts over adequately covered months (coverage >=
     # MIN_COVERAGE): trend statistics compare only months collected well
@@ -425,7 +467,8 @@ def rollup_month(m: str, rows: list[dict], coverage: dict, counties: dict,
             o = incident_outlook(adj, m)
             tables["outlook"].append({
                 "month": m, "geo_level": level, "geo_id": gid, "geo_name": name,
-                "state": st, "category": cat, "period": m, **o})
+                "state": st, "category": cat, "basis": "incidents_adjusted",
+                "period": m, **o})
 
     # Economic measures.
     nat = econ.get("national") or {}
@@ -465,18 +508,72 @@ def rollup_month(m: str, rows: list[dict], coverage: dict, counties: dict,
             o = economic_outlook(s, m)
             tables["outlook"].append({
                 "month": m, "geo_level": level, "geo_id": gid, "geo_name": name, "state": st,
-                "category": "economic_stress", **o})
+                "category": "economic_stress", "basis": "unemployment_rate", **o})
     if nat:
         unemp = (nat.get("unemployment_rate") or {}).get("series", {})
         stress = (nat.get("financial_stress_index") or {}).get("series", {})
         o = economic_outlook(unemp, m, stress)
         tables["outlook"].append({
             "month": m, "geo_level": "national", "geo_id": "US", "geo_name": "United States",
-            "state": "", "category": "economic_stress", **o})
+            "state": "", "category": "economic_stress",
+            "basis": "unemployment_rate + financial_stress_index", **o})
 
-    for k in ("county", "state", "national"):
+    # Additional sources (city police, DOJ, CCC, bankruptcy, FDIC).
+    for (level, gid, cat, measure), ser in sorted((extra or {}).items()):
+        vals = ser["values"]
+        name, st = _geo_name(level, gid, counties)
+        t = trend(vals, m, count_like=ser.get("count_like", True))
+        v = vals.get(m)
+        lv, lp = latest_at_or_before(vals, m, ser.get("period"))
+        if not v and not t.get("baseline_mean") and lv is None:
+            continue
+        if ser.get("count_like", True) and not v and not t.get("baseline_mean") and not lv:
+            continue  # all-zero count series: implied zero
+        tables[level].append({
+            "month": m, "geo_level": level, "geo_id": gid, "geo_name": name, "state": st,
+            "category": cat, "measure": measure, "value": _r(v),
+            "latest_value": _r(lv), "latest_period": lp, "unit": ser["unit"],
+            "period": (ser.get("period") or {}).get(m, m if v is not None else ""),
+            "coverage_ratio": None, **t, "source": ser["source"]})
+        if ser.get("outlook") and any(vals.get(x) for x in months):
+            o = incident_outlook(vals, m)
+            tables["outlook"].append({
+                "month": m, "geo_level": level, "geo_id": gid, "geo_name": name, "state": st,
+                "category": cat, "basis": measure, "period": m, **o})
+
+    # National context: NTAS (as of the run) and annual figures.
+    ctx = context or {}
+    if ntas := ctx.get("ntas"):
+        as_of = ntas["as_of"]
+        current = as_of[:7] in (m, month_add(m, 1))  # only describes a recent month
+        tables["national"].append({
+            "month": m, "geo_level": "national", "geo_id": "US", "geo_name": "United States",
+            "state": "", "category": "terrorism_advisory", "measure": "ntas_active_bulletins",
+            "value": ntas["active"] if current else None, "latest_value": ntas["active"],
+            "latest_period": f"as of {as_of}", "unit": "bulletins",
+            "period": f"as of {as_of}" if current else "", "coverage_ratio": None,
+            "source": "DHS National Terrorism Advisory System"})
+    for measure, a in (ctx.get("annual") or {}).items():
+        years = sorted(a["values"])
+        last = years[-1]
+        prev = years[-2] if len(years) > 1 else None
+        tables["national"].append({
+            "month": m, "geo_level": "national", "geo_id": "US", "geo_name": "United States",
+            "state": "", "category": a["category"], "measure": measure, "value": None,
+            "latest_value": a["values"][last], "latest_period": last, "unit": a["unit"],
+            "period": "", "coverage_ratio": None,
+            "yoy_value": a["values"][prev] if prev else None,
+            "yoy_change": a["values"][last] - a["values"][prev] if prev else None,
+            "source": a["source"]})
+
+    for k in ("county", "state", "district", "national"):
+        for r in tables[k]:
+            r["report_section"] = report_section(r["category"], r["measure"])
         tables[k].sort(key=lambda r: (r["geo_id"], r["category"], r["measure"]))
-    tables["outlook"].sort(key=lambda r: (r["geo_level"], r["geo_id"], r["category"]))
+    for r in tables["outlook"]:
+        r["report_section"] = report_section(r["category"], r.get("basis", ""))
+    tables["outlook"].sort(key=lambda r: (r["geo_level"], r["geo_id"], r["category"],
+                                          r.get("basis", "")))
 
     tables["incidents"] = sorted(
         ({"event_id": r["event_id"], "date": r["date"], "category": r["category"],
@@ -508,7 +605,7 @@ def _write_csv(path: Path, columns: list[str], rows: list[dict]) -> None:
 def write_month(m: str, tables: dict, manifest: dict, out_dir: Path) -> None:
     d = out_dir / m
     d.mkdir(parents=True, exist_ok=True)
-    for name in ("county", "state", "national"):
+    for name in ("county", "state", "district", "national"):
         _write_csv(d / f"{name}.csv", CSV_COLUMNS, tables[name])
     _write_csv(d / "outlook.csv", OUTLOOK_COLUMNS, tables["outlook"])
     _write_csv(d / "incidents.csv", INCIDENT_COLUMNS, tables["incidents"])
@@ -527,8 +624,52 @@ def update_index(out_dir: Path) -> None:
          "months": months}, indent=2) + "\n")
 
 
+def fetch_extras(first: str, last: str, counties: dict, now: datetime) -> tuple[dict, dict, dict]:
+    """All monthly_extra sources -> (series, context, statuses)."""
+    import monthly_extra as X
+    ref = REPO_ROOT / "reference"
+    legacy = {k: v["to"] for k, v in json.loads(
+        (ref / "legacy_fips.json").read_text())["legacy"].items()}
+    districts = json.loads((ref / "county_districts.json").read_text())["districts"]
+    district_state = {d: d[:2] for d in districts}
+    # Territorial districts with no county in reference/counties.json still
+    # count at district / state / national level (DOJ's usao-gu also covers
+    # the Northern Mariana Islands).
+    district_state.update({"VI": "VI", "GU": "GU", "MP": "MP"})
+    series: dict = {}
+    statuses: dict = {}
+    today = now.astimezone(PACIFIC).date()
+    for name, fn in (
+            ("city_police", lambda: X.fetch_city_crime(first, last, today=today)),
+            ("doj_threat_prosecutions", lambda: X.fetch_doj_threats(first, last, district_state)),
+            ("crowd_counting_consortium", lambda: X.fetch_ccc(first, last, legacy)),
+            ("uscourts_bankruptcy", lambda: X.fetch_bankruptcy(first, last, legacy,
+                                                               set(counties), today=today)),
+            ("fdic_failures", lambda: X.fetch_fdic_failures(first, last))):
+        try:
+            s, st = fn()
+        except Exception as e:  # a broken source must not stop the rollup
+            log.exception("Source %s failed", name)
+            s, st = {}, {"status": "failed", "error": f"{type(e).__name__}: {e}"[:200]}
+        series.update(s)
+        statuses[name] = st
+    context: dict = {}
+    try:
+        ntas, statuses["dhs_ntas"] = X.fetch_ntas(now)
+        if ntas:
+            context["ntas"] = ntas
+    except Exception as e:
+        statuses["dhs_ntas"] = {"status": "failed", "error": str(e)[:200]}
+    try:
+        context["annual"] = X.load_annual_context()
+        statuses["annual_context"] = {"status": "ok", "series": sorted(context["annual"])}
+    except Exception as e:
+        statuses["annual_context"] = {"status": "failed", "error": str(e)[:200]}
+    return series, context, statuses
+
+
 def run(months: list[str], with_econ: bool = True, out_dir: Path | None = None,
-        events_dirs=None, now: datetime | None = None) -> dict:
+        events_dirs=None, now: datetime | None = None, with_extra: bool = True) -> dict:
     out_dir = out_dir or MONTHLY_DIR
     now = now or datetime.now(timezone.utc)
     current = now.astimezone(PACIFIC).strftime("%Y-%m")
@@ -554,10 +695,18 @@ def run(months: list[str], with_econ: bool = True, out_dir: Path | None = None,
     else:
         sources["economic"] = {"status": "skipped", "reason": "--no-econ"}
 
+    extra, context = {}, {}
+    if with_extra:
+        first = month_add(min(months), -(BASELINE_MONTHS + 2))
+        extra, context, extra_status = fetch_extras(first, max(months), counties, now)
+        sources.update(extra_status)
+    else:
+        sources["extra_sources"] = {"status": "skipped", "reason": "--no-extra"}
+
     unknown = sorted({f for r in rows for f in r.get("counties") or [] if f not in counties})
     summary = {}
     for m in months:
-        tables = rollup_month(m, rows, coverage, counties, econ)
+        tables = rollup_month(m, rows, coverage, counties, econ, extra, context)
         month_rows = [r for r in rows if (r.get("date") or "")[:7] == m]
         cov_m = {c: coverage[c].get(m, 0.0) for c in GDELT_CATEGORIES}
         manifest = {
@@ -611,7 +760,9 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--months", nargs="*", help="YYYY-MM (default: two latest complete months)")
-    p.add_argument("--no-econ", action="store_true", help="skip the economic sources")
+    p.add_argument("--no-econ", action="store_true", help="skip FRED and BLS")
+    p.add_argument("--no-extra", action="store_true",
+                   help="skip city police, DOJ, CCC, U.S. Courts, FDIC, NTAS, annual context")
     args = p.parse_args(argv)
     months = args.months or latest_complete_months(datetime.now(timezone.utc))
     for m in months:
@@ -619,7 +770,7 @@ def main(argv=None) -> int:
             datetime.strptime(m, "%Y-%m")
         except ValueError:
             p.error(f"bad month {m!r}")
-    result = run(sorted(set(months)), with_econ=not args.no_econ)
+    result = run(sorted(set(months)), with_econ=not args.no_econ, with_extra=not args.no_extra)
     text = json.dumps(result, indent=2)
     print(text)
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):

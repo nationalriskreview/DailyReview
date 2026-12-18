@@ -22,7 +22,7 @@ CDN alternative: `https://cdn.jsdelivr.net/gh/nationalriskreview/DailyReview@mai
 | `events/{YYYY-MM}.jsonl` | Permanent incident log for every GDELT category, one incident per line, from the start of the incident log (schema 2.0) onward. See [Incident log](#incident-log-dataevents). |
 | `events/coverage.json` | Which time windows each collection covered, per category, with statuses. |
 | `events/history/…` | The same, reconstructed for the time before the incident log began (GDELT backfill and an import of the old archive). |
-| `monthly/{YYYY-MM}/county.csv` · `state.csv` · `national.csv` | Monthly rollup per county / state / nation: incident counts (coverage-adjusted) and economic-stress measures, with month-on-month, year-on-year and baseline trend columns. See [Monthly rollup](#monthly-rollup-datamonthly). |
+| `monthly/{YYYY-MM}/county.csv` · `state.csv` · `district.csv` · `national.csv` | Monthly rollup per county / state / federal judicial district / nation: incident counts (coverage-adjusted) and economic-stress measures, with month-on-month, year-on-year and baseline trend columns. See [Monthly rollup](#monthly-rollup-datamonthly). |
 | `monthly/{YYYY-MM}/outlook.csv` | Outlook rating per geography and category (Elevated / Stable / Lowered / Insufficient data) with the numbers behind it. |
 | `monthly/{YYYY-MM}/incidents.csv` · `manifest.json` | The month's incidents (one row each); sources, data-through dates, coverage and thresholds. |
 | `monthly/index.json` | Months available. |
@@ -216,14 +216,27 @@ Backfill and the daily run share the Gemini key's daily quota; keep `max_llm_cal
 
 `.github/workflows/monthly-rollup.yml` runs `scripts/monthly_rollup.py` on the 6th of each month for the two latest complete months (so every month is rolled up twice — the second pass picks up late economic data), and on demand for any months. It writes only `data/monthly/`. Months are Pacific calendar months; a re-run overwrites the month.
 
-Everything is at county, state and national level — no site or company data. To report on specific locations, filter `county.csv` to their county FIPS (`reference/counties.json`).
+Everything is at county, federal-district, state and national level — no site or company data. To report on specific locations, filter `county.csv` to their county FIPS (`reference/counties.json`) and `district.csv` to their federal judicial districts (`reference/county_districts.json`).
+
+**Report sections.** Every row and outlook carries `report_section`, mapping it to one of the six monthly-report sections:
+
+| `report_section` | Categories / measures | Sources |
+|---|---|---|
+| Bank robberies & violent incidents | `bank_incident`; `police_reported_crime` (`police_robbery`, `police_bank_robbery`, `police_aggravated_assault`, `police_homicide`) | GDELT news + Gemini; city police open data |
+| Workplace violence & active shooters | `workplace_violence`; annual `fbi_active_shooter_incidents`, `cfoi_workplace_homicides` | GDELT news + Gemini; FBI; BLS CFOI |
+| Threats against executives | `executive_threat`; `doj_executive_threat_releases` | GDELT news + Gemini; DOJ press releases |
+| Civil unrest & protests | `protest` (`incidents*` from GDELT; `ccc_*` from the Crowd Counting Consortium) | GDELT news + Gemini; Crowd Counting Consortium |
+| Online threats & hostile activity | `online_threat`; `threat_prosecutions` (other `doj_*`); `terrorism_advisory` | GDELT news + Gemini; DOJ press releases; DHS NTAS |
+| Economic & financial stress | `economic_stress` | FRED, BLS, U.S. Courts, FDIC |
+
+The other GDELT categories (utility, transit, service-provider, hazmat, road) are reported as `Operational disruptions (context)`.
 
 **Files per month**
 
-- `county.csv`, `state.csv`, `national.csv` — long format, one row per geography × category × measure: `month, geo_level, geo_id, geo_name, state, category, measure, value, latest_value, latest_period, unit, period, coverage_ratio, prev_value, mom_change, yoy_value, yoy_change, rolling_12m_mean, baseline_mean, baseline_sd, baseline_months, z_score, flag, source`.
+- `county.csv`, `state.csv`, `district.csv`, `national.csv` — long format, one row per geography × category × measure: `month, geo_level, geo_id, geo_name, state, report_section, category, measure, value, latest_value, latest_period, unit, period, coverage_ratio, prev_value, mom_change, yoy_value, yoy_change, rolling_12m_mean, baseline_mean, baseline_sd, baseline_months, z_score, flag, source`.
   - Incident rows are written only when the measure is non-zero this month or in the baseline; a missing county row means zero for that category (check `coverage_ratio` in the manifest).
   - `value` is this month's value (blank if not yet published); `latest_value` / `latest_period` give the most recent published value up to this month (e.g. last quarter for quarterly series).
-- `outlook.csv` — `rating`, `reason`, `recent_3m_mean`, `baseline_mean`, `baseline_sd`, `baseline_months`, `z_score`, `annual_rate`, `likelihood_hint`, `likelihood_label`, `period`.
+- `outlook.csv` — one row per geography × category × `basis` (the measure rated: `incidents_adjusted`, `ccc_events`, `police_*`, `doj_threat_releases`, `unemployment_rate`): `rating`, `reason`, `recent_3m_mean`, `baseline_mean`, `baseline_sd`, `baseline_months`, `z_score`, `annual_rate`, `likelihood_hint`, `likelihood_label`, `period`.
 - `incidents.csv` — the month's incidents, one row each (category, subtype, target, LLM fields, counties, states, title, url, number of sources).
 - `manifest.json` — each source's status and data-through dates, incident-log coverage per category, verification counts, unknown county codes, thresholds and row counts.
 
@@ -237,16 +250,27 @@ Everything is at county, state and national level — no site or company data. T
 | state | `unemployment_rate` (seasonally adjusted) | FRED `{ST}UR` |
 | county | `unemployment_rate` (not seasonally adjusted — flagged on the year-over-year change only) | BLS LAUS via the BLS API; needs the `BLS_API_KEY` secret (free registration at https://data.bls.gov/registrationEngine/). Without it the county measure is skipped and the manifest says so. BLS publishes no estimate for Kalawao County, HI (15005); it is listed as `not_published_by_bls`, not as missing. |
 
-BLS county data trails by about 1–2 months; the second roll-up of each month fills it in.
+| county / state / national | `bankruptcy_filings_12m`, `bankruptcy_business_12m`, `bankruptcy_nonbusiness_12m` — filings in the 12 months to each quarter-end, reported at the quarter-end month (`latest_value` carries it to later months) | U.S. Courts Table F-5A (county of the first debtor's residence; a county's filings are summed across districts; Connecticut's pre-2022 county codes are mapped as in `reference/legacy_fips.json`; territories and unknown counties count nationally only) |
+| state / national | `bank_failures`, `bank_failure_assets_thousands` | FDIC failed bank list |
 
-**Trends and flags.** Trend statistics compare only months with at least 50% coverage. The baseline is the previous up-to-24 months (at least 6). `flag` is `elevated` when `z_score` ≥ 2 (and, for counts, the value is ≥ 3), or when ≥ 3 incidents follow an all-zero baseline; `lowered` when `z_score` ≤ −2. Flat count baselines use a Poisson spread (√mean).
+BLS county data trails by about 1–2 months; U.S. Courts publishes a quarter about 6–10 weeks after it ends. The second roll-up of each month fills these in.
+
+**Police-reported crime** (`category = police_reported_crime`, county level only): monthly `police_robbery`, `police_bank_robbery` (robberies at banks, savings and loans, credit unions, ATMs, check cashers), `police_aggravated_assault`, `police_homicide`, from city open-data portals configured in `reference/city_crime_sources.json` — Chicago, New York City (by borough), Los Angeles, San Francisco, Seattle (no bank robbery: no premise field), Austin, Dallas. Each covers only the city's own police jurisdiction, attributed to its county. A month is reported only once the portal has records through its last day (New York's current-year file is quarterly, so it lags most). Definitions per city are the SoQL conditions in the config file; adding a city is a config entry.
+
+**Threat prosecutions** (`category = threat_prosecutions`, district / state / national): U.S. Department of Justice press releases whose title reports a threat, swatting or cyberstalking case (title search for "threat", "swatting", "cyberstalk"; cyber/ransomware/sextortion releases excluded). The U.S. Attorney's office in the release URL gives the district (e.g. `usao-wdtx` → `TXW`); Main Justice releases count nationally only. Measures: `doj_threat_releases`, `doj_threat_new_cases` (charged / indicted / arrested, not sentencing), `doj_online_threat_releases` (social media, email, text, online — standard closing paragraphs are ignored), `doj_executive_threat_releases`, `doj_official_threat_releases` (judges, members of Congress, election and federal officials, law enforcement), `doj_financial_threat_releases`. These count press releases, so one case can appear more than once (charge, plea, sentence).
+
+**Protest events** (`category = protest`, `ccc_*` measures): the Crowd Counting Consortium's curated event data (Harvard Dataverse, CC0; 2021–2024 compiled file and the 2025– file), by the county FIPS it assigns: `ccc_events`, `ccc_events_arrests`, `ccc_events_injuries`, `ccc_events_property_damage`, `ccc_events_financial_target` (targets or claims naming banks or financial firms), `ccc_participants_reported` (sum of reported crowd-size means; only about a third of events report a size). The data is released monthly with a lag of several months, so it supplies history and baselines while the GDELT `incidents*` measures cover recent months.
+
+**National context**: `terrorism_advisory` / `ntas_active_bulletins` — NTAS bulletins and alerts active when the rollup ran (the feed lists only current ones; reported for the month just ended); and the annual `fbi_active_shooter_incidents` and `cfoi_workplace_homicides` from `reference/annual_context.json` (`latest_value` / `latest_period` = the latest year, `yoy_change` vs the year before), updated by hand when the FBI and BLS publish.
+
+**Trends and flags.** Trend statistics compare only months with at least 50% coverage. The baseline is the previous up-to-24 months (at least 5). `flag` is `elevated` when `z_score` ≥ 2 (and, for counts, the value is ≥ 3), or when ≥ 3 incidents follow an all-zero baseline; `lowered` when `z_score` ≤ −2. Flat count baselines use a Poisson spread (√mean).
 
 **Outlook ratings**
 
-- Incident categories: the last 3 months' mean of `incidents_adjusted` against the baseline before them (z of the 3-month mean ≥ 2 and ≥ 3 incidents → **Elevated**; ≤ −2 → **Lowered**; else **Stable**; fewer than 6 baseline months or incomplete recent coverage → **Insufficient data**). `likelihood_hint` maps the annualized incident rate to a 1–5 return-period likelihood scale: ≥ 1/yr → 5 Expected, ≥ 1/3 → 4 Likely, ≥ 1/6 → 3 Possible, ≥ 1/10 → 2 Unlikely, else 1 Rare.
+- Incident categories: the last 3 months' mean of `incidents_adjusted` against the baseline before them (z of the 3-month mean ≥ 2 and ≥ 3 incidents → **Elevated**; ≤ −2 → **Lowered**; else **Stable**; fewer than 5 baseline months or incomplete recent coverage → **Insufficient data**). The same rule rates the other count measures marked by `basis` (`ccc_events`, `police_*`, `doj_threat_releases`). `likelihood_hint` maps the annualized incident rate to a 1–5 return-period likelihood scale: ≥ 1/yr → 5 Expected, ≥ 1/3 → 4 Likely, ≥ 1/6 → 3 Possible, ≥ 1/10 → 2 Unlikely, else 1 Rare.
 - `economic_stress`: unemployment's 3-month average against the same 3 months a year earlier (≥ +0.5 pts → Elevated, ≤ −0.5 → Lowered; one missing month tolerated, e.g. October 2025, which BLS never published). Nationally, a financial stress index above 1.0 also makes it Elevated.
 
-All thresholds are constants at the top of `scripts/monthly_rollup.py` and are recorded in each manifest. History matters: incident ratings need 9 months of coverage (3 recent + 6 baseline), so they fill in as the incident log and its backfill grow.
+All thresholds are constants at the top of `scripts/monthly_rollup.py` and are recorded in each manifest. History matters: a rating needs 8 months of data (3 recent + 5 baseline). These are this project's conventions, not an external standard. With the incident log starting 2026-05-14, GDELT-based ratings begin with the December 2026 rollup; the city police, DOJ and Crowd Counting Consortium series have longer histories and are rated immediately (CCC only for months it has published).
 
 ## Schedule
 
@@ -280,6 +304,13 @@ Most workflow runs in the Actions tab therefore show the `collect` job as skippe
 - [FRED](https://fred.stlouisfed.org/) — national and state economic series (keyless CSV download)
 - [BLS Public Data API](https://www.bls.gov/developers/) — county unemployment (LAUS)
 - [Census Bureau Connecticut crosswalk](https://www2.census.gov/geo/docs/reference/ct_change/) — legacy county → planning region (`reference/legacy_fips.json`)
+- City police open data (Socrata): [Chicago](https://data.cityofchicago.org/d/ijzp-q8t2), [New York](https://data.cityofnewyork.us/d/qgea-i56i), [Los Angeles](https://data.lacity.org/d/k7nn-b2ep), [San Francisco](https://data.sf.gov/d/wg3w-h783), [Seattle](https://data.seattle.gov/d/tazs-3rd5), [Austin](https://data.austintexas.gov/d/fdj4-gpfu), [Dallas](https://www.dallasopendata.com/d/qv6i-rri7)
+- [DOJ press releases API](https://www.justice.gov/developer) — threat prosecutions
+- [Crowd Counting Consortium](https://ash.harvard.edu/programs/crowd-counting-consortium/) via Harvard Dataverse (CC0)
+- [U.S. Courts Table F-5A](https://www.uscourts.gov/data-news/reports/statistical-reports/bankruptcy-filings-statistics) — bankruptcy filings by county
+- [FDIC failed bank list API](https://api.fdic.gov/banks/failures)
+- [DHS NTAS feed](https://www.dhs.gov/ntas/1.1/feed.xml)
+- County → federal district: [U.S. Trustee Program lookup](https://www.justice.gov/ust/locate-your-judicial-district/Alaska-Wyoming) and 28 U.S.C. §§ 81, 113 (`reference/county_districts.json`, rebuilt by `scripts/build_county_districts.py`)
 
 ## Tests
 

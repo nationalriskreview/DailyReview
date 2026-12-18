@@ -1,0 +1,129 @@
+{
+ "_about": "Police-reported crime from city open-data portals (Socrata SODA), counted monthly per county. Each measure is a SoQL WHERE condition; counts use `count` (distinct incident IDs where a dataset has one row per offense). Values cover only the police department's jurisdiction, not the whole county. Measures: robbery (all robberies), bank_robbery (robberies at banks, savings and loans, credit unions, ATMs, check cashers), aggravated_assault, homicide (murder and non-negligent manslaughter). Month M is reported only once the dataset's newest record is on or after the last day of M. `date_type: text` marks datasets whose dates are ISO strings (bounded by string comparison, grouped by their year / month-name columns).",
+ "sources": [
+  {
+   "id": "chicago",
+   "name": "Chicago Police Department",
+   "county_fips": "17031",
+   "jurisdiction": "City of Chicago",
+   "page": "https://data.cityofchicago.org/d/ijzp-q8t2",
+   "datasets": [{"url": "https://data.cityofchicago.org/resource/ijzp-q8t2.json"}],
+   "date_field": "date",
+   "count": "count(*)",
+   "measures": {
+    "robbery": "primary_type = 'ROBBERY'",
+    "bank_robbery": "primary_type = 'ROBBERY' AND location_description IN ('BANK', 'CREDIT UNION', 'SAVINGS AND LOAN', 'ATM (AUTOMATIC TELLER MACHINE)', 'CURRENCY EXCHANGE')",
+    "aggravated_assault": "primary_type IN ('ASSAULT', 'BATTERY') AND description like 'AGG%'",
+    "homicide": "primary_type = 'HOMICIDE' AND description IN ('FIRST DEGREE MURDER', 'SECOND DEGREE MURDER')"
+   }
+  },
+  {
+   "id": "nyc",
+   "name": "New York City Police Department",
+   "county_fips": null,
+   "group_field": "boro_nm",
+   "group_county": {"BRONX": "36005", "BROOKLYN": "36047", "MANHATTAN": "36061", "QUEENS": "36081", "STATEN ISLAND": "36085"},
+   "jurisdiction": "New York City (by borough)",
+   "page": "https://data.cityofnewyork.us/d/qgea-i56i",
+   "datasets": [
+    {"url": "https://data.cityofnewyork.us/resource/qgea-i56i.json", "until": "2026-01-01"},
+    {"url": "https://data.cityofnewyork.us/resource/5uac-w243.json", "from": "2026-01-01"}
+   ],
+   "date_field": "cmplnt_fr_dt",
+   "count": "count(*)",
+   "measures": {
+    "robbery": "ofns_desc = 'ROBBERY'",
+    "bank_robbery": "ofns_desc = 'ROBBERY' AND prem_typ_desc IN ('BANK', 'ATM', 'CHECK CASHING BUSINESS')",
+    "aggravated_assault": "ofns_desc = 'FELONY ASSAULT'",
+    "homicide": "ofns_desc = 'MURDER & NON-NEGL. MANSLAUGHTER'"
+   },
+   "note": "Complaint data; the current-year dataset is published quarterly, so recent months appear with a lag of up to a quarter."
+  },
+  {
+   "id": "los_angeles",
+   "name": "Los Angeles Police Department",
+   "county_fips": "06037",
+   "jurisdiction": "City of Los Angeles",
+   "page": "https://data.lacity.org/d/k7nn-b2ep",
+   "datasets": [{"url": "https://data.lacity.org/resource/k7nn-b2ep.json", "from": "2024-04-01"}],
+   "date_field": "date_occ",
+   "count": "count(distinct caseno)",
+   "measures": {
+    "robbery": "nibr_code = '120'",
+    "bank_robbery": "nibr_code = '120' AND premis_desc IN ('Bank / Savings and Loan', 'ATM Separate from Bank', 'Drive Thru banking window/counter', 'Banking inside supermarket (or other facility)', 'Bank Drop Box/Money Drop (outside bank)', 'Check Cashing')",
+    "aggravated_assault": "nibr_code = '13A'",
+    "homicide": "nibr_code = '09A'"
+   },
+   "note": "NIBRS records from LAPD's records system, which went live 2024-03-07; counted from April 2024."
+  },
+  {
+   "id": "san_francisco",
+   "name": "San Francisco Police Department",
+   "county_fips": "06075",
+   "jurisdiction": "City and County of San Francisco",
+   "page": "https://data.sf.gov/d/wg3w-h783",
+   "datasets": [{"url": "https://data.sf.gov/resource/wg3w-h783.json"}],
+   "date_field": "incident_datetime",
+   "count": "count(distinct incident_id)",
+   "measures": {
+    "robbery": "incident_category = 'Robbery'",
+    "bank_robbery": "incident_category = 'Robbery' AND upper(incident_description) like '%BANK%'",
+    "aggravated_assault": "incident_subcategory = 'Aggravated Assault'",
+    "homicide": "incident_category = 'Homicide'"
+   }
+  },
+  {
+   "id": "seattle",
+   "name": "Seattle Police Department",
+   "county_fips": "53033",
+   "jurisdiction": "City of Seattle",
+   "page": "https://data.seattle.gov/d/tazs-3rd5",
+   "datasets": [{"url": "https://data.seattle.gov/resource/tazs-3rd5.json"}],
+   "date_field": "offense_date",
+   "count": "count(distinct report_number)",
+   "measures": {
+    "robbery": "offense_sub_category = 'ROBBERY'",
+    "aggravated_assault": "offense_sub_category = 'AGGRAVATED ASSAULT'",
+    "homicide": "nibrs_offense_code = '09A'"
+   },
+   "note": "No premise field: bank_robbery is not available."
+  },
+  {
+   "id": "austin",
+   "name": "Austin Police Department",
+   "county_fips": "48453",
+   "jurisdiction": "City of Austin",
+   "page": "https://data.austintexas.gov/d/fdj4-gpfu",
+   "datasets": [{"url": "https://data.austintexas.gov/resource/fdj4-gpfu.json"}],
+   "date_field": "occ_date",
+   "count": "count(distinct incident_report_number)",
+   "measures": {
+    "robbery": "category_description = 'Robbery'",
+    "bank_robbery": "category_description = 'Robbery' AND location_type IN ('BANK / SAVINGS & LOAN', 'ATM SEPARATE FROM BANK')",
+    "aggravated_assault": "category_description = 'Aggravated Assault'",
+    "homicide": "category_description = 'Murder'"
+   },
+   "note": "The City of Austin extends slightly into Williamson and Hays counties; all counts are attributed to Travis County."
+  },
+  {
+   "id": "dallas",
+   "name": "Dallas Police Department",
+   "county_fips": "48113",
+   "jurisdiction": "City of Dallas",
+   "page": "https://www.dallasopendata.com/d/qv6i-rri7",
+   "datasets": [{"url": "https://www.dallasopendata.com/resource/qv6i-rri7.json"}],
+   "date_field": "date1",
+   "date_type": "text",
+   "year_field": "year1",
+   "month_field": "month1",
+   "count": "count(distinct incidentnum)",
+   "measures": {
+    "robbery": "nibrs_crime_category = 'ROBBERY'",
+    "bank_robbery": "nibrs_crime_category = 'ROBBERY' AND premise IN ('Bank/Savings And Loan', 'ATM Separate from Bank')",
+    "aggravated_assault": "nibrs_crime like 'AGG ASSAULT%'",
+    "homicide": "nibrs_crime = 'MURDER & NONNEGLIGENT MANSLAUGHTER'"
+   },
+   "note": "The City of Dallas extends into Collin, Denton, Kaufman and Rockwall counties; all counts are attributed to Dallas County."
+  }
+ ]
+}
