@@ -5,8 +5,8 @@
     "2026-11-01T07:00:00+00:00",
     "2026-12-01T08:00:00+00:00"
   ],
-  "generated_at": "2026-12-18T14:03:01+00:00",
-  "code_commit": "74b6fa5339bea757e5572f6e8afca005d3b4f932",
+  "generated_at": "2026-12-18T15:09:45+00:00",
+  "code_commit": "356e5afe60419183d3d9f36f5ba057c0ef87f7b5",
   "sources": {
     "fred_national": {
       "status": "ok",
@@ -31,14 +31,210 @@
       "source": "FRED {ST}UR (BLS LAUS, seasonally adjusted)"
     },
     "bls_county_unemployment": {
-      "status": "partial",
+      "status": "ok",
       "ok": 3221,
-      "total": 3222,
+      "total": 3221,
       "source": "BLS LAUS county unemployment rate (not seasonally adjusted)",
-      "data_through": "2026-10",
-      "counties_without_data": 1,
+      "data_through": "2026-11",
+      "counties_without_data": 0,
+      "not_published_by_bls": [
+        "15005"
+      ],
       "preliminary_months": [
-        "2026-10"
+        "2026-10",
+        "2026-11"
+      ]
+    },
+    "city_police": {
+      "status": "ok",
+      "ok": 7,
+      "total": 7,
+      "cities": {
+        "chicago": {
+          "data_through": "2026-12-10",
+          "months": 28,
+          "measures": [
+            "aggravated_assault",
+            "bank_robbery",
+            "homicide",
+            "robbery"
+          ]
+        },
+        "nyc": {
+          "data_through": "2026-09-30",
+          "months": 26,
+          "measures": [
+            "aggravated_assault",
+            "bank_robbery",
+            "homicide",
+            "robbery"
+          ]
+        },
+        "los_angeles": {
+          "data_through": "2026-11-28",
+          "months": 27,
+          "measures": [
+            "aggravated_assault",
+            "bank_robbery",
+            "homicide",
+            "robbery"
+          ]
+        },
+        "san_francisco": {
+          "data_through": "2026-12-16",
+          "months": 28,
+          "measures": [
+            "aggravated_assault",
+            "bank_robbery",
+            "homicide",
+            "robbery"
+          ]
+        },
+        "seattle": {
+          "data_through": "2026-12-16",
+          "months": 28,
+          "measures": [
+            "aggravated_assault",
+            "homicide",
+            "robbery"
+          ]
+        },
+        "austin": {
+          "data_through": "2026-12-12",
+          "months": 28,
+          "measures": [
+            "aggravated_assault",
+            "bank_robbery",
+            "homicide",
+            "robbery"
+          ]
+        },
+        "dallas": {
+          "data_through": "2026-12-18",
+          "months": 28,
+          "measures": [
+            "aggravated_assault",
+            "bank_robbery",
+            "homicide",
+            "robbery"
+          ]
+        }
+      }
+    },
+    "doj_threat_prosecutions": {
+      "status": "ok",
+      "ok": 3,
+      "total": 3,
+      "releases_scanned": 901,
+      "threat_releases": 889,
+      "unknown_districts": []
+    },
+    "crowd_counting_consortium": {
+      "status": "ok",
+      "ok": 2,
+      "total": 2,
+      "data_through": "2026-05-31",
+      "complete_through": "2026-05",
+      "files": {
+        "ccc_compiled_20212024.tab": {
+          "version": "2.1",
+          "released": "2025-10-16T18:20:19Z",
+          "file_id": 10822959
+        },
+        "ccc-phase3-public.csv": {
+          "version": "18.0",
+          "released": "2026-09-10T19:23:58Z",
+          "file_id": 14226873
+        }
+      }
+    },
+    "uscourts_bankruptcy": {
+      "status": "failed",
+      "ok": 0,
+      "total": 8,
+      "quarters": [],
+      "missing": [
+        "2024-09-30",
+        "2024-12-31",
+        "2025-03-31",
+        "2025-06-30",
+        "2025-09-30",
+        "2025-12-31",
+        "2026-03-31",
+        "2026-06-30"
+      ],
+      "not_yet_published": [
+        "2026-09-30"
+      ],
+      "unknown_county_codes": []
+    },
+    "fdic_failures": {
+      "status": "ok",
+      "failures_in_window": 10,
+      "failures": [
+        {
+          "date": "2024-10-18",
+          "name": "FIRST NB OF LINDSAY",
+          "city": "LINDSAY, OK"
+        },
+        {
+          "date": "2025-01-17",
+          "name": "PULASKI SAVINGS BANK",
+          "city": "CHICAGO, IL"
+        },
+        {
+          "date": "2025-06-27",
+          "name": "SANTA ANNA NATIONAL BANK",
+          "city": "SANTA ANNA, TX"
+        },
+        {
+          "date": "2026-01-30",
+          "name": "METROPOLITAN CAPITAL B&T",
+          "city": "CHICAGO, IL"
+        },
+        {
+          "date": "2026-05-01",
+          "name": "COMMUNITY BANK AND TRUST - WEST GEORGIA",
+          "city": "LAGRANGE, GA"
+        },
+        {
+          "date": "2026-07-10",
+          "name": "KENTLAND FS&LA",
+          "city": "KENTLAND, IN"
+        },
+        {
+          "date": "2026-07-17",
+          "name": "SMALL BUSINESS BANK",
+          "city": "LENEXA, KS"
+        },
+        {
+          "date": "2026-08-21",
+          "name": "TIOGA-FRANKLIN SAVINGS BANK",
+          "city": "PHILADELPHIA, PA"
+        },
+        {
+          "date": "2026-09-25",
+          "name": "NANO BANC",
+          "city": "IRVINE, CA"
+        },
+        {
+          "date": "2026-11-27",
+          "name": "UNITED FIDELITY BANK FSB",
+          "city": "EVANSVILLE, IN"
+        }
+      ]
+    },
+    "dhs_ntas": {
+      "status": "ok",
+      "as_of": "2026-12-18",
+      "active_alerts": 0,
+      "alerts": []
+    },
+    "annual_context": {
+      "status": "ok",
+      "series": [
+        "cfoi_workplace_homicides",
+        "fbi_active_shooter_incidents"
       ]
     },
     "incident_log": {
@@ -76,7 +272,7 @@
   "thresholds": {
     "min_coverage": 0.5,
     "baseline_months": 24,
-    "min_baseline_months": 6,
+    "min_baseline_months": 5,
     "flag_z": 2.0,
     "flag_min_count": 3,
     "outlook_z": 2.0,
@@ -113,10 +309,11 @@
     ]
   },
   "rows": {
-    "county": 4283,
-    "state": 348,
-    "national": 20,
-    "outlook": 5195,
+    "county": 10059,
+    "state": 878,
+    "district": 302,
+    "national": 37,
+    "outlook": 7295,
     "incidents": 495
   }
 }
