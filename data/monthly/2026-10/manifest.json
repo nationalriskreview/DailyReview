@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "month": "2026-10",
+  "month_bounds_utc": [
+    "2026-10-01T07:00:00+00:00",
+    "2026-11-01T07:00:00+00:00"
+  ],
+  "generated_at": "2026-12-18T14:03:01+00:00",
+  "code_commit": "74b6fa5339bea757e5572f6e8afca005d3b4f932",
+  "sources": {
+    "fred_national": {
+      "status": "ok",
+      "ok": 8,
+      "total": 8,
+      "data_through": {
+        "financial_stress_index": "2026-12",
+        "unemployment_rate": "2026-11",
+        "cpi_inflation_yoy": "2026-11",
+        "consumer_sentiment": "2026-10",
+        "initial_jobless_claims": "2026-12",
+        "credit_card_delinquency_rate": "2026-09",
+        "consumer_loan_delinquency_rate": "2026-09",
+        "mortgage_delinquency_rate": "2026-09"
+      }
+    },
+    "fred_state_unemployment": {
+      "status": "ok",
+      "ok": 52,
+      "total": 52,
+      "data_through": "2026-10",
+      "source": "FRED {ST}UR (BLS LAUS, seasonally adjusted)"
+    },
+    "bls_county_unemployment": {
+      "status": "partial",
+      "ok": 3221,
+      "total": 3222,
+      "source": "BLS LAUS county unemployment rate (not seasonally adjusted)",
+      "data_through": "2026-10",
+      "counties_without_data": 1,
+      "preliminary_months": [
+        "2026-10"
+      ]
+    },
+    "incident_log": {
+      "status": "ok",
+      "incidents": 539,
+      "unverified": 0,
+      "legacy_unknown_verification": 539,
+      "state_level_only": 0,
+      "by_source": {
+        "archive_import": 539
+      },
+      "by_category": {
+        "protest": 397,
+        "service_provider_outage": 2,
+        "road_closure": 58,
+        "transit_disruption": 9,
+        "utility_outage": 40,
+        "hazmat_incident": 33
+      }
+    }
+  },
+  "coverage_ratio": {
+    "protest": 0.9569,
+    "utility_outage": 0.9569,
+    "transit_disruption": 0.9569,
+    "service_provider_outage": 0.9569,
+    "hazmat_incident": 0.9569,
+    "road_closure": 0.9569,
+    "bank_incident": 0.0,
+    "workplace_violence": 0.0,
+    "executive_threat": 0.0,
+    "online_threat": 0.0
+  },
+  "unknown_county_codes": [],
+  "thresholds": {
+    "min_coverage": 0.5,
+    "baseline_months": 24,
+    "min_baseline_months": 6,
+    "flag_z": 2.0,
+    "flag_min_count": 3,
+    "outlook_z": 2.0,
+    "outlook_min_count": 3,
+    "unemployment_shift_pts": 0.5,
+    "stress_index_high": 1.0,
+    "stress_index_low": 0.0,
+    "likelihood_scale": [
+      {
+        "annual_rate_at_least": 1.0,
+        "score": 5,
+        "label": "Expected"
+      },
+      {
+        "annual_rate_at_least": 0.3333,
+        "score": 4,
+        "label": "Likely"
+      },
+      {
+        "annual_rate_at_least": 0.1667,
+        "score": 3,
+        "label": "Possible"
+      },
+      {
+        "annual_rate_at_least": 0.1,
+        "score": 2,
+        "label": "Unlikely"
+      },
+      {
+        "annual_rate_at_least": 0.0,
+        "score": 1,
+        "label": "Rare"
+      }
+    ]
+  },
+  "rows": {
+    "county": 4203,
+    "state": 292,
+    "national": 20,
+    "outlook": 4896,
+    "incidents": 539
+  }
+}
