@@ -575,6 +575,7 @@ def fetch_bankruptcy(first_month: str, last_month: str, legacy: dict[str, str],
     vals: dict[tuple, dict[str, float]] = defaultdict(dict)
     period: dict[str, str] = {}
     got, missing, pending, unknown = [], [], [], set()
+    errors: dict = {}
     for qe in quarter_ends(first_month, last_month):
         if qe >= today:
             continue
@@ -583,11 +584,17 @@ def fetch_bankruptcy(first_month: str, last_month: str, legacy: dict[str, str],
             link = F5A_LINK.search(_get(page, attempts=2).decode("utf-8", "replace"))
             if not link:
                 raise SourceError(f"{page}: no xlsx link")
-            data = parse_f5a(_get(urllib.parse.urljoin(page, link.group(1)), attempts=2))
-        except Exception as e:
+            xlsx = _get(urllib.parse.urljoin(page, link.group(1)), attempts=2)
+        except SourceError as e:
             overdue = (today - qe).days > F5A_PUBLICATION_DAYS
             (missing if overdue else pending).append(qe.isoformat())
             log.info("F-5A %s not available: %s", qe, str(e)[:120])
+            continue
+        try:
+            data = parse_f5a(xlsx)
+        except Exception as e:  # a published table we can't read is an error, not "missing"
+            errors[qe.isoformat()] = f"{type(e).__name__}: {e}"[:200]
+            log.error("F-5A %s could not be parsed: %s", qe, e)
             continue
         m = qe.strftime("%Y-%m")
         got.append(qe.isoformat())
@@ -618,7 +625,7 @@ def fetch_bankruptcy(first_month: str, last_month: str, legacy: dict[str, str],
     # Unknown codes are territories (66xxx Guam, 69xxx N. Mariana Is., 78xxx
     # Virgin Islands) and U.S. Courts' 88888/99999 (county unknown); they count
     # in the national total only.
-    status = _status(len(got), len(got) + len(missing), {}, quarters=got,
+    status = _status(len(got), len(got) + len(missing) + len(errors), errors, quarters=got,
                      missing=missing, not_yet_published=pending,
                      unknown_county_codes=sorted(unknown)[:30])
     if not got:

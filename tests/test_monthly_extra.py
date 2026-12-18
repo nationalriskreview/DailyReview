@@ -207,6 +207,19 @@ class Bankruptcy(unittest.TestCase):
         self.assertEqual(s[("state", "CA", "economic_stress", "bankruptcy_nonbusiness_12m")]["period"]
                          ["2026-09"], "12 months to 2026-09-30")
 
+    def test_parse_error_is_an_error(self):
+        page = b'<a href="/x/bf_f5a_0930.2026.xlsx">Excel</a>'
+        with mock.patch.object(X, "_get", side_effect=lambda url, *a, **k: page
+                               if url.endswith("/f-5a") else b"not a workbook"):
+            s, st = X.fetch_bankruptcy("2026-07", "2026-09", {}, set(), today=date(2026, 12, 18))
+        self.assertEqual(st["status"], "failed")
+        self.assertIn("2026-09-30", st["errors"])
+        self.assertEqual(st["not_yet_published"], [])
+
+    def test_requirements_cover_imports(self):
+        req = (ROOT / "scripts" / "requirements.txt").read_text().lower()
+        self.assertIn("openpyxl", req)
+
     def test_unpublished_recent_quarter_not_missing(self):
         def boom(*a, **k):
             raise X.SourceError("404")
