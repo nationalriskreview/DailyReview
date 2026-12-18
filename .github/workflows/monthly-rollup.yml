@@ -64,6 +64,8 @@ jobs:
           ECON: ${{ github.event_name != 'workflow_dispatch' || inputs.econ }}
           EXTRA: ${{ github.event_name != 'workflow_dispatch' || inputs.extra }}
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          # api.data.gov key for the FBI Crime Data Explorer.
+          DATADOTGOV_API_KEY: ${{ secrets.DATADOTGOV_API_KEY }}
           # Optional: raises Socrata (city police portals) rate limits.
           SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
         run: |

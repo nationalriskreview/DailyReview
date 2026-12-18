@@ -341,3 +341,113 @@ class RollupIntegration(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FbiCde(unittest.TestCase):
+    @staticmethod
+    def _resp(name, counts, coverage=None, participated=None, max_date="12/2026"):
+        actuals = {"United States Offenses": {}, f"{name} Offenses": counts}
+        return {"offenses": {"actuals": actuals},
+                "tooltips": {"Percent of Population Coverage": {name: coverage or {}}},
+                "populations": {"participated_population": {name: participated or {}}},
+                "cde_properties": {"max_data_date": {"UCR": max_date}}}
+
+    def test_config(self):
+        cfg = json.loads((ROOT / "reference" / "fbi_agencies.json").read_text())["agencies"]
+        counties = {c["fips"]: c["state"] for c in
+                    json.loads((ROOT / "reference" / "counties.json").read_text())}
+        fips = [a["county_fips"] for a in cfg]
+        self.assertEqual(len(fips), len(set(fips)), "one agency per county (series key)")
+        for a in cfg:
+            self.assertEqual(counties[a["county_fips"]], a["state"], a["agency_name"])
+            self.assertIn(a["state"], X.STATE_NAMES)
+
+    def test_parse(self):
+        d = self._resp("Illinois", {"01-2026": 490, "05-2026": 129}, {"01-2026": 92.49},
+                       {"01-2026": 11764195})
+        counts, cov, part = X._cde_series(d, "Illinois")
+        self.assertEqual(counts, {"2026-01": 490.0, "2026-05": 129.0})
+        self.assertEqual(cov, {"2026-01": 92.49})
+        self.assertEqual(part, {"2026-01": 11764195.0})
+
+    def test_completeness(self):
+        counts = {"2025-05": 470.0, "2026-04": 465.0, "2026-05": 129.0, "2026-06": 400.0,
+                  "2026-07": 10.0, "2025-07": 12.0}
+        cov = {"2026-04": 91.8, "2026-05": 90.4, "2026-06": 80.0, "2026-07": 90.0}
+        vals, why = X.cde_completeness(counts, cov, {}, ["2026-04", "2026-05", "2026-06", "2026-07"],
+                                       is_agency=False)
+        self.assertEqual(vals, {"2026-04": 465.0, "2026-07": 10.0})  # small base: no YoY rule
+        self.assertIn("under half", why["2026-05"])
+        self.assertIn("coverage 80%", why["2026-06"])
+        vals, why = X.cde_completeness({"2026-04": 5.0, "2026-05": 6.0}, {},
+                                       {"2026-04": 1000.0, "2026-05": 0.0},
+                                       ["2026-04", "2026-05"], is_agency=True)
+        self.assertEqual(vals, {"2026-04": 5.0})
+        self.assertEqual(why["2026-05"], "agency did not report")
+
+    def test_fetch(self):
+        calls = []
+        ag_list = {"COOK": [{"ori": "ILCPD0000", "agency_name": "Chicago Police Department"}],
+                   "HARRIS": [{"ori": "TXHPD0000", "agency_name": "Houston Police Dept."}]}
+        cfg = {"agencies": [
+            {"state": "IL", "agency_name": "Chicago Police Department", "county_fips": "17031",
+             "ori": "ILCPD0000"},
+            {"state": "TX", "agency_name": "Houston Police Department", "county_fips": "48201",
+             "aliases": ["Houston Police Dept"]},
+            {"state": "TX", "agency_name": "Nowhere Police Department", "county_fips": "48113"}]}
+        months = {f"{m:02d}-2026": 100 for m in range(1, 12)}
+        full_cov = {f"{m:02d}-2026": 95.0 for m in range(1, 12)}
+
+        def fake(path, params, key):
+            calls.append(path)
+            if path.startswith("agency/byStateAbbr/"):
+                return ag_list if path.endswith("TX") else {}
+            if path.startswith("summarized/national"):
+                return self._resp("United States", months, full_cov, max_date="11/2026")
+            if path.startswith("summarized/state/"):
+                st = path.split("/")[2]
+                return self._resp(X.STATE_NAMES[st], months, full_cov)
+            if path.startswith("summarized/agency/"):
+                ori = path.split("/")[2]
+                name = "Chicago Police Department" if ori == "ILCPD0000" else "Houston Police Dept."
+                return self._resp(name, months, participated={k: 1.0 for k in months})
+            raise AssertionError(path)
+        with mock.patch.object(X, "_cde", side_effect=fake), \
+                mock.patch.object(X, "REFERENCE", ROOT / "reference"), \
+                mock.patch("monthly_extra.json.loads", wraps=json.loads), \
+                mock.patch.object(X.Path, "read_text", lambda self: json.dumps(cfg)
+                                  if self.name == "fbi_agencies.json" else open(self).read()):
+            s, st = X.fetch_fbi_cde("2026-09", "2026-11", api_key="k")
+        self.assertEqual(st["status"], "partial")  # one agency unresolved
+        self.assertEqual(st["agencies_resolved"], 2)
+        self.assertEqual(st["agencies_unresolved"], ["TX: Nowhere Police Department (0 matches)"])
+        self.assertEqual(st["max_data_date"], "2026-12")
+        nat = s[("national", "US", "police_reported_crime", "fbi_robbery")]
+        self.assertEqual(nat["values"], {"2026-09": 100.0, "2026-10": 100.0, "2026-11": 100.0})
+        self.assertEqual(nat["period"]["2026-11"], "2026-11 (provisional)")
+        self.assertIn(("county", "48201", "police_reported_crime", "fbi_homicide"), s)
+        self.assertIn(("state", "WY", "police_reported_crime", "fbi_reporting_coverage_pct"), s)
+        self.assertNotIn(("county", "48201", "police_reported_crime", "fbi_reporting_coverage_pct"), s)
+        # Every state and the nation, for each offense, plus one agency list
+        # (TX; Chicago has a pinned ORI) and two agencies.
+        self.assertEqual(len([c for c in calls if c.startswith("summarized/state/")]),
+                         len(X.STATE_NAMES) * len(X.CDE_OFFENSES))
+        self.assertEqual([c for c in calls if c.startswith("agency/")], ["agency/byStateAbbr/TX"])
+
+    def test_rate_limit_stops(self):
+        n = {"calls": 0}
+
+        def fake(path, params, key):
+            n["calls"] += 1
+            if n["calls"] > 3:
+                raise X.RateLimited("rate limited")
+            return self._resp("United States", {"10-2026": 5}, {"10-2026": 95.0})
+        with mock.patch.object(X, "_cde", side_effect=fake):
+            s, st = X.fetch_fbi_cde("2026-10", "2026-10", api_key="k")
+        self.assertTrue(st["rate_limited"])
+        self.assertEqual(st["status"], "partial")
+        self.assertEqual(n["calls"], 4)
+
+    def test_no_key(self):
+        s, st = X.fetch_fbi_cde("2026-10", "2026-10", api_key="")
+        self.assertEqual((s, st["status"]), ({}, "skipped_no_auth"))

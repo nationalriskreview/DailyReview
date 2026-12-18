@@ -702,3 +702,225 @@ def fetch_ntas(now: datetime | None = None) -> tuple[dict, dict]:
 
 def load_annual_context() -> dict:
     return json.loads((REFERENCE / "annual_context.json").read_text())["series"]
+
+
+# ---------------------------------------------------------------------------
+# FBI Crime Data Explorer (monthly, national / state / agency)
+# ---------------------------------------------------------------------------
+
+CDE_API = "https://api.usa.gov/crime/fbi/cde"
+CDE_OFFENSES = {  # CDE offense slug -> measure
+    "robbery": "fbi_robbery",
+    "aggravated-assault": "fbi_aggravated_assault",
+    "homicide": "fbi_homicide",
+    "violent-crime": "fbi_violent_crime",
+}
+CDE_MIN_COVERAGE = 85.0       # % of population covered by reporting agencies
+CDE_MIN_YOY_RATIO = 0.5       # below half of the same month a year earlier: withheld
+CDE_MIN_YOY_BASE = 20         # ... when that month had at least this many
+CDE_PROVISIONAL_MONTHS = 6    # months before the FBI's latest data date
+CDE_DELAY_SEC = 0.4
+CDE_PAGE = "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/explorer/crime/crime-trend"
+STATE_NAMES = {
+    "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",
+    "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "DC": "District of Columbia",
+    "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois",
+    "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana",
+    "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota",
+    "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
+    "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+    "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon",
+    "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota",
+    "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia",
+    "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
+}
+
+
+class RateLimited(SourceError):
+    pass
+
+
+def _cde(path: str, params: dict, key: str) -> dict:
+    qs = urllib.parse.urlencode({**params, "API_KEY": key})
+    try:
+        d = json.loads(_get(f"{CDE_API}/{path}?{qs}", attempts=2))
+    except json.JSONDecodeError as e:
+        raise SourceError(f"{path}: non-JSON ({e})") from e
+    err = (d.get("error") or {}) if isinstance(d, dict) else {}
+    if err:
+        if err.get("code") == "OVER_RATE_LIMIT":
+            raise RateLimited(f"{path}: rate limited")
+        raise SourceError(f"{path}: {err.get('code')}: {err.get('message', '')[:120]}")
+    time.sleep(CDE_DELAY_SEC)
+    return d
+
+
+def _ym(mm_yyyy: str) -> str:
+    """'09-2026' -> '2026-09'."""
+    return f"{mm_yyyy[3:7]}-{mm_yyyy[0:2]}"
+
+
+def _cde_series(d: dict, name: str) -> tuple[dict, dict, dict]:
+    """(counts, coverage %, participated population) for `name` (e.g.
+    'Illinois', 'United States', "Cook County Sheriff's Office")."""
+    act = ((d.get("offenses") or {}).get("actuals") or {}).get(f"{name} Offenses") or {}
+    cov = ((d.get("tooltips") or {}).get("Percent of Population Coverage") or {}).get(name) or {}
+    part = ((d.get("populations") or {}).get("participated_population") or {}).get(name) or {}
+    return ({_ym(k): float(v) for k, v in act.items() if v is not None},
+            {_ym(k): float(v) for k, v in cov.items() if v is not None},
+            {_ym(k): float(v) for k, v in part.items() if v is not None})
+
+
+def cde_completeness(counts: dict, coverage: dict, participated: dict, months: list[str],
+                     is_agency: bool) -> tuple[dict, dict]:
+    """Apply the completeness rules; -> (reported values, {month: reason
+    withheld}). Rules: coverage >= CDE_MIN_COVERAGE (state/national); the
+    agency participated that month (agency); and not below CDE_MIN_YOY_RATIO
+    of the same month a year earlier when that was >= CDE_MIN_YOY_BASE."""
+    out, withheld = {}, {}
+    for m in months:
+        if m not in counts:
+            continue
+        v = counts[m]
+        if is_agency:
+            if not participated.get(m):
+                withheld[m] = "agency did not report"
+                continue
+        elif coverage.get(m, 0.0) < CDE_MIN_COVERAGE:
+            withheld[m] = f"coverage {coverage.get(m, 0.0):.0f}% < {CDE_MIN_COVERAGE:.0f}%"
+            continue
+        prior = counts.get(month_add(m, -12))
+        if prior is not None and prior >= CDE_MIN_YOY_BASE and v < CDE_MIN_YOY_RATIO * prior:
+            withheld[m] = f"{v:g} is under half of {prior:g} a year earlier (likely incomplete reporting)"
+            continue
+        out[m] = v
+    return out, withheld
+
+
+def _norm_agency(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", name.lower().replace("'", "")).strip()
+
+
+def fetch_fbi_cde(first_month: str, last_month: str, api_key: str | None = None) -> tuple[dict, dict]:
+    api_key = api_key if api_key is not None else os.environ.get("DATADOTGOV_API_KEY", "")
+    if not api_key:
+        return {}, {"status": "skipped_no_auth",
+                    "reason": "DATADOTGOV_API_KEY not set (free key: https://api.data.gov/signup/)"}
+    # Fetch one extra year so the year-over-year completeness rule applies
+    # to the first months of the window.
+    fetch_from = month_add(first_month, -12)
+    params = {"from": f"{fetch_from[5:7]}-{fetch_from[:4]}", "to": f"{last_month[5:7]}-{last_month[:4]}"}
+    months = months_between(first_month, last_month)
+    series: dict = {}
+    errors: dict = {}
+    withheld_log: dict = {}
+    max_dates = set()
+    requests_made = 0
+    rate_limited = False
+
+    def provisional_label(m: str) -> str:
+        return f"{m} (provisional)" if latest and m > month_add(latest, -CDE_PROVISIONAL_MONTHS) else m
+
+    latest = None
+    plan = [("national", "US", "summarized/national/{off}", "United States")]
+    plan += [("state", st, f"summarized/state/{st}/{{off}}", name) for st, name in STATE_NAMES.items()]
+    raw: dict = {}
+    for level, gid, path, name in plan:
+        for off in CDE_OFFENSES:
+            if rate_limited:
+                break
+            try:
+                d = _cde(path.format(off=off), params, api_key)
+                requests_made += 1
+            except RateLimited as e:
+                rate_limited = True
+                errors["rate_limit"] = str(e)
+                break
+            except Exception as e:
+                errors[f"{gid}/{off}"] = str(e)[:150]
+                continue
+            md = ((d.get("cde_properties") or {}).get("max_data_date") or {}).get("UCR")
+            if md:
+                max_dates.add(md)
+            raw[(level, gid, off)] = (_cde_series(d, name), False)
+            if level == "national":
+                cov = _cde_series(d, name)[1]
+                raw[(level, gid, "_coverage")] = cov
+    if max_dates:
+        latest = max(_ym(x) for x in max_dates)
+
+    # Agencies (county level).
+    cfg = json.loads((REFERENCE / "fbi_agencies.json").read_text())["agencies"]
+    agency_lists: dict[str, dict] = {}
+    unresolved, resolved = [], {}
+    for ag in cfg:
+        if rate_limited:
+            break
+        ori = ag.get("ori")
+        if not ori:
+            st = ag["state"]
+            if st not in agency_lists:
+                try:
+                    agency_lists[st] = _cde(f"agency/byStateAbbr/{st}", {}, api_key)
+                    requests_made += 1
+                except RateLimited as e:
+                    rate_limited = True
+                    errors["rate_limit"] = str(e)
+                    break
+                except Exception as e:
+                    errors[f"agencies/{st}"] = str(e)[:150]
+                    agency_lists[st] = {}
+            names = {_norm_agency(n) for n in [ag["agency_name"], *ag.get("aliases", [])]}
+            hits = [a for county in agency_lists[st].values() for a in county
+                    if _norm_agency(a.get("agency_name", "")) in names]
+            oris = sorted({a["ori"] for a in hits})
+            if len(oris) != 1:
+                unresolved.append(f"{st}: {ag['agency_name']} ({len(oris)} matches)")
+                continue
+            ori = oris[0]
+            ag_name = hits[0]["agency_name"]
+        else:
+            ag_name = ag["agency_name"]
+        resolved[ori] = ag_name
+        for off in CDE_OFFENSES:
+            try:
+                d = _cde(f"summarized/agency/{ori}/{off}", params, api_key)
+                requests_made += 1
+            except RateLimited as e:
+                rate_limited = True
+                errors["rate_limit"] = str(e)
+                break
+            except Exception as e:
+                errors[f"{ori}/{off}"] = str(e)[:150]
+                continue
+            # The agency key is the CDE agency name, which may differ from ours.
+            keys = [k[:-len(" Offenses")] for k in ((d.get("offenses") or {}).get("actuals") or {})
+                    if k.endswith(" Offenses") and not k.startswith("United States")]
+            name = ag_name if f"{ag_name} Offenses" in (d.get("offenses") or {}).get("actuals", {}) \
+                else (keys[0] if keys else ag_name)
+            raw[("county", ag["county_fips"], off, ori)] = (_cde_series(d, name), True)
+
+    for key, val in raw.items():
+        if key[2] == "_coverage":
+            continue
+        (counts, cov, part), is_agency = val
+        level, gid, off = key[0], key[1], key[2]
+        values, withheld = cde_completeness(counts, cov, part, months, is_agency)
+        if withheld:
+            withheld_log[f"{level}/{gid}/{off}"] = withheld
+        src = ("FBI Crime Data Explorer" + (f" ({resolved.get(key[3], '')})" if is_agency else ""))
+        series[(level, gid, "police_reported_crime", CDE_OFFENSES[off])] = _series(
+            values, "offenses", src, outlook=True,
+            period={m: provisional_label(m) for m in values}, url=CDE_PAGE)
+        if level != "county" and off == "robbery":
+            series[(level, gid, "police_reported_crime", "fbi_reporting_coverage_pct")] = _series(
+                {m: cov[m] for m in months if m in cov}, "% of population covered",
+                "FBI Crime Data Explorer", count_like=False,
+                period={m: provisional_label(m) for m in months if m in cov}, url=CDE_PAGE)
+    status = "failed" if not series else ("partial" if errors or unresolved else "ok")
+    return series, {"status": status, "requests": requests_made, "rate_limited": rate_limited,
+                    "max_data_date": latest, "agencies_resolved": len(resolved),
+                    "agencies_unresolved": unresolved,
+                    "withheld_months": {k: v for k, v in list(withheld_log.items())[:40]},
+                    "withheld_series": len(withheld_log),
+                    **({"errors": dict(list(errors.items())[:10])} if errors else {})}

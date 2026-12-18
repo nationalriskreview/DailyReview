@@ -645,7 +645,8 @@ def fetch_extras(first: str, last: str, counties: dict, now: datetime) -> tuple[
             ("crowd_counting_consortium", lambda: X.fetch_ccc(first, last, legacy)),
             ("uscourts_bankruptcy", lambda: X.fetch_bankruptcy(first, last, legacy,
                                                                set(counties), today=today)),
-            ("fdic_failures", lambda: X.fetch_fdic_failures(first, last))):
+            ("fdic_failures", lambda: X.fetch_fdic_failures(first, last)),
+            ("fbi_crime_data_explorer", lambda: X.fetch_fbi_cde(first, last))):
         try:
             s, st = fn()
         except Exception as e:  # a broken source must not stop the rollup
