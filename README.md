@@ -208,6 +208,10 @@ Manual workflow running `scripts/backfill_events.py`:
 
 Backfill and the daily run share the Gemini key's daily quota; keep `max_llm_calls` below the quota minus the daily run's usage (`llm_filter_gemini.calls_used`). The range end is clamped to the start of the daily incident log.
 
+**Scheduled continuation.** The workflow also runs daily at 11:07 Pacific (after the daily collection, whose Gemini quota resets at midnight Pacific) in `run` mode for the four threat categories from `SCHEDULE_START` (2025-12-01) to today, using up to `SCHEDULE_MAX_LLM_CALLS` (700) Gemini calls. Covered chunks are skipped, so it picks up where the previous day stopped; once history is complete it finds nothing to do. Both values are set at the top of the workflow.
+
+**Chunk size.** Each chunk also reads the GDELT partition of the day after it (rows are loaded just after their timestamp), so one-day chunks scan about twice the bytes of the days they cover. The default is 7-day chunks (`chunk_days`): the 12-month estimate drops from about 465 GB to about 270 GB.
+
 ## Monthly rollup (`data/monthly/`)
 
 `.github/workflows/monthly-rollup.yml` runs `scripts/monthly_rollup.py` on the 6th of each month for the two latest complete months (so every month is rolled up twice — the second pass picks up late economic data), and on demand for any months. It writes only `data/monthly/`. Months are Pacific calendar months; a re-run overwrites the month.
@@ -239,7 +243,7 @@ BLS county data trails by about 1–2 months; the second roll-up of each month f
 
 **Outlook ratings**
 
-- Incident categories: the last 3 months' mean of `incidents_adjusted` against the baseline before them (z of the 3-month mean ≥ 2 and ≥ 3 incidents → **Elevated**; ≤ −2 → **Lowered**; else **Stable**; fewer than 6 baseline months or incomplete recent coverage → **Insufficient data**). `likelihood_hint` maps the annualized incident rate to the LTA likelihood scale: ≥ 1/yr → 5 Expected, ≥ 1/3 → 4 Likely, ≥ 1/6 → 3 Possible, ≥ 1/10 → 2 Unlikely, else 1 Rare.
+- Incident categories: the last 3 months' mean of `incidents_adjusted` against the baseline before them (z of the 3-month mean ≥ 2 and ≥ 3 incidents → **Elevated**; ≤ −2 → **Lowered**; else **Stable**; fewer than 6 baseline months or incomplete recent coverage → **Insufficient data**). `likelihood_hint` maps the annualized incident rate to a 1–5 return-period likelihood scale: ≥ 1/yr → 5 Expected, ≥ 1/3 → 4 Likely, ≥ 1/6 → 3 Possible, ≥ 1/10 → 2 Unlikely, else 1 Rare.
 - `economic_stress`: unemployment's 3-month average against the same 3 months a year earlier (≥ +0.5 pts → Elevated, ≤ −0.5 → Lowered; one missing month tolerated, e.g. October 2025, which BLS never published). Nationally, a financial stress index above 1.0 also makes it Elevated.
 
 All thresholds are constants at the top of `scripts/monthly_rollup.py` and are recorded in each manifest. History matters: incident ratings need 9 months of coverage (3 recent + 6 baseline), so they fill in as the incident log and its backfill grow.

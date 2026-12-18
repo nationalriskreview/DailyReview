@@ -1,10 +1,19 @@
 name: Backfill Incident History
 
-# Manual only. Reconstructs data/events/history/ for the time before daily
-# collection began (see scripts/backfill_events.py). Writes only to
-# data/events/history/, which the daily workflow never touches, so the two
-# can run at the same time without conflicting pushes.
+# Reconstructs data/events/history/ for the time before daily collection
+# began (see scripts/backfill_events.py). Writes only to data/events/history/,
+# which the daily workflow never touches, so the two can run at the same time
+# without conflicting pushes.
+#
+# Scheduled daily: continues the threat-category backfill from SCHEDULE_START
+# to today within SCHEDULE_MAX_LLM_CALLS Gemini calls. Covered weeks are
+# skipped, so it resumes where it stopped and, once history is complete, ends
+# in about a minute. 11:07 Pacific: after the daily collection (00:00-03:00
+# Pacific) has used its share of the Gemini quota, which resets at midnight
+# Pacific.
 "on":
+  schedule:
+    - cron: '7 19 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -29,9 +38,13 @@ name: Backfill Incident History
         type: string
         default: "900"
       max_gb:
-        description: "Refuse any one-day chunk that would scan more GB than this"
+        description: "Refuse any chunk that would scan more GB than this"
         type: string
         default: "300"
+      chunk_days:
+        description: "Days per chunk (7 scans ~45% fewer bytes than 1: each chunk also reads the following day)"
+        type: string
+        default: "7"
       publish:
         description: "Commit and push data/events/history (run / import-archive)"
         type: boolean
@@ -46,6 +59,8 @@ concurrency:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+  SCHEDULE_START: "2025-12-01"
+  SCHEDULE_MAX_LLM_CALLS: "700"
 
 jobs:
   backfill:
@@ -68,24 +83,29 @@ jobs:
 
       - name: Backfill
         env:
-          MODE: ${{ inputs.mode }}
+          MODE: ${{ inputs.mode || 'run' }}
           START: ${{ inputs.start }}
           END: ${{ inputs.end }}
-          CATEGORIES: ${{ inputs.categories }}
+          CATEGORIES: ${{ inputs.categories || 'bank_incident,workplace_violence,executive_threat,online_threat' }}
           MAX_LLM_CALLS: ${{ inputs.max_llm_calls }}
-          MAX_GB: ${{ inputs.max_gb }}
+          MAX_GB: ${{ inputs.max_gb || '300' }}
+          CHUNK_DAYS: ${{ inputs.chunk_days || '7' }}
           GCP_SA_KEY_JSON: ${{ secrets.GCP_SA_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          # Scheduled runs: continue the default backfill up to today.
+          START="${START:-$SCHEDULE_START}"
+          END="${END:-$(date -u +%Y-%m-%d)}"
+          MAX_LLM_CALLS="${MAX_LLM_CALLS:-$SCHEDULE_MAX_LLM_CALLS}"
           args=("$MODE" --categories "$CATEGORIES" --max-llm-calls "$MAX_LLM_CALLS"
-                --max-gb "$MAX_GB" --max-minutes 300)
+                --max-gb "$MAX_GB" --chunk-days "$CHUNK_DAYS" --max-minutes 300)
           if [ "$MODE" != "import-archive" ]; then
             args+=(--start "$START" --end "$END")
           fi
           python scripts/backfill_events.py "${args[@]}"
 
       - name: Upload results
-        if: inputs.mode == 'run' || inputs.mode == 'import-archive'
+        if: github.event_name == 'schedule' || inputs.mode == 'run' || inputs.mode == 'import-archive'
         uses: actions/upload-artifact@v4
         with:
           name: history-${{ github.run_id }}
@@ -94,11 +114,11 @@ jobs:
           retention-days: 14
 
       - name: Commit results
-        if: inputs.publish && (inputs.mode == 'run' || inputs.mode == 'import-archive')
+        if: github.event_name == 'schedule' || (inputs.publish && (inputs.mode == 'run' || inputs.mode == 'import-archive'))
         env:
-          MODE: ${{ inputs.mode }}
-          START: ${{ inputs.start }}
-          END: ${{ inputs.end }}
+          MODE: ${{ inputs.mode || 'run' }}
+          START: ${{ inputs.start || 'scheduled' }}
+          END: ${{ inputs.end || 'today' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

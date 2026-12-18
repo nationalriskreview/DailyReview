@@ -87,7 +87,7 @@ UNEMPLOYMENT_SHIFT = 0.5    # pts, 3-month average vs the same 3 months a year e
 STRESS_INDEX_HIGH = 1.0     # STLFSI4 monthly mean above this = elevated stress
 STRESS_INDEX_LOW = 0.0
 
-# LTA likelihood scale (return-period basis) from the annualized incident rate.
+# 1-5 likelihood scale (return-period basis) from the annualized incident rate.
 LIKELIHOOD_SCALE = [(1.0, 5, "Expected"), (1 / 3, 4, "Likely"), (1 / 6, 3, "Possible"),
                     (1 / 10, 2, "Unlikely"), (0.0, 1, "Rare")]
 
