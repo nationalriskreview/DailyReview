@@ -8,10 +8,17 @@ import shutil
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from fetch_gdelt import GDELT_CATEGORIES
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
-SCHEMA_VERSION = "1.9"
+SCHEMA_VERSION = "2.0"
+# `date` (and the archive file name) is the Pacific calendar date of the run:
+# the workflow collects once per Pacific day, so a UTC date could give two
+# runs the same date (one archive overwriting the other) and skip a day.
+DATE_TZ = ZoneInfo("America/Los_Angeles")
 
 log = logging.getLogger(__name__)
 
@@ -31,6 +38,16 @@ OUTPUT_NOTES = {
         "+ transit noun) plus LLM precision pass. Complements `transit` "
         "(GTFS-RT) by surfacing events that haven't yet been encoded in "
         "structured agency feeds."
+    ),
+    "threat_categories": (
+        "bank_incident, workplace_violence, executive_threat and online_threat "
+        "are GDELT-news categories for threat reporting (see README). Each "
+        "item carries the LLM's judgement: llm_verified, subtype, target_type, "
+        "financial_institution, violent, fatalities, injuries, arrest, "
+        "event_date (null when the title doesn't say). The permanent, "
+        "de-duplicated incident log for all GDELT categories is "
+        "data/events/YYYY-MM.jsonl, with collection coverage in "
+        "data/events/coverage.json."
     ),
     "amtrak": (
         "Amtrak service-stoppage and full-station-closure advisories scraped "
@@ -66,6 +83,10 @@ DATA_WINDOWS = {
     "service_provider_outage": "24h",
     "hazmat_incident": "24h",
     "road_closure": "24h",
+    "bank_incident": "24h",
+    "workplace_violence": "24h",
+    "executive_threat": "24h",
+    "online_threat": "24h",
     "wildfires": "active (NIFC WFIGS, not fully contained)",
     "transit": "live",
     "amtrak": "active (effective today per Amtrak page)",
@@ -99,12 +120,7 @@ def _county_record(
 ) -> dict:
     alerts = {
         "weather": (weather or []) + (forecast or []),
-        "protest": (gdelt or {}).get("protest", []),
-        "utility_outage": (gdelt or {}).get("utility_outage", []),
-        "transit_disruption": (gdelt or {}).get("transit_disruption", []),
-        "service_provider_outage": (gdelt or {}).get("service_provider_outage", []),
-        "hazmat_incident": (gdelt or {}).get("hazmat_incident", []),
-        "road_closure": (gdelt or {}).get("road_closure", []),
+        **{cat: (gdelt or {}).get(cat, []) for cat in GDELT_CATEGORIES},
         "wildfires": wildfires or [],
         "transit": transit or [],
         "amtrak": amtrak or [],
@@ -249,7 +265,7 @@ def write_all(
     data_sources = data_sources or {}
     run_health = _compute_run_health(data_sources)
     now = datetime.now(timezone.utc)
-    today = now.date().isoformat()
+    today = now.astimezone(DATE_TZ).date().isoformat()
 
     records: list[dict] = []
     by_fips: dict[str, dict] = {}

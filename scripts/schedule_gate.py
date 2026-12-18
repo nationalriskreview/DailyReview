@@ -27,6 +27,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -97,6 +98,9 @@ def count_attempts_today(now_utc: datetime) -> int | None:
     api = os.environ.get("GITHUB_API_URL", "https://api.github.com")
     workflow_ref = os.environ.get("GITHUB_WORKFLOW_REF", "")
     this_run = os.environ.get("GITHUB_RUN_ID")
+    # Only runs on this branch count: test runs on another branch must not
+    # use up the main branch's daily attempts.
+    branch = os.environ.get("GITHUB_REF_NAME", "")
     # owner/repo/.github/workflows/daily-digest.yml@refs/heads/main
     workflow_file = workflow_ref.split("@")[0].rsplit("/", 1)[-1]
     if not (token and repo and workflow_file):
@@ -110,7 +114,8 @@ def count_attempts_today(now_utc: datetime) -> int | None:
     try:
         runs = _gh_get(
             f"{api}/repos/{repo}/actions/workflows/{workflow_file}/runs"
-            f"?created=%3E%3D{since_q}&per_page=100", token,
+            f"?created=%3E%3D{since_q}&per_page=100"
+            + (f"&branch={urllib.parse.quote(branch, safe='')}" if branch else ""), token,
         ).get("workflow_runs", [])
         attempts = 0
         for run in runs:

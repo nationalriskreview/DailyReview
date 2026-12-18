@@ -1,0 +1,116 @@
+name: Backfill Incident History
+
+# Manual only. Reconstructs data/events/history/ for the time before daily
+# collection began (see scripts/backfill_events.py). Writes only to
+# data/events/history/, which the daily workflow never touches, so the two
+# can run at the same time without conflicting pushes.
+"on":
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "estimate (free dry run) | probe (query + filters, no LLM) | run | import-archive"
+        type: choice
+        options: [estimate, probe, run, import-archive]
+        default: estimate
+      start:
+        description: "First UTC day, YYYY-MM-DD (not used by import-archive)"
+        type: string
+        default: ""
+      end:
+        description: "Last UTC day, exclusive, YYYY-MM-DD (clamped to the start of live collection)"
+        type: string
+        default: ""
+      categories:
+        description: "Comma-separated GDELT categories"
+        type: string
+        default: "bank_incident,workplace_violence,executive_threat,online_threat"
+      max_llm_calls:
+        description: "Gemini calls this run may use (shares the daily key's quota)"
+        type: string
+        default: "900"
+      max_gb:
+        description: "Refuse any one-day chunk that would scan more GB than this"
+        type: string
+        default: "300"
+      publish:
+        description: "Commit and push data/events/history (run / import-archive)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backfill-events
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Backfill
+        env:
+          MODE: ${{ inputs.mode }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          CATEGORIES: ${{ inputs.categories }}
+          MAX_LLM_CALLS: ${{ inputs.max_llm_calls }}
+          MAX_GB: ${{ inputs.max_gb }}
+          GCP_SA_KEY_JSON: ${{ secrets.GCP_SA_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          args=("$MODE" --categories "$CATEGORIES" --max-llm-calls "$MAX_LLM_CALLS"
+                --max-gb "$MAX_GB" --max-minutes 300)
+          if [ "$MODE" != "import-archive" ]; then
+            args+=(--start "$START" --end "$END")
+          fi
+          python scripts/backfill_events.py "${args[@]}"
+
+      - name: Upload results
+        if: inputs.mode == 'run' || inputs.mode == 'import-archive'
+        uses: actions/upload-artifact@v4
+        with:
+          name: history-${{ github.run_id }}
+          path: data/events/history/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Commit results
+        if: inputs.publish && (inputs.mode == 'run' || inputs.mode == 'import-archive')
+        env:
+          MODE: ${{ inputs.mode }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/events/history/
+          if git diff --staged --quiet; then
+            echo "No history changes"; exit 0
+          fi
+          git commit -m "Incident history: $MODE $START..$END"
+          # The daily job may have pushed meanwhile; it never touches
+          # data/events/history/, so a rebase cannot conflict.
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 10
+          done
+          exit 1

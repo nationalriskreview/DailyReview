@@ -14,6 +14,7 @@ import logging
 import os
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import aiohttp
@@ -25,7 +26,11 @@ from fetch_nws import (
     fetch_active_alerts, bucket_alerts_by_county, fetch_forecasts_for_counties,
 )
 from fetch_airquality import fetch_air_quality_for_counties
-from fetch_gdelt import collect_gdelt_by_county, GDELT_CATEGORIES
+from fetch_gdelt import (
+    collect_gdelt_by_county, GDELT_CATEGORIES, apply_threat_precedence,
+    restrict_to_since,
+)
+import event_log
 from fetch_wildfires import fetch_wildfires_by_county
 from fetch_transit import fetch_transit_by_county
 from fetch_fema import fetch_fema_by_county
@@ -36,7 +41,7 @@ from fetch_nndss import fetch_notifiable_disease_alerts
 from fetch_amtrak import fetch_amtrak_advisories
 from fetch_faa import fetch_faa_advisories
 from fetch_service_status import fetch_service_outages, fetch_coded_service_outages
-from llm_filter import filter_gdelt_results
+from llm_filter import filter_gdelt_results, unverified_annotation
 from build_outputs import write_all
 
 
@@ -49,6 +54,156 @@ log = logging.getLogger("collect_digest")
 
 def _truncate_error(e: Exception, n: int = 200) -> str:
     return f"{type(e).__name__}: {e}"[:n]
+
+
+def _collect_gdelt_section(counties: list[dict], skip_gdelt: bool,
+                           data_sources: dict) -> dict:
+    """GDELT news categories for the live feed, plus the incident log.
+
+    The window comes from data/events/coverage.json (event_log.next_window):
+    it covers the last 24h and, if the previous run was longer ago, the hours
+    since then (up to 72h), so the incident log has no gaps between runs.
+    Every confirmed (or, on LLM failure, unverified) article in the window is
+    merged into data/events/; the live feed keeps the last 24h only.
+    Fills data_sources gdelt / llm_filter_gemini / event_log; returns the
+    live FIPS -> {category: [articles]} map.
+    """
+    if skip_gdelt:
+        log.info("GDELT: skipped (--skip-gdelt)")
+        data_sources["gdelt"] = {"status": "skipped", "reason": "--skip-gdelt flag"}
+        data_sources["llm_filter_gemini"] = {"status": "skipped", "reason": "gdelt skipped"}
+        data_sources["event_log"] = {"status": "skipped", "reason": "gdelt skipped"}
+        return {}
+
+    coverage = event_log.load_coverage()
+    now = datetime.now(timezone.utc)
+    start, end, win = event_log.next_window(now, coverage)
+    if win["gap_start"]:
+        log.warning("GDELT: previous window ended %s; hours before %s are not "
+                    "collected (beyond the %s lookback)", win["gap_start"],
+                    win["gap_end"], event_log.MAX_LOOKBACK)
+    log.info("GDELT: querying BigQuery (one GKG scan) for %s .. %s",
+             start.isoformat(timespec="minutes"), end.isoformat(timespec="minutes"))
+
+    gdelt_by_fips: dict = {}
+    gdelt_stats: dict = {}
+    try:
+        gdelt_by_fips, gdelt_stats = collect_gdelt_by_county(start, end)
+        log.info("GDELT: %d counties had matches", len(gdelt_by_fips))
+        data_sources["gdelt"] = {
+            "status": "ok",
+            "counties_with_matches": len(gdelt_by_fips),
+            "items_pre_llm": _category_totals(gdelt_by_fips),
+            **gdelt_stats,
+            "gap_before_window": ({"start": win["gap_start"], "end": win["gap_end"]}
+                                  if win["gap_start"] else None),
+        }
+        if gdelt_stats.get("row_limit_hit"):
+            data_sources["gdelt"]["status"] = "partial"
+            data_sources["gdelt"]["error"] = "row limit hit; some candidates dropped"
+    except Exception as e:
+        log.error("GDELT BigQuery failed (continuing with empty): %s", e)
+        gdelt_by_fips = {}
+        data_sources["gdelt"] = {
+            "status": "failed", "error": _truncate_error(e),
+            "window_start": start.isoformat(), "window_end": end.isoformat(),
+        }
+
+    llm_stats: dict = {}
+    if gdelt_by_fips:
+        try:
+            gdelt_by_fips, llm_stats = filter_gdelt_results(
+                gdelt_by_fips, index_by_fips(counties))
+            removed = apply_threat_precedence(gdelt_by_fips)
+            gdelt_by_fips = {f: b for f, b in gdelt_by_fips.items() if any(b.values())}
+            log.info("GDELT (post-LLM): %d counties remain; %d county items "
+                     "dropped by threat-category precedence",
+                     len(gdelt_by_fips), removed)
+            # Unverified articles (call cap, Gemini errors) were passed
+            # through unfiltered: partial, or failed if none was verified.
+            unverified = llm_stats.get("unverified_articles", 0)
+            if llm_stats.get("skipped_reason"):
+                llm_status = "skipped"
+            elif unverified and not llm_stats.get("verified_articles"):
+                llm_status = "failed"
+            elif unverified:
+                llm_status = "partial"
+            else:
+                llm_status = "ok"
+            data_sources["llm_filter_gemini"] = {
+                "status": llm_status,
+                "counties_with_matches": len(gdelt_by_fips),
+                "items_post_llm": _category_totals(gdelt_by_fips),
+                "precedence_removed": removed,
+                **llm_stats,
+            }
+        except Exception as e:
+            log.error("LLM filter failed (continuing with unfiltered): %s", e)
+            gdelt_by_fips = {
+                f: {c: [{**a, **unverified_annotation(c)} for a in items]
+                    for c, items in b.items()}
+                for f, b in gdelt_by_fips.items()}
+            data_sources["llm_filter_gemini"] = {
+                "status": "failed", "error": _truncate_error(e),
+            }
+    else:
+        data_sources["llm_filter_gemini"] = {
+            "status": "skipped", "reason": "no gdelt rows to filter",
+        }
+
+    # Incident log + coverage. A failed GDELT fetch is still recorded (so the
+    # gap is visible) but doesn't advance the high-water mark.
+    generated_at = now.isoformat(timespec="seconds")
+    try:
+        rows = event_log.incidents_from_gdelt(gdelt_by_fips, generated_at, "daily")
+        merge_stats = event_log.merge_into_log(rows)
+        event_log.record_run(coverage, {
+            "mode": "daily",
+            "generated_at": generated_at,
+            "collection_date": event_log.pacific_date(now),
+            "window_start": start.isoformat(),
+            "window_end": end.isoformat(),
+            "categories": list(GDELT_CATEGORIES),
+            "gdelt_status": data_sources["gdelt"]["status"],
+            "llm_status": data_sources["llm_filter_gemini"]["status"],
+            "llm_model": llm_stats.get("model"),
+            "rows": gdelt_stats.get("rows"),
+            "bytes_processed": gdelt_stats.get("bytes_processed"),
+            "incidents_in": len(rows),
+            "unverified_articles": llm_stats.get("unverified_articles", 0),
+            "new_events": merge_stats["new_by_category"],
+            "merged_url": merge_stats["merged_url"],
+            "merged_similar": merge_stats["merged_similar"],
+            "gap_before": ({"start": win["gap_start"], "end": win["gap_end"]}
+                           if win["gap_start"] else None),
+        })
+        event_log.save_coverage(coverage)
+        data_sources["event_log"] = {
+            "status": "ok",
+            "incidents_in": len(rows),
+            "new": merge_stats["new"],
+            "new_by_category": merge_stats["new_by_category"],
+            "merged_url": merge_stats["merged_url"],
+            "merged_similar": merge_stats["merged_similar"],
+            "months_written": merge_stats.get("months_written", []),
+        }
+        log.info("Event log: %d incidents in, %d new %s, %d merged by url, %d similar",
+                 len(rows), merge_stats["new"], merge_stats["new_by_category"],
+                 merge_stats["merged_url"], merge_stats["merged_similar"])
+    except Exception as e:
+        log.error("Event log update failed: %s", e)
+        data_sources["event_log"] = {"status": "failed", "error": _truncate_error(e)}
+
+    # The live feed reports the last 24h only.
+    return restrict_to_since(gdelt_by_fips, end - event_log.LIVE_WINDOW)
+
+
+def _category_totals(by_fips: dict) -> dict[str, int]:
+    totals = {c: 0 for c in GDELT_CATEGORIES}
+    for buckets in by_fips.values():
+        for k in totals:
+            totals[k] += len(buckets.get(k, []))
+    return totals
 
 
 async def run(limit: int | None = None, skip_gdelt: bool = False) -> int:
@@ -153,71 +308,10 @@ async def run(limit: int | None = None, skip_gdelt: bool = False) -> int:
             "status": "failed", "error": _truncate_error(e),
         }
 
-    # --- GDELT (protest, utility, transit, service-provider, hazmat, road) ---
-    gdelt_by_fips: dict = {}
-    if skip_gdelt:
-        log.info("GDELT: skipped (--skip-gdelt)")
-        data_sources["gdelt"] = {"status": "skipped", "reason": "--skip-gdelt flag"}
-        data_sources["llm_filter_gemini"] = {"status": "skipped", "reason": "gdelt skipped"}
-    else:
-        log.info("GDELT: querying BigQuery (single SQL, gkg_partitioned 24h)")
-        try:
-            gdelt_by_fips = await asyncio.get_event_loop().run_in_executor(
-                None, collect_gdelt_by_county
-            )
-            log.info("GDELT: %d counties had matches", len(gdelt_by_fips))
-            cat_totals: dict[str, int] = {c: 0 for c in GDELT_CATEGORIES}
-            for buckets in gdelt_by_fips.values():
-                for k in cat_totals:
-                    cat_totals[k] += len(buckets.get(k, []))
-            data_sources["gdelt"] = {
-                "status": "ok",
-                "counties_with_matches": len(gdelt_by_fips),
-                "items_pre_llm": cat_totals,
-            }
-        except Exception as e:
-            log.error("GDELT BigQuery failed (continuing with empty): %s", e)
-            gdelt_by_fips = {}
-            data_sources["gdelt"] = {
-                "status": "failed", "error": _truncate_error(e),
-            }
-
-        if gdelt_by_fips:
-            try:
-                gdelt_by_fips, llm_stats = await asyncio.get_event_loop().run_in_executor(
-                    None, filter_gdelt_results, gdelt_by_fips, index_by_fips(counties)
-                )
-                log.info("GDELT (post-LLM): %d counties remain", len(gdelt_by_fips))
-                cat_totals_post: dict[str, int] = {c: 0 for c in GDELT_CATEGORIES}
-                for buckets in gdelt_by_fips.values():
-                    for k in cat_totals_post:
-                        cat_totals_post[k] += len(buckets.get(k, []))
-                # Unverified articles (call cap, Gemini errors) were passed
-                # through unfiltered: partial, or failed if none was verified.
-                unverified = llm_stats.get("unverified_articles", 0)
-                if llm_stats.get("skipped_reason"):
-                    llm_status = "skipped"
-                elif unverified and not llm_stats.get("verified_articles"):
-                    llm_status = "failed"
-                elif unverified:
-                    llm_status = "partial"
-                else:
-                    llm_status = "ok"
-                data_sources["llm_filter_gemini"] = {
-                    "status": llm_status,
-                    "counties_with_matches": len(gdelt_by_fips),
-                    "items_post_llm": cat_totals_post,
-                    **llm_stats,
-                }
-            except Exception as e:
-                log.error("LLM filter failed (continuing with unfiltered): %s", e)
-                data_sources["llm_filter_gemini"] = {
-                    "status": "failed", "error": _truncate_error(e),
-                }
-        else:
-            data_sources["llm_filter_gemini"] = {
-                "status": "skipped", "reason": "no gdelt rows to filter",
-            }
+    # --- GDELT (news categories) + LLM filter + incident log ---
+    gdelt_by_fips = await asyncio.get_event_loop().run_in_executor(
+        None, _collect_gdelt_section, counties, skip_gdelt, data_sources
+    )
 
     # --- NIFC wildfires ---
     log.info("NIFC: fetching active wildfires")

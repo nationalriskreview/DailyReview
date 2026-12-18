@@ -18,7 +18,10 @@ CDN alternative: `https://cdn.jsdelivr.net/gh/nationalriskreview/DailyReview@mai
 | `states/{abbr}.json` | State-level roll-up (e.g. `CA`, `NY`, `TX`). |
 | `nyc/index.json` | All five NYC boroughs in one file. |
 | `nyc/{borough}.json` | Single borough: `manhattan`, `brooklyn`, `queens`, `bronx`, `staten-island`. |
-| `archive/{YYYY-MM-DD}.json` | Historical daily snapshot. Written only on days with active alerts. Last 365 days retained. |
+| `archive/{YYYY-MM-DD}.json` | Historical daily snapshot (alerted counties only), named by the run's Pacific date. Kept indefinitely (nothing prunes them). |
+| `events/{YYYY-MM}.jsonl` | Permanent incident log for every GDELT category, one incident per line, from the start of the incident log (schema 2.0) onward. See [Incident log](#incident-log-dataevents). |
+| `events/coverage.json` | Which time windows each collection covered, per category, with statuses. |
+| `events/history/…` | The same, reconstructed for the time before the incident log began (GDELT backfill and an import of the old archive). |
 
 ## Categories
 
@@ -27,12 +30,38 @@ Each county object exposes alerts in these buckets:
 - **`weather`** — NWS Warnings, Hurricane/Tropical/Winter Storm Watches, and 24h gridpoint forecast exceeding 1" rain, 6" snow, >105°F heat, or <0°F cold. Alerts of the same event type are consolidated into one entry per county (a hazard is often issued as many near-identical alerts across a county's NWS zones and neighboring offices): the merged entry keeps the highest severity/urgency, widens the window to `[earliest effective, latest expires]`, and reports `count` of merged source alerts.
 - **`protest`** — Protests / demonstrations that are upcoming, ongoing, or occurred within the past 24h (GDELT GKG, protest-event title filter + LLM confirmation). Includes `is_new` flag.
 
-**GDELT category notes:** all GDELT-sourced categories (`protest`, `utility_outage`, `transit_disruption`, `service_provider_outage`, `hazmat_incident`, `road_closure`) are restricted to US locations (query + US-county extraction) and to US news sources (foreign country-code-TLD outlets are dropped). Same-event duplicates (the same story syndicated across outlets) are collapsed into a single entry with a merged `sources` array (`[{url, domain}, ...]`); `url`/`domain` remain the primary source.
+**GDELT category notes:** all GDELT-sourced categories (`protest`, `utility_outage`, `transit_disruption`, `service_provider_outage`, `hazmat_incident`, `road_closure`, `bank_incident`, `workplace_violence`, `executive_threat`, `online_threat`) come from one BigQuery scan of GDELT GKG per run, restricted to US locations (query + US-county extraction) and to US news sources (foreign country-code-TLD outlets are dropped). The live feed reports articles first seen in the 24 hours before the run (GKG `DATE`). Same-event duplicates (the same story syndicated across outlets) are collapsed into a single entry with a merged `sources` array (`[{url, domain}, ...]`); `url`/`domain` remain the primary source. Every GDELT item also carries the LLM's judgement (see [LLM fields](#llm-fields-on-gdelt-items)).
 - **`utility_outage`** — Significant disruptions to power or water (GDELT GKG, keyword filter + LLM confirmation). Includes `is_new` flag.
 - **`transit_disruption`** — Major transit disruptions reported in past-24h news (GDELT GKG, strict disruption-verb + transit-noun title filter, conditional/resolution language rejected, LLM precision pass). Covers strikes, derailments, system shutdowns, mass cancellations, evacuations. Complements `transit` by surfacing events before they are encoded in structured agency feeds.
 - **`service_provider_outage`** — Operational outages/disruptions at major cloud, telecom, and SaaS providers (Microsoft/Azure, Google Cloud, AWS, Oracle, Cloudflare, Salesforce, Verizon, AT&T, T-Mobile, Comcast, …) reported in past-24h news (GDELT GKG: provider-organization prefilter + provider-name + outage-word title filter + LLM confirmation). Product launches, earnings, and security-patch stories are rejected. Includes `is_new` flag.
 - **`hazmat_incident`** — Hazardous-materials / industrial accidents (chemical spill or leak, plant/refinery explosion, toxic or gas release, pipeline rupture) causing evacuations, shelter-in-place, or closures (GDELT GKG: `MANMADE_DISASTER` theme + hazmat title filter + LLM confirmation). Includes `is_new` flag.
 - **`road_closure`** — Major roadway closures — an interstate, highway, freeway, or key bridge/tunnel closed or blocked across all lanes / both directions due to an incident, crash, flooding, or damage (GDELT GKG: transport/infrastructure themes + highway-noun + closure-verb title filter; routine lane/ramp closures and planned construction rejected; LLM confirmation). Includes `is_new` flag.
+
+Threat categories (GDELT GKG, title filter + LLM confirmation; no GKG theme prefilter). Their title filters reject court and aftermath coverage of older incidents (sentenced, trial, verdict, anniversary, …): they count incidents, not proceedings.
+
+- **`bank_incident`** — Robberies, attempted robberies and violent or threatening incidents at or against banks, credit unions, ATMs and armored cash vehicles: robbery, takeover robbery, ATM theft/attack, assault, shooting, hostage situation, bomb threat, suspicious device. Title needs a financial-institution noun and an incident word; food/blood banks, the West Bank, central banks, fraud, scams and cyber incidents are rejected.
+- **`workplace_violence`** — Violence or credible threats of violence at a workplace (by a current/former employee, customer, or an employee's domestic partner), and active-shooter / mass-shooting events at any venue. Title needs an active-shooter phrase, or a violence word plus a workplace word; police shootings are rejected.
+- **`executive_threat`** — Threats, attacks, plots, stalking/harassment, swatting or doxxing directed at corporate executives, founders, board members and similar business leaders, including arrests or charges for them. Title needs an executive noun and a threat/attack word; earnings/pay/deal coverage and cyber incidents are rejected.
+- **`online_threat`** — Threats of physical violence made online or by electronic message, swatting and doxxing, and online calls to violence, including arrests or charges for them. Physical-world threats only: cyber attacks, hacking and phishing are out of scope and rejected.
+
+When one article is confirmed in several threat categories it is kept only in the first of `executive_threat`, `online_threat`, `bank_incident`, `workplace_violence` (an online threat against an executive is an `executive_threat`; a shooting at a bank is a `bank_incident`). `financial_institution` still flags, for example, an online threat against a bank.
+
+### LLM fields on GDELT items
+
+Each GDELT item is classified once by Gemini from its title, domain, URL and publication time, and carries:
+
+| Field | Meaning |
+|---|---|
+| `llm_verified` | `true`: the model confirmed it. `false`: no verdict (Gemini error, call cap, or no key) — passed through unfiltered, may be a false positive. |
+| `subtype` | Incident type within the category, e.g. `robbery`, `takeover_robbery`, `atm_attack`, `bomb_threat` (bank_incident); `active_shooter`, `mass_shooting`, `stabbing` (workplace_violence); `threat`, `physical_attack`, `swatting`, `doxxing` (executive_threat); `threat_post`, `swatting`, `incitement` (online_threat); `riot`, `strike_picket`, `vigil` (protest). `other` when none fits. Lists: `SUBTYPES` in `scripts/llm_filter.py`. |
+| `target_type` | `financial_institution`, `corporate_office`, `retail`, `healthcare`, `school`, `government`, `industrial`, `transportation`, `residential`, `public_space`, `religious`, `individual`, `other`, `unknown`. |
+| `financial_institution` | A bank, credit union, ATM, armored cash vehicle or other financial institution (or its staff) is the location or target. |
+| `violent` | Anyone physically attacked or weapons used (`null` if the title doesn't say). |
+| `fatalities`, `injuries` | Counts stated in the title, else `null`. |
+| `arrest` | An arrest or charge is reported, else `null`. |
+| `event_date` | Event date (`YYYY-MM-DD`) when determinable, else `null`. |
+
+The model is told to use `null` rather than guess; all fields come from the headline only, so treat counts as indicative.
 - **`wildfires`** — Active wildfires within 50 miles, sourced from **NIFC WFIGS** (the authoritative national wildland-fire feed). Surfaces incidents of type Wildfire or Complex that are ≥100 acres (`WILDFIRE_MIN_ACRES`) and not yet fully contained; prescribed/controlled burns are excluded. Categorized by `threat_level` (`Immediate` <15mi, `Vicinity` <50mi). Each entry includes `acreage`, `containment_pct`, `cause`, `incident_type` (`Wildfire`/`Complex`), `date` (discovery), the origin `state`, and a `source_url` (IRWIN incident record). Note: evacuation orders (mandatory/voluntary) are **not** included — there is no clean national machine-readable evacuation feed; NIFC carries containment/size but not evac status.
 - **`transit`** — Severe mass-transit outages from structured agency feeds: GTFS-Realtime alerts with `effect=NO_SERVICE` (active now, route-level scope, non-planned). Covers ~12 major US transit agency feeds (configured in `reference/transit_agencies.json`) — MTA NYC Subway, LIRR, and Metro-North; MBTA; NJ Transit Rail (public Rail Advisories RSS); PATH; WMATA; BART; Caltrain (via 511 SF Bay); CTA; Metra. MTA feeds tag every alert as `UNKNOWN_EFFECT`, so a text-based severity heuristic is used in their place (matches strike/system-wide/full-suspension language, rejects planned work and conditional notices). NJ Transit's RSS is filtered to strike/derailment/system-wide severity only; elevator/escalator/track-work entries are dropped. `system_outage: true` flags agency-wide shutdowns.
 - **`amtrak`** — Active Amtrak service-stoppage and full-station-closure advisories scraped from `amtrak.com/service-alerts-and-notices`, filtered to severity-only and fanned out per-county via Amtrak's static GTFS (passenger advisories → route stops → nearest county centroid; station advisories → station code → county). Surfaces only items where (a) the title indicates a service stoppage (strike/derailment/suspension/cancellation/shutdown) or full station closure, (b) the effective date range includes today, and (c) the route or station code can be matched in the GTFS map. Routine schedule adjustments, boarding changes, modified schedules, accessibility/equipment outages, baggage policy changes, and construction/renovation entries are dropped. Each entry has a `kind` field of `service_stoppage` or `station_closure`. The same severity-filtered list is exposed at `national.amtrak_advisories`. **Currently disabled:** amtrak.com blocks automated access to this page (HTTP 403, Akamai bot protection), and Amtrak publishes no official alerts feed, so the collector is switched off and `data_sources.amtrak` reports `disabled` with the reason. Set `AMTRAK_ENABLED=true` in the workflow to collect again once a sanctioned source exists.
@@ -133,20 +162,56 @@ Examples:
 "gdelt": {
   "status": "ok",
   "counties_with_matches": 12,
-  "items_pre_llm": {"protest": 6, "utility_outage": 4, "transit_disruption": 5, "service_provider_outage": 2, "hazmat_incident": 1, "road_closure": 3}
+  "items_pre_llm": {"protest": 6, "utility_outage": 4, "...": 0, "bank_incident": 2},
+  "window_start": "2026-12-18T08:17:00+00:00",
+  "window_end": "2026-12-19T08:17:00+00:00",
+  "rows": 4210,
+  "row_limit_hit": false,
+  "bytes_processed": 61234567890,
+  "titles_passed": {"protest": 310, "bank_incident": 14, "...": 0},
+  "counties_by_category": {"protest": 40, "bank_incident": 9, "...": 0},
+  "gap_before_window": null
 }
 ```
 
+`gdelt` is `partial` if the safety row limit was hit. `llm_filter_gemini` reports `calls_used`, `cap`, `cap_hit`, `errors`, `error_kinds`, `verified_articles`, `unverified_articles`, `rejected_articles`, `by_category` (`unique`, `verified_kept`, `rejected`, `unverified` per category), `precedence_removed` and `model`. `event_log` reports `incidents_in`, `new`, `new_by_category`, `merged_url`, `merged_similar` and `months_written`.
+
+## Incident log (`data/events/`)
+
+The daily snapshots are not a reliable basis for counting over time: consecutive runs overlap or leave gaps, and one article is repeated in every county it names. The incident log is built for monthly and trend reporting:
+
+- **`events/{YYYY-MM}.jsonl`** — one JSON object per incident, filed by the Pacific date the article was first seen. Fields: `event_id`, `category`, the LLM fields above, `title`, `url`, `domain`, `sources`, `counties` (FIPS), `states`, `seen_at` (UTC), `date` (Pacific), `first_collected` / `last_collected`, `source` (`daily`, `backfill`, `archive_import`), `articles` (reports merged into it) and `merged_by`.
+- **De-duplication.** A report merges into an existing incident when it shares a source URL in the same category, or — conservatively — when it is in the same category, names an overlapping county, was first seen within 48 hours, has a compatible subtype and event date, and its title shares at least 3 significant words and half of the shorter title's significant words. Differently-worded reports of one incident can therefore stay separate; distinct incidents are not merged.
+- **Windows without gaps.** Each run's GDELT window starts where the previous successful window ended (and always covers the last 24 hours), up to 72 hours back. Hours lost beyond that are reported as `gap_before` in `coverage.json` and `gdelt.gap_before_window` in `data_sources`.
+- **`events/coverage.json`** — one entry per collection: `mode`, `window_start` / `window_end` (UTC, end exclusive), `categories`, `gdelt_status`, `llm_status`, rows and bytes scanned, new and merged incidents per category, and `gap_before`. To compute rates, count only incidents in windows whose `gdelt_status` is `ok`/`partial` and whose `categories` include the category; `llm_status: partial` means some incidents in that window are `llm_verified: false`.
+- **`events/history/`** — the same format for the time before the incident log began (it ends exactly where the daily log's first window starts, so nothing is counted twice):
+  - `source: backfill` — the threat categories reconstructed from GDELT history (see below), LLM-verified like the daily run.
+  - `source: archive_import` — the six original categories imported from `archive/` (from 2026-05-14). Those runs didn't store LLM verdicts, so `llm_verified` is `null` and the LLM fields are empty; each snapshot's window is approximated as the 24 hours before it was generated (`approximate: true`).
+
+### Backfill (`.github/workflows/backfill-events.yml`)
+
+Manual workflow running `scripts/backfill_events.py`:
+
+| Mode | What it does | Cost |
+|---|---|---|
+| `estimate` | BigQuery dry run for each day in the range: GB that would be scanned. | Free |
+| `probe` | Runs the query and title filters per day and reports counts and sample titles; no LLM, nothing written. | Bills the scanned bytes |
+| `run` | Query + Gemini classification + merge into `events/history/`, one UTC day at a time. Resumable: covered days are skipped. Stops cleanly before a day that would exceed `max_llm_calls`, a day that would scan more than `max_gb`, after 300 minutes, or if Gemini keeps failing; the run summary gives `resume_from`. | BigQuery bytes + Gemini calls |
+| `import-archive` | Imports `archive/` snapshots into `events/history/` (idempotent). | Free |
+
+Backfill and the daily run share the Gemini key's daily quota; keep `max_llm_calls` below the quota minus the daily run's usage (`llm_filter_gemini.calls_used`). The range end is clamped to the start of the daily incident log.
+
 ## Schedule
 
-Data is collected once per day, normally between **12:00 and 3:00 AM Pacific**. Output `generated_at` timestamp reflects the actual run time.
+Data is collected once per day, normally between **12:00 and 3:00 AM Pacific**. Output `generated_at` timestamp reflects the actual run time; `date` (and the archive file name) is the Pacific calendar date of the run. (Before schema 2.0 it was the UTC date, which let a late-evening Pacific run and the next day's run share a date, the second overwriting the first's archive file.)
 
 GitHub starts scheduled workflows late (often by hours) and often drops them, so the workflow is triggered every hour and a lightweight `gate` job (`scripts/schedule_gate.py`) decides whether to collect:
 
 - Collects on the first trigger after midnight Pacific that finds no digest yet for the current Pacific day; later triggers that day do nothing.
 - If no trigger lands in the 12–3 AM window, the next one runs a **catch-up** collection (flagged with a notice in the Actions run), since late data beats a missing day.
 - A collection that fails before publishing is retried on the next trigger, up to 3 attempts per Pacific day.
-- Manual runs (`workflow_dispatch`) always collect.
+- Manual runs (`workflow_dispatch`) always collect. With `publish` unticked, a manual run commits nothing and uploads `national.json`, `today-summary.json` and `events/` as a workflow artifact instead — use this to test a branch.
+- Only runs on the same branch count toward the 3 attempts, so test runs on other branches don't use up `main`'s.
 
 Most workflow runs in the Actions tab therefore show the `collect` job as skipped — that is expected.
 
@@ -154,7 +219,7 @@ Most workflow runs in the Actions tab therefore show the `collect` job as skippe
 
 - [NWS Alerts API](https://api.weather.gov/alerts/active)
 - [NWS Forecast API](https://www.weather.gov/documentation/services-web-api)
-- [GDELT GKG via BigQuery](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/)
+- [GDELT GKG via BigQuery](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/) — one scan per run of `gdelt-bq.gdeltv2.gkg_partitioned`; bytes scanned are reported in `data_sources.gdelt.bytes_processed` (hard cap per query: `GDELT_MAX_GB`, default 500)
 - [NIFC WFIGS Current Incident Locations](https://data-nifc.opendata.arcgis.com/) — ArcGIS feature service; national wildland-fire incidents with size/containment
 - [CDC NWSS Wastewater API](https://data.cdc.gov/resource/akvg-8vrb.json)
 - [OpenFEMA API](https://www.fema.gov/about/openfema/data-sets)
@@ -164,6 +229,11 @@ Most workflow runs in the Actions tab therefore show the `collect` job as skippe
 - [Amtrak Service Alerts & Notices](https://www.amtrak.com/service-alerts-and-notices) — scraped HTML; route→county mapping derived from Amtrak's [static GTFS](https://content.amtrak.com/content/gtfs/GTFS.zip)
 - [FAA NAS Airport Status](https://nasstatus.faa.gov/api/airport-status-information) — XML feed; airport→service-area mapping in `reference/airports.json`
 - Provider status pages (Statuspage `/api/v2/summary.json`, Google Cloud `incidents.json`, AWS/Azure RSS, Slack API) — configured in `reference/service_providers.json`
+- [Gemini API](https://ai.google.dev/) — classification of GDELT articles (`GEMINI_MODEL`, default `gemini-3.1-flash-lite`)
+
+## Tests
+
+`python -m unittest discover -s tests` (needs `scripts/requirements.txt`). BigQuery and Gemini are mocked; the filter tests also run every headline in `data/archive/` through the filters and check that each category's SQL gate is implied by its Python filter.
 
 ## License
 

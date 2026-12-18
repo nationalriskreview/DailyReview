@@ -1,21 +1,25 @@
-"""Gemini Flash final-pass filter for GDELT article classification.
+"""Gemini Flash final-pass classifier for GDELT articles.
 
-Takes the GDELT bucketed output and applies a per-article LLM yes/no judgment:
-"Does this article report an actual {category} event affecting {county}?"
-Drops the ones the model answers NO.
+Takes the GDELT bucketed output and asks, once per unique (category,
+article): does this article report a real event of this category? The model
+answers with a small JSON object (see RESPONSE_SCHEMA) that also carries the
+details the monthly threat reporting needs: incident subtype, target type,
+whether a financial institution is involved, violence, casualties, arrest,
+and the event date. Articles the model rejects are dropped; kept articles are
+annotated with those fields (see ANNOTATION_FIELDS).
 
 Sized for Gemini Flash free tier:
-  - 15 RPM   (we sleep ~4s between calls)
+  - 15 RPM   (we sleep ~4.5s between calls)
   - 1500 RPD (we cap at MAX_CALLS_PER_RUN)
-  - 1M TPD   (our typical prompt+response is ~600 tokens)
 
 Gracefully degrades: if GEMINI_API_KEY is unset or a call fails (after
-retrying 429/5xx), that article is passed through unchanged (fail-open). The
-pipeline never fails because of this filter, but every unverified article is
-counted (`errors`, `unverified_articles`, `error_kinds`) so run health shows
-partial/failed instead of a clean "ok" over unfiltered output. After
-MAX_CONSECUTIVE_ERRORS failures in a row (quota exhausted, model retired, key
-revoked) the remaining articles are not attempted.
+retrying 429/5xx/network errors), that article is passed through unchanged
+(fail-open) and annotated `llm_verified: false`. The pipeline never fails
+because of this filter, but every unverified article is counted (`errors`,
+`unverified_articles`, `error_kinds`) so run health shows partial/failed
+instead of a clean "ok" over unfiltered output. After MAX_CONSECUTIVE_ERRORS
+failures in a row (quota exhausted, model retired, key revoked) the remaining
+articles are not attempted.
 """
 
 from __future__ import annotations
@@ -23,9 +27,11 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import time
 import urllib.error
 import urllib.request
+from datetime import date
 
 log = logging.getLogger(__name__)
 
@@ -40,13 +46,15 @@ HTTP_TIMEOUT = 30
 MAX_ATTEMPTS = int(os.environ.get("GEMINI_MAX_ATTEMPTS", "3"))
 RETRY_BACKOFF_SEC = float(os.environ.get("GEMINI_RETRY_BACKOFF_SEC", "10"))
 MAX_CONSECUTIVE_ERRORS = int(os.environ.get("GEMINI_MAX_CONSECUTIVE_ERRORS", "10"))
+MAX_OUTPUT_TOKENS = int(os.environ.get("GEMINI_MAX_OUTPUT_TOKENS", "256"))
+LOG_SAMPLES = int(os.environ.get("GDELT_LOG_SAMPLES", "5"))
 
 CATEGORY_DEFINITIONS = {
     "protest": (
-        "a public protest, demonstration, march, rally, or civil-unrest event "
-        "that is either currently happening, just happened in the past 24h, "
-        "or is announced/scheduled for today or the next 2 days at a specific "
-        "named location"
+        "a public protest, demonstration, march, rally, strike picket, vigil, "
+        "or civil-unrest event that is either currently happening, happened in "
+        "the past 24h, or is announced/scheduled for the next few days at a "
+        "specific named location"
     ),
     "utility_outage": (
         "a significant, currently ongoing or very recent (past 24h) disruption "
@@ -80,7 +88,106 @@ CATEGORY_DEFINITIONS = {
         "to an incident, crash, flooding, or damage. Routine lane closures, "
         "single-lane or ramp closures, and planned construction do NOT qualify."
     ),
+    "bank_incident": (
+        "a robbery, attempted robbery, or violent or threatening incident "
+        "(shooting, assault, hostage situation, bomb threat, suspicious device, "
+        "ATM theft or attack, armored-car robbery) at or against a bank, credit "
+        "union, ATM, or armored cash vehicle. Fraud, scams, embezzlement, "
+        "cyber attacks, and court or sentencing news about an older incident "
+        "do NOT qualify."
+    ),
+    "workplace_violence": (
+        "a violent incident or credible threat of violence at a workplace — "
+        "by a current or former employee, a customer or client, or a "
+        "domestic partner of an employee — or an active-shooter or mass-"
+        "shooting event at any public venue. Ordinary street crime, robberies "
+        "without an active shooter, police shootings, and court or sentencing "
+        "news about an older incident do NOT qualify."
+    ),
+    "executive_threat": (
+        "a threat, attack, plot, stalking, harassment, swatting, or doxxing "
+        "directed at a named corporate executive, company founder, board "
+        "member, or similar business leader, including arrests or charges for "
+        "such threats. Business news (earnings, layoffs, pay), criticism, "
+        "cyber attacks, fraud, and court or sentencing news about an older "
+        "incident do NOT qualify."
+    ),
+    "online_threat": (
+        "a threat of physical violence made online or by electronic message "
+        "(social media post, video, email, text, forum), a swatting or "
+        "doxxing incident, or an online call to violence against people or "
+        "places, including arrests or charges for such threats. Cyber attacks, "
+        "hacking, scams, fraud, misinformation, and court or sentencing news "
+        "about an older incident do NOT qualify."
+    ),
 }
+
+# Allowed `subtype` values per category (anything else is stored as "other").
+SUBTYPES = {
+    "protest": ["demonstration", "march", "rally", "strike_picket", "vigil",
+                "sit_in", "riot", "counter_protest", "other"],
+    "utility_outage": ["power_outage", "water_outage", "boil_water_advisory",
+                       "gas_outage", "other"],
+    "transit_disruption": ["strike", "derailment", "shutdown", "mass_cancellation",
+                           "evacuation", "other"],
+    "service_provider_outage": ["cloud", "telecom", "saas", "other"],
+    "hazmat_incident": ["chemical_spill", "gas_leak", "explosion", "fire",
+                        "toxic_release", "pipeline", "other"],
+    "road_closure": ["crash", "flooding", "damage", "police_activity", "weather", "other"],
+    "bank_incident": ["robbery", "takeover_robbery", "attempted_robbery", "atm_attack",
+                      "armored_car_robbery", "assault", "shooting", "hostage",
+                      "bomb_threat", "suspicious_device", "other"],
+    "workplace_violence": ["active_shooter", "mass_shooting", "shooting", "stabbing",
+                           "assault", "hostage", "threat", "other"],
+    "executive_threat": ["threat", "physical_attack", "plot", "stalking_harassment",
+                         "swatting", "doxxing", "other"],
+    "online_threat": ["threat_post", "threat_message", "swatting", "doxxing",
+                      "incitement", "hoax_threat", "other"],
+}
+
+TARGET_TYPES = ["financial_institution", "corporate_office", "retail", "healthcare",
+                "school", "government", "industrial", "transportation", "residential",
+                "public_space", "religious", "individual", "other", "unknown"]
+
+# Gemini structured output (OpenAPI subset). Nullable fields may be null when
+# the title doesn't say.
+RESPONSE_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "match": {"type": "BOOLEAN"},
+        "subtype": {"type": "STRING", "nullable": True},
+        "target_type": {"type": "STRING"},
+        "financial_institution": {"type": "BOOLEAN"},
+        "violent": {"type": "BOOLEAN", "nullable": True},
+        "fatalities": {"type": "INTEGER", "nullable": True},
+        "injuries": {"type": "INTEGER", "nullable": True},
+        "arrest": {"type": "BOOLEAN", "nullable": True},
+        "event_date": {"type": "STRING", "nullable": True},
+    },
+    "required": ["match", "subtype", "target_type", "financial_institution",
+                 "violent", "fatalities", "injuries", "arrest", "event_date"],
+}
+# Set to False for the rest of the run if the API rejects the schema (HTTP 400
+# naming it); the prompt still asks for the same JSON object.
+_use_schema = True
+
+# Fields added to every article that leaves this filter.
+ANNOTATION_FIELDS = ("llm_verified", "subtype", "target_type", "financial_institution",
+                     "violent", "fatalities", "injuries", "arrest", "event_date")
+
+# Classification order when the per-run cap may be reached: the threat
+# categories feed monthly reporting, so they are classified first.
+CATEGORY_PRIORITY = ("bank_incident", "workplace_violence", "executive_threat",
+                     "online_threat", "protest", "utility_outage", "transit_disruption",
+                     "service_provider_outage", "hazmat_incident", "road_closure")
+
+
+def _published(article: dict) -> str:
+    s = article.get("seendate") or ""
+    if len(s) >= 12 and s[:8].isdigit():
+        return f"{s[0:4]}-{s[4:6]}-{s[6:8]} {s[8:10]}:{s[10:12]} UTC"
+    return "unknown"
+
 
 def _build_prompt(category: str, article: dict) -> str:
     """Location-agnostic event-type classification. We ask only whether the
@@ -88,24 +195,42 @@ def _build_prompt(category: str, article: dict) -> str:
     counties is GDELT's job (V2Locations), so the same article is classified
     once and the verdict is applied to every county it was tagged to."""
     definition = CATEGORY_DEFINITIONS.get(category, category)
-    readable = category.replace("_", " ")
     title = article.get("title") or "(no title)"
     domain = article.get("domain") or ""
     url = article.get("url") or ""
+    subtypes = ", ".join(SUBTYPES.get(category, ["other"]))
     return (
-        'You are evaluating news articles to identify real-world events.\n'
+        "You are evaluating news articles to identify real-world events.\n"
         "Consider the domain's reputation. Prioritize local news, .gov, or .edu. "
-        'Be highly skeptical of generic content aggregator sites.\n\n'
+        "Be highly skeptical of generic content aggregator sites.\n\n"
         f'Category "{category}" means: {definition}.\n\n'
-        'Article:\n'
-        f'  Title: {title}\n'
-        f'  Domain: {domain}\n'
-        f'  URL: {url}\n\n'
-        f'Does this article report a real, current {readable} event matching '
-        'that definition, at a specific location in the United States? Answer NO '
-        'for opinion/analysis, historical retrospectives, planned-then-cancelled '
-        'or resolved events, or unrelated topics.\n\n'
-        'Reply with EXACTLY one word: YES or NO. No explanation.'
+        "Article:\n"
+        f"  Title: {title}\n"
+        f"  Domain: {domain}\n"
+        f"  URL: {url}\n"
+        f"  Published: {_published(article)}\n\n"
+        "Decide whether this article reports a real event matching that "
+        "definition, at a specific location in the United States, that is "
+        "recent relative to the publication time (happening now, within the "
+        "past few days, or scheduled for the next few days). match=false for "
+        "opinion/analysis, historical retrospectives, anniversaries, "
+        "planned-then-cancelled or resolved events, fiction, or unrelated topics.\n\n"
+        "Reply with a JSON object only:\n"
+        '  "match": true or false\n'
+        f'  "subtype": one of [{subtypes}], or null when match is false\n'
+        f'  "target_type": one of [{", ".join(TARGET_TYPES)}]\n'
+        '  "financial_institution": true if a bank, credit union, ATM, armored '
+        "cash vehicle, or other financial institution or its staff is the "
+        "location or target, else false\n"
+        '  "violent": true if anyone was physically attacked or weapons were '
+        "used, false if not, null if unknown\n"
+        '  "fatalities": number killed if the title states it, else null\n'
+        '  "injuries": number injured if the title states it, else null\n'
+        '  "arrest": true if an arrest or charge is reported, else null\n'
+        '  "event_date": the event date as YYYY-MM-DD if it can be determined, '
+        "else null\n"
+        "Base every field only on the title, domain, and URL; use null rather "
+        "than guessing."
     )
 
 
@@ -118,10 +243,14 @@ class GeminiError(Exception):
 
 
 def _call_gemini_once(prompt: str) -> str:
-    body = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.0, "maxOutputTokens": 10},
+    gen = {
+        "temperature": 0.0,
+        "maxOutputTokens": MAX_OUTPUT_TOKENS,
+        "responseMimeType": "application/json",
     }
+    if _use_schema:
+        gen["responseSchema"] = RESPONSE_SCHEMA
+    body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen}
     url = f"{ENDPOINT}?key={API_KEY}"
     req = urllib.request.Request(
         url,
@@ -145,7 +274,7 @@ def _call_gemini_once(prompt: str) -> str:
         reason = (payload.get("promptFeedback") or {}).get("blockReason", "")
         raise GeminiError("no_candidates", reason)
     parts = (candidates[0].get("content") or {}).get("parts") or []
-    text = ((parts[0].get("text") or "") if parts else "").strip().upper()
+    text = "".join((p.get("text") or "") for p in parts).strip()
     if not text:
         raise GeminiError("empty_response", candidates[0].get("finishReason", ""))
     return text
@@ -156,19 +285,118 @@ def _retryable(err: GeminiError) -> bool:
         err.kind.startswith("http_5"))
 
 
+def _schema_rejected(err: GeminiError) -> bool:
+    msg = str(err).lower()
+    return err.kind == "http_400" and any(
+        k in msg for k in ("schema", "response_mime_type", "responsemimetype",
+                           "generation_config", "generationconfig"))
+
+
 def _call_gemini(prompt: str) -> str:
-    """YES/NO text from Gemini; retries rate limits, 5xx and network errors.
-    Raises GeminiError when no verdict could be obtained."""
+    """Raw model text; retries rate limits, 5xx and network errors.
+    Raises GeminiError when no response could be obtained."""
+    global _use_schema
     for attempt in range(MAX_ATTEMPTS):
         try:
             return _call_gemini_once(prompt)
         except GeminiError as e:
+            if _use_schema and _schema_rejected(e):
+                log.warning("Gemini rejected the response schema (%s); "
+                            "continuing without it", e)
+                _use_schema = False
+                try:
+                    return _call_gemini_once(prompt)
+                except GeminiError as e2:
+                    e = e2
+                    if attempt + 1 >= MAX_ATTEMPTS or not _retryable(e):
+                        raise
+                    time.sleep(RETRY_BACKOFF_SEC * (attempt + 1))
+                    continue
             if attempt + 1 >= MAX_ATTEMPTS or not _retryable(e):
                 log.warning("Gemini call failed (%s), attempt %d/%d",
                             e, attempt + 1, MAX_ATTEMPTS)
                 raise
             time.sleep(RETRY_BACKOFF_SEC * (attempt + 1))
     raise GeminiError("unreachable")
+
+
+def _opt_bool(v):
+    return v if isinstance(v, bool) else None
+
+
+def _opt_count(v):
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)) and v >= 0 and float(v).is_integer():
+        return int(v)
+    if isinstance(v, str) and v.strip().isdigit():
+        return int(v.strip())
+    return None
+
+
+def _opt_date(v):
+    if not isinstance(v, str):
+        return None
+    v = v.strip()[:10]
+    try:
+        return date.fromisoformat(v).isoformat()
+    except ValueError:
+        return None
+
+
+def parse_verdict(category: str, text: str) -> dict:
+    """Model text -> normalized verdict dict (keys: match + ANNOTATION_FIELDS
+    minus llm_verified). Raises GeminiError('bad_output') if no usable
+    `match` can be read. A bare YES/NO reply is accepted (match only)."""
+    t = text.strip()
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
+    try:
+        obj = json.loads(t)
+    except json.JSONDecodeError:
+        word = t.upper()
+        if word.startswith(("YES", "NO")):
+            obj = {"match": word.startswith("YES")}
+        else:
+            raise GeminiError("bad_output", t[:80])
+    if not isinstance(obj, dict) or not isinstance(obj.get("match"), bool):
+        raise GeminiError("bad_output", t[:80])
+    match = obj["match"]
+    subtype = obj.get("subtype")
+    allowed = SUBTYPES.get(category, ["other"])
+    if not match:
+        subtype = None
+    elif not isinstance(subtype, str) or subtype not in allowed:
+        subtype = "other"
+    target = obj.get("target_type")
+    if target not in TARGET_TYPES:
+        target = "unknown"
+    fi = obj.get("financial_institution")
+    return {
+        "match": match,
+        "subtype": subtype,
+        "target_type": target,
+        "financial_institution": bool(fi) if isinstance(fi, bool) else (
+            category == "bank_incident"),
+        "violent": _opt_bool(obj.get("violent")),
+        "fatalities": _opt_count(obj.get("fatalities")),
+        "injuries": _opt_count(obj.get("injuries")),
+        "arrest": _opt_bool(obj.get("arrest")),
+        "event_date": _opt_date(obj.get("event_date")),
+    }
+
+
+def unverified_annotation(category: str) -> dict:
+    return {
+        "llm_verified": False,
+        "subtype": None,
+        "target_type": "unknown",
+        "financial_institution": category == "bank_incident",
+        "violent": None,
+        "fatalities": None,
+        "injuries": None,
+        "arrest": None,
+        "event_date": None,
+    }
 
 
 def _article_key(category: str, art: dict) -> tuple[str, str]:
@@ -178,19 +406,27 @@ def _article_key(category: str, art: dict) -> tuple[str, str]:
     return (category, art.get("url") or art.get("title") or "")
 
 
+def _priority(category: str) -> int:
+    try:
+        return CATEGORY_PRIORITY.index(category)
+    except ValueError:
+        return len(CATEGORY_PRIORITY)
+
+
 def filter_gdelt_results(
     gdelt_by_fips: dict[str, dict[str, list[dict]]],
-    counties_by_fips: dict[str, dict],
+    counties_by_fips: dict[str, dict] | None = None,
+    max_calls: int | None = None,
 ) -> tuple[dict[str, dict[str, list[dict]]], dict]:
-    """Return (filtered, stats). stats carries unique_articles / calls_used /
-    cap_hit so the caller can surface incomplete filtering in run health."""
-    if not API_KEY:
-        log.info("LLM filter: GEMINI_API_KEY not set, skipping precision pass")
-        return gdelt_by_fips, {"skipped_reason": "no_api_key",
-                               "unique_articles": 0, "calls_used": 0, "cap_hit": False}
-    if not gdelt_by_fips:
-        return gdelt_by_fips, {"unique_articles": 0, "calls_used": 0, "cap_hit": False}
+    """Return (filtered, stats). Kept articles carry ANNOTATION_FIELDS.
 
+    stats: unique_articles, calls_used, cap, cap_hit, errors, error_kinds,
+    aborted_after_consecutive_errors, verified_articles, unverified_articles,
+    rejected_articles, and by_category {category: {unique, verified_kept,
+    rejected, unverified}}. `counties_by_fips` is unused (kept for the
+    caller's signature).
+    """
+    cap = MAX_CALLS_PER_RUN if max_calls is None else max_calls
     # 1. Collect each unique (category, article) once — an article tagged to N
     #    counties would otherwise be classified N times with the same answer.
     unique: dict[tuple[str, str], dict] = {}
@@ -198,35 +434,43 @@ def filter_gdelt_results(
         for category, articles in buckets.items():
             for art in articles:
                 unique.setdefault(_article_key(category, art), art | {"_category": category})
+    order = sorted(unique, key=lambda k: (_priority(k[0]), k[1]))
 
-    log.info("LLM filter: %d unique articles to classify (model=%s)", len(unique), MODEL)
+    by_cat: dict[str, dict[str, int]] = {}
+    for cat, _ in unique:
+        by_cat.setdefault(cat, {"unique": 0, "verified_kept": 0, "rejected": 0,
+                                "unverified": 0})["unique"] += 1
 
     # 2. Classify each unique article once, up to the per-run cap (fail-open:
     #    an article with no verdict is kept, and counted as unverified).
-    verdicts: dict[tuple[str, str], bool] = {}
+    verdicts: dict[tuple[str, str], dict] = {}
     calls_used = 0
     cap_hit = False
     errors = 0
     consecutive_errors = 0
     aborted = False
     error_kinds: dict[str, int] = {}
-    unverified = 0
-    for key, art in unique.items():
-        category = art["_category"]
-        if calls_used >= MAX_CALLS_PER_RUN:
+    skipped_reason = None if API_KEY else "no_api_key"
+    if skipped_reason:
+        log.info("LLM filter: GEMINI_API_KEY not set, passing %d articles through "
+                 "unverified", len(unique))
+    else:
+        log.info("LLM filter: %d unique articles to classify (model=%s, cap=%d)",
+                 len(unique), MODEL, cap)
+    for key in order:
+        category = key[0]
+        if skipped_reason:
+            continue
+        if calls_used >= cap:
             cap_hit = True
         if cap_hit or aborted:
-            verdicts[key] = True
-            unverified += 1
             continue
         calls_used += 1
         try:
-            answer = _call_gemini(_build_prompt(category, art))
-            verdicts[key] = answer.startswith("YES")
+            text = _call_gemini(_build_prompt(category, unique[key]))
+            verdicts[key] = parse_verdict(category, text)
             consecutive_errors = 0
         except GeminiError as e:
-            verdicts[key] = True
-            unverified += 1
             errors += 1
             consecutive_errors += 1
             error_kinds[e.kind] = error_kinds.get(e.kind, 0) + 1
@@ -237,7 +481,24 @@ def filter_gdelt_results(
                           consecutive_errors, e)
         time.sleep(DELAY_BETWEEN_CALLS)
 
-    # 3. Rebuild the per-county structure, applying each article's verdict.
+    logged: dict[tuple[str, bool], int] = {}
+    for key in unique:
+        v = verdicts.get(key)
+        s = by_cat[key[0]]
+        if v is None:
+            s["unverified"] += 1
+            continue
+        s["verified_kept" if v["match"] else "rejected"] += 1
+        # A few kept and rejected headlines per category, for tuning.
+        n = logged.get((key[0], v["match"]), 0)
+        if n < LOG_SAMPLES:
+            logged[(key[0], v["match"])] = n + 1
+            log.info("LLM %s %s: %s | %s", key[0], "kept" if v["match"] else "rejected",
+                     unique[key].get("title", ""),
+                     {k: v[k] for k in ("subtype", "target_type", "financial_institution",
+                                        "violent", "fatalities", "event_date")})
+
+    # 3. Rebuild the per-county structure, applying and annotating verdicts.
     filtered: dict[str, dict[str, list[dict]]] = {}
     total_in = 0
     total_kept = 0
@@ -247,31 +508,46 @@ def filter_gdelt_results(
             kept = []
             for art in articles:
                 total_in += 1
-                if verdicts.get(_article_key(category, art), True):
-                    kept.append(art)
+                v = verdicts.get(_article_key(category, art))
+                if v is None:
+                    kept.append({**art, **unverified_annotation(category)})
+                elif v["match"]:
+                    ann = {k: v[k] for k in ANNOTATION_FIELDS if k != "llm_verified"}
+                    kept.append({**art, "llm_verified": True, **ann})
             new_buckets[category] = kept
             total_kept += len(kept)
         if any(new_buckets.values()):
             filtered[fips] = new_buckets
 
+    unverified = sum(s["unverified"] for s in by_cat.values())
     pass_rate = (100 * total_kept / total_in) if total_in else 0
     log.info(
         "LLM filter: %d unique classified (%d calls), %d county-items in -> %d kept (%.0f%%)",
         len(unique), calls_used, total_in, total_kept, pass_rate,
     )
+    for cat in sorted(by_cat, key=_priority):
+        log.info("LLM filter %s: %s", cat, by_cat[cat])
     if cap_hit:
-        log.warning("LLM filter: hit GEMINI_MAX_CALLS=%d", MAX_CALLS_PER_RUN)
+        log.warning("LLM filter: hit the per-run cap of %d calls", cap)
     if unverified:
         log.warning("LLM filter: %d of %d unique articles passed through unverified "
                     "(errors: %s)", unverified, len(unique), error_kinds or "none")
-    return filtered, {
+    stats = {
         "unique_articles": len(unique),
         "calls_used": calls_used,
-        "cap": MAX_CALLS_PER_RUN,
+        "cap": cap,
         "cap_hit": cap_hit,
         "errors": errors,
         "error_kinds": error_kinds,
         "aborted_after_consecutive_errors": aborted,
         "unverified_articles": unverified,
         "verified_articles": len(unique) - unverified,
+        "rejected_articles": sum(s["rejected"] for s in by_cat.values()),
+        "by_category": by_cat,
+        "model": MODEL,
     }
+    if skipped_reason:
+        stats["skipped_reason"] = skipped_reason
+    if not _use_schema:
+        stats["response_schema"] = "rejected_by_api"
+    return filtered, stats

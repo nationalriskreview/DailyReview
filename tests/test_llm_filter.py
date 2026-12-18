@@ -1,0 +1,201 @@
+"""LLM verdict parsing, annotation, fail-open accounting (Gemini mocked)."""
+
+import json
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import llm_filter as L  # noqa: E402
+
+
+def _verdict(match=True, **kw):
+    base = {"match": match, "subtype": "robbery", "target_type": "financial_institution",
+            "financial_institution": True, "violent": False, "fatalities": None,
+            "injuries": None, "arrest": True, "event_date": "2026-12-17"}
+    base.update(kw)
+    return json.dumps(base)
+
+
+class ParseVerdict(unittest.TestCase):
+    def test_full(self):
+        v = L.parse_verdict("bank_incident", _verdict())
+        self.assertEqual(v["subtype"], "robbery")
+        self.assertTrue(v["match"])
+        self.assertEqual(v["event_date"], "2026-12-17")
+
+    def test_code_fence(self):
+        v = L.parse_verdict("bank_incident", "```json\n" + _verdict() + "\n```")
+        self.assertTrue(v["match"])
+
+    def test_yes_no_fallback(self):
+        self.assertTrue(L.parse_verdict("protest", "YES")["match"])
+        self.assertFalse(L.parse_verdict("protest", "no.")["match"])
+
+    def test_bad_output(self):
+        with self.assertRaises(L.GeminiError) as cm:
+            L.parse_verdict("protest", "maybe")
+        self.assertEqual(cm.exception.kind, "bad_output")
+        with self.assertRaises(L.GeminiError):
+            L.parse_verdict("protest", '{"match": "yes"}')
+
+    def test_normalization(self):
+        v = L.parse_verdict("bank_incident", _verdict(
+            subtype="heist", target_type="moon", fatalities="2", injuries=-1,
+            violent="yes", event_date="12/17/2026"))
+        self.assertEqual(v["subtype"], "other")
+        self.assertEqual(v["target_type"], "unknown")
+        self.assertEqual(v["fatalities"], 2)
+        self.assertIsNone(v["injuries"])
+        self.assertIsNone(v["violent"])
+        self.assertIsNone(v["event_date"])
+
+    def test_no_match_clears_subtype(self):
+        v = L.parse_verdict("bank_incident", _verdict(match=False))
+        self.assertIsNone(v["subtype"])
+
+    def test_fi_default(self):
+        v = L.parse_verdict("bank_incident", '{"match": true}')
+        self.assertTrue(v["financial_institution"])
+        v = L.parse_verdict("protest", '{"match": true}')
+        self.assertFalse(v["financial_institution"])
+
+    def test_prompt(self):
+        p = L._build_prompt("bank_incident", {"title": "T", "domain": "d.com",
+                                              "url": "https://d.com/x",
+                                              "seendate": "20261217093000"})
+        self.assertIn("Published: 2026-12-17 09:30 UTC", p)
+        self.assertIn("takeover_robbery", p)
+        for cat in L.CATEGORY_PRIORITY:
+            self.assertIn(cat, L.CATEGORY_DEFINITIONS)
+            self.assertIn("other", L.SUBTYPES[cat])
+
+
+class FilterRun(unittest.TestCase):
+    def setUp(self):
+        self.patches = [mock.patch.object(L, "API_KEY", "k"),
+                        mock.patch.object(L, "DELAY_BETWEEN_CALLS", 0),
+                        mock.patch.object(L, "RETRY_BACKOFF_SEC", 0),
+                        mock.patch.object(L, "_use_schema", True)]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+
+    def _data(self):
+        art = lambda u, t: {"url": u, "title": t, "domain": "x.com", "seendate": "20261217000000"}
+        return {
+            "01001": {"bank_incident": [art("b1", "bank robbed")],
+                      "protest": [art("p1", "rally"), art("p2", "march")]},
+            "01003": {"bank_incident": [art("b1", "bank robbed")]},
+        }
+
+    def test_annotations_and_rejection(self):
+        def fake(prompt):
+            if "Title: rally" in prompt:
+                return '{"match": false}'
+            return _verdict()
+        with mock.patch.object(L, "_call_gemini_once", side_effect=fake):
+            out, st = L.filter_gdelt_results(self._data())
+        self.assertEqual(st["calls_used"], 3)  # b1 classified once for 2 counties
+        self.assertEqual(st["rejected_articles"], 1)
+        self.assertEqual(st["unverified_articles"], 0)
+        b = out["01003"]["bank_incident"][0]
+        self.assertTrue(b["llm_verified"])
+        self.assertEqual(b["subtype"], "robbery")
+        self.assertEqual([a["url"] for a in out["01001"]["protest"]], ["p2"])
+        for f in L.ANNOTATION_FIELDS:
+            self.assertIn(f, b)
+
+    def test_fail_open_unverified(self):
+        with mock.patch.object(L, "_call_gemini_once",
+                               side_effect=L.GeminiError("http_503")):
+            out, st = L.filter_gdelt_results(self._data())
+        self.assertEqual(st["unverified_articles"], 3)
+        self.assertEqual(st["verified_articles"], 0)
+        self.assertEqual(st["error_kinds"], {"http_503": 3})
+        self.assertFalse(out["01001"]["protest"][0]["llm_verified"])
+        self.assertTrue(out["01001"]["bank_incident"][0]["financial_institution"])
+
+    def test_bad_output_counts_as_error(self):
+        with mock.patch.object(L, "_call_gemini_once", return_value="garbage"):
+            out, st = L.filter_gdelt_results(self._data())
+        self.assertEqual(st["error_kinds"], {"bad_output": 3})
+        self.assertEqual(st["unverified_articles"], 3)
+
+    def test_cap_prioritizes_threat_categories(self):
+        calls = []
+        def fake(prompt):
+            calls.append(prompt)
+            return _verdict()
+        with mock.patch.object(L, "_call_gemini_once", side_effect=fake):
+            out, st = L.filter_gdelt_results(self._data(), max_calls=1)
+        self.assertTrue(st["cap_hit"])
+        self.assertIn("bank_incident", calls[0])
+        self.assertTrue(out["01001"]["bank_incident"][0]["llm_verified"])
+        self.assertFalse(out["01001"]["protest"][0]["llm_verified"])
+        self.assertEqual(st["by_category"]["protest"]["unverified"], 2)
+
+    def test_consecutive_abort(self):
+        with mock.patch.object(L, "MAX_CONSECUTIVE_ERRORS", 2), \
+             mock.patch.object(L, "_call_gemini_once",
+                               side_effect=L.GeminiError("http_404")) as m:
+            _, st = L.filter_gdelt_results(self._data())
+        self.assertTrue(st["aborted_after_consecutive_errors"])
+        self.assertEqual(m.call_count, 2)
+        self.assertEqual(st["unverified_articles"], 3)
+
+    def test_schema_rejected_fallback(self):
+        seen_schema = []
+
+        def fake(prompt):
+            seen_schema.append(L._use_schema)
+            if L._use_schema:
+                raise L.GeminiError("http_400", "Invalid JSON payload: responseSchema")
+            return _verdict()
+        with mock.patch.object(L, "_call_gemini_once", side_effect=fake):
+            out, st = L.filter_gdelt_results(self._data())
+        self.assertEqual(st["unverified_articles"], 0)
+        self.assertEqual(st.get("response_schema"), "rejected_by_api")
+        self.assertEqual(seen_schema[:2], [True, False])
+
+    def test_no_api_key(self):
+        with mock.patch.object(L, "API_KEY", ""):
+            out, st = L.filter_gdelt_results(self._data())
+        self.assertEqual(st["skipped_reason"], "no_api_key")
+        self.assertEqual(st["calls_used"], 0)
+        self.assertFalse(out["01001"]["protest"][0]["llm_verified"])
+
+    def test_request_body(self):
+        captured = {}
+
+        class Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return json.dumps({"candidates": [{"content": {"parts": [
+                    {"text": _verdict()}]}}]}).encode()
+
+        def fake_urlopen(req, timeout):
+            captured["body"] = json.loads(req.data)
+            return Resp()
+        with mock.patch.object(L.urllib.request, "urlopen", side_effect=fake_urlopen):
+            text = L._call_gemini_once("p")
+        gen = captured["body"]["generationConfig"]
+        self.assertEqual(gen["responseMimeType"], "application/json")
+        self.assertIn("responseSchema", gen)
+        self.assertEqual(gen["maxOutputTokens"], L.MAX_OUTPUT_TOKENS)
+        self.assertTrue(json.loads(text)["match"])
+
+
+if __name__ == "__main__":
+    unittest.main()

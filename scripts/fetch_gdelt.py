@@ -1,36 +1,65 @@
 """GDELT via BigQuery — precision-focused collection.
 
-Each category: a BigQuery theme/organization prefilter over the last 24h of
-GKG, then a strict Python title filter, then an LLM precision pass.
+One BigQuery scan per run over the GKG rows of the collection window, then,
+per category, a theme/organization prefilter and a strict title filter in
+Python, then an LLM precision pass (llm_filter.py).
 
-- Protests: GKG PROTEST theme + protest-event title filter (upcoming/ongoing/
-  past-24h).
-- Utility outages: POWER_OUTAGE / WATER_SHORTAGE themes + utility title filter.
-- Transit disruptions: STRIKE / TRANSPORT / INFRASTRUCTURE themes + disruption-
-  verb + transit-noun title filter (major disruptions only).
-- Service-provider outages: major cloud/telecom/SaaS org mentions + outage-word
-  title filter (Microsoft, Google, AWS, Oracle, Cloudflare, Verizon, ...).
-- Hazmat / industrial accidents: MANMADE_DISASTER theme + hazmat title filter
-  (chemical spill, plant explosion, gas leak, evacuation, ...).
-- Road/highway closures: TRANSPORT / INFRASTRUCTURE themes + highway-noun +
-  closure-verb title filter (major closures, planned/resolved rejected).
+The query pushes each category's prefilter and coarse title gates down to SQL
+(see CATEGORY_SPECS and build_query), so only candidate rows leave BigQuery.
+Each category's exact filter then runs in Python.
+
+Categories:
+- protest: GKG PROTEST theme + protest-event title filter.
+- utility_outage: POWER_OUTAGE / WATER_SHORTAGE themes + utility title filter.
+- transit_disruption: STRIKE / TRANSPORT / INFRASTRUCTURE / MANMADE_DISASTER
+  themes + disruption-verb + transit-noun title filter.
+- service_provider_outage: major cloud/telecom/SaaS org mentions + provider
+  name + outage-word title filter.
+- hazmat_incident: MANMADE_DISASTER / ENV_OIL / HAZMAT themes + hazmat title
+  filter.
+- road_closure: TRANSPORT / INFRASTRUCTURE / MANMADE_DISASTER themes +
+  highway-noun + closure-verb title filter.
+- bank_incident: robberies and violent incidents at banks, credit unions,
+  ATMs and armored cars (title: financial-institution noun + incident word).
+- workplace_violence: workplace violence and active-shooter / mass-shooting
+  events (title: active-shooter phrase, or violence word + workplace noun).
+- executive_threat: threats or attacks against corporate executives (title:
+  executive noun + threat/attack word).
+- online_threat: threats of physical violence made online, swatting and
+  doxxing (title: threat word + online channel). Cyber attacks are out of
+  scope and rejected.
+The four new categories reject court/aftermath stories (sentenced, trial,
+verdict, ...) at the title stage: they report incidents, not proceedings.
+
+Collection window: [start, end) on the GKG `DATE` field (UTC,
+YYYYMMDDHHMMSS). The caller chooses it (see event_log.next_window); the
+partition filter is derived from it so BigQuery prunes to the days spanned.
 
 Auth: service-account JSON in GCP_SA_KEY_JSON env var.
 """
 
 from __future__ import annotations
 
+import html
 import json
 import logging
 import os
 import re
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
-from typing import Iterable
+from typing import Callable, Iterable
 
 log = logging.getLogger(__name__)
 
 SERVICE_ACCOUNT_ENV = "GCP_SA_KEY_JSON"
+# Hard cap on bytes billed per query (GB); BigQuery fails the job instead of
+# scanning past it. Override with GDELT_MAX_GB.
+DEFAULT_MAX_GB = float(os.environ.get("GDELT_MAX_GB", "500"))
+# Safety LIMIT on rows returned; hitting it is logged and reported.
+ROW_LIMIT = int(os.environ.get("GDELT_ROW_LIMIT", "200000"))
+# Titles per category logged after the title filter (public news headlines),
+# so a category that keeps coming back empty or noisy can be diagnosed.
+LOG_SAMPLES = int(os.environ.get("GDELT_LOG_SAMPLES", "5"))
 
 STATE_POSTAL_TO_FIPS = {
     "AL": "01", "AK": "02", "AZ": "04", "AR": "05", "CA": "06", "CO": "08",
@@ -44,130 +73,6 @@ STATE_POSTAL_TO_FIPS = {
     "WV": "54", "WI": "55", "WY": "56",
     "PR": "72", "VI": "78", "GU": "66", "AS": "60", "MP": "69",
 }
-
-QUERY_GKG_SERVICE_OUTAGE = """
-SELECT
-  DocumentIdentifier AS url,
-  SourceCommonName   AS domain,
-  V2Themes           AS themes,
-  V2Locations        AS locations,
-  Extras             AS extras,
-  DATE               AS date_int
-FROM `gdelt-bq.gdeltv2.gkg_partitioned`
-WHERE _PARTITIONTIME >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 24 HOUR)
-  AND _PARTITIONTIME <  CURRENT_TIMESTAMP()
-  AND V2Locations LIKE '%#US#%'
-  AND (
-    LOWER(V2Organizations) LIKE '%microsoft%'
-    OR LOWER(V2Organizations) LIKE '%google%'
-    OR LOWER(V2Organizations) LIKE '%amazon%'
-    OR LOWER(V2Organizations) LIKE '%oracle%'
-    OR LOWER(V2Organizations) LIKE '%cloudflare%'
-    OR LOWER(V2Organizations) LIKE '%salesforce%'
-    OR LOWER(V2Organizations) LIKE '%verizon%'
-    OR LOWER(V2Organizations) LIKE '%at&t%'
-    OR LOWER(V2Organizations) LIKE '%t-mobile%'
-    OR LOWER(V2Organizations) LIKE '%comcast%'
-    OR LOWER(V2Organizations) LIKE '%akamai%'
-    OR LOWER(V2Organizations) LIKE '%fastly%'
-    OR LOWER(V2Organizations) LIKE '%cisco%'
-    OR LOWER(V2Organizations) LIKE '%okta%'
-  )
-LIMIT 50000
-"""
-
-QUERY_GKG_HAZMAT = """
-SELECT
-  DocumentIdentifier AS url,
-  SourceCommonName   AS domain,
-  V2Themes           AS themes,
-  V2Locations        AS locations,
-  Extras             AS extras,
-  DATE               AS date_int
-FROM `gdelt-bq.gdeltv2.gkg_partitioned`
-WHERE _PARTITIONTIME >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 24 HOUR)
-  AND _PARTITIONTIME <  CURRENT_TIMESTAMP()
-  AND V2Locations LIKE '%#US#%'
-  AND (
-    V2Themes LIKE '%MANMADE_DISASTER%'
-    OR V2Themes LIKE '%ENV_OIL%'
-    OR V2Themes LIKE '%HAZMAT%'
-  )
-LIMIT 30000
-"""
-
-QUERY_GKG_ROAD_CLOSURE = """
-SELECT
-  DocumentIdentifier AS url,
-  SourceCommonName   AS domain,
-  V2Themes           AS themes,
-  V2Locations        AS locations,
-  Extras             AS extras,
-  DATE               AS date_int
-FROM `gdelt-bq.gdeltv2.gkg_partitioned`
-WHERE _PARTITIONTIME >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 24 HOUR)
-  AND _PARTITIONTIME <  CURRENT_TIMESTAMP()
-  AND V2Locations LIKE '%#US#%'
-  AND (
-    V2Themes LIKE '%TRANSPORT%'
-    OR V2Themes LIKE '%INFRASTRUCTURE%'
-    OR V2Themes LIKE '%MANMADE_DISASTER%'
-  )
-LIMIT 30000
-"""
-
-QUERY_GKG_PROTESTS = """
-SELECT
-  DocumentIdentifier AS url,
-  SourceCommonName   AS domain,
-  V2Themes           AS themes,
-  V2Locations        AS locations,
-  Extras             AS extras,
-  DATE               AS date_int
-FROM `gdelt-bq.gdeltv2.gkg_partitioned`
-WHERE _PARTITIONTIME >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 24 HOUR)
-  AND _PARTITIONTIME <  CURRENT_TIMESTAMP()
-  AND V2Locations LIKE '%#US#%'
-  AND V2Themes LIKE '%PROTEST%'
-LIMIT 20000
-"""
-
-QUERY_GKG_UTILITY = """
-SELECT
-  DocumentIdentifier AS url,
-  SourceCommonName   AS domain,
-  V2Themes           AS themes,
-  V2Locations        AS locations,
-  Extras             AS extras,
-  DATE               AS date_int
-FROM `gdelt-bq.gdeltv2.gkg_partitioned`
-WHERE _PARTITIONTIME >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 24 HOUR)
-  AND _PARTITIONTIME <  CURRENT_TIMESTAMP()
-  AND V2Locations LIKE '%#US#%'
-  AND (V2Themes LIKE '%POWER_OUTAGE%' OR V2Themes LIKE '%WATER_SHORTAGE%')
-LIMIT 20000
-"""
-
-QUERY_GKG_TRANSIT_DISRUPTION = """
-SELECT
-  DocumentIdentifier AS url,
-  SourceCommonName   AS domain,
-  V2Themes           AS themes,
-  V2Locations        AS locations,
-  Extras             AS extras,
-  DATE               AS date_int
-FROM `gdelt-bq.gdeltv2.gkg_partitioned`
-WHERE _PARTITIONTIME >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 24 HOUR)
-  AND _PARTITIONTIME <  CURRENT_TIMESTAMP()
-  AND V2Locations LIKE '%#US#%'
-  AND (
-    V2Themes LIKE '%STRIKE%'
-    OR V2Themes LIKE '%TRANSPORT%'
-    OR V2Themes LIKE '%INFRASTRUCTURE%'
-    OR V2Themes LIKE '%MANMADE_DISASTER%'
-  )
-LIMIT 20000
-"""
 
 US_ADM2_PATTERN = re.compile(r"3#[^#]*#US#US[A-Z]{2}#([A-Z]{2})(\d{3})#")
 PAGE_TITLE_PATTERN = re.compile(r"<PAGE_TITLE>(.*?)</PAGE_TITLE>", re.DOTALL)
@@ -300,6 +205,7 @@ TRANSIT_DISRUPTION_CONDITIONAL = (
     " is over", " was over",
 )
 
+
 def _build_client():
     from google.cloud import bigquery
     from google.oauth2 import service_account
@@ -401,173 +307,306 @@ def _title_passes_transit_disruption(title: str) -> bool:
         return False
     return True
 
-def _shape_article(row, title: str) -> dict:
-    # GDELT date_int is YYYYMMDDHHMMSS
-    is_new = False
-    if row.date_int:
-        try:
-            s = str(row.date_int)
-            dt = datetime(
-                int(s[0:4]), int(s[4:6]), int(s[6:8]),
-                int(s[8:10]), int(s[10:12]), int(s[12:14]),
-                tzinfo=timezone.utc
-            )
-            now = datetime.now(timezone.utc)
-            is_new = (now - dt) < timedelta(hours=12)
-        except (ValueError, IndexError):
-            pass
 
-    return {
-        "title": title,
-        "url": row.url or "",
-        "domain": row.domain or "",
-        "seendate": str(row.date_int) if row.date_int else "",
-        "is_new": is_new,
-    }
+# ---------------------------------------------------------------------------
+# New categories (monthly threat reporting). Regexes are written to be valid
+# in both Python `re` and BigQuery RE2 (no lookarounds/backreferences): the
+# same "required" pattern of each category is pushed to SQL as its gate.
+# ---------------------------------------------------------------------------
 
-
-def _collect_by_title_filter(client, query: str, title_filter, label: str) -> dict[str, list[dict]]:
-    """Generic GKG collector: run query, keep rows whose title passes the
-    filter, fan out to counties. Used by the title-driven categories."""
-    job = client.query(query)
-    rows = list(job)
-    log.info("GDELT GKG %s: %d rows, scanned %.2f GB",
-             label, len(rows), (job.total_bytes_processed or 0) / 1e9)
-    if not rows:
-        log.warning("GDELT GKG %s: 0 rows — possible partition lag or quiet day.", label)
-
-    by_county: dict[str, list[dict]] = defaultdict(list)
-    seen: dict[str, set[str]] = defaultdict(set)
-    passed = 0
-    for row in rows:
-        title = _extract_title(row.extras or "")
-        if not title_filter(title):
-            continue
-        passed += 1
-        counties = _extract_counties_from_locations(row.locations or "")
-        if not counties:
-            continue
-        article = _shape_article(row, title)
-        url = article["url"]
-        for fips in counties:
-            if url and url in seen[fips]:
-                continue
-            seen[fips].add(url)
-            by_county[fips].append(article)
-    log.info("GDELT %s: %d titles passed filter, %d counties had matches",
-             label, passed, sum(1 for v in by_county.values() if v))
-    return dict(by_county)
-
-
-def _collect_protests(client) -> dict[str, list[dict]]:
-    job = client.query(QUERY_GKG_PROTESTS)
-    rows = list(job)
-    log.info("GDELT GKG protests: %d rows, scanned %.2f GB",
-             len(rows), (job.total_bytes_processed or 0) / 1e9)
-    if not rows:
-        log.warning(
-            "GDELT GKG protests: 0 rows — possible partition lag; "
-            "investigate if it recurs."
-        )
-
-    by_county: dict[str, list[dict]] = defaultdict(list)
-    seen: dict[str, set[str]] = defaultdict(set)
-    passed = 0
-    for row in rows:
-        title = _extract_title(row.extras or "")
-        if not _title_is_protest_event(title):
-            continue
-        passed += 1
-        counties = _extract_counties_from_locations(row.locations or "")
-        if not counties:
-            continue
-        article = _shape_article(row, title)
-        url = article["url"]
-        for fips in counties:
-            if url and url in seen[fips]:
-                continue
-            seen[fips].add(url)
-            by_county[fips].append(article)
-    log.info(
-        "GDELT protests: %d articles passed protest-event filter, "
-        "%d counties had matches",
-        passed, sum(1 for v in by_county.values() if v),
-    )
-    return dict(by_county)
-
-def _collect_utilities(client) -> dict[str, list[dict]]:
-    job = client.query(QUERY_GKG_UTILITY)
-    rows = list(job)
-    log.info("GDELT GKG utilities: %d rows, scanned %.2f GB",
-             len(rows), (job.total_bytes_processed or 0) / 1e9)
-    if not rows:
-        log.warning(
-            "GDELT GKG utilities: 0 rows — possible partition lag; "
-            "investigate if it recurs."
-        )
-
-    by_county: dict[str, list[dict]] = defaultdict(list)
-    seen: dict[str, set[str]] = defaultdict(set)
-    for row in rows:
-        title = _extract_title(row.extras or "")
-        if not _title_is_utility(title):
-            continue
-        counties = _extract_counties_from_locations(row.locations or "")
-        if not counties:
-            continue
-        article = _shape_article(row, title)
-        url = article["url"]
-        for fips in counties:
-            if url and url in seen[fips]:
-                continue
-            seen[fips].add(url)
-            by_county[fips].append(article)
-    log.info("GDELT utilities: %d counties had matches",
-             sum(1 for v in by_county.values() if v))
-    return dict(by_county)
-
-
-def _collect_transit_disruptions(client) -> dict[str, list[dict]]:
-    job = client.query(QUERY_GKG_TRANSIT_DISRUPTION)
-    rows = list(job)
-    log.info("GDELT GKG transit disruption: %d rows, scanned %.2f GB",
-             len(rows), (job.total_bytes_processed or 0) / 1e9)
-    if not rows:
-        log.warning(
-            "GDELT GKG transit disruption: 0 rows — possible partition lag; "
-            "investigate if it recurs."
-        )
-
-    by_county: dict[str, list[dict]] = defaultdict(list)
-    seen: dict[str, set[str]] = defaultdict(set)
-    passed = 0
-    for row in rows:
-        title = _extract_title(row.extras or "")
-        if not _title_passes_transit_disruption(title):
-            continue
-        passed += 1
-        counties = _extract_counties_from_locations(row.locations or "")
-        if not counties:
-            continue
-        article = _shape_article(row, title)
-        url = article["url"]
-        for fips in counties:
-            if url and url in seen[fips]:
-                continue
-            seen[fips].add(url)
-            by_county[fips].append(article)
-    log.info(
-        "GDELT transit disruption: %d articles passed strict filter, "
-        "%d counties had matches",
-        passed, sum(1 for v in by_county.values() if v),
-    )
-    return dict(by_county)
-
-
-GDELT_CATEGORIES = (
-    "protest", "utility_outage", "transit_disruption",
-    "service_provider_outage", "hazmat_incident", "road_closure",
+# Court/aftermath coverage of an older incident — not a new incident.
+_LEGAL_AFTERMATH = (
+    r"\b(?:sentenced|sentencing|pleads?|pleaded|convicted|conviction|verdict|"
+    r"trial|jury|lawsuit|sues|sued|settlement|anniversary|years after|years ago|"
+    r"documentary|podcast|movie|film)\b"
 )
+
+# --- bank_incident ---
+BANK_NOUN = (
+    r"\b(?:banks?|credit unions?|atms?|tellers?|armou?red (?:car|truck|vehicle)s?|"
+    r"wells fargo|jpmorgan|bank of america)\b"
+)
+BANK_INCIDENT = (
+    r"\b(?:rob|robs|robbed|robbing|robber|robbers|robbery|robberies|heist|heists|"
+    r"hold-?up|held up|armed|gunm[ae]n|gunpoint|shoot|shoots|shooting|shootings|"
+    r"shooter|shot|stab|stabs|stabbed|stabbing|assault|assaulted|attack|attacked|"
+    r"bomb|bombs|bombing|bomb threat|explosive|explosives|explosion|"
+    r"suspicious (?:package|device)|hostage|hostages|standoff|barricaded|"
+    r"smash-and-grab|ram-raid|rammed|ripped out|stole|stolen|steal|theft|thief|"
+    r"thieves|burglar|burglars|burglary|burglarized|break-in|broke into|killed|"
+    r"murder|murdered|carjack|carjacked|carjacking|kidnap|kidnapped|kidnapping|"
+    r"threat|threats|threatened|evacuated|lockdown)\b"
+)
+BANK_REJECT = (
+    r"\b(?:food banks?|blood banks?|west bank|river ?banks?|piggy banks?|"
+    r"world bank|central banks?|federal reserve|bank holiday|snow ?banks?|"
+    r"data ?banks?|memory banks?|sperm banks?|milk banks?|diaper banks?|"
+    r"clothing banks?|seed banks?|tissue banks?|bank shot|banking on|bank on|"
+    r"left bank|south bank|outer banks|identity theft|fraud|scam|scams|"
+    r"embezzle|embezzled|embezzlement|cyber ?attacks?|ransomware|hack|hacked|"
+    r"hackers?|data breach|phishing)\b|" + _LEGAL_AFTERMATH
+)
+
+# --- workplace_violence ---
+WV_ACTIVE = (
+    r"\b(?:active[- ]shooter|active[- ]shooters|mass shootings?|"
+    r"shooting spree|rampage|opened fire|open fire)\b"
+)
+WV_VIOLENCE = (
+    r"\b(?:shoot|shoots|shooting|shootings|shooter|shot|gunm[ae]n|gunfire|"
+    r"stab|stabs|stabbed|stabbing|stabbings|killed|kills|killing|murder|"
+    r"murdered|murders|attack|attacked|attacks|assault|assaulted|assaults|"
+    r"hostage|hostages|standoff|barricaded|bomb threat|"
+    r"threatened to (?:shoot|kill|bomb)|workplace violence|violent incident)\b"
+)
+WV_PLACE = (
+    r"\b(?:workplace|workplaces|worksite|work site|jobsite|job site|at work|"
+    r"office|offices|office building|warehouse|factory|plant|"
+    r"distribution center|fulfillment center|headquarters|hq|hospital|"
+    r"clinic|medical center|nursing home|company|corporate|facility|"
+    r"coworker|coworkers|co-worker|co-workers|employee|employees|employer|"
+    r"worker|workers|staffer|staffers|former employee|ex-employee|manager|"
+    r"supervisor|nurse|nurses|security guard|bank|banks)\b"
+)
+WV_REJECT = (
+    r"\b(?:police shooting|officer-involved|officer involved|shot by police|"
+    r"shot by (?:a |an )?(?:officer|deputy|trooper)|police shot|deputies shot|"
+    r"video game)\b|" + _LEGAL_AFTERMATH
+)
+
+# --- executive_threat ---
+EXEC_NOUN = (
+    r"\b(?:ceo|ceos|chief executive|chief executives|chief executive officer|"
+    r"executive|executives|exec|execs|c-suite|cfo|cfos|coo|coos|"
+    r"company president|bank president|founder|founders|co-founder|chairman|"
+    r"chairwoman|board member|board members|billionaire|billionaires|"
+    r"business leader|business leaders|corporate leader|corporate leaders)\b"
+)
+EXEC_THREAT = (
+    r"\b(?:threat|threats|threaten|threatened|threatening|death threat|"
+    r"death threats|attack|attacked|assault|assaulted|shot|shooting|shoot|"
+    r"gunman|killed|killing|murder|murdered|assassinate|assassinated|"
+    r"assassination|stab|stabbed|stabbing|stalk|stalked|stalker|stalkers|"
+    r"stalking|harass|harassed|harassment|harassing|swatted|swatting|doxed|"
+    r"doxxed|doxing|doxxing|kidnap|kidnapped|kidnapping|plot|plotted|"
+    r"plotting|targeted|bomb|explosive|arrested|charged|indicted)\b"
+)
+# Reject only unambiguous business/cyber coverage: a reject runs before the
+# LLM, so a false reject loses an incident silently (e.g. "CEO receives death
+# threats after layoffs" must survive, so layoffs/resignations aren't here).
+EXEC_REJECT = (
+    r"\b(?:earnings|quarterly|revenue|profit|profits|pay package|compensation|"
+    r"salary|bonus|tariff|tariffs|merger|acquisition|ipo|stock price|"
+    r"insider trading|securities fraud|cyber ?attacks?|cybersecurity|ransomware|"
+    r"phishing)\b|" + _LEGAL_AFTERMATH
+)
+
+# --- online_threat ---
+ONLINE_STANDALONE = (
+    r"\b(?:online threats?|threatening (?:post|posts|message|messages|comment|"
+    r"comments|video|videos)|social media threats?|swatted|swatting|"
+    r"swatting calls?|doxed|doxxed|doxing|doxxing)\b"
+)
+ONLINE_THREAT = (
+    r"\b(?:threat|threats|threatened|threatening|death threat|death threats|"
+    r"hoax|incite|incited|inciting|incitement|calls? for violence|"
+    r"called for violence|terroristic|kill|shoot|bomb|mass shooting)\b"
+)
+ONLINE_CHANNEL = (
+    r"\b(?:online|social media|facebook|instagram|tiktok|snapchat|twitter|"
+    r"reddit|discord|telegram|youtube|4chan|8kun|x post|on x|post|posts|posted|"
+    r"posting|message board|group chat|livestream|livestreamed|email|emails|"
+    r"e-mail|e-mails|emailed|texted|text message|text messages|voicemail|"
+    r"voicemails|comment section|forum)\b"
+)
+# Cyber activity is out of scope; only clearly-cyber terms are rejected here
+# (fraud, misinformation or AI-made content can still carry a real threat).
+ONLINE_REJECT = (
+    r"\b(?:data breach|ransomware|hack|hacked|hacker|hackers|hacking|phishing|"
+    r"malware|cyber ?attacks?|cybersecurity|robocall|robocalls|spam|"
+    r"threat actors?|threat intelligence)\b|" + _LEGAL_AFTERMATH
+)
+
+_RX = {name: re.compile(pat) for name, pat in {
+    "bank_noun": BANK_NOUN, "bank_incident": BANK_INCIDENT,
+    "bank_reject": BANK_REJECT,
+    "wv_active": WV_ACTIVE, "wv_violence": WV_VIOLENCE, "wv_place": WV_PLACE,
+    "wv_reject": WV_REJECT,
+    "exec_noun": EXEC_NOUN, "exec_threat": EXEC_THREAT, "exec_reject": EXEC_REJECT,
+    "online_standalone": ONLINE_STANDALONE, "online_threat": ONLINE_THREAT,
+    "online_channel": ONLINE_CHANNEL, "online_reject": ONLINE_REJECT,
+}.items()}
+
+
+def _title_passes_bank_incident(title: str) -> bool:
+    if not title:
+        return False
+    t = title.lower()
+    if _RX["bank_reject"].search(t):
+        return False
+    return bool(_RX["bank_noun"].search(t) and _RX["bank_incident"].search(t))
+
+
+def _title_passes_workplace_violence(title: str) -> bool:
+    if not title:
+        return False
+    t = title.lower()
+    if _RX["wv_reject"].search(t):
+        return False
+    if _RX["wv_active"].search(t):
+        return True
+    return bool(_RX["wv_violence"].search(t) and _RX["wv_place"].search(t))
+
+
+def _title_passes_executive_threat(title: str) -> bool:
+    if not title:
+        return False
+    t = title.lower()
+    if _RX["exec_reject"].search(t):
+        return False
+    return bool(_RX["exec_noun"].search(t) and _RX["exec_threat"].search(t))
+
+
+def _title_passes_online_threat(title: str) -> bool:
+    if not title:
+        return False
+    t = title.lower()
+    if _RX["online_reject"].search(t):
+        return False
+    if _RX["online_standalone"].search(t):
+        return True
+    return bool(_RX["online_threat"].search(t) and _RX["online_channel"].search(t))
+
+
+# ---------------------------------------------------------------------------
+# Category registry
+# ---------------------------------------------------------------------------
+
+def _rx_escape(s: str) -> str:
+    """Escape a literal for a regex valid in both Python `re` and RE2.
+    (re.escape also escapes spaces, '&' and '-', which RE2 rejects.)"""
+    return re.sub(r"([.^$|?*+()\[\]{}\\])", r"\\\1", s)
+
+
+def _literal_gate(*keyword_lists: Iterable[str]) -> str:
+    words = sorted({k for lst in keyword_lists for k in lst}, key=lambda k: (-len(k), k))
+    return "(?:" + "|".join(_rx_escape(w) for w in words) + ")"
+
+
+# Each category: GKG theme / organization prefilter (substring match, same as
+# the former per-category SQL `LIKE '%X%'`; None = no prefilter), the exact
+# Python title filter, `gate`: regexes that every title passing the filter
+# must ALL match, and optionally `reject`: a regex no passing title matches.
+# Gates and reject are pushed to SQL so only candidate rows leave BigQuery;
+# tests/test_gdelt_filters.py checks that the filter implies them.
+CATEGORY_SPECS: dict[str, dict] = {
+    "protest": {
+        "themes": ("PROTEST",), "orgs": None,
+        "title": _title_is_protest_event,
+        "gate": (_literal_gate(PROTEST_EVENT_KEYWORDS, PROTEST_FORWARD_KEYWORDS),),
+    },
+    "utility_outage": {
+        "themes": ("POWER_OUTAGE", "WATER_SHORTAGE"), "orgs": None,
+        "title": _title_is_utility,
+        "gate": (_literal_gate(UTILITY_KEYWORDS),),
+    },
+    "transit_disruption": {
+        "themes": ("STRIKE", "TRANSPORT", "INFRASTRUCTURE", "MANMADE_DISASTER"),
+        "orgs": None,
+        "title": _title_passes_transit_disruption,
+        "gate": (_literal_gate(TRANSIT_DISRUPTION_VERBS),),
+    },
+    "service_provider_outage": {
+        "themes": None,
+        "orgs": ("microsoft", "google", "amazon", "oracle", "cloudflare",
+                 "salesforce", "verizon", "at&t", "t-mobile", "comcast",
+                 "akamai", "fastly", "cisco", "okta"),
+        "title": _title_passes_service_outage,
+        "gate": (_literal_gate(SERVICE_OUTAGE_WORDS),),
+    },
+    "hazmat_incident": {
+        "themes": ("MANMADE_DISASTER", "ENV_OIL", "HAZMAT"), "orgs": None,
+        "title": _title_passes_hazmat,
+        "gate": (_literal_gate(HAZMAT_KEYWORDS),),
+    },
+    "road_closure": {
+        "themes": ("TRANSPORT", "INFRASTRUCTURE", "MANMADE_DISASTER"), "orgs": None,
+        "title": _title_passes_road_closure,
+        "gate": (_literal_gate(ROAD_CLOSURE_WORDS),),
+    },
+    "bank_incident": {
+        "themes": None, "orgs": None,
+        "title": _title_passes_bank_incident,
+        "gate": (BANK_NOUN, BANK_INCIDENT),
+        "reject": BANK_REJECT,
+    },
+    "workplace_violence": {
+        "themes": None, "orgs": None,
+        "title": _title_passes_workplace_violence,
+        # active OR (violence AND place)  =>  (active OR violence) AND (active OR place)
+        "gate": ("(?:" + WV_ACTIVE + "|" + WV_VIOLENCE + ")",
+                 "(?:" + WV_ACTIVE + "|" + WV_PLACE + ")"),
+        "reject": WV_REJECT,
+    },
+    "executive_threat": {
+        "themes": None, "orgs": None,
+        "title": _title_passes_executive_threat,
+        "gate": (EXEC_NOUN, EXEC_THREAT),
+        "reject": EXEC_REJECT,
+    },
+    "online_threat": {
+        "themes": None, "orgs": None,
+        "title": _title_passes_online_threat,
+        "gate": ("(?:" + ONLINE_STANDALONE + "|" + ONLINE_THREAT + ")",
+                 "(?:" + ONLINE_STANDALONE + "|" + ONLINE_CHANNEL + ")"),
+        "reject": ONLINE_REJECT,
+    },
+}
+
+GDELT_CATEGORIES = tuple(CATEGORY_SPECS)
+# Categories added for monthly threat reporting.
+THREAT_CATEGORIES = ("bank_incident", "workplace_violence",
+                     "executive_threat", "online_threat")
+# When one article is confirmed in several threat categories, it is kept only
+# in the first of these (threat-type categories before place-type ones): an
+# online threat against an executive is an executive_threat; a shooting at a
+# bank is a bank_incident, not workplace_violence.
+THREAT_PRECEDENCE = ("executive_threat", "online_threat",
+                     "bank_incident", "workplace_violence")
+
+
+def _prefilter_passes(spec: dict, themes: str, orgs_lower: str) -> bool:
+    if spec["themes"] is None and spec["orgs"] is None:
+        return True
+    if spec["themes"] and any(t in themes for t in spec["themes"]):
+        return True
+    if spec["orgs"] and any(o in orgs_lower for o in spec["orgs"]):
+        return True
+    return False
+
+
+def categorize(title: str, themes: str, orgs: str,
+               categories: Iterable[str] = GDELT_CATEGORIES) -> list[str]:
+    """Categories whose prefilter and title filter this row passes."""
+    orgs_lower = (orgs or "").lower()
+    out = []
+    for cat in categories:
+        spec = CATEGORY_SPECS[cat]
+        if _prefilter_passes(spec, themes or "", orgs_lower) and spec["title"](title):
+            out.append(cat)
+    return out
+
+
+def clean_title(raw: str | None) -> str:
+    """Page title as stored: HTML entities decoded, whitespace collapsed,
+    truncated to 300 chars."""
+    if not raw:
+        return ""
+    t = html.unescape(raw)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t[:300]
+
+
 
 # Foreign country-code TLDs — GDELT already restricts to US *locations*, but
 # foreign outlets reporting on US events slip through (e.g. a Mexican paper on a
@@ -620,37 +659,262 @@ def _merge_us_sources(articles: list[dict]) -> list[dict]:
     return [groups[k] for k in order]
 
 
-def collect_gdelt_by_county() -> dict[str, dict[str, list[dict]]]:
-    """Run all GKG queries; return FIPS → {category: [articles]}.
+# ---------------------------------------------------------------------------
+# Query
+# ---------------------------------------------------------------------------
 
-    utility_outage / transit_disruption / service_provider_outage /
-    hazmat_incident / road_closure are retrospective (past 24h). protest covers
-    demonstrations that are upcoming, ongoing, or occurred within the past 24h.
+def _sql_prefilter(spec: dict) -> str:
+    """SQL form of a category's theme/org prefilter (same substring semantics
+    as _prefilter_passes); TRUE when the category has none."""
+    conds = [f"V2Themes LIKE '%{t}%'" for t in (spec["themes"] or ())]
+    conds += [f"LOWER(V2Organizations) LIKE '%{o}%'" for o in (spec["orgs"] or ())]
+    return "(" + " OR ".join(conds) + ")" if conds else "TRUE"
+
+
+def _sql_category_condition(cat: str) -> str:
+    spec = CATEGORY_SPECS[cat]
+    parts = [_sql_prefilter(spec)] if (spec["themes"] or spec["orgs"]) else []
+    parts += [f"REGEXP_CONTAINS(t, @gate_{cat}_{i})" for i in range(len(spec["gate"]))]
+    if spec.get("reject"):
+        parts.append(f"NOT REGEXP_CONTAINS(t, @reject_{cat})")
+    return "(" + " AND ".join(parts) + ")"
+
+
+def build_query(categories: Iterable[str] = GDELT_CATEGORIES) -> str:
+    """One GKG scan for all categories over [@start_ts, @end_ts).
+
+    Window: GKG `DATE` (YYYYMMDDHHMMSS, UTC) in [@start_int, @end_int). The
+    `_PARTITIONTIME` bounds cover every daily partition that can hold such a
+    row (a row is loaded at or after its DATE, so the upper bound extends to
+    the end of @end_ts's day) and let BigQuery prune the rest.
+
+    Row gate: US location AND, for at least one category, that category's
+    theme/org prefilter AND all its title gates (`@gate_<category>_<i>`) AND
+    not its reject pattern (`@reject_<category>`), as RE2 on
+    ' ' + lower(title) + ' '. Each category's exact filter then runs in
+    Python (categorize); the SQL conditions only have to be implied by it.
     """
-    client = _build_client()
-    per_category = {
-        "protest": _collect_protests(client),
-        "utility_outage": _collect_utilities(client),
-        "transit_disruption": _collect_transit_disruptions(client),
-        "service_provider_outage": _collect_by_title_filter(
-            client, QUERY_GKG_SERVICE_OUTAGE, _title_passes_service_outage,
-            "service outage"),
-        "hazmat_incident": _collect_by_title_filter(
-            client, QUERY_GKG_HAZMAT, _title_passes_hazmat, "hazmat"),
-        "road_closure": _collect_by_title_filter(
-            client, QUERY_GKG_ROAD_CLOSURE, _title_passes_road_closure,
-            "road closure"),
+    categories = list(categories)
+    per_cat = "\n     OR ".join(_sql_category_condition(c) for c in categories)
+    return f"""
+WITH base AS (
+  SELECT
+    DocumentIdentifier AS url,
+    SourceCommonName   AS domain,
+    V2Themes,
+    V2Organizations,
+    V2Locations        AS locations,
+    DATE               AS date_int,
+    REGEXP_EXTRACT(Extras, r'(?s)<PAGE_TITLE>(.*?)</PAGE_TITLE>') AS title
+  FROM `gdelt-bq.gdeltv2.gkg_partitioned`
+  WHERE _PARTITIONTIME >= TIMESTAMP_TRUNC(@start_ts, DAY)
+    AND _PARTITIONTIME <  TIMESTAMP_ADD(TIMESTAMP_TRUNC(@end_ts, DAY), INTERVAL 1 DAY)
+    AND DATE >= @start_int
+    AND DATE <  @end_int
+    AND V2Locations LIKE '%#US#%'
+),
+titled AS (
+  SELECT *, CONCAT(' ', LOWER(title), ' ') AS t
+  FROM base
+  WHERE title IS NOT NULL
+)
+SELECT url, domain, V2Themes AS themes, V2Organizations AS orgs, locations,
+       date_int, title
+FROM titled
+WHERE {per_cat}
+LIMIT {ROW_LIMIT}
+"""
+
+
+def _date_int(dt: datetime) -> int:
+    return int(dt.astimezone(timezone.utc).strftime("%Y%m%d%H%M%S"))
+
+
+def parse_seendate(s: str | int | None) -> datetime | None:
+    """GKG DATE (YYYYMMDDHHMMSS, UTC) -> aware datetime, or None."""
+    s = str(s or "")
+    if len(s) < 14:
+        return None
+    try:
+        return datetime(int(s[0:4]), int(s[4:6]), int(s[6:8]),
+                        int(s[8:10]), int(s[10:12]), int(s[12:14]),
+                        tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def _query_params(start: datetime, end: datetime, categories: Iterable[str]):
+    from google.cloud import bigquery
+    start = start.astimezone(timezone.utc)
+    end = end.astimezone(timezone.utc)
+    return [
+        bigquery.ScalarQueryParameter("start_ts", "TIMESTAMP", start),
+        bigquery.ScalarQueryParameter("end_ts", "TIMESTAMP", end),
+        bigquery.ScalarQueryParameter("start_int", "INT64", _date_int(start)),
+        bigquery.ScalarQueryParameter("end_int", "INT64", _date_int(end)),
+    ] + [
+        bigquery.ScalarQueryParameter(f"gate_{c}_{i}", "STRING", g)
+        for c in categories for i, g in enumerate(CATEGORY_SPECS[c]["gate"])
+    ] + [
+        bigquery.ScalarQueryParameter(f"reject_{c}", "STRING", CATEGORY_SPECS[c]["reject"])
+        for c in categories if CATEGORY_SPECS[c].get("reject")
+    ]
+
+
+def estimate_bytes(start: datetime, end: datetime,
+                   categories: Iterable[str] = GDELT_CATEGORIES,
+                   client=None) -> int:
+    """Bytes the query would scan (BigQuery dry run; free, nothing billed)."""
+    from google.cloud import bigquery
+    categories = list(categories)
+    client = client or _build_client()
+    cfg = bigquery.QueryJobConfig(dry_run=True, use_query_cache=False,
+                                  query_parameters=_query_params(start, end, categories))
+    job = client.query(build_query(categories), job_config=cfg)
+    return int(job.total_bytes_processed or 0)
+
+
+def _shape_article(row, title: str, now: datetime) -> dict:
+    seen = parse_seendate(row.date_int)
+    return {
+        "title": title,
+        "url": row.url or "",
+        "domain": row.domain or "",
+        "seendate": str(row.date_int) if row.date_int else "",
+        "is_new": bool(seen and (now - seen) < timedelta(hours=12)),
     }
+
+
+def collect_gdelt_by_county(
+    start: datetime | None = None,
+    end: datetime | None = None,
+    categories: Iterable[str] = GDELT_CATEGORIES,
+    max_gb: float | None = None,
+    client=None,
+) -> tuple[dict[str, dict[str, list[dict]]], dict]:
+    """Run the GKG query for [start, end); return (FIPS -> {category:
+    [articles]}, stats).
+
+    Defaults to the 24 hours before now. Articles are US-sourced and
+    same-title duplicates are merged (`sources`). `stats` reports rows
+    returned, bytes processed, whether the row limit was hit, and per
+    category the titles that passed its filter and the counties matched.
+    """
+    from google.cloud import bigquery
+
+    categories = list(categories)
+    end = end or datetime.now(timezone.utc)
+    start = start or end - timedelta(hours=24)
+    client = client or _build_client()
+    max_bytes = int((max_gb if max_gb is not None else DEFAULT_MAX_GB) * 1e9)
+    cfg = bigquery.QueryJobConfig(
+        query_parameters=_query_params(start, end, categories),
+        maximum_bytes_billed=max_bytes,
+    )
+    job = client.query(build_query(categories), job_config=cfg)
+    rows = list(job.result())
+    bytes_processed = int(job.total_bytes_processed or 0)
+    log.info("GDELT GKG %s .. %s: %d rows, scanned %.2f GB",
+             start.isoformat(timespec="minutes"), end.isoformat(timespec="minutes"),
+             len(rows), bytes_processed / 1e9)
+    if not rows:
+        log.warning("GDELT GKG: 0 rows — possible partition lag or quiet window.")
+    if len(rows) >= ROW_LIMIT:
+        log.warning("GDELT GKG: hit row limit %d; some candidates were dropped", ROW_LIMIT)
+
+    now = datetime.now(timezone.utc)
+    per_cat: dict[str, dict[str, list[dict]]] = {c: defaultdict(list) for c in categories}
+    seen: dict[tuple[str, str], set[str]] = defaultdict(set)
+    passed = {c: 0 for c in categories}
+    samples: dict[str, list[str]] = {c: [] for c in categories}
+    for row in rows:
+        title = clean_title(row.title)
+        if not title:
+            continue
+        cats = categorize(title, row.themes or "", row.orgs or "", categories)
+        if not cats:
+            continue
+        counties = _extract_counties_from_locations(row.locations or "")
+        for cat in cats:
+            passed[cat] += 1
+            if len(samples[cat]) < LOG_SAMPLES and title not in samples[cat]:
+                samples[cat].append(title)
+            if not counties:
+                continue
+            article = _shape_article(row, title, now)
+            url = article["url"]
+            for fips in counties:
+                if url and url in seen[(cat, fips)]:
+                    continue
+                seen[(cat, fips)].add(url)
+                per_cat[cat][fips].append(dict(article))
 
     by_county: dict[str, dict[str, list[dict]]] = defaultdict(
         lambda: {cat: [] for cat in GDELT_CATEGORIES}
     )
-    for category, results in per_category.items():
+    for category, results in per_cat.items():
         for fips, arts in results.items():
             # US-source filter + same-event dedupe with merged source links.
-            by_county[fips][category] = _merge_us_sources(arts)
+            merged = _merge_us_sources(arts)
+            if merged:
+                by_county[fips][category] = merged
+    out = {k: v for k, v in by_county.items() if any(v.values())}
 
-    return {k: v for k, v in by_county.items() if any(v.values())}
+    stats = {
+        "window_start": start.isoformat(),
+        "window_end": end.isoformat(),
+        "rows": len(rows),
+        "row_limit_hit": len(rows) >= ROW_LIMIT,
+        "bytes_processed": bytes_processed,
+        "titles_passed": passed,
+        "counties_by_category": {
+            c: sum(1 for v in out.values() if v.get(c)) for c in categories},
+    }
+    for c in categories:
+        log.info("GDELT %s: %d titles passed filter, %d counties",
+                 c, passed[c], stats["counties_by_category"][c])
+        for t in samples[c]:
+            log.info("GDELT %s sample: %s", c, t)
+    return out, stats
+
+
+def apply_threat_precedence(by_fips: dict[str, dict[str, list[dict]]]) -> int:
+    """Keep an article (by url) in only its highest-precedence threat
+    category (THREAT_PRECEDENCE), in place. Returns the number of county
+    items removed."""
+    best: dict[str, int] = {}
+    for buckets in by_fips.values():
+        for rank, cat in enumerate(THREAT_PRECEDENCE):
+            for a in buckets.get(cat, []):
+                u = a.get("url")
+                if u and rank < best.get(u, len(THREAT_PRECEDENCE)):
+                    best[u] = rank
+    removed = 0
+    for buckets in by_fips.values():
+        for rank, cat in enumerate(THREAT_PRECEDENCE):
+            items = buckets.get(cat)
+            if not items:
+                continue
+            kept = [a for a in items if best.get(a.get("url"), rank) >= rank]
+            removed += len(items) - len(kept)
+            buckets[cat] = kept
+    return removed
+
+
+def restrict_to_since(by_fips: dict[str, dict[str, list[dict]]],
+                      since: datetime) -> dict[str, dict[str, list[dict]]]:
+    """Copy keeping only articles seen at/after `since` (the live 24h feed);
+    counties left with nothing are dropped. Undated articles are kept."""
+    out: dict[str, dict[str, list[dict]]] = {}
+    for fips, buckets in by_fips.items():
+        nb = {}
+        for cat, items in buckets.items():
+            nb[cat] = [a for a in items
+                       if (parse_seendate(a.get("seendate")) or since) >= since]
+        if any(nb.values()):
+            out[fips] = nb
+    return out
+
 
 
 def merge_borough_into_county(
