@@ -65,6 +65,10 @@ CITY_MIN_POP = 100_000
 EXCLUDED_TYPES = {"State Police", "Other State Agency"}
 DEFAULT_BUDGET = 800
 PHASES = ("lists", "agencies", "bank", "city_bank", "retry", "done")
+# Bump when the selection / attribution rules change: the sync then rebuilds
+# data/fbi/agencies.json from the stored agency lists, mid-pass, without
+# re-fetching agencies already fetched in the pass.
+SELECTION_VERSION = 2
 MAX_FAILED = 2000
 STATES = tuple(X.STATE_NAMES)  # 50 states + DC
 
@@ -80,6 +84,7 @@ class BudgetSpent(Exception):
 def paths(base: Path | None = None) -> dict[str, Path]:
     b = base or SYNC_DIR
     return {"base": b, "state": b / "sync_state.json", "selection": b / "agencies.json",
+            "geocache": b / "geocode_cache.json",
             "lists": b / "lists", "agencies": b / "agencies",
             "bank": b / "bank_robbery.csv", "city_bank": b / "bank_robbery_agency.csv"}
 
@@ -105,7 +110,7 @@ def new_state(now: datetime) -> dict:
             "window_to": to, "started_at": now.isoformat(timespec="seconds"),
             "completed_at": None, "phase": "lists", "next_index": 0, "phase_tasks": None,
             "calls": 0, "runs": 0, "failed": [], "retried": False, "max_data_date": None,
-            "selection_stats": None}
+            "selection_stats": None, "selection_version": None, "done_oris": []}
 
 
 # ---------------------------------------------------------------------------
@@ -128,54 +133,168 @@ def _counties_by_state() -> tuple[dict, dict]:
     return by_state, centroids
 
 
-def agency_county(agency: dict, by_state: dict, centroids: dict) -> tuple[str | None, str]:
-    """(county FIPS, how matched) for a CDE agency: its first listed county
-    by name, else the county whose centroid is nearest its coordinates."""
+def listed_counties(agency: dict, by_state: dict) -> list[str]:
+    """County FIPS for the county names CDE lists for an agency, in order."""
     st = agency.get("state_abbr") or ""
-    names = [n.strip() for n in (agency.get("counties") or "").split(",")]
-    for n in names:
+    out = []
+    for n in (agency.get("counties") or "").split(","):
+        n = n.strip()
         if n and n.upper() != "NOT SPECIFIED":
             f = by_state.get(st, {}).get(county_key(n))
-            if f:
-                return f, "county_name"
+            if f and f not in out:
+                out.append(f)
+    return out
+
+
+def _coords(agency: dict):
     lat, lon = agency.get("latitude"), agency.get("longitude")
     if isinstance(lat, (int, float)) and isinstance(lon, (int, float)) and (lat or lon):
-        best, bd = None, None
-        for fips, clat, clon in centroids.get(st, []):
-            d = (clat - lat) ** 2 + ((clon - lon) * math.cos(math.radians(lat))) ** 2
-            if bd is None or d < bd:
-                best, bd = fips, d
-        if best:
-            return best, "nearest_centroid"
-    return None, "unmatched"
+        return float(lat), float(lon)
+    return None
 
 
-_PLACE_SUFFIX = re.compile(
+def nearest_county(agency: dict, centroids: dict, among: list[str] | None = None) -> str | None:
+    c = _coords(agency)
+    if not c:
+        return None
+    lat, lon = c
+    best, bd = None, None
+    for fips, clat, clon in centroids.get(agency.get("state_abbr") or "", []):
+        if among and fips not in among:
+            continue
+        d = (clat - lat) ** 2 + ((clon - lon) * math.cos(math.radians(lat))) ** 2
+        if bd is None or d < bd:
+            best, bd = fips, d
+    return best
+
+
+GEOCODER = ("https://geocoding.geo.census.gov/geocoder/geographies/coordinates"
+            "?x={lon}&y={lat}&benchmark=Public_AR_Current&vintage=Current_Current"
+            "&layers=Counties&format=json")
+
+
+def census_county(lat: float, lon: float, cache: dict) -> str | None:
+    """County containing a point (U.S. Census Geocoder; no key). Cached by
+    rounded coordinates; None if the service gives no county."""
+    k = f"{lat:.5f},{lon:.5f}"
+    if k in cache:
+        return cache[k]
+    try:
+        d = json.loads(X._get(GEOCODER.format(lat=lat, lon=lon), attempts=2))
+        cs = ((d.get("result") or {}).get("geographies") or {}).get("Counties") or []
+        cache[k] = cs[0]["GEOID"] if cs else None
+    except Exception as e:  # leave uncached: retried next pass
+        log.warning("Census geocoder failed for %s: %s", k, e)
+        return None
+    return cache[k]
+
+
+# A Census place name ends in its legal type ("city", "town", "CDP", ...);
+# only that trailing type is removed ("Oklahoma City city" -> "Oklahoma City").
+_PLACE_TYPE = re.compile(
     r"\s+(?:city and borough|unified government|metropolitan government|"
-    r"consolidated government|metro government|municipality|city|town|village|"
-    r"borough|urban county)\b.*$", re.I)
+    r"consolidated government|metro government|urban county|municipality|"
+    r"city|town|village|borough|township|CDP)$", re.I)
+
+
+def place_bases(census_name: str) -> list[str]:
+    """Normalized base names for matching a place to its police department:
+    'Oklahoma City city' -> ['oklahoma city']; 'San Buenaventura (Ventura)
+    city' -> ['san buenaventura', 'ventura']; 'Urban Honolulu CDP' ->
+    ['urban honolulu', 'honolulu']."""
+    name = census_name.replace("(pt.)", "").replace("(balance)", "").strip()
+    name = _PLACE_TYPE.sub("", name).strip()
+    alts = re.findall(r"\(([^)]+)\)", name)
+    main = re.sub(r"\s*\([^)]*\)", "", name).strip()
+    out = [X._norm_agency(main)] + [X._norm_agency(a) for a in alts]
+    if out[0].startswith("urban "):
+        out.append(out[0][len("urban "):])
+    return [b for i, b in enumerate(out) if b and b not in out[:i]]
 
 
 def place_base(census_name: str) -> str:
-    """'Birmingham city' -> 'birmingham'; 'Nashville-Davidson metropolitan
-    government (balance)' -> 'nashville davidson'."""
-    base = _PLACE_SUFFIX.sub("", census_name.replace("(balance)", "")).strip()
-    return X._norm_agency(base)
+    return place_bases(census_name)[0]
 
 
 def city_agency_names(base: str) -> set[str]:
     return {f"{base} police department", f"{base} police", f"{base} police dept",
             f"{base} department of police", f"{base} division of police",
-            f"{base} police bureau", f"{base} metropolitan police department"}
+            f"{base} police bureau", f"{base} bureau of police",
+            f"{base} metropolitan police department", f"{base} city police department",
+            f"{base} police division"}
 
 
-def build_selection(lists: dict[str, dict]) -> tuple[list[dict], dict]:
+def _place_index(places: list[dict]) -> dict[tuple[str, str], dict]:
+    """(state, normalized police-agency name) -> place."""
+    idx = {}
+    for p in places:
+        for base in place_bases(p["census_name"]):
+            for n in city_agency_names(base):
+                idx.setdefault((p["state"], n), p)
+    return idx
+
+
+def county_shares(agency: dict, by_state: dict, centroids: dict, multi_places: dict,
+                  geocache: dict) -> tuple[dict[str, float], str]:
+    """How an agency's figures are attributed to counties: {fips: share}.
+
+    1. A city police department whose city spans several counties: split by
+       the city's population in each county (Census place parts).
+    2. An agency CDE lists in one county: that county.
+    3. Listed in several counties, or none: the county containing the
+       agency's location (Census Geocoder); failing that, the nearest county
+       centroid (among the listed counties when there are some).
+    """
+    if agency.get("agency_type_name") == "City":
+        p = multi_places.get((agency.get("state_abbr") or "",
+                              X._norm_agency(agency.get("agency_name", ""))))
+        if p:
+            tot = sum(p["parts"].values())
+            return ({f: round(v / tot, 6) for f, v in p["parts"].items() if v > 0},
+                    "census_place_parts")
+    listed = listed_counties(agency, by_state)
+    if len(listed) == 1:
+        return {listed[0]: 1.0}, "county_name"
+    c = _coords(agency)
+    if c:
+        f = census_county(c[0], c[1], geocache)
+        if f and (not listed or f in listed) and f[:2] == listed_state_fips(agency, centroids):
+            return {f: 1.0}, "census_geocoder"
+        f = nearest_county(agency, centroids, listed or None)
+        if f:
+            return {f: 1.0}, "nearest_centroid"
+    if listed:
+        return {listed[0]: 1.0}, "first_listed"
+    return {}, "unmatched"
+
+
+def listed_state_fips(agency: dict, centroids: dict) -> str | None:
+    lst = centroids.get(agency.get("state_abbr") or "")
+    return lst[0][0][:2] if lst else None
+
+
+def agency_county(agency: dict, by_state: dict, centroids: dict) -> tuple[str | None, str]:
+    """Back-compatible single county: the largest share."""
+    shares, how = county_shares(agency, by_state, centroids, {}, {})
+    if not shares:
+        return None, how
+    return max(shares, key=shares.get), how
+
+
+def build_selection(lists: dict[str, dict], geocache: dict | None = None) -> tuple[list[dict], dict]:
     by_state, centroids = _counties_by_state()
     pops = json.loads((REFERENCE / "county_population.json").read_text())["counties"]
     places = json.loads((REFERENCE / "places_100k.json").read_text())["places"]
+    try:
+        parts = json.loads((REFERENCE / "place_county_parts.json").read_text())["places"]
+    except OSError:
+        parts = {}
+    multi_places = _place_index(list(parts.values()))
     config = json.loads((REFERENCE / "fbi_agencies.json").read_text())["agencies"]
+    geocache = {} if geocache is None else geocache
     sel: dict[str, dict] = {}
-    unmatched, excluded = 0, 0
+    pool: dict[str, dict] = {}
+    unmatched, excluded = [], 0
     by_name: dict[tuple[str, str], list[dict]] = {}
     for st, county_lists in lists.items():
         for county_list in county_lists.values():
@@ -187,21 +306,20 @@ def build_selection(lists: dict[str, dict]) -> tuple[list[dict], dict]:
                 if a.get("agency_type_name") in EXCLUDED_TYPES:
                     excluded += 1
                     continue
-                fips, how = agency_county(a, by_state, centroids)
-                if fips is None:
-                    unmatched += 1
+                shares, how = county_shares(a, by_state, centroids, multi_places, geocache)
+                if not shares:
+                    unmatched.append(f"{st}: {a.get('agency_name', '')} ({ori})")
                     continue
+                main = max(shares, key=shares.get)
                 entry = {"ori": ori, "name": a.get("agency_name", ""), "state": st,
-                         "type": a.get("agency_type_name", ""), "county_fips": fips,
-                         "cde_counties": a.get("counties", ""), "matched_by": how,
-                         "reasons": []}
-                if pops.get(fips, 0) >= COUNTY_MIN_POP:
+                         "type": a.get("agency_type_name", ""), "county_fips": main,
+                         "county_shares": shares, "cde_counties": a.get("counties", ""),
+                         "matched_by": how, "reasons": []}
+                if any(pops.get(f, 0) >= COUNTY_MIN_POP for f in shares):
                     entry["reasons"].append("county_150k")
-                if entry["reasons"]:
                     sel[ori] = entry
                 else:
-                    sel.setdefault("_pool", {})[ori] = entry  # candidates for the city rule
-    pool = sel.pop("_pool", {})
+                    pool[ori] = entry  # candidates for the city rule / big-city list
 
     def promote(ori: str, reason: str) -> bool:
         e = sel.get(ori) or pool.get(ori)
@@ -224,8 +342,7 @@ def build_selection(lists: dict[str, dict]) -> tuple[list[dict], dict]:
     for p in places:
         if p["population"] < CITY_MIN_POP:
             continue
-        base = place_base(p["census_name"])
-        hits = [a for n in city_agency_names(base)
+        hits = [a for base in place_bases(p["census_name"]) for n in city_agency_names(base)
                 for a in by_name.get((p["state"], n), [])
                 if a.get("agency_type_name") == "City"]
         if not hits:
@@ -243,10 +360,14 @@ def build_selection(lists: dict[str, dict]) -> tuple[list[dict], dict]:
         "counties_150k": sum(1 for v in pops.values() if v >= COUNTY_MIN_POP),
         "cities_100k_matched": cities_matched,
         "cities_100k_without_own_department": len(cities_unmatched),
-        "cities_100k_without_own_department_sample": cities_unmatched[:40],
+        "cities_100k_without_own_department_list": cities_unmatched,
         "agencies_excluded_statewide": excluded,
-        "agencies_unmatched_county": unmatched,
-        "matched_by_centroid": sum(1 for e in out if e["matched_by"] == "nearest_centroid"),
+        "agencies_unmatched_county": len(unmatched),
+        "agencies_unmatched_county_list": unmatched[:100],
+        "attribution": {k: sum(1 for e in out if e["matched_by"] == k) for k in
+                        ("county_name", "census_place_parts", "census_geocoder",
+                         "nearest_centroid", "first_listed")},
+        "multi_county_split": sum(1 for e in out if len(e["county_shares"]) > 1),
         "big_city_list_unresolved": big_unresolved,
     }
     return out, stats
@@ -362,7 +483,9 @@ def phase_tasks(state: dict, P: dict) -> list[str]:
     if ph == "lists":
         return list(STATES)
     if ph == "agencies":
-        return [e["ori"] for e in load_json(P["selection"], {"agencies": []})["agencies"]]
+        done = set(state.get("done_oris") or ())
+        return [e["ori"] for e in load_json(P["selection"], {"agencies": []})["agencies"]
+                if e["ori"] not in done]
     if ph in ("bank", "city_bank", "retry"):
         if state.get("phase_tasks") is None:
             if ph == "bank":
@@ -392,6 +515,7 @@ def run_task(client: Client, state: dict, P: dict, task: str) -> None:
     elif ph == "agencies":
         st = task[:2]
         write_text(P["agencies"] / st / f"{task}.csv", fetch_agency(client, state, task))
+        state.setdefault("done_oris", []).append(task)
     elif ph in ("bank", "city_bank"):
         g, m = task.split("|")
         if ph == "bank":
@@ -409,15 +533,22 @@ def run_task(client: Client, state: dict, P: dict, task: str) -> None:
                      "bank_average_value"])
 
 
+def rebuild_selection(state: dict, P: dict) -> None:
+    lists = {p.stem: json.loads(p.read_text()) for p in sorted(P["lists"].glob("*.json"))}
+    geocache = load_json(P["geocache"], {})
+    sel, stats = build_selection(lists, geocache)
+    write_text(P["geocache"], json.dumps(geocache, indent=0, sort_keys=True) + "\n")
+    write_text(P["selection"], json.dumps(
+        {"pass_month": state["pass_month"], "selection_version": SELECTION_VERSION,
+         "stats": stats, "agencies": sel}, indent=1) + "\n")
+    state["selection_stats"] = stats
+    state["selection_version"] = SELECTION_VERSION
+
+
 def advance_phase(state: dict, P: dict) -> None:
     i = PHASES.index(state["phase"])
     if state["phase"] == "lists":
-        lists = {p.stem: json.loads(p.read_text()) for p in sorted(P["lists"].glob("*.json"))}
-        sel, stats = build_selection(lists)
-        write_text(P["selection"], json.dumps(
-            {"pass_month": state["pass_month"], "stats": stats, "agencies": sel},
-            indent=1) + "\n")
-        state["selection_stats"] = stats
+        rebuild_selection(state, P)
     nxt = PHASES[i + 1]
     if nxt == "retry" and (state["retried"] or not state["failed"]):
         nxt = "done"
@@ -434,9 +565,27 @@ def sync(key: str, budget: int, now: datetime | None = None, base: Path | None =
         state = new_state(now)
         log.info("Starting pass %s (window %s .. %s)", state["pass_month"],
                  state["window_from"], state["window_to"])
+    elif state.get("selection_version") != SELECTION_VERSION and state["phase"] != "lists":
+        # Selection rules changed mid-pass: rebuild from the stored lists.
+        # Agencies already fetched this pass (done_oris; for states written
+        # before it was tracked, the agency files present) aren't re-fetched.
+        if "done_oris" not in state:
+            state["done_oris"] = sorted(p.stem for p in P["agencies"].glob("*/*.csv"))
+        log.info("Selection version %s -> %s: rebuilding selection",
+                 state.get("selection_version"), SELECTION_VERSION)
+        rebuild_selection(state, P)
+        if state["phase"] in ("agencies", "done", "retry", "bank", "city_bank"):
+            sel = {e["ori"] for e in load_json(P["selection"], {"agencies": []})["agencies"]}
+            if sel - set(state["done_oris"]):
+                state.update(phase="agencies", next_index=0, phase_tasks=None,
+                             completed_at=None)
     elif state["phase"] == "done":
         log.info("Pass %s complete; nothing to do", state["pass_month"])
         return state  # nothing written: no commit while idle
+    if state["phase"] == "agencies":
+        # Its task list excludes agencies already handled, so it always
+        # starts at the beginning.
+        state["next_index"] = 0
     client = Client(key, budget)
     stop = None
     try:
@@ -453,6 +602,8 @@ def sync(key: str, budget: int, now: datetime | None = None, base: Path | None =
                     if len(state["failed"]) < MAX_FAILED:
                         state["failed"].append(
                             task if state["phase"] == "retry" else f"{state['phase']}:{task}")
+                    if state["phase"] == "agencies":
+                        state.setdefault("done_oris", []).append(task)  # retried later
                 state["next_index"] += 1
             advance_phase(state, P)
         state["completed_at"] = state["completed_at"] or now.isoformat(timespec="seconds")
@@ -460,6 +611,7 @@ def sync(key: str, budget: int, now: datetime | None = None, base: Path | None =
         stop = "budget"
     except X.RateLimited:
         stop = "rate_limited"
+    state["done_oris"] = sorted(set(state.get("done_oris") or ()))
     state["calls"] += client.calls
     state["runs"] += 1
     state["last_run"] = {"at": now.isoformat(timespec="seconds"), "calls": client.calls,

@@ -914,7 +914,10 @@ def load_fbi_sync(first_month: str, last_month: str, sync_dir: Path | None = Non
     apply (coverage >= CDE_MIN_COVERAGE; not under half of a year earlier).
     Counties with >= 150,000 people (every local agency selected) are
     complete-county totals; elsewhere only a big city's department is
-    selected, and the source says so.
+    selected, and the source says so. An agency serving several counties is
+    split among them by its `county_shares` (for a multi-county city, its
+    population in each county per the Census; see fbi_sync.county_shares),
+    so county figures can carry fractions.
 
     Bank robberies (fbi_bank_robbery, national and state; and
     fbi_bank_robbery_city_pd for the big-city departments, at their county)
@@ -933,49 +936,61 @@ def load_fbi_sync(first_month: str, last_month: str, sync_dir: Path | None = Non
     def label(m: str) -> str:
         return f"{m} (provisional)" if latest and m > month_add(latest, -CDE_PROVISIONAL_MONTHS) else m
 
-    by_county: dict[str, list[dict]] = defaultdict(list)
-    for e in selection:
-        by_county[e["county_fips"]].append(e)
+    try:
+        county_pop = json.loads((REFERENCE / "county_population.json").read_text())["counties"]
+    except (OSError, ValueError, KeyError):
+        county_pop = {}
+    # Distribute each agency's figures over its counties by its shares
+    # (a multi-county city's population split; else one county).
+    counts: dict[str, dict[str, dict[str, float]]] = defaultdict(
+        lambda: {off: defaultdict(float) for off in SYNC_OFFENSE_MEASURES})
+    pop_all: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    pop_rep: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    members: dict[str, list[dict]] = defaultdict(list)
     series: dict = {}
     withheld_n = 0
     reported_by_ori: dict[str, dict[str, int]] = {}
-    for fips, ags in by_county.items():
-        counts = {off: defaultdict(float) for off in SYNC_OFFENSE_MEASURES}
-        pop_all: dict[str, float] = defaultdict(float)
-        pop_rep: dict[str, float] = defaultdict(float)
-        have_data = False
-        for e in ags:
-            rows = _read_rows(d / "agencies" / e["state"] / f"{e['ori']}.csv")
-            if not rows:
-                continue
-            have_data = True
-            rep = {}
-            for r in rows:
-                m, off = r["month"], r["offense"]
-                if off not in counts or m not in months:
-                    continue
-                if off == "robbery":
-                    pop = float(r["population"] or 0)
-                    pop_all[m] += pop
-                    rep[m] = int(r["reported"] or 0)
-                    if rep[m]:
-                        pop_rep[m] += pop
-                if int(r["reported"] or 0):
-                    counts[off][m] += float(r["count"] or 0)
-            reported_by_ori[e["ori"]] = rep
-        if not have_data:
+    for e in selection:
+        shares = e.get("county_shares") or {e["county_fips"]: 1.0}
+        rows = _read_rows(d / "agencies" / e["state"] / f"{e['ori']}.csv")
+        if not rows:
             continue
-        coverage = {m: round(100.0 * pop_rep[m] / pop_all[m], 2)
-                    for m in months if pop_all.get(m)}
-        complete_county = any("county_150k" in e["reasons"] for e in ags)
-        n = len(ags)
-        src = (f"FBI Crime Data Explorer: all {n} local agencies in the county" if complete_county
-               else "FBI Crime Data Explorer: " + "; ".join(e["name"] for e in ags)
-               + " only (not a county total)")
+        rep: dict[str, int] = {}
+        for r in rows:
+            m, off = r["month"], r["offense"]
+            if off not in SYNC_OFFENSE_MEASURES or m not in months:
+                continue
+            reported = int(r["reported"] or 0)
+            if off == "robbery":
+                rep[m] = reported
+            for f, sh in shares.items():
+                if off == "robbery":
+                    pop = float(r["population"] or 0) * sh
+                    pop_all[f][m] += pop
+                    if reported:
+                        pop_rep[f][m] += pop
+                if reported:
+                    counts[f][off][m] += float(r["count"] or 0) * sh
+        reported_by_ori[e["ori"]] = rep
+        for f in shares:
+            members[f].append(e)
+    for fips, ags in members.items():
+        coverage = {m: round(100.0 * pop_rep[fips][m] / pop_all[fips][m], 2)
+                    for m in months if pop_all[fips].get(m)}
+        complete_county = county_pop.get(fips, 0) >= 150_000
+        split = sum(1 for e in ags if len(e.get("county_shares") or {}) > 1)
+        if complete_county:
+            src = f"FBI Crime Data Explorer: all {len(ags)} local agencies in the county"
+            if split:
+                src += (f", incl. population-apportioned shares of {split} agencies "
+                        "serving several counties")
+        else:
+            src = ("FBI Crime Data Explorer: " + "; ".join(e["name"] for e in ags)
+                   + " only (not a county total)")
         for off, meas in SYNC_OFFENSE_MEASURES.items():
-            raw = {m: v for m, v in counts[off].items()}
             # Months where no agency reported have no count at all.
-            raw = {m: raw.get(m, 0.0) for m in months if pop_rep.get(m)}
+            raw = {m: round(counts[fips][off].get(m, 0.0), 1) for m in months
+                   if pop_rep[fips].get(m)}
             vals, why = cde_completeness(raw, coverage, {}, months, is_agency=False)
             withheld_n += len(why)
             series[("county", fips, "police_reported_crime", meas)] = _series(
@@ -1018,7 +1033,7 @@ def load_fbi_sync(first_month: str, last_month: str, sync_dir: Path | None = Non
               "completed_at": state.get("completed_at"), "window": [state.get("window_from"),
                                                                      state.get("window_to")],
               "max_data_date": latest, "agencies_selected": len(selection),
-              "counties": len(by_county), "withheld_county_months": withheld_n,
+              "counties": len(members), "withheld_county_months": withheld_n,
               "failed_tasks": len(state.get("failed") or []),
               "selection_stats": state.get("selection_stats")}
     if not complete:

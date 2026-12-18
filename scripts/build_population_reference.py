@@ -10,7 +10,9 @@ years). Places are incorporated places (SUMLEV 162) with POPESTIMATE{V} >=
 100,000. Puerto Rico's municipios are not in these files.
 
 These drive which police agencies the FBI agency sync covers (counties of
->= 150,000 people and cities of >= 100,000; see scripts/fbi_sync.py).
+>= 150,000 people and cities of >= 100,000; see scripts/fbi_sync.py), and
+reference/place_county_parts.json (places spanning several counties, with
+population by county) apportions a multi-county city's police figures.
 
 Run: python scripts/build_population_reference.py
 """
@@ -72,27 +74,51 @@ def parse_places(text: str, vintage: int, minimum: int = CITY_MIN) -> list[dict]
     return sorted(out, key=lambda p: (p["state"], p["census_name"]))
 
 
-def build() -> tuple[dict, list]:
+def parse_place_parts(text: str, vintage: int) -> dict[str, dict]:
+    """Incorporated places that span several counties -> population by
+    county (place parts, SUMLEV 157). Used to apportion a multi-county city's
+    police figures among its counties."""
+    col = f"POPESTIMATE{vintage}"
+    parts: dict[str, dict] = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        if r["SUMLEV"] != "157":
+            continue
+        st = STATE_FIPS_POSTAL.get(r["STATE"])
+        if not st:
+            continue
+        p = parts.setdefault(r["STATE"] + r["PLACE"], {
+            "state": st, "census_name": r["NAME"].replace(" (pt.)", ""), "parts": {}})
+        p["parts"][r["STATE"] + r["COUNTY"]] = int(r[col] or 0)
+    return {k: v for k, v in sorted(parts.items())
+            if len(v["parts"]) > 1 and sum(v["parts"].values()) > 0}
+
+
+def build() -> tuple[dict, dict, dict]:
     for v in range(date.today().year, date.today().year - 4, -1):
         try:
             counties = parse_counties(_get(COUNTY_URL.format(v=v)), v)
-            places = parse_places(_get(PLACE_URL.format(v=v)), v)
+            place_text = _get(PLACE_URL.format(v=v))
+            places = parse_places(place_text, v)
+            parts = parse_place_parts(place_text, v)
         except (urllib.error.URLError, KeyError):
             continue
         meta = {"source": "U.S. Census Bureau, Population Estimates Program",
                 "vintage": v, "county_url": COUNTY_URL.format(v=v),
                 "place_url": PLACE_URL.format(v=v)}
-        return {**meta, "counties": dict(sorted(counties.items()))}, \
-               {**meta, "minimum_population": CITY_MIN, "places": places}
+        return ({**meta, "counties": dict(sorted(counties.items()))},
+                {**meta, "minimum_population": CITY_MIN, "places": places},
+                {**meta, "places": parts})
     raise SystemExit("No Census population estimates vintage found")
 
 
 def main() -> int:
-    counties, places = build()
+    counties, places, parts = build()
     (REF / "county_population.json").write_text(json.dumps(counties, indent=1) + "\n")
     (REF / "places_100k.json").write_text(json.dumps(places, indent=1) + "\n")
+    (REF / "place_county_parts.json").write_text(json.dumps(parts, indent=1) + "\n")
     print(f"vintage {counties['vintage']}: {len(counties['counties'])} counties, "
-          f"{len(places['places'])} places >= {CITY_MIN:,}")
+          f"{len(places['places'])} places >= {CITY_MIN:,}, "
+          f"{len(parts['places'])} places spanning several counties")
     return 0
 
 
