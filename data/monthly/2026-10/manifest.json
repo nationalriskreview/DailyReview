@@ -5,8 +5,8 @@
     "2026-10-01T07:00:00+00:00",
     "2026-11-01T07:00:00+00:00"
   ],
-  "generated_at": "2026-12-18T15:09:45+00:00",
-  "code_commit": "356e5afe60419183d3d9f36f5ba057c0ef87f7b5",
+  "generated_at": "2026-12-18T15:24:48+00:00",
+  "code_commit": "968dd245e0a60cbbcb40a40a7bcc5eba226e1727",
   "sources": {
     "fred_national": {
       "status": "ok",
@@ -149,11 +149,10 @@
       }
     },
     "uscourts_bankruptcy": {
-      "status": "failed",
-      "ok": 0,
-      "total": 8,
-      "quarters": [],
-      "missing": [
+      "status": "ok",
+      "ok": 9,
+      "total": 9,
+      "quarters": [
         "2024-09-30",
         "2024-12-31",
         "2025-03-31",
@@ -161,12 +160,20 @@
         "2025-09-30",
         "2025-12-31",
         "2026-03-31",
-        "2026-06-30"
-      ],
-      "not_yet_published": [
+        "2026-06-30",
         "2026-09-30"
       ],
-      "unknown_county_codes": []
+      "missing": [],
+      "not_yet_published": [],
+      "unknown_county_codes": [
+        "66010",
+        "69110",
+        "78010",
+        "78020",
+        "78030",
+        "88888",
+        "99999"
+      ]
     },
     "fdic_failures": {
       "status": "ok",
@@ -223,6 +230,320 @@
           "city": "EVANSVILLE, IN"
         }
       ]
+    },
+    "fbi_crime_data_explorer": {
+      "status": "partial",
+      "requests": 373,
+      "rate_limited": false,
+      "max_data_date": "2026-12",
+      "agencies_resolved": 35,
+      "agencies_unresolved": [
+        "DC: Metropolitan Police Department (0 matches)",
+        "OR: Portland Police Bureau (0 matches)"
+      ],
+      "withheld_months": {
+        "national/US/robbery": {
+          "2026-09": "coverage 84% < 85%",
+          "2026-10": "coverage 74% < 85%",
+          "2026-11": "coverage 53% < 85%"
+        },
+        "national/US/aggravated-assault": {
+          "2026-09": "coverage 84% < 85%",
+          "2026-10": "coverage 74% < 85%",
+          "2026-11": "coverage 53% < 85%"
+        },
+        "national/US/homicide": {
+          "2026-09": "coverage 84% < 85%",
+          "2026-10": "coverage 74% < 85%",
+          "2026-11": "coverage 53% < 85%"
+        },
+        "national/US/violent-crime": {
+          "2026-09": "coverage 84% < 85%",
+          "2026-10": "coverage 74% < 85%",
+          "2026-11": "coverage 53% < 85%"
+        },
+        "state/AL/robbery": {
+          "2026-11": "coverage 67% < 85%"
+        },
+        "state/AL/aggravated-assault": {
+          "2026-11": "coverage 67% < 85%"
+        },
+        "state/AL/homicide": {
+          "2026-07": "27 is under half of 57 a year earlier (likely incomplete reporting)",
+          "2026-09": "18 is under half of 38 a year earlier (likely incomplete reporting)",
+          "2026-11": "coverage 67% < 85%"
+        },
+        "state/AL/violent-crime": {
+          "2026-11": "coverage 67% < 85%"
+        },
+        "state/AK/robbery": {
+          "2026-04": "coverage 59% < 85%",
+          "2026-05": "coverage 59% < 85%",
+          "2026-06": "coverage 58% < 85%",
+          "2026-07": "coverage 59% < 85%",
+          "2026-08": "coverage 52% < 85%",
+          "2026-09": "coverage 52% < 85%",
+          "2026-10": "coverage 49% < 85%",
+          "2026-11": "coverage 40% < 85%"
+        },
+        "state/AK/aggravated-assault": {
+          "2026-04": "coverage 59% < 85%",
+          "2026-05": "coverage 59% < 85%",
+          "2026-06": "coverage 58% < 85%",
+          "2026-07": "coverage 59% < 85%",
+          "2026-08": "coverage 52% < 85%",
+          "2026-09": "coverage 52% < 85%",
+          "2026-10": "coverage 49% < 85%",
+          "2026-11": "coverage 40% < 85%"
+        },
+        "state/AK/homicide": {
+          "2026-04": "coverage 59% < 85%",
+          "2026-05": "coverage 59% < 85%",
+          "2026-06": "coverage 58% < 85%",
+          "2026-07": "coverage 59% < 85%",
+          "2026-08": "coverage 52% < 85%",
+          "2026-09": "coverage 52% < 85%",
+          "2026-10": "coverage 49% < 85%",
+          "2026-11": "coverage 40% < 85%"
+        },
+        "state/AK/violent-crime": {
+          "2026-04": "coverage 59% < 85%",
+          "2026-05": "coverage 59% < 85%",
+          "2026-06": "coverage 58% < 85%",
+          "2026-07": "coverage 59% < 85%",
+          "2026-08": "coverage 52% < 85%",
+          "2026-09": "coverage 52% < 85%",
+          "2026-10": "coverage 49% < 85%",
+          "2026-11": "coverage 40% < 85%"
+        },
+        "state/AZ/robbery": {
+          "2026-10": "coverage 77% < 85%",
+          "2026-11": "coverage 63% < 85%"
+        },
+        "state/AZ/aggravated-assault": {
+          "2026-10": "coverage 77% < 85%",
+          "2026-11": "coverage 63% < 85%"
+        },
+        "state/AZ/homicide": {
+          "2026-04": "18 is under half of 37 a year earlier (likely incomplete reporting)",
+          "2026-10": "coverage 77% < 85%",
+          "2026-11": "coverage 63% < 85%"
+        },
+        "state/AZ/violent-crime": {
+          "2026-10": "coverage 77% < 85%",
+          "2026-11": "coverage 63% < 85%"
+        },
+        "state/AR/robbery": {
+          "2026-05": "coverage 84% < 85%",
+          "2026-06": "coverage 84% < 85%",
+          "2026-07": "coverage 82% < 85%",
+          "2026-08": "coverage 80% < 85%",
+          "2026-09": "coverage 70% < 85%",
+          "2026-10": "coverage 56% < 85%"
+        },
+        "state/AR/aggravated-assault": {
+          "2026-05": "coverage 84% < 85%",
+          "2026-06": "coverage 84% < 85%",
+          "2026-07": "coverage 82% < 85%",
+          "2026-08": "coverage 80% < 85%",
+          "2026-09": "coverage 70% < 85%",
+          "2026-10": "coverage 56% < 85%"
+        },
+        "state/AR/homicide": {
+          "2025-08": "11 is under half of 24 a year earlier (likely incomplete reporting)",
+          "2025-10": "9 is under half of 20 a year earlier (likely incomplete reporting)",
+          "2026-05": "coverage 84% < 85%",
+          "2026-06": "coverage 84% < 85%",
+          "2026-07": "coverage 82% < 85%",
+          "2026-08": "coverage 80% < 85%",
+          "2026-09": "coverage 70% < 85%",
+          "2026-10": "coverage 56% < 85%"
+        },
+        "state/AR/violent-crime": {
+          "2026-05": "coverage 84% < 85%",
+          "2026-06": "coverage 84% < 85%",
+          "2026-07": "coverage 82% < 85%",
+          "2026-08": "coverage 80% < 85%",
+          "2026-09": "coverage 70% < 85%",
+          "2026-10": "coverage 56% < 85%"
+        },
+        "state/CA/robbery": {
+          "2026-01": "coverage 85% < 85%",
+          "2026-02": "coverage 84% < 85%",
+          "2026-05": "coverage 84% < 85%",
+          "2026-06": "coverage 84% < 85%",
+          "2026-07": "coverage 83% < 85%",
+          "2026-08": "coverage 83% < 85%",
+          "2026-09": "coverage 83% < 85%",
+          "2026-10": "coverage 81% < 85%",
+          "2026-11": "coverage 75% < 85%"
+        },
+        "state/CA/aggravated-assault": {
+          "2026-01": "coverage 85% < 85%",
+          "2026-02": "coverage 84% < 85%",
+          "2026-05": "coverage 84% < 85%",
+          "2026-06": "coverage 84% < 85%",
+          "2026-07": "coverage 83% < 85%",
+          "2026-08": "coverage 83% < 85%",
+          "2026-09": "coverage 83% < 85%",
+          "2026-10": "coverage 81% < 85%",
+          "2026-11": "coverage 75% < 85%"
+        },
+        "state/CA/homicide": {
+          "2026-01": "coverage 85% < 85%",
+          "2026-02": "coverage 84% < 85%",
+          "2026-05": "coverage 84% < 85%",
+          "2026-06": "coverage 84% < 85%",
+          "2026-07": "coverage 83% < 85%",
+          "2026-08": "coverage 83% < 85%",
+          "2026-09": "coverage 83% < 85%",
+          "2026-10": "coverage 81% < 85%",
+          "2026-11": "coverage 75% < 85%"
+        },
+        "state/CA/violent-crime": {
+          "2026-01": "coverage 85% < 85%",
+          "2026-02": "coverage 84% < 85%",
+          "2026-05": "coverage 84% < 85%",
+          "2026-06": "coverage 84% < 85%",
+          "2026-07": "coverage 83% < 85%",
+          "2026-08": "coverage 83% < 85%",
+          "2026-09": "coverage 83% < 85%",
+          "2026-10": "coverage 81% < 85%",
+          "2026-11": "coverage 75% < 85%"
+        },
+        "state/CO/robbery": {
+          "2026-11": "coverage 77% < 85%"
+        },
+        "state/CO/aggravated-assault": {
+          "2026-11": "coverage 77% < 85%"
+        },
+        "state/CO/homicide": {
+          "2025-03": "10 is under half of 26 a year earlier (likely incomplete reporting)",
+          "2026-06": "11 is under half of 28 a year earlier (likely incomplete reporting)",
+          "2026-11": "coverage 77% < 85%"
+        },
+        "state/CO/violent-crime": {
+          "2026-11": "coverage 77% < 85%"
+        },
+        "state/CT/robbery": {
+          "2026-11": "coverage 62% < 85%"
+        },
+        "state/CT/aggravated-assault": {
+          "2026-11": "coverage 62% < 85%"
+        },
+        "state/CT/homicide": {
+          "2026-11": "coverage 62% < 85%"
+        },
+        "state/CT/violent-crime": {
+          "2026-11": "coverage 62% < 85%"
+        },
+        "state/DC/robbery": {
+          "2026-01": "129 is under half of 271 a year earlier (likely incomplete reporting)"
+        },
+        "state/DC/homicide": {
+          "2024-08": "15 is under half of 33 a year earlier (likely incomplete reporting)",
+          "2025-10": "7 is under half of 25 a year earlier (likely incomplete reporting)"
+        },
+        "state/FL/robbery": {
+          "2024-08": "coverage 84% < 85%",
+          "2024-09": "coverage 84% < 85%",
+          "2024-10": "coverage 83% < 85%",
+          "2024-11": "coverage 82% < 85%",
+          "2024-12": "coverage 82% < 85%",
+          "2025-01": "coverage 84% < 85%",
+          "2025-02": "coverage 84% < 85%",
+          "2026-01": "coverage 76% < 85%",
+          "2026-02": "coverage 75% < 85%",
+          "2026-03": "coverage 76% < 85%",
+          "2026-04": "coverage 76% < 85%",
+          "2026-05": "coverage 76% < 85%",
+          "2026-06": "coverage 75% < 85%",
+          "2026-07": "coverage 73% < 85%",
+          "2026-08": "coverage 73% < 85%",
+          "2026-09": "coverage 71% < 85%",
+          "2026-10": "coverage 64% < 85%",
+          "2026-11": "coverage 53% < 85%"
+        },
+        "state/FL/aggravated-assault": {
+          "2024-08": "coverage 84% < 85%",
+          "2024-09": "coverage 84% < 85%",
+          "2024-10": "coverage 83% < 85%",
+          "2024-11": "coverage 82% < 85%",
+          "2024-12": "coverage 82% < 85%",
+          "2025-01": "coverage 84% < 85%",
+          "2025-02": "coverage 84% < 85%",
+          "2026-01": "coverage 76% < 85%",
+          "2026-02": "coverage 75% < 85%",
+          "2026-03": "coverage 76% < 85%",
+          "2026-04": "coverage 76% < 85%",
+          "2026-05": "coverage 76% < 85%",
+          "2026-06": "coverage 75% < 85%",
+          "2026-07": "coverage 73% < 85%",
+          "2026-08": "coverage 73% < 85%",
+          "2026-09": "coverage 71% < 85%",
+          "2026-10": "coverage 64% < 85%",
+          "2026-11": "coverage 53% < 85%"
+        },
+        "state/FL/homicide": {
+          "2024-08": "coverage 84% < 85%",
+          "2024-09": "coverage 84% < 85%",
+          "2024-10": "coverage 83% < 85%",
+          "2024-11": "coverage 82% < 85%",
+          "2024-12": "coverage 82% < 85%",
+          "2025-01": "coverage 84% < 85%",
+          "2025-02": "coverage 84% < 85%",
+          "2026-01": "coverage 76% < 85%",
+          "2026-02": "coverage 75% < 85%",
+          "2026-03": "coverage 76% < 85%",
+          "2026-04": "coverage 76% < 85%",
+          "2026-05": "coverage 76% < 85%",
+          "2026-06": "coverage 75% < 85%",
+          "2026-07": "coverage 73% < 85%",
+          "2026-08": "coverage 73% < 85%",
+          "2026-09": "coverage 71% < 85%",
+          "2026-10": "coverage 64% < 85%",
+          "2026-11": "coverage 53% < 85%"
+        },
+        "state/FL/violent-crime": {
+          "2024-08": "coverage 84% < 85%",
+          "2024-09": "coverage 84% < 85%",
+          "2024-10": "coverage 83% < 85%",
+          "2024-11": "coverage 82% < 85%",
+          "2024-12": "coverage 82% < 85%",
+          "2025-01": "coverage 84% < 85%",
+          "2025-02": "coverage 84% < 85%",
+          "2026-01": "coverage 76% < 85%",
+          "2026-02": "coverage 75% < 85%",
+          "2026-03": "coverage 76% < 85%",
+          "2026-04": "coverage 76% < 85%",
+          "2026-05": "coverage 76% < 85%",
+          "2026-06": "coverage 75% < 85%",
+          "2026-07": "coverage 73% < 85%",
+          "2026-08": "coverage 73% < 85%",
+          "2026-09": "coverage 71% < 85%",
+          "2026-10": "coverage 64% < 85%",
+          "2026-11": "coverage 53% < 85%"
+        },
+        "state/GA/robbery": {
+          "2026-05": "coverage 78% < 85%",
+          "2026-06": "coverage 76% < 85%",
+          "2026-07": "coverage 72% < 85%",
+          "2026-08": "coverage 71% < 85%",
+          "2026-09": "coverage 65% < 85%",
+          "2026-10": "coverage 53% < 85%",
+          "2026-11": "coverage 12% < 85%"
+        },
+        "state/GA/aggravated-assault": {
+          "2026-05": "coverage 78% < 85%",
+          "2026-06": "coverage 76% < 85%",
+          "2026-07": "coverage 72% < 85%",
+          "2026-08": "coverage 71% < 85%",
+          "2026-09": "coverage 65% < 85%",
+          "2026-10": "coverage 53% < 85%",
+          "2026-11": "coverage 12% < 85%"
+        }
+      },
+      "withheld_series": 237
     },
     "dhs_ntas": {
       "status": "ok",
@@ -309,11 +630,11 @@
     ]
   },
   "rows": {
-    "county": 8188,
-    "state": 742,
+    "county": 17882,
+    "state": 1154,
     "district": 302,
-    "national": 37,
-    "outlook": 7003,
+    "national": 45,
+    "outlook": 7339,
     "incidents": 539
   }
 }
