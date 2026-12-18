@@ -1,0 +1,70 @@
+name: FBI Agency Sync
+
+# Hourly, official FBI Crime Data Explorer API only (scripts/fbi_sync.py).
+# Each calendar month starts a pass: agency lists for every state, then
+# monthly robbery / aggravated assault / homicide for every local agency in
+# counties of 150,000+ people and every police department of a city of
+# 100,000+, then FBI bank robberies (nation, states, big-city departments).
+# About 800 API calls per run, below api.data.gov's ~1,000/hour limit so the
+# monthly rollup's calls on the same key are never blocked. A pass finishes in
+# about a day; afterwards runs exit without calls or commits until next month.
+# Writes only data/fbi/, which no other workflow touches.
+"on":
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "API calls this run may make"
+        type: string
+        default: "800"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fbi-agency-sync
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Sync
+        env:
+          DATADOTGOV_API_KEY: ${{ secrets.DATADOTGOV_API_KEY }}
+          BUDGET: ${{ inputs.budget || '800' }}
+        run: python scripts/fbi_sync.py --budget "$BUDGET"
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/fbi/
+          if git diff --staged --quiet; then
+            echo "No changes"; exit 0
+          fi
+          git commit -q -m "FBI agency sync: $(python -c "import json;s=json.load(open('data/fbi/sync_state.json'));print(f\"pass {s['pass_month']} {s['phase']} {s['next_index']}\")")"
+          for i in 1 2 3; do
+            git pull --rebase -q && git push -q && exit 0
+            sleep 10
+          done
+          exit 1

@@ -809,6 +809,8 @@ def _norm_agency(name: str) -> str:
 
 
 def fetch_fbi_cde(first_month: str, last_month: str, api_key: str | None = None) -> tuple[dict, dict]:
+    """National and state monthly offense counts (all reporting agencies,
+    summed by the FBI), with coverage and completeness rules."""
     api_key = api_key if api_key is not None else os.environ.get("DATADOTGOV_API_KEY", "")
     if not api_key:
         return {}, {"status": "skipped_no_auth",
@@ -856,56 +858,8 @@ def fetch_fbi_cde(first_month: str, last_month: str, api_key: str | None = None)
     if max_dates:
         latest = max(_ym(x) for x in max_dates)
 
-    # Agencies (county level).
-    cfg = json.loads((REFERENCE / "fbi_agencies.json").read_text())["agencies"]
-    agency_lists: dict[str, dict] = {}
-    unresolved, resolved = [], {}
-    for ag in cfg:
-        if rate_limited:
-            break
-        ori = ag.get("ori")
-        if not ori:
-            st = ag["state"]
-            if st not in agency_lists:
-                try:
-                    agency_lists[st] = _cde(f"agency/byStateAbbr/{st}", {}, api_key)
-                    requests_made += 1
-                except RateLimited as e:
-                    rate_limited = True
-                    errors["rate_limit"] = str(e)
-                    break
-                except Exception as e:
-                    errors[f"agencies/{st}"] = str(e)[:150]
-                    agency_lists[st] = {}
-            names = {_norm_agency(n) for n in [ag["agency_name"], *ag.get("aliases", [])]}
-            hits = [a for county in agency_lists[st].values() for a in county
-                    if _norm_agency(a.get("agency_name", "")) in names]
-            oris = sorted({a["ori"] for a in hits})
-            if len(oris) != 1:
-                unresolved.append(f"{st}: {ag['agency_name']} ({len(oris)} matches)")
-                continue
-            ori = oris[0]
-            ag_name = hits[0]["agency_name"]
-        else:
-            ag_name = ag["agency_name"]
-        resolved[ori] = ag_name
-        for off in CDE_OFFENSES:
-            try:
-                d = _cde(f"summarized/agency/{ori}/{off}", params, api_key)
-                requests_made += 1
-            except RateLimited as e:
-                rate_limited = True
-                errors["rate_limit"] = str(e)
-                break
-            except Exception as e:
-                errors[f"{ori}/{off}"] = str(e)[:150]
-                continue
-            # The agency key is the CDE agency name, which may differ from ours.
-            keys = [k[:-len(" Offenses")] for k in ((d.get("offenses") or {}).get("actuals") or {})
-                    if k.endswith(" Offenses") and not k.startswith("United States")]
-            name = ag_name if f"{ag_name} Offenses" in (d.get("offenses") or {}).get("actuals", {}) \
-                else (keys[0] if keys else ag_name)
-            raw[("county", ag["county_fips"], off, ori)] = (_cde_series(d, name), True)
+    # Agencies are fetched by the hourly FBI agency sync (scripts/fbi_sync.py);
+    # see load_fbi_sync.
 
     for key, val in raw.items():
         if key[2] == "_coverage":
@@ -915,7 +869,7 @@ def fetch_fbi_cde(first_month: str, last_month: str, api_key: str | None = None)
         values, withheld = cde_completeness(counts, cov, part, months, is_agency)
         if withheld:
             withheld_log[f"{level}/{gid}/{off}"] = withheld
-        src = ("FBI Crime Data Explorer" + (f" ({resolved.get(key[3], '')})" if is_agency else ""))
+        src = "FBI Crime Data Explorer"
         series[(level, gid, "police_reported_crime", CDE_OFFENSES[off])] = _series(
             values, "offenses", src, outlook=True,
             period={m: provisional_label(m) for m in values}, url=CDE_PAGE)
@@ -924,10 +878,149 @@ def fetch_fbi_cde(first_month: str, last_month: str, api_key: str | None = None)
                 {m: cov[m] for m in months if m in cov}, "% of population covered",
                 "FBI Crime Data Explorer", count_like=False,
                 period={m: provisional_label(m) for m in months if m in cov}, url=CDE_PAGE)
-    status = "failed" if not series else ("partial" if errors or unresolved else "ok")
+    status = "failed" if not series else ("partial" if errors else "ok")
     return series, {"status": status, "requests": requests_made, "rate_limited": rate_limited,
-                    "max_data_date": latest, "agencies_resolved": len(resolved),
-                    "agencies_unresolved": unresolved,
+                    "max_data_date": latest,
                     "withheld_months": {k: v for k, v in list(withheld_log.items())[:40]},
                     "withheld_series": len(withheld_log),
                     **({"errors": dict(list(errors.items())[:10])} if errors else {})}
+
+
+
+# ---------------------------------------------------------------------------
+# FBI agency sync output (scripts/fbi_sync.py) -> county series
+# ---------------------------------------------------------------------------
+
+FBI_SYNC_DIR = REPO / "data" / "fbi"
+SYNC_OFFENSE_MEASURES = {"robbery": "fbi_robbery", "aggravated-assault": "fbi_aggravated_assault",
+                         "homicide": "fbi_homicide"}
+
+
+def _read_rows(p: Path) -> list[dict]:
+    try:
+        return list(csv.DictReader(io.StringIO(p.read_text())))
+    except OSError:
+        return []
+
+
+def load_fbi_sync(first_month: str, last_month: str, sync_dir: Path | None = None) -> tuple[dict, dict]:
+    """County totals from the agency sync, plus FBI bank robberies.
+
+    County series (fbi_robbery, fbi_aggravated_assault, fbi_homicide,
+    fbi_reporting_coverage_pct): the sum over the county's selected agencies
+    that reported that month. Coverage is the population of reporting
+    agencies over the population of all selected agencies in the county (by
+    CDE's per-agency population). The completeness rules of fetch_fbi_cde
+    apply (coverage >= CDE_MIN_COVERAGE; not under half of a year earlier).
+    Counties with >= 150,000 people (every local agency selected) are
+    complete-county totals; elsewhere only a big city's department is
+    selected, and the source says so.
+
+    Bank robberies (fbi_bank_robbery, national and state; and
+    fbi_bank_robbery_city_pd for the big-city departments, at their county)
+    come from the FBI's robbery-by-location breakdown.
+    """
+    d = sync_dir or FBI_SYNC_DIR
+    state = {}
+    try:
+        state = json.loads((d / "sync_state.json").read_text())
+        selection = json.loads((d / "agencies.json").read_text())["agencies"]
+    except (OSError, ValueError, KeyError):
+        return {}, {"status": "missing", "reason": "no FBI agency sync data yet"}
+    months = months_between(first_month, last_month)
+    latest = state.get("max_data_date")
+
+    def label(m: str) -> str:
+        return f"{m} (provisional)" if latest and m > month_add(latest, -CDE_PROVISIONAL_MONTHS) else m
+
+    by_county: dict[str, list[dict]] = defaultdict(list)
+    for e in selection:
+        by_county[e["county_fips"]].append(e)
+    series: dict = {}
+    withheld_n = 0
+    reported_by_ori: dict[str, dict[str, int]] = {}
+    for fips, ags in by_county.items():
+        counts = {off: defaultdict(float) for off in SYNC_OFFENSE_MEASURES}
+        pop_all: dict[str, float] = defaultdict(float)
+        pop_rep: dict[str, float] = defaultdict(float)
+        have_data = False
+        for e in ags:
+            rows = _read_rows(d / "agencies" / e["state"] / f"{e['ori']}.csv")
+            if not rows:
+                continue
+            have_data = True
+            rep = {}
+            for r in rows:
+                m, off = r["month"], r["offense"]
+                if off not in counts or m not in months:
+                    continue
+                if off == "robbery":
+                    pop = float(r["population"] or 0)
+                    pop_all[m] += pop
+                    rep[m] = int(r["reported"] or 0)
+                    if rep[m]:
+                        pop_rep[m] += pop
+                if int(r["reported"] or 0):
+                    counts[off][m] += float(r["count"] or 0)
+            reported_by_ori[e["ori"]] = rep
+        if not have_data:
+            continue
+        coverage = {m: round(100.0 * pop_rep[m] / pop_all[m], 2)
+                    for m in months if pop_all.get(m)}
+        complete_county = any("county_150k" in e["reasons"] for e in ags)
+        n = len(ags)
+        src = (f"FBI Crime Data Explorer: all {n} local agencies in the county" if complete_county
+               else "FBI Crime Data Explorer: " + "; ".join(e["name"] for e in ags)
+               + " only (not a county total)")
+        for off, meas in SYNC_OFFENSE_MEASURES.items():
+            raw = {m: v for m, v in counts[off].items()}
+            # Months where no agency reported have no count at all.
+            raw = {m: raw.get(m, 0.0) for m in months if pop_rep.get(m)}
+            vals, why = cde_completeness(raw, coverage, {}, months, is_agency=False)
+            withheld_n += len(why)
+            series[("county", fips, "police_reported_crime", meas)] = _series(
+                vals, "offenses", src, outlook=True,
+                period={m: label(m) for m in vals}, url=CDE_PAGE)
+        series[("county", fips, "police_reported_crime", "fbi_reporting_coverage_pct")] = _series(
+            coverage, "% of population covered", src, count_like=False,
+            period={m: label(m) for m in coverage}, url=CDE_PAGE)
+
+    # Bank robberies.
+    bank_rows = _read_rows(d / "bank_robbery.csv")
+    for r in bank_rows:
+        if r["month"] not in months or r.get("bank_robberies") in (None, ""):
+            continue
+        level, gid = ("national", "US") if r["geo"] == "US" else ("state", r["geo"])
+        key = (level, gid, "police_reported_crime", "fbi_bank_robbery")
+        s = series.setdefault(key, {**_series({}, "bank robberies", "FBI Crime Data Explorer "
+                                              "(robbery by location: bank)", outlook=True,
+                                              url=CDE_PAGE), "period": {}})
+        s["values"][r["month"]] = float(r["bank_robberies"])
+        s["period"][r["month"]] = label(r["month"])
+    sel_by_ori = {e["ori"]: e for e in selection}
+    for r in _read_rows(d / "bank_robbery_agency.csv"):
+        e = sel_by_ori.get(r["ori"])
+        m = r["month"]
+        if not e or m not in months or r.get("bank_robberies") in (None, ""):
+            continue
+        if not reported_by_ori.get(r["ori"], {}).get(m):
+            continue  # the department didn't report that month
+        key = ("county", e["county_fips"], "police_reported_crime", "fbi_bank_robbery_city_pd")
+        s = series.setdefault(key, {**_series({}, "bank robberies",
+                                              f"FBI Crime Data Explorer: {e['name']} only",
+                                              outlook=True, url=CDE_PAGE), "period": {}})
+        s["values"][m] = float(r["bank_robberies"])
+        s["period"][m] = label(m)
+
+    complete = state.get("phase") == "done"
+    status = {"status": "ok" if complete and not state.get("failed") else "partial",
+              "pass_month": state.get("pass_month"), "phase": state.get("phase"),
+              "completed_at": state.get("completed_at"), "window": [state.get("window_from"),
+                                                                     state.get("window_to")],
+              "max_data_date": latest, "agencies_selected": len(selection),
+              "counties": len(by_county), "withheld_county_months": withheld_n,
+              "failed_tasks": len(state.get("failed") or []),
+              "selection_stats": state.get("selection_stats")}
+    if not complete:
+        status["note"] = "agency sync pass in progress; county figures may be incomplete"
+    return series, status

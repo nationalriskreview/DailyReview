@@ -1,5 +1,5 @@
 {
- "_about": "Police agencies whose monthly FBI Crime Data Explorer figures are reported at county level (category police_reported_crime, measures fbi_*). Each agency's ORI is looked up at run time in CDE's agency list for its state by `agency_name` (or an `aliases` entry), unless `ori` is set. Values cover only the agency's own jurisdiction, attributed to `county_fips`. New York City is not listed: its NYPD figures can't be split by borough (the city portal supplies boroughs).",
+ "_about": "Big-city police departments for which the FBI agency sync (scripts/fbi_sync.py) also fetches monthly bank robberies (fbi_bank_robbery_city_pd). All of them are in the sync's selection anyway (their counties have 150,000+ people). Each agency's ORI is `ori` if set, else looked up in CDE's agency list for its state by `agency_name` or an `aliases` entry; unresolved entries are listed in data/fbi/agencies.json. New York City is not listed: NYPD figures can't be split by borough.",
  "agencies": [
   {"state": "CA", "agency_name": "Los Angeles Police Department", "county_fips": "06037"},
   {"state": "IL", "agency_name": "Chicago Police Department", "county_fips": "17031", "ori": "ILCPD0000"},
@@ -19,13 +19,13 @@
   {"state": "CA", "agency_name": "San Francisco Police Department", "county_fips": "06075"},
   {"state": "WA", "agency_name": "Seattle Police Department", "county_fips": "53033"},
   {"state": "CO", "agency_name": "Denver Police Department", "county_fips": "08031"},
-  {"state": "DC", "agency_name": "Metropolitan Police Department", "county_fips": "11001", "aliases": ["Washington Metropolitan Police Department", "District of Columbia Metropolitan Police Department"]},
+  {"state": "DC", "agency_name": "Washington Police Department", "county_fips": "11001", "ori": "DCMPD0000", "note": "DC Metropolitan Police Department, listed by CDE as Washington Police Department"},
   {"state": "TN", "agency_name": "Metropolitan Nashville Police Department", "county_fips": "47037", "aliases": ["Nashville Metropolitan Police Department", "Metro Nashville Police Department"]},
   {"state": "OK", "agency_name": "Oklahoma City Police Department", "county_fips": "40109"},
   {"state": "MA", "agency_name": "Boston Police Department", "county_fips": "25025"},
   {"state": "NV", "agency_name": "Las Vegas Metropolitan Police Department", "county_fips": "32003"},
   {"state": "MI", "agency_name": "Detroit Police Department", "county_fips": "26163"},
-  {"state": "OR", "agency_name": "Portland Police Bureau", "county_fips": "41051"},
+  {"state": "OR", "agency_name": "Portland Police Department", "county_fips": "41051", "ori": "OR0260200", "note": "Portland Police Bureau, listed by CDE as Portland Police Department"},
   {"state": "TN", "agency_name": "Memphis Police Department", "county_fips": "47157"},
   {"state": "KY", "agency_name": "Louisville Metro Police Department", "county_fips": "21111", "aliases": ["Louisville Metropolitan Police Department"]},
   {"state": "MD", "agency_name": "Baltimore City Police Department", "county_fips": "24510", "aliases": ["Baltimore Police Department"]},

@@ -398,54 +398,28 @@ class FbiCde(unittest.TestCase):
         self.assertEqual(vals, {"2026-04": 5.0})
         self.assertEqual(why["2026-05"], "agency did not report")
 
-    def test_fetch(self):
+    def test_fetch_national_state_only(self):
         calls = []
-        ag_list = {"COOK": [{"ori": "ILCPD0000", "agency_name": "Chicago Police Department"}],
-                   "HARRIS": [{"ori": "TXHPD0000", "agency_name": "Houston Police Dept."}]}
-        cfg = {"agencies": [
-            {"state": "IL", "agency_name": "Chicago Police Department", "county_fips": "17031",
-             "ori": "ILCPD0000"},
-            {"state": "TX", "agency_name": "Houston Police Department", "county_fips": "48201",
-             "aliases": ["Houston Police Dept"]},
-            {"state": "TX", "agency_name": "Nowhere Police Department", "county_fips": "48113"}]}
         months = {f"{m:02d}-2026": 100 for m in range(1, 12)}
         full_cov = {f"{m:02d}-2026": 95.0 for m in range(1, 12)}
 
         def fake(path, params, key):
             calls.append(path)
-            if path.startswith("agency/byStateAbbr/"):
-                return ag_list if path.endswith("TX") else {}
             if path.startswith("summarized/national"):
                 return self._resp("United States", months, full_cov, max_date="11/2026")
             if path.startswith("summarized/state/"):
-                st = path.split("/")[2]
-                return self._resp(X.STATE_NAMES[st], months, full_cov)
-            if path.startswith("summarized/agency/"):
-                ori = path.split("/")[2]
-                name = "Chicago Police Department" if ori == "ILCPD0000" else "Houston Police Dept."
-                return self._resp(name, months, participated={k: 1.0 for k in months})
+                return self._resp(X.STATE_NAMES[path.split("/")[2]], months, full_cov)
             raise AssertionError(path)
-        with mock.patch.object(X, "_cde", side_effect=fake), \
-                mock.patch.object(X, "REFERENCE", ROOT / "reference"), \
-                mock.patch("monthly_extra.json.loads", wraps=json.loads), \
-                mock.patch.object(X.Path, "read_text", lambda self: json.dumps(cfg)
-                                  if self.name == "fbi_agencies.json" else open(self).read()):
+        with mock.patch.object(X, "_cde", side_effect=fake):
             s, st = X.fetch_fbi_cde("2026-09", "2026-11", api_key="k")
-        self.assertEqual(st["status"], "partial")  # one agency unresolved
-        self.assertEqual(st["agencies_resolved"], 2)
-        self.assertEqual(st["agencies_unresolved"], ["TX: Nowhere Police Department (0 matches)"])
+        self.assertEqual(st["status"], "ok")
         self.assertEqual(st["max_data_date"], "2026-12")
         nat = s[("national", "US", "police_reported_crime", "fbi_robbery")]
         self.assertEqual(nat["values"], {"2026-09": 100.0, "2026-10": 100.0, "2026-11": 100.0})
         self.assertEqual(nat["period"]["2026-11"], "2026-11 (provisional)")
-        self.assertIn(("county", "48201", "police_reported_crime", "fbi_homicide"), s)
         self.assertIn(("state", "WY", "police_reported_crime", "fbi_reporting_coverage_pct"), s)
-        self.assertNotIn(("county", "48201", "police_reported_crime", "fbi_reporting_coverage_pct"), s)
-        # Every state and the nation, for each offense, plus one agency list
-        # (TX; Chicago has a pinned ORI) and two agencies.
-        self.assertEqual(len([c for c in calls if c.startswith("summarized/state/")]),
-                         len(X.STATE_NAMES) * len(X.CDE_OFFENSES))
-        self.assertEqual([c for c in calls if c.startswith("agency/")], ["agency/byStateAbbr/TX"])
+        self.assertFalse(any(k[0] == "county" for k in s))
+        self.assertEqual(len(calls), (1 + len(X.STATE_NAMES)) * len(X.CDE_OFFENSES))
 
     def test_rate_limit_stops(self):
         n = {"calls": 0}

@@ -646,7 +646,8 @@ def fetch_extras(first: str, last: str, counties: dict, now: datetime) -> tuple[
             ("uscourts_bankruptcy", lambda: X.fetch_bankruptcy(first, last, legacy,
                                                                set(counties), today=today)),
             ("fdic_failures", lambda: X.fetch_fdic_failures(first, last)),
-            ("fbi_crime_data_explorer", lambda: X.fetch_fbi_cde(first, last))):
+            ("fbi_crime_data_explorer", lambda: X.fetch_fbi_cde(first, last)),
+            ("fbi_agency_sync", lambda: X.load_fbi_sync(first, last))):
         try:
             s, st = fn()
         except Exception as e:  # a broken source must not stop the rollup
@@ -654,6 +655,13 @@ def fetch_extras(first: str, last: str, counties: dict, now: datetime) -> tuple[
             s, st = {}, {"status": "failed", "error": f"{type(e).__name__}: {e}"[:200]}
         series.update(s)
         statuses[name] = st
+    # FBI bank robberies follow the robbery series' completeness: a month
+    # withheld for state / national robbery is withheld for bank robbery too.
+    for key in [k for k in series if k[3] == "fbi_bank_robbery"]:
+        rob = series.get((key[0], key[1], key[2], "fbi_robbery"))
+        if rob is not None:
+            ser = series[key]
+            ser["values"] = {m: v for m, v in ser["values"].items() if m in rob["values"]}
     context: dict = {}
     try:
         ntas, statuses["dhs_ntas"] = X.fetch_ntas(now)
