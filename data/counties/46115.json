@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.9",
+  "schema_version": "2.0",
   "fips": "46115",
   "name": "Spink County",
   "state": "SD",
@@ -8,13 +8,25 @@
     "lon": -98.339615
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -1.0°F in next 24h",
+        "severity": "Severe",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=44.9238&lon=-98.3396"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
     "road_closure": [],
+    "bank_incident": [],
+    "workplace_violence": [],
+    "executive_threat": [],
+    "online_threat": [],
     "wildfires": [],
     "transit": [],
     "amtrak": [],
@@ -22,40 +34,41 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 13,
+      "precip_probability_pct": 1,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
       "high_temp_f": 37.0,
       "low_temp_f": 13.0,
       "high_apparent_temp_f": 28.0,
-      "low_apparent_temp_f": 0.0,
+      "low_apparent_temp_f": -1.0,
       "max_wind_mph": 17.3,
       "max_wind_gust_mph": 26.5,
       "thunder_probability_pct": 1,
       "lightning_activity_level": null,
       "weather": [
+        "fog",
         "light snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 24,
+      "us_aqi": 19,
       "category": "Good",
-      "aqi_24h_max": 33,
+      "aqi_24h_max": 23,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 6.8,
-      "pm10": 7.6,
-      "ozone": 30.0,
-      "nitrogen_dioxide": 8.1,
-      "observed_at": "2026-12-18T08:00",
+      "pm2_5": 3.7,
+      "pm10": 4.0,
+      "ozone": 32.0,
+      "nitrogen_dioxide": 5.5,
+      "observed_at": "2026-12-18T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T08:37:07.456965+00:00"
+  "generated_at": "2026-12-18T13:34:53.131586+00:00"
 }

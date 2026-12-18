@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.9",
-  "generated_at": "2026-12-18T08:37:07.456965+00:00",
+  "schema_version": "2.0",
+  "generated_at": "2026-12-18T13:34:53.131586+00:00",
   "date": "2026-12-18",
   "state": "ME",
   "counties_total": 16,
-  "counties_with_alerts": 1,
+  "counties_with_alerts": 2,
   "counties": {
     "23001": {
       "fips": "23001",
@@ -18,6 +18,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -29,7 +33,7 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 2,
+          "precip_probability_pct": 4,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 36.0,
@@ -49,15 +53,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 47,
-          "category": "Good",
-          "aqi_24h_max": 62,
+          "us_aqi": 58,
+          "category": "Moderate",
+          "aqi_24h_max": 64,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 19.3,
-          "pm10": 20.3,
-          "ozone": 30.0,
-          "nitrogen_dioxide": 31.5,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 12.2,
+          "pm10": 12.8,
+          "ozone": 44.0,
+          "nitrogen_dioxide": 16.9,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -75,19 +79,32 @@
             "url": "https://www.wagmtv.com/2026/12/17/versant-power-more-than-7000-lost-power-after-snowstorm/",
             "domain": "wagmtv.com",
             "seendate": "20261218004500",
-            "is_new": true,
+            "is_new": false,
             "sources": [
               {
                 "url": "https://www.wagmtv.com/2026/12/17/versant-power-more-than-7000-lost-power-after-snowstorm/",
                 "domain": "wagmtv.com"
               }
-            ]
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "residential",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-17"
           }
         ],
         "transit_disruption": [],
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -122,11 +139,11 @@
           "category": "Good",
           "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.5,
-          "pm10": 1.6,
-          "ozone": 74.0,
-          "nitrogen_dioxide": 0.8,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 4.1,
+          "pm10": 4.3,
+          "ozone": 72.0,
+          "nitrogen_dioxide": 0.6,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -143,6 +160,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -154,13 +175,13 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 2,
+          "precip_probability_pct": 3,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 38.0,
           "low_temp_f": 25.0,
           "high_apparent_temp_f": 37.0,
-          "low_apparent_temp_f": 25.0,
+          "low_apparent_temp_f": 24.0,
           "max_wind_mph": 3.5,
           "max_wind_gust_mph": 6.9,
           "thunder_probability_pct": 5,
@@ -173,15 +194,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 47,
-          "category": "Good",
-          "aqi_24h_max": 62,
+          "us_aqi": 58,
+          "category": "Moderate",
+          "aqi_24h_max": 64,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 19.3,
-          "pm10": 20.3,
-          "ozone": 30.0,
-          "nitrogen_dioxide": 31.5,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 12.2,
+          "pm10": 12.8,
+          "ozone": 44.0,
+          "nitrogen_dioxide": 16.9,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -198,6 +219,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -209,7 +234,7 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 5,
+          "precip_probability_pct": 22,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 28.0,
@@ -221,22 +246,21 @@
           "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light snow",
-            "light rain"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 30,
+          "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 34,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 2.3,
-          "pm10": 2.3,
-          "ozone": 62.0,
-          "nitrogen_dioxide": 2.7,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 5.2,
+          "pm10": 5.3,
+          "ozone": 67.0,
+          "nitrogen_dioxide": 2.2,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -253,6 +277,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -283,15 +311,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 19,
+          "us_aqi": 32,
           "category": "Good",
-          "aqi_24h_max": 42,
+          "aqi_24h_max": 46,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 8.3,
-          "pm10": 8.9,
-          "ozone": 39.0,
-          "nitrogen_dioxide": 10.0,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 10.1,
+          "pm10": 11.3,
+          "ozone": 43.0,
+          "nitrogen_dioxide": 8.0,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -308,6 +336,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -319,7 +351,7 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 4,
+          "precip_probability_pct": 6,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 36.0,
@@ -338,15 +370,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 29,
+          "us_aqi": 50,
           "category": "Good",
-          "aqi_24h_max": 53,
+          "aqi_24h_max": 56,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 10.1,
-          "pm10": 10.9,
-          "ozone": 49.0,
-          "nitrogen_dioxide": 10.8,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 8.6,
+          "pm10": 9.4,
+          "ozone": 43.0,
+          "nitrogen_dioxide": 10.5,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -363,6 +395,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -393,15 +429,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 29,
+          "us_aqi": 34,
           "category": "Good",
-          "aqi_24h_max": 42,
+          "aqi_24h_max": 50,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 7.0,
-          "pm10": 8.3,
-          "ozone": 59.0,
-          "nitrogen_dioxide": 6.3,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 11.4,
+          "pm10": 13.0,
+          "ozone": 50.0,
+          "nitrogen_dioxide": 5.7,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -418,6 +454,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -441,21 +481,22 @@
           "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
-            "light snow"
+            "light snow",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 28,
+          "us_aqi": 49,
           "category": "Good",
-          "aqi_24h_max": 53,
+          "aqi_24h_max": 55,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.9,
-          "pm10": 11.3,
-          "ozone": 50.0,
-          "nitrogen_dioxide": 11.7,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 10.2,
+          "pm10": 11.6,
+          "ozone": 46.0,
+          "nitrogen_dioxide": 9.2,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -467,11 +508,38 @@
       "alerts": {
         "weather": [],
         "protest": [],
-        "utility_outage": [],
+        "utility_outage": [
+          {
+            "title": "Power outages threaten parts of the US as officials urge residents to charge phones and stock up on essentials now",
+            "url": "https://www.dailymail.com/sciencetech/article-16378301/power-outages-maine-new-hampshire-montana.html",
+            "domain": "dailymail.com",
+            "seendate": "20261217213000",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.dailymail.com/sciencetech/article-16378301/power-outages-maine-new-hampshire-montana.html",
+                "domain": "dailymail.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "residential",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-17"
+          }
+        ],
         "transit_disruption": [],
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -479,11 +547,11 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 4,
+          "precip_probability_pct": 6,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 35.0,
@@ -496,21 +564,22 @@
           "lightning_activity_level": null,
           "weather": [
             "fog",
-            "light snow"
+            "light snow",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 28,
+          "us_aqi": 27,
           "category": "Good",
-          "aqi_24h_max": 38,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.2,
-          "pm10": 5.2,
-          "ozone": 54.0,
-          "nitrogen_dioxide": 9.1,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 6.8,
+          "pm10": 6.9,
+          "ozone": 60.0,
+          "nitrogen_dioxide": 5.4,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -527,6 +596,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -558,15 +631,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 29,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 35,
+          "aqi_24h_max": 42,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.3,
-          "pm10": 5.4,
-          "ozone": 59.0,
-          "nitrogen_dioxide": 5.6,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 8.9,
+          "pm10": 9.3,
+          "ozone": 61.0,
+          "nitrogen_dioxide": 4.3,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -583,6 +656,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -614,13 +691,13 @@
         "air_quality": {
           "us_aqi": 34,
           "category": "Good",
-          "aqi_24h_max": 37,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.1,
-          "pm10": 1.1,
-          "ozone": 73.0,
+          "pm2_5": 4.2,
+          "pm10": 4.4,
+          "ozone": 72.0,
           "nitrogen_dioxide": 0.9,
-          "observed_at": "2026-12-18T08:00",
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -637,6 +714,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -652,7 +733,7 @@
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 38.0,
-          "low_temp_f": 25.0,
+          "low_temp_f": 26.0,
           "high_apparent_temp_f": 38.0,
           "low_apparent_temp_f": 25.0,
           "max_wind_mph": 3.5,
@@ -668,15 +749,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 44,
-          "category": "Good",
-          "aqi_24h_max": 61,
+          "us_aqi": 57,
+          "category": "Moderate",
+          "aqi_24h_max": 63,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 15.7,
-          "pm10": 17.1,
-          "ozone": 35.0,
-          "nitrogen_dioxide": 26.9,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 11.4,
+          "pm10": 12.5,
+          "ozone": 39.0,
+          "nitrogen_dioxide": 17.3,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -693,6 +774,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -704,7 +789,7 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 6,
+          "precip_probability_pct": 17,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 29.0,
@@ -716,22 +801,21 @@
           "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light snow",
-            "light rain"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 30,
+          "us_aqi": 32,
           "category": "Good",
           "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 3.0,
-          "pm10": 3.1,
-          "ozone": 60.0,
-          "nitrogen_dioxide": 3.4,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 3.9,
+          "pm10": 4.0,
+          "ozone": 66.0,
+          "nitrogen_dioxide": 1.7,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -748,6 +832,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -778,15 +866,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 23,
+          "us_aqi": 43,
           "category": "Good",
-          "aqi_24h_max": 46,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 7.1,
-          "pm10": 7.8,
-          "ozone": 50.0,
-          "nitrogen_dioxide": 7.0,
-          "observed_at": "2026-12-18T08:00",
+          "aqi_24h_max": 53,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 11.6,
+          "pm10": 12.9,
+          "ozone": 43.0,
+          "nitrogen_dioxide": 7.2,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -803,6 +891,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -833,15 +925,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 23,
+          "us_aqi": 21,
           "category": "Good",
           "aqi_24h_max": 31,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.5,
-          "pm10": 1.6,
-          "ozone": 42.0,
-          "nitrogen_dioxide": 2.5,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 4.6,
+          "pm10": 5.4,
+          "ozone": 40.0,
+          "nitrogen_dioxide": 3.0,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -858,6 +950,10 @@
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -889,15 +985,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 39,
-          "category": "Good",
-          "aqi_24h_max": 62,
+          "us_aqi": 53,
+          "category": "Moderate",
+          "aqi_24h_max": 60,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 16.5,
-          "pm10": 17.1,
-          "ozone": 42.0,
-          "nitrogen_dioxide": 19.3,
-          "observed_at": "2026-12-18T08:00",
+          "pm2_5": 7.2,
+          "pm10": 7.4,
+          "ozone": 59.0,
+          "nitrogen_dioxide": 6.3,
+          "observed_at": "2026-12-18T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }

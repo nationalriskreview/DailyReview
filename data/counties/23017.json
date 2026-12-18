@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.9",
+  "schema_version": "2.0",
   "fips": "23017",
   "name": "Oxford County",
   "state": "ME",
@@ -10,11 +10,38 @@
   "alerts": {
     "weather": [],
     "protest": [],
-    "utility_outage": [],
+    "utility_outage": [
+      {
+        "title": "Power outages threaten parts of the US as officials urge residents to charge phones and stock up on essentials now",
+        "url": "https://www.dailymail.com/sciencetech/article-16378301/power-outages-maine-new-hampshire-montana.html",
+        "domain": "dailymail.com",
+        "seendate": "20261217213000",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://www.dailymail.com/sciencetech/article-16378301/power-outages-maine-new-hampshire-montana.html",
+            "domain": "dailymail.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "power_outage",
+        "target_type": "residential",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-17"
+      }
+    ],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
     "road_closure": [],
+    "bank_incident": [],
+    "workplace_violence": [],
+    "executive_threat": [],
+    "online_threat": [],
     "wildfires": [],
     "transit": [],
     "amtrak": [],
@@ -22,11 +49,11 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 4,
+      "precip_probability_pct": 6,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
       "high_temp_f": 35.0,
@@ -39,24 +66,25 @@
       "lightning_activity_level": null,
       "weather": [
         "fog",
-        "light snow"
+        "light snow",
+        "light rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 28,
+      "us_aqi": 27,
       "category": "Good",
-      "aqi_24h_max": 38,
+      "aqi_24h_max": 37,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 5.2,
-      "pm10": 5.2,
-      "ozone": 54.0,
-      "nitrogen_dioxide": 9.1,
-      "observed_at": "2026-12-18T08:00",
+      "pm2_5": 6.8,
+      "pm10": 6.9,
+      "ozone": 60.0,
+      "nitrogen_dioxide": 5.4,
+      "observed_at": "2026-12-18T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T08:37:07.456965+00:00"
+  "generated_at": "2026-12-18T13:34:53.131586+00:00"
 }

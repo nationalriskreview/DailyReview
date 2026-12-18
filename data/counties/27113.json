@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.9",
+  "schema_version": "2.0",
   "fips": "27113",
   "name": "Pennington County",
   "state": "MN",
@@ -8,13 +8,25 @@
     "lon": -96.037725
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -4.0°F in next 24h",
+        "severity": "Severe",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=48.0692&lon=-96.0377"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
     "road_closure": [],
+    "bank_incident": [],
+    "workplace_violence": [],
+    "executive_threat": [],
+    "online_threat": [],
     "wildfires": [],
     "transit": [],
     "amtrak": [],
@@ -22,19 +34,19 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 3,
+      "precip_in_24h": 0.01,
+      "precip_probability_pct": 12,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 28.0,
-      "low_temp_f": 7.0,
-      "high_apparent_temp_f": 16.0,
-      "low_apparent_temp_f": 0.0,
-      "max_wind_mph": 16.1,
-      "max_wind_gust_mph": 27.6,
+      "high_temp_f": 30.0,
+      "low_temp_f": 6.0,
+      "high_apparent_temp_f": 18.0,
+      "low_apparent_temp_f": -4.0,
+      "max_wind_mph": 19.6,
+      "max_wind_gust_mph": 29.9,
       "thunder_probability_pct": 1,
       "lightning_activity_level": null,
       "weather": [
@@ -45,18 +57,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 23,
+      "us_aqi": 19,
       "category": "Good",
       "aqi_24h_max": 33,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 3.6,
-      "pm10": 3.8,
-      "ozone": 37.0,
-      "nitrogen_dioxide": 8.7,
-      "observed_at": "2026-12-18T08:00",
+      "pm2_5": 4.2,
+      "pm10": 4.9,
+      "ozone": 42.0,
+      "nitrogen_dioxide": 5.1,
+      "observed_at": "2026-12-18T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T08:37:07.456965+00:00"
+  "generated_at": "2026-12-18T13:34:53.131586+00:00"
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.9",
+  "schema_version": "2.0",
   "fips": "27167",
   "name": "Wilkin County",
   "state": "MN",
@@ -8,13 +8,25 @@
     "lon": -96.476657
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -1.0°F in next 24h",
+        "severity": "Severe",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=46.3623&lon=-96.4767"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
     "road_closure": [],
+    "bank_incident": [],
+    "workplace_violence": [],
+    "executive_threat": [],
+    "online_threat": [],
     "wildfires": [],
     "transit": [],
     "amtrak": [],
@@ -22,20 +34,20 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 1,
+      "precip_probability_pct": 6,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 32.0,
+      "high_temp_f": 33.0,
       "low_temp_f": 11.0,
-      "high_apparent_temp_f": 21.0,
-      "low_apparent_temp_f": 4.0,
+      "high_apparent_temp_f": 22.0,
+      "low_apparent_temp_f": -1.0,
       "max_wind_mph": 17.3,
-      "max_wind_gust_mph": 25.3,
-      "thunder_probability_pct": 1,
+      "max_wind_gust_mph": 26.5,
+      "thunder_probability_pct": 0,
       "lightning_activity_level": null,
       "weather": [
         "fog",
@@ -46,18 +58,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 23,
+      "us_aqi": 22,
       "category": "Good",
       "aqi_24h_max": 31,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 3.4,
-      "pm10": 3.6,
-      "ozone": 40.0,
-      "nitrogen_dioxide": 7.0,
-      "observed_at": "2026-12-18T08:00",
+      "pm2_5": 6.7,
+      "pm10": 7.6,
+      "ozone": 37.0,
+      "nitrogen_dioxide": 8.0,
+      "observed_at": "2026-12-18T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T08:37:07.456965+00:00"
+  "generated_at": "2026-12-18T13:34:53.131586+00:00"
 }

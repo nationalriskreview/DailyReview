@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.9",
+  "schema_version": "2.0",
   "fips": "38045",
   "name": "LaMoure County",
   "state": "ND",
@@ -8,13 +8,25 @@
     "lon": -98.526057
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -1.0°F in next 24h",
+        "severity": "Severe",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=46.4642&lon=-98.5261"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
     "road_closure": [],
+    "bank_incident": [],
+    "workplace_violence": [],
+    "executive_threat": [],
+    "online_threat": [],
     "wildfires": [],
     "transit": [],
     "amtrak": [],
@@ -22,17 +34,17 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 4,
+      "precip_probability_pct": 8,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
       "high_temp_f": 35.0,
-      "low_temp_f": 13.0,
+      "low_temp_f": 14.0,
       "high_apparent_temp_f": 25.0,
-      "low_apparent_temp_f": 0.0,
+      "low_apparent_temp_f": -1.0,
       "max_wind_mph": 17.3,
       "max_wind_gust_mph": 26.5,
       "thunder_probability_pct": 1,
@@ -44,18 +56,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 20,
+      "us_aqi": 19,
       "category": "Good",
       "aqi_24h_max": 30,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 3.8,
-      "pm10": 4.3,
-      "ozone": 36.0,
-      "nitrogen_dioxide": 6.0,
-      "observed_at": "2026-12-18T08:00",
+      "pm2_5": 4.2,
+      "pm10": 5.0,
+      "ozone": 39.0,
+      "nitrogen_dioxide": 3.9,
+      "observed_at": "2026-12-18T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T08:37:07.456965+00:00"
+  "generated_at": "2026-12-18T13:34:53.131586+00:00"
 }

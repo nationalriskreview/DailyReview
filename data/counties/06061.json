@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.9",
+  "schema_version": "2.0",
   "fips": "06061",
   "name": "Placer County",
   "state": "CA",
@@ -9,6 +9,20 @@
   },
   "alerts": {
     "weather": [
+      {
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 18 at 1:35AM PST until December 21 at 4:00AM PST by NWS Reno NV",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-18T01:35:00-08:00",
+        "expires": "2026-12-19T15:15:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.002.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.002.2"
+        ],
+        "count": 1
+      },
       {
         "event": "Winter Storm Watch",
         "headline": "Winter Storm Watch issued December 17 at 10:51AM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
@@ -31,6 +45,10 @@
     "service_provider_outage": [],
     "hazmat_incident": [],
     "road_closure": [],
+    "bank_incident": [],
+    "workplace_violence": [],
+    "executive_threat": [],
+    "online_threat": [],
     "wildfires": [],
     "transit": [],
     "amtrak": [],
@@ -38,7 +56,7 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
@@ -64,18 +82,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 28,
+      "us_aqi": 26,
       "category": "Good",
       "aqi_24h_max": 41,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 7.5,
-      "pm10": 7.7,
-      "ozone": 58.0,
-      "nitrogen_dioxide": 13.9,
-      "observed_at": "2026-12-18T08:00",
+      "pm2_5": 2.8,
+      "pm10": 2.9,
+      "ozone": 66.0,
+      "nitrogen_dioxide": 9.4,
+      "observed_at": "2026-12-18T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T08:37:07.456965+00:00"
+  "generated_at": "2026-12-18T13:34:53.131586+00:00"
 }

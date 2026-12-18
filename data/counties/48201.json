@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.9",
+  "schema_version": "2.0",
   "fips": "48201",
   "name": "Harris County",
   "state": "TX",
@@ -13,21 +13,53 @@
     "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
-    "hazmat_incident": [],
-    "road_closure": [
+    "hazmat_incident": [
       {
-        "title": "All westbound lanes of I-10 at Highway 6 shut down due to fiery 18-wheeler crash",
-        "url": "https://www.fox26houston.com/news/all-westbound-lanes-i-10-highway-6-shut-down-due-fiery-18-wheeler-crash",
-        "domain": "fox26houston.com",
-        "seendate": "20261218074500",
-        "is_new": true,
+        "title": "Explosion rocks major Texas petrochemical plant",
+        "url": "https://www.sott.net/article/509988-Explosion-rocks-major-Texas-petrochemical-plant",
+        "domain": "sott.net",
+        "seendate": "20261217234500",
+        "is_new": false,
         "sources": [
           {
-            "url": "https://www.fox26houston.com/news/all-westbound-lanes-i-10-highway-6-shut-down-due-fiery-18-wheeler-crash",
-            "domain": "fox26houston.com"
+            "url": "https://www.sott.net/article/509988-Explosion-rocks-major-Texas-petrochemical-plant",
+            "domain": "sott.net"
           }
-        ]
+        ],
+        "llm_verified": true,
+        "subtype": "explosion",
+        "target_type": "industrial",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-17"
       },
+      {
+        "title": "WATCH: Fire Erupts at Giant Texas Chemical Plant near Houston",
+        "url": "https://www.breitbart.com/environment/2026/12/17/watch-fire-possible-explosion-giant-texas-chemical-plant-impact-houston-suburb/",
+        "domain": "breitbart.com",
+        "seendate": "20261217204500",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://www.breitbart.com/environment/2026/12/17/watch-fire-possible-explosion-giant-texas-chemical-plant-impact-houston-suburb/",
+            "domain": "breitbart.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "fire",
+        "target_type": "industrial",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-17"
+      }
+    ],
+    "road_closure": [
       {
         "title": "18-wheeler on fire shuts down westbound lanes of Katy Freeway, constable's office says",
         "url": "https://abc13.com/post/18-wheeler-fire-shuts-down-westbound-lanes-katy-freeway-constables-office-says/20173935/",
@@ -39,7 +71,65 @@
             "url": "https://abc13.com/post/18-wheeler-fire-shuts-down-westbound-lanes-katy-freeway-constables-office-says/20173935/",
             "domain": "abc13.com"
           }
-        ]
+        ],
+        "llm_verified": true,
+        "subtype": "crash",
+        "target_type": "transportation",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-18"
+      },
+      {
+        "title": "All westbound lanes of I-10 at Highway 6 shut down due to fiery 18-wheeler crash",
+        "url": "https://www.fox26houston.com/news/all-westbound-lanes-i-10-highway-6-shut-down-due-fiery-18-wheeler-crash",
+        "domain": "fox26houston.com",
+        "seendate": "20261218074500",
+        "is_new": true,
+        "sources": [
+          {
+            "url": "https://www.fox26houston.com/news/all-westbound-lanes-i-10-highway-6-shut-down-due-fiery-18-wheeler-crash",
+            "domain": "fox26houston.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "crash",
+        "target_type": "transportation",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-18"
+      }
+    ],
+    "bank_incident": [],
+    "workplace_violence": [],
+    "executive_threat": [],
+    "online_threat": [
+      {
+        "title": "Swatting call prompts large police response in SE Houston neighborhood",
+        "url": "https://www.fox26houston.com/news/houston-shooting-investigation-stone-stile-drive-heritage-park",
+        "domain": "fox26houston.com",
+        "seendate": "20261217221500",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://www.fox26houston.com/news/houston-shooting-investigation-stone-stile-drive-heritage-park",
+            "domain": "fox26houston.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "swatting",
+        "target_type": "residential",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-17"
       }
     ],
     "wildfires": [],
@@ -49,7 +139,7 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 5,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
@@ -72,18 +162,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 48,
+      "us_aqi": 46,
       "category": "Good",
-      "aqi_24h_max": 58,
+      "aqi_24h_max": 51,
       "aqi_24h_max_category": "Moderate",
-      "pm2_5": 11.3,
-      "pm10": 11.3,
-      "ozone": 31.0,
-      "nitrogen_dioxide": 15.0,
-      "observed_at": "2026-12-18T08:00",
+      "pm2_5": 7.5,
+      "pm10": 7.7,
+      "ozone": 24.0,
+      "nitrogen_dioxide": 14.9,
+      "observed_at": "2026-12-18T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T08:37:07.456965+00:00"
+  "generated_at": "2026-12-18T13:34:53.131586+00:00"
 }

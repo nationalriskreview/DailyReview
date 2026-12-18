@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.9",
+  "schema_version": "2.0",
   "fips": "27029",
   "name": "Clearwater County",
   "state": "MN",
@@ -8,13 +8,25 @@
     "lon": -95.371117
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -3.0°F in next 24h",
+        "severity": "Severe",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=47.5759&lon=-95.3711"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
     "road_closure": [],
+    "bank_incident": [],
+    "workplace_violence": [],
+    "executive_threat": [],
+    "online_threat": [],
     "wildfires": [],
     "transit": [],
     "amtrak": [],
@@ -22,17 +34,17 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 3,
+      "precip_probability_pct": 9,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 26.0,
-      "low_temp_f": 5.0,
+      "high_temp_f": 27.0,
+      "low_temp_f": 6.0,
       "high_apparent_temp_f": 15.0,
-      "low_apparent_temp_f": 2.0,
+      "low_apparent_temp_f": -3.0,
       "max_wind_mph": 15.0,
       "max_wind_gust_mph": 24.2,
       "thunder_probability_pct": 1,
@@ -45,18 +57,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 27,
+      "us_aqi": 22,
       "category": "Good",
       "aqi_24h_max": 34,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 2.2,
-      "pm10": 2.4,
-      "ozone": 51.0,
-      "nitrogen_dioxide": 5.4,
-      "observed_at": "2026-12-18T08:00",
+      "pm2_5": 4.9,
+      "pm10": 5.6,
+      "ozone": 43.0,
+      "nitrogen_dioxide": 6.2,
+      "observed_at": "2026-12-18T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T08:37:07.456965+00:00"
+  "generated_at": "2026-12-18T13:34:53.131586+00:00"
 }
