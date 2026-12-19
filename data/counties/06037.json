@@ -8,18 +8,33 @@
     "lon": -118.261862
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 18 at 8:48PM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-18T20:48:00-08:00",
+        "expires": "2026-12-19T10:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5690cc20acb4ec684800c43c94e002abcd9da4f0.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5690cc20acb4ec684800c43c94e002abcd9da4f0.001.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [
       {
-        "title": "Socialist Councilman Holds Day 1 Protest Against Pledge of Allegiance",
-        "url": "https://www.newsweek.com/socialist-councilman-holds-day-1-protest-against-pledge-of-allegiance-12835167",
-        "domain": "newsweek.com",
-        "seendate": "20261217163000",
-        "is_new": false,
+        "title": "Destruyen y queman piñatas alusivas al ICE en protesta a las deportaciones de inmigrantes",
+        "url": "https://laopinion.com/2026/12/18/destruyen-y-queman-pinatas-alusivas-al-ice-en-protesta-a-las-deportaciones-de-inmigrantes/",
+        "domain": "laopinion.com",
+        "seendate": "20261219080000",
+        "is_new": true,
         "sources": [
           {
-            "url": "https://www.newsweek.com/socialist-councilman-holds-day-1-protest-against-pledge-of-allegiance-12835167",
-            "domain": "newsweek.com"
+            "url": "https://laopinion.com/2026/12/18/destruyen-y-queman-pinatas-alusivas-al-ice-en-protesta-a-las-deportaciones-de-inmigrantes/",
+            "domain": "laopinion.com"
           }
         ],
         "llm_verified": true,
@@ -30,7 +45,29 @@
         "fatalities": null,
         "injuries": null,
         "arrest": null,
-        "event_date": "2026-12-17"
+        "event_date": "2026-12-18"
+      },
+      {
+        "title": "Protesters demand answers after ICE arrest at Long Beach Airport",
+        "url": "https://lbpost.com/news/immigration/ice-protest-long-beach-airport-arrest-texas-firefighter",
+        "domain": "lbpost.com",
+        "seendate": "20261219021500",
+        "is_new": true,
+        "sources": [
+          {
+            "url": "https://lbpost.com/news/immigration/ice-protest-long-beach-airport-arrest-texas-firefighter",
+            "domain": "lbpost.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "demonstration",
+        "target_type": "transportation",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": true,
+        "event_date": "2026-12-18"
       }
     ],
     "utility_outage": [],
@@ -39,75 +76,63 @@
     "hazmat_incident": [],
     "road_closure": [],
     "bank_incident": [],
-    "workplace_violence": [
-      {
-        "title": "85-year-old Koreatown security guard dies after 27-year-old man allegedly attacks him; business owners make troubling claims",
-        "url": "https://www.theblaze.com/news/security-guard-dies-attack-koreatown",
-        "domain": "theblaze.com",
-        "seendate": "20261217220000",
-        "is_new": false,
-        "sources": [
-          {
-            "url": "https://www.theblaze.com/news/security-guard-dies-attack-koreatown",
-            "domain": "theblaze.com"
-          }
-        ],
-        "llm_verified": true,
-        "subtype": "assault",
-        "target_type": "retail",
-        "financial_institution": false,
-        "violent": true,
-        "fatalities": 1,
-        "injuries": null,
-        "arrest": null,
-        "event_date": "2026-12-17"
-      }
-    ],
+    "workplace_violence": [],
     "executive_threat": [],
     "online_threat": [],
     "wildfires": [],
     "transit": [],
     "amtrak": [],
-    "aviation": [],
+    "aviation": [
+      {
+        "kind": "airport_closure",
+        "code": "SNA",
+        "name": "John Wayne / Orange County",
+        "city": "Santa Ana",
+        "state": "CA",
+        "reason": "!SNA 12/045 SNA AD AP CLSD 2612190700-2612191415",
+        "start": "Dec 19 at 07:00 UTC.",
+        "reopen": "Dec 19 at 14:15 UTC.",
+        "source": "FAA NAS Status",
+        "url": "https://nasstatus.faa.gov/"
+      }
+    ],
     "fema": [],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 4,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
       "precip_probability_pct": 76,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 81.0,
-      "low_temp_f": 45.0,
-      "high_apparent_temp_f": 79.0,
-      "low_apparent_temp_f": 37.0,
-      "max_wind_mph": 24.2,
-      "max_wind_gust_mph": 35.7,
-      "thunder_probability_pct": 10,
+      "high_temp_f": 82.0,
+      "low_temp_f": 46.0,
+      "high_apparent_temp_f": 80.0,
+      "low_apparent_temp_f": 41.0,
+      "max_wind_mph": 18.4,
+      "max_wind_gust_mph": 27.6,
+      "thunder_probability_pct": 5,
       "lightning_activity_level": null,
       "weather": [
-        "light rain",
-        "light rain showers",
-        "light snow showers"
+        "light rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 67,
+      "us_aqi": 65,
       "category": "Moderate",
-      "aqi_24h_max": 67,
+      "aqi_24h_max": 65,
       "aqi_24h_max_category": "Moderate",
-      "pm2_5": 13.4,
-      "pm10": 13.6,
+      "pm2_5": 14.5,
+      "pm10": 14.7,
       "ozone": 1.0,
-      "nitrogen_dioxide": 46.4,
-      "observed_at": "2026-12-18T13:00",
+      "nitrogen_dioxide": 46.6,
+      "observed_at": "2026-12-19T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-18",
-  "generated_at": "2026-12-18T13:34:53.131586+00:00"
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T13:44:10.603793+00:00"
 }

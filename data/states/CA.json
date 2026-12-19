@@ -1,10 +1,10 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-18T13:34:53.131586+00:00",
-  "date": "2026-12-18",
+  "generated_at": "2026-12-19T13:44:10.603793+00:00",
+  "date": "2026-12-19",
   "state": "CA",
   "counties_total": 58,
-  "counties_with_alerts": 29,
+  "counties_with_alerts": 34,
   "counties": {
     "06001": {
       "fips": "06001",
@@ -33,16 +33,16 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 89,
+          "precip_probability_pct": 98,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 58.0,
           "low_temp_f": 42.0,
           "high_apparent_temp_f": 58.0,
-          "low_apparent_temp_f": 42.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 6.9,
-          "thunder_probability_pct": 14,
+          "low_apparent_temp_f": 40.0,
+          "max_wind_mph": 4.6,
+          "max_wind_gust_mph": 8.1,
+          "thunder_probability_pct": 8,
           "lightning_activity_level": null,
           "weather": [
             "light rain"
@@ -51,15 +51,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 67,
+          "us_aqi": 68,
           "category": "Moderate",
-          "aqi_24h_max": 71,
+          "aqi_24h_max": 72,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 20.6,
-          "pm10": 21.0,
-          "ozone": 9.0,
-          "nitrogen_dioxide": 36.9,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 19.0,
+          "pm10": 19.5,
+          "ozone": 4.0,
+          "nitrogen_dioxide": 32.0,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -70,6 +70,21 @@
       "state": "CA",
       "alerts": {
         "weather": [
+          {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 2:10AM PST until December 21 at 10:00AM PST by NWS Reno NV",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-18T23:57:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1"
+            ],
+            "count": 2
+          },
           {
             "event": "High Wind Warning",
             "headline": "High Wind Warning issued December 18 at 1:35AM PST until December 21 at 4:00AM PST by NWS Reno NV",
@@ -83,21 +98,6 @@
               "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.002.2"
             ],
             "count": 1
-          },
-          {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 10:51AM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
-            "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T08:50:00-08:00",
-            "expires": "2026-12-18T16:15:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.526bab37e8d7f08de917fcc5b13c3c9b6d10f668.001.1"
-            ],
-            "count": 2
           }
         ],
         "protest": [],
@@ -124,31 +124,31 @@
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 53.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 53.0,
-          "low_apparent_temp_f": 29.0,
-          "max_wind_mph": 5.8,
-          "max_wind_gust_mph": 13.8,
-          "thunder_probability_pct": 9,
+          "high_temp_f": 51.0,
+          "low_temp_f": 36.0,
+          "high_apparent_temp_f": 51.0,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 12.7,
+          "max_wind_gust_mph": 25.3,
+          "thunder_probability_pct": 8,
           "lightning_activity_level": null,
           "weather": [
             "light snow",
-            "moderate snow"
+            "heavy snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 25,
+          "us_aqi": 27,
           "category": "Good",
-          "aqi_24h_max": 35,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 3.4,
-          "pm10": 3.6,
-          "ozone": 47.0,
-          "nitrogen_dioxide": 3.7,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 4.0,
+          "pm10": 4.3,
+          "ozone": 61.0,
+          "nitrogen_dioxide": 0.6,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -160,16 +160,16 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 10:51AM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 18 at 11:57PM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T10:51:00-08:00",
-            "expires": "2026-12-18T16:15:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-18T23:57:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1"
             ],
             "count": 1
           }
@@ -198,18 +198,16 @@
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 58.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 58.0,
-          "low_apparent_temp_f": 40.0,
+          "high_temp_f": 62.0,
+          "low_temp_f": 45.0,
+          "high_apparent_temp_f": 62.0,
+          "low_apparent_temp_f": 45.0,
           "max_wind_mph": 2.3,
           "max_wind_gust_mph": 5.8,
-          "thunder_probability_pct": 15,
+          "thunder_probability_pct": 11,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain showers",
-            "thunderstorms",
             "moderate rain",
             "light snow"
           ],
@@ -217,15 +215,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 35,
-          "category": "Good",
-          "aqi_24h_max": 48,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 4.4,
+          "us_aqi": 54,
+          "category": "Moderate",
+          "aqi_24h_max": 54,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 4.5,
           "pm10": 4.7,
-          "ozone": 38.0,
-          "nitrogen_dioxide": 5.3,
-          "observed_at": "2026-12-18T13:00",
+          "ozone": 26.0,
+          "nitrogen_dioxide": 4.6,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -237,16 +235,16 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 10:51AM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 18 at 11:57PM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T10:51:00-08:00",
-            "expires": "2026-12-18T16:15:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-18T23:57:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1"
             ],
             "count": 1
           }
@@ -275,32 +273,30 @@
           "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 56.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 56.0,
-          "low_apparent_temp_f": 40.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 6.9,
-          "thunder_probability_pct": 15,
+          "high_temp_f": 58.0,
+          "low_temp_f": 45.0,
+          "high_apparent_temp_f": 58.0,
+          "low_apparent_temp_f": 45.0,
+          "max_wind_mph": 2.3,
+          "max_wind_gust_mph": 5.8,
+          "thunder_probability_pct": 8,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light rain showers",
-            "thunderstorms"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 41,
+          "us_aqi": 33,
           "category": "Good",
-          "aqi_24h_max": 50,
+          "aqi_24h_max": 46,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 10.2,
-          "pm10": 10.7,
-          "ozone": 42.0,
-          "nitrogen_dioxide": 9.3,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 3.4,
+          "pm10": 3.6,
+          "ozone": 17.0,
+          "nitrogen_dioxide": 11.8,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -312,16 +308,16 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 10:51AM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 18 at 11:57PM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T10:51:00-08:00",
-            "expires": "2026-12-18T16:15:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-18T23:57:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1"
             ],
             "count": 1
           }
@@ -350,34 +346,32 @@
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 58.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 58.0,
-          "low_apparent_temp_f": 40.0,
+          "high_temp_f": 61.0,
+          "low_temp_f": 45.0,
+          "high_apparent_temp_f": 61.0,
+          "low_apparent_temp_f": 45.0,
           "max_wind_mph": 2.3,
           "max_wind_gust_mph": 5.8,
-          "thunder_probability_pct": 15,
+          "thunder_probability_pct": 10,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "moderate rain showers",
-            "thunderstorms",
             "moderate rain",
-            "light rain showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 51,
+          "us_aqi": 53,
           "category": "Moderate",
-          "aqi_24h_max": 56,
+          "aqi_24h_max": 54,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.1,
-          "pm10": 8.5,
-          "ozone": 40.0,
-          "nitrogen_dioxide": 6.7,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 6.3,
+          "pm10": 6.8,
+          "ozone": 39.0,
+          "nitrogen_dioxide": 5.2,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -409,34 +403,33 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 66,
+          "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 55.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 55.0,
-          "low_apparent_temp_f": 36.0,
+          "high_temp_f": 57.0,
+          "low_temp_f": 40.0,
+          "high_apparent_temp_f": 57.0,
+          "low_apparent_temp_f": 40.0,
           "max_wind_mph": 3.5,
           "max_wind_gust_mph": 5.8,
           "thunder_probability_pct": 5,
           "lightning_activity_level": null,
           "weather": [
-            "frost",
-            "light rain"
+            "fog"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 21,
+          "us_aqi": 20,
           "category": "Good",
-          "aqi_24h_max": 31,
+          "aqi_24h_max": 29,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 2.0,
-          "pm10": 2.0,
+          "pm2_5": 3.4,
+          "pm10": 3.6,
           "ozone": 50.0,
-          "nitrogen_dioxide": 3.6,
-          "observed_at": "2026-12-18T13:00",
+          "nitrogen_dioxide": 4.2,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -468,16 +461,16 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 76,
+          "precip_probability_pct": 90,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 57.0,
-          "low_temp_f": 44.0,
+          "low_temp_f": 43.0,
           "high_apparent_temp_f": 57.0,
-          "low_apparent_temp_f": 44.0,
+          "low_apparent_temp_f": 43.0,
           "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 8.1,
-          "thunder_probability_pct": 12,
+          "max_wind_gust_mph": 9.2,
+          "thunder_probability_pct": 7,
           "lightning_activity_level": null,
           "weather": [
             "light rain"
@@ -486,15 +479,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 85,
+          "us_aqi": 95,
           "category": "Moderate",
-          "aqi_24h_max": 90,
+          "aqi_24h_max": 96,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 36.9,
-          "pm10": 37.7,
+          "pm2_5": 32.0,
+          "pm10": 32.2,
           "ozone": 0.0,
-          "nitrogen_dioxide": 39.9,
-          "observed_at": "2026-12-18T13:00",
+          "nitrogen_dioxide": 33.6,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -506,16 +499,30 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 11:18PM PST until December 22 at 3:00AM PST by NWS Eureka CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 5:19AM PST until December 22 at 3:00AM PST by NWS Eureka CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T23:18:00-08:00",
-            "expires": "2026-12-18T11:00:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-19T05:19:00-08:00",
+            "expires": "2026-12-19T15:00:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.31ec561ac7d4f6b1887feed729b987b463dff5b0.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e5d9dc0df9e8587414b99000f13b1a4f54fdd03f.003.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.31ec561ac7d4f6b1887feed729b987b463dff5b0.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e5d9dc0df9e8587414b99000f13b1a4f54fdd03f.003.1"
+            ],
+            "count": 1
+          },
+          {
+            "event": "High Wind Warning",
+            "headline": "High Wind Warning issued December 19 at 4:57AM PST until December 20 at 4:00PM PST by NWS Eureka CA",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-19T04:57:00-08:00",
+            "expires": "2026-12-19T15:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.032332d565007aca3fd0d6ac3a612e15360f6bc4.002.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.032332d565007aca3fd0d6ac3a612e15360f6bc4.002.1"
             ],
             "count": 1
           }
@@ -537,38 +544,37 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 63,
+          "precip_in_24h": 0.15,
+          "precip_probability_pct": 76,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 54.0,
-          "low_temp_f": 41.0,
-          "high_apparent_temp_f": 54.0,
-          "low_apparent_temp_f": 41.0,
-          "max_wind_mph": 2.3,
-          "max_wind_gust_mph": 3.5,
-          "thunder_probability_pct": 7,
+          "high_temp_f": 53.0,
+          "low_temp_f": 47.0,
+          "high_apparent_temp_f": 53.0,
+          "low_apparent_temp_f": 45.0,
+          "max_wind_mph": 9.2,
+          "max_wind_gust_mph": 13.8,
+          "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "fog"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 27,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 41,
+          "aqi_24h_max": 40,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.4,
-          "pm10": 8.1,
-          "ozone": 55.0,
-          "nitrogen_dioxide": 2.5,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 5.8,
+          "pm10": 7.5,
+          "ozone": 67.0,
+          "nitrogen_dioxide": 2.1,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -579,6 +585,21 @@
       "state": "CA",
       "alerts": {
         "weather": [
+          {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 2:10AM PST until December 21 at 10:00AM PST by NWS Reno NV",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-18T23:57:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1"
+            ],
+            "count": 2
+          },
           {
             "event": "High Wind Warning",
             "headline": "High Wind Warning issued December 18 at 1:35AM PST until December 21 at 4:00AM PST by NWS Reno NV",
@@ -592,21 +613,6 @@
               "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.002.2"
             ],
             "count": 1
-          },
-          {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 10:51AM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
-            "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T08:50:00-08:00",
-            "expires": "2026-12-18T16:15:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.526bab37e8d7f08de917fcc5b13c3c9b6d10f668.001.1"
-            ],
-            "count": 2
           }
         ],
         "protest": [],
@@ -633,34 +639,33 @@
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 60.0,
-          "low_temp_f": 38.0,
-          "high_apparent_temp_f": 60.0,
-          "low_apparent_temp_f": 36.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 10.4,
-          "thunder_probability_pct": 15,
+          "high_temp_f": 61.0,
+          "low_temp_f": 43.0,
+          "high_apparent_temp_f": 61.0,
+          "low_apparent_temp_f": 41.0,
+          "max_wind_mph": 3.5,
+          "max_wind_gust_mph": 9.2,
+          "thunder_probability_pct": 13,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain showers",
-            "thunderstorms",
             "moderate rain",
-            "light snow"
+            "light snow",
+            "moderate snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 47,
+          "us_aqi": 41,
           "category": "Good",
-          "aqi_24h_max": 61,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 6.6,
-          "pm10": 7.2,
-          "ozone": 74.0,
-          "nitrogen_dioxide": 4.0,
-          "observed_at": "2026-12-18T13:00",
+          "aqi_24h_max": 42,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 5.6,
+          "pm10": 6.1,
+          "ozone": 87.0,
+          "nitrogen_dioxide": 1.6,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -672,16 +677,16 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 18 at 3:52AM PST until December 21 at 4:00PM PST by NWS Hanford CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 3:36AM PST until December 21 at 4:00PM PST by NWS Hanford CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-18T03:52:00-08:00",
-            "expires": "2026-12-18T12:00:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-19T03:36:00-08:00",
+            "expires": "2026-12-19T11:45:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8589a7882543ad696cc66259f0b1071fa64b310.002.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eedf4fbed671ba05c9764de3cfd0c56dff557fd0.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8589a7882543ad696cc66259f0b1071fa64b310.002.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eedf4fbed671ba05c9764de3cfd0c56dff557fd0.001.1"
             ],
             "count": 1
           }
@@ -710,34 +715,31 @@
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 57.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 57.0,
-          "low_apparent_temp_f": 36.0,
+          "high_temp_f": 59.0,
+          "low_temp_f": 37.0,
+          "high_apparent_temp_f": 59.0,
+          "low_apparent_temp_f": 37.0,
           "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 5.8,
-          "thunder_probability_pct": 13,
+          "max_wind_gust_mph": 6.9,
+          "thunder_probability_pct": 9,
           "lightning_activity_level": null,
           "weather": [
             "heavy fog",
-            "light rain showers",
-            "thunderstorms",
-            "light rain",
-            "light snow"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 85,
+          "us_aqi": 86,
           "category": "Moderate",
-          "aqi_24h_max": 92,
+          "aqi_24h_max": 91,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 31.4,
-          "pm10": 32.6,
-          "ozone": 8.0,
-          "nitrogen_dioxide": 25.8,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 27.1,
+          "pm10": 28.6,
+          "ozone": 11.0,
+          "nitrogen_dioxide": 28.7,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -772,31 +774,32 @@
           "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 57.0,
-          "low_temp_f": 39.0,
-          "high_apparent_temp_f": 57.0,
-          "low_apparent_temp_f": 37.0,
-          "max_wind_mph": 5.8,
-          "max_wind_gust_mph": 8.1,
-          "thunder_probability_pct": 7,
+          "high_temp_f": 60.0,
+          "low_temp_f": 44.0,
+          "high_apparent_temp_f": 60.0,
+          "low_apparent_temp_f": 43.0,
+          "max_wind_mph": 3.5,
+          "max_wind_gust_mph": 6.9,
+          "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
+            "moderate rain",
             "frost"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 15,
+          "us_aqi": 27,
           "category": "Good",
-          "aqi_24h_max": 28,
+          "aqi_24h_max": 29,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 2.2,
-          "pm10": 2.4,
-          "ozone": 34.0,
-          "nitrogen_dioxide": 4.5,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 5.3,
+          "pm10": 5.5,
+          "ozone": 29.0,
+          "nitrogen_dioxide": 4.8,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -808,19 +811,35 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 11:18PM PST until December 22 at 3:00AM PST by NWS Eureka CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 5:19AM PST until December 22 at 4:00AM PST by NWS Eureka CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T23:18:00-08:00",
-            "expires": "2026-12-18T11:00:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-19T05:19:00-08:00",
+            "expires": "2026-12-19T15:00:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.31ec561ac7d4f6b1887feed729b987b463dff5b0.002.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e5d9dc0df9e8587414b99000f13b1a4f54fdd03f.005.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.31ec561ac7d4f6b1887feed729b987b463dff5b0.002.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.31ec561ac7d4f6b1887feed729b987b463dff5b0.003.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e5d9dc0df9e8587414b99000f13b1a4f54fdd03f.005.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e5d9dc0df9e8587414b99000f13b1a4f54fdd03f.004.1"
             ],
             "count": 2
+          },
+          {
+            "event": "High Wind Warning",
+            "headline": "High Wind Warning issued December 19 at 4:57AM PST until December 20 at 4:00PM PST by NWS Eureka CA",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-19T04:57:00-08:00",
+            "expires": "2026-12-19T15:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.032332d565007aca3fd0d6ac3a612e15360f6bc4.003.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.032332d565007aca3fd0d6ac3a612e15360f6bc4.003.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.032332d565007aca3fd0d6ac3a612e15360f6bc4.001.2",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.032332d565007aca3fd0d6ac3a612e15360f6bc4.004.1"
+            ],
+            "count": 3
           }
         ],
         "protest": [],
@@ -840,38 +859,37 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 5,
+          "precip_probability_pct": 20,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 55.0,
-          "low_temp_f": 42.0,
-          "high_apparent_temp_f": 55.0,
-          "low_apparent_temp_f": 39.0,
-          "max_wind_mph": 5.8,
-          "max_wind_gust_mph": 9.2,
-          "thunder_probability_pct": 11,
+          "high_temp_f": 57.0,
+          "low_temp_f": 46.0,
+          "high_apparent_temp_f": 57.0,
+          "low_apparent_temp_f": 44.0,
+          "max_wind_mph": 4.6,
+          "max_wind_gust_mph": 6.9,
+          "thunder_probability_pct": 16,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "moderate rain"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 45,
-          "category": "Good",
-          "aqi_24h_max": 54,
+          "us_aqi": 51,
+          "category": "Moderate",
+          "aqi_24h_max": 52,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 11.6,
-          "pm10": 17.5,
-          "ozone": 59.0,
-          "nitrogen_dioxide": 4.0,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 5.6,
+          "pm10": 6.3,
+          "ozone": 41.0,
+          "nitrogen_dioxide": 7.1,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -903,7 +921,7 @@
             "lat": 32.8711,
             "lon": -114.4553,
             "acreage": 908,
-            "containment_pct": 67,
+            "containment_pct": 85,
             "cause": "Human",
             "state": "AZ",
             "source_url": "https://irwin.doi.gov/observer/incidents/2026-AZCRD-001093",
@@ -923,16 +941,16 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": null,
+          "precip_probability_pct": 2,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 75.0,
-          "low_temp_f": 41.0,
-          "high_apparent_temp_f": 75.0,
-          "low_apparent_temp_f": 41.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 20.7,
-          "thunder_probability_pct": null,
+          "high_temp_f": 76.0,
+          "low_temp_f": 44.0,
+          "high_apparent_temp_f": 76.0,
+          "low_apparent_temp_f": 44.0,
+          "max_wind_mph": 9.2,
+          "max_wind_gust_mph": 12.7,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [],
           "window": "next 24h",
@@ -941,13 +959,13 @@
         "air_quality": {
           "us_aqi": 18,
           "category": "Good",
-          "aqi_24h_max": 37,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.5,
-          "pm10": 2.1,
-          "ozone": 28.0,
-          "nitrogen_dioxide": 7.6,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 1.9,
+          "pm10": 2.2,
+          "ozone": 27.0,
+          "nitrogen_dioxide": 7.9,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -979,16 +997,16 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 55,
+          "precip_probability_pct": 53,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 65.0,
-          "low_temp_f": 26.0,
-          "high_apparent_temp_f": 65.0,
-          "low_apparent_temp_f": 18.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 19.6,
-          "thunder_probability_pct": 6,
+          "high_temp_f": 66.0,
+          "low_temp_f": 30.0,
+          "high_apparent_temp_f": 66.0,
+          "low_apparent_temp_f": 26.0,
+          "max_wind_mph": 5.8,
+          "max_wind_gust_mph": 9.2,
+          "thunder_probability_pct": 4,
           "lightning_activity_level": null,
           "weather": [
             "light snow showers",
@@ -999,15 +1017,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 35,
+          "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 57,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 5.5,
-          "pm10": 6.8,
-          "ozone": 66.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-18T13:00",
+          "aqi_24h_max": 36,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 5.3,
+          "pm10": 6.7,
+          "ozone": 51.0,
+          "nitrogen_dioxide": 1.1,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1019,30 +1037,30 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 18 at 3:52AM PST until December 21 at 4:00PM PST by NWS Hanford CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 3:36AM PST until December 21 at 4:00PM PST by NWS Hanford CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-18T03:52:00-08:00",
-            "expires": "2026-12-18T12:00:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-19T03:36:00-08:00",
+            "expires": "2026-12-19T11:45:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8589a7882543ad696cc66259f0b1071fa64b310.002.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eedf4fbed671ba05c9764de3cfd0c56dff557fd0.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8589a7882543ad696cc66259f0b1071fa64b310.002.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eedf4fbed671ba05c9764de3cfd0c56dff557fd0.001.1"
             ],
             "count": 1
           },
           {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 18 at 3:52AM PST until December 22 at 10:00AM PST by NWS Hanford CA",
+            "headline": "High Wind Warning issued December 19 at 3:33AM PST until December 22 at 10:00AM PST by NWS Hanford CA",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-18T03:52:00-08:00",
-            "expires": "2026-12-18T12:00:00-08:00",
+            "effective": "2026-12-19T03:33:00-08:00",
+            "expires": "2026-12-19T11:45:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cf0e2cd7adcec024f798e962bb4aa8f67d35835.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ea50414cec9bf83cc27aea9ba0f23741295555d0.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cf0e2cd7adcec024f798e962bb4aa8f67d35835.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ea50414cec9bf83cc27aea9ba0f23741295555d0.001.1"
             ],
             "count": 1
           }
@@ -1068,19 +1086,20 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 94,
+          "precip_probability_pct": 98,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 60.0,
-          "low_temp_f": 37.0,
-          "high_apparent_temp_f": 60.0,
-          "low_apparent_temp_f": 34.0,
-          "max_wind_mph": 9.2,
-          "max_wind_gust_mph": 15.0,
-          "thunder_probability_pct": 9,
+          "high_temp_f": 64.0,
+          "low_temp_f": 36.0,
+          "high_apparent_temp_f": 64.0,
+          "low_apparent_temp_f": 33.0,
+          "max_wind_mph": 4.6,
+          "max_wind_gust_mph": 8.1,
+          "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
+            "moderate rain",
             "light snow",
             "heavy fog"
           ],
@@ -1088,15 +1107,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 64,
+          "us_aqi": 55,
           "category": "Moderate",
-          "aqi_24h_max": 64,
+          "aqi_24h_max": 61,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 14.3,
-          "pm10": 16.2,
-          "ozone": 19.0,
-          "nitrogen_dioxide": 16.7,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 7.8,
+          "pm10": 9.5,
+          "ozone": 33.0,
+          "nitrogen_dioxide": 14.7,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1128,33 +1147,34 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 72,
+          "precip_probability_pct": 70,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 53.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 53.0,
-          "low_apparent_temp_f": 36.0,
+          "high_temp_f": 55.0,
+          "low_temp_f": 35.0,
+          "high_apparent_temp_f": 55.0,
+          "low_apparent_temp_f": 35.0,
           "max_wind_mph": 2.3,
           "max_wind_gust_mph": 4.6,
-          "thunder_probability_pct": 6,
+          "thunder_probability_pct": 4,
           "lightning_activity_level": null,
           "weather": [
-            "heavy fog"
+            "heavy fog",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 64,
+          "us_aqi": 58,
           "category": "Moderate",
           "aqi_24h_max": 72,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 24.0,
-          "pm10": 25.9,
-          "ozone": 42.0,
-          "nitrogen_dioxide": 7.0,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 11.4,
+          "pm10": 12.4,
+          "ozone": 38.0,
+          "nitrogen_dioxide": 11.3,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1189,12 +1209,12 @@
           "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 62.0,
-          "low_temp_f": 48.0,
-          "high_apparent_temp_f": 62.0,
+          "high_temp_f": 63.0,
+          "low_temp_f": 50.0,
+          "high_apparent_temp_f": 63.0,
           "low_apparent_temp_f": 48.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 4.6,
+          "max_wind_mph": 4.6,
+          "max_wind_gust_mph": 6.9,
           "thunder_probability_pct": 8,
           "lightning_activity_level": null,
           "weather": [
@@ -1205,15 +1225,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 22,
+          "us_aqi": 19,
           "category": "Good",
-          "aqi_24h_max": 34,
+          "aqi_24h_max": 31,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.5,
-          "pm10": 1.6,
-          "ozone": 50.0,
-          "nitrogen_dioxide": 5.3,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 3.8,
+          "pm10": 3.8,
+          "ozone": 33.0,
+          "nitrogen_dioxide": 4.6,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1225,6 +1245,20 @@
       "alerts": {
         "weather": [
           {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 18 at 11:57PM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-18T23:57:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1"
+            ],
+            "count": 1
+          },
+          {
             "event": "High Wind Warning",
             "headline": "High Wind Warning issued December 18 at 1:35AM PST until December 21 at 4:00AM PST by NWS Reno NV",
             "severity": "Severe",
@@ -1235,20 +1269,6 @@
             "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.001.2",
             "urls": [
               "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.001.2"
-            ],
-            "count": 1
-          },
-          {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 10:51AM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
-            "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T10:51:00-08:00",
-            "expires": "2026-12-18T16:15:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1"
             ],
             "count": 1
           }
@@ -1274,35 +1294,36 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 1,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 57.0,
-          "low_temp_f": 26.0,
-          "high_apparent_temp_f": 57.0,
-          "low_apparent_temp_f": 22.0,
-          "max_wind_mph": 6.9,
-          "max_wind_gust_mph": 12.7,
-          "thunder_probability_pct": 7,
+          "high_temp_f": 55.0,
+          "low_temp_f": 32.0,
+          "high_apparent_temp_f": 55.0,
+          "low_apparent_temp_f": 29.0,
+          "max_wind_mph": 10.4,
+          "max_wind_gust_mph": 24.2,
+          "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
             "light snow",
             "moderate snow",
-            "light rain"
+            "light rain",
+            "moderate rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 35,
+          "us_aqi": 39,
           "category": "Good",
-          "aqi_24h_max": 45,
+          "aqi_24h_max": 40,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 9.5,
-          "pm10": 10.3,
-          "ozone": 69.0,
-          "nitrogen_dioxide": 9.1,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 6.3,
+          "pm10": 6.9,
+          "ozone": 82.0,
+          "nitrogen_dioxide": 6.0,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1312,18 +1333,33 @@
       "name": "Los Angeles County",
       "state": "CA",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 18 at 8:48PM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-18T20:48:00-08:00",
+            "expires": "2026-12-19T10:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5690cc20acb4ec684800c43c94e002abcd9da4f0.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5690cc20acb4ec684800c43c94e002abcd9da4f0.001.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [
           {
-            "title": "Socialist Councilman Holds Day 1 Protest Against Pledge of Allegiance",
-            "url": "https://www.newsweek.com/socialist-councilman-holds-day-1-protest-against-pledge-of-allegiance-12835167",
-            "domain": "newsweek.com",
-            "seendate": "20261217163000",
-            "is_new": false,
+            "title": "Destruyen y queman piñatas alusivas al ICE en protesta a las deportaciones de inmigrantes",
+            "url": "https://laopinion.com/2026/12/18/destruyen-y-queman-pinatas-alusivas-al-ice-en-protesta-a-las-deportaciones-de-inmigrantes/",
+            "domain": "laopinion.com",
+            "seendate": "20261219080000",
+            "is_new": true,
             "sources": [
               {
-                "url": "https://www.newsweek.com/socialist-councilman-holds-day-1-protest-against-pledge-of-allegiance-12835167",
-                "domain": "newsweek.com"
+                "url": "https://laopinion.com/2026/12/18/destruyen-y-queman-pinatas-alusivas-al-ice-en-protesta-a-las-deportaciones-de-inmigrantes/",
+                "domain": "laopinion.com"
               }
             ],
             "llm_verified": true,
@@ -1334,7 +1370,29 @@
             "fatalities": null,
             "injuries": null,
             "arrest": null,
-            "event_date": "2026-12-17"
+            "event_date": "2026-12-18"
+          },
+          {
+            "title": "Protesters demand answers after ICE arrest at Long Beach Airport",
+            "url": "https://lbpost.com/news/immigration/ice-protest-long-beach-airport-arrest-texas-firefighter",
+            "domain": "lbpost.com",
+            "seendate": "20261219021500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://lbpost.com/news/immigration/ice-protest-long-beach-airport-arrest-texas-firefighter",
+                "domain": "lbpost.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "transportation",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": true,
+            "event_date": "2026-12-18"
           }
         ],
         "utility_outage": [],
@@ -1343,72 +1401,60 @@
         "hazmat_incident": [],
         "road_closure": [],
         "bank_incident": [],
-        "workplace_violence": [
-          {
-            "title": "85-year-old Koreatown security guard dies after 27-year-old man allegedly attacks him; business owners make troubling claims",
-            "url": "https://www.theblaze.com/news/security-guard-dies-attack-koreatown",
-            "domain": "theblaze.com",
-            "seendate": "20261217220000",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://www.theblaze.com/news/security-guard-dies-attack-koreatown",
-                "domain": "theblaze.com"
-              }
-            ],
-            "llm_verified": true,
-            "subtype": "assault",
-            "target_type": "retail",
-            "financial_institution": false,
-            "violent": true,
-            "fatalities": 1,
-            "injuries": null,
-            "arrest": null,
-            "event_date": "2026-12-17"
-          }
-        ],
+        "workplace_violence": [],
         "executive_threat": [],
         "online_threat": [],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
-        "aviation": [],
+        "aviation": [
+          {
+            "kind": "airport_closure",
+            "code": "SNA",
+            "name": "John Wayne / Orange County",
+            "city": "Santa Ana",
+            "state": "CA",
+            "reason": "!SNA 12/045 SNA AD AP CLSD 2612190700-2612191415",
+            "start": "Dec 19 at 07:00 UTC.",
+            "reopen": "Dec 19 at 14:15 UTC.",
+            "source": "FAA NAS Status",
+            "url": "https://nasstatus.faa.gov/"
+          }
+        ],
         "fema": [],
         "disease": []
       },
-      "alert_count": 2,
+      "alert_count": 4,
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
           "precip_probability_pct": 76,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 81.0,
-          "low_temp_f": 45.0,
-          "high_apparent_temp_f": 79.0,
-          "low_apparent_temp_f": 37.0,
-          "max_wind_mph": 24.2,
-          "max_wind_gust_mph": 35.7,
-          "thunder_probability_pct": 10,
+          "high_temp_f": 82.0,
+          "low_temp_f": 46.0,
+          "high_apparent_temp_f": 80.0,
+          "low_apparent_temp_f": 41.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 27.6,
+          "thunder_probability_pct": 5,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light rain showers",
-            "light snow showers"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 67,
+          "us_aqi": 65,
           "category": "Moderate",
-          "aqi_24h_max": 67,
+          "aqi_24h_max": 65,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 13.4,
-          "pm10": 13.6,
+          "pm2_5": 14.5,
+          "pm10": 14.7,
           "ozone": 1.0,
-          "nitrogen_dioxide": 46.4,
-          "observed_at": "2026-12-18T13:00",
+          "nitrogen_dioxide": 46.6,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1420,16 +1466,16 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 18 at 3:52AM PST until December 21 at 4:00PM PST by NWS Hanford CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 3:36AM PST until December 21 at 4:00PM PST by NWS Hanford CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-18T03:52:00-08:00",
-            "expires": "2026-12-18T12:00:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-19T03:36:00-08:00",
+            "expires": "2026-12-19T11:45:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8589a7882543ad696cc66259f0b1071fa64b310.002.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eedf4fbed671ba05c9764de3cfd0c56dff557fd0.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8589a7882543ad696cc66259f0b1071fa64b310.002.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eedf4fbed671ba05c9764de3cfd0c56dff557fd0.001.1"
             ],
             "count": 1
           }
@@ -1455,35 +1501,33 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 99,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 55.0,
-          "low_temp_f": 38.0,
-          "high_apparent_temp_f": 55.0,
-          "low_apparent_temp_f": 38.0,
+          "high_temp_f": 57.0,
+          "low_temp_f": 41.0,
+          "high_apparent_temp_f": 57.0,
+          "low_apparent_temp_f": 41.0,
           "max_wind_mph": 3.5,
           "max_wind_gust_mph": 6.9,
-          "thunder_probability_pct": 12,
+          "thunder_probability_pct": 9,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "thunderstorms",
             "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 52,
+          "us_aqi": 60,
           "category": "Moderate",
-          "aqi_24h_max": 61,
+          "aqi_24h_max": 62,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 12.7,
-          "pm10": 13.6,
-          "ozone": 31.0,
-          "nitrogen_dioxide": 7.6,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 6.1,
+          "pm10": 7.8,
+          "ozone": 44.0,
+          "nitrogen_dioxide": 1.6,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1515,16 +1559,16 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 94,
+          "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 59.0,
-          "low_temp_f": 44.0,
-          "high_apparent_temp_f": 59.0,
-          "low_apparent_temp_f": 44.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 8.1,
-          "thunder_probability_pct": 12,
+          "high_temp_f": 61.0,
+          "low_temp_f": 43.0,
+          "high_apparent_temp_f": 61.0,
+          "low_apparent_temp_f": 43.0,
+          "max_wind_mph": 2.3,
+          "max_wind_gust_mph": 6.9,
+          "thunder_probability_pct": 7,
           "lightning_activity_level": null,
           "weather": [
             "fog",
@@ -1534,15 +1578,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 52,
+          "us_aqi": 62,
           "category": "Moderate",
-          "aqi_24h_max": 54,
+          "aqi_24h_max": 62,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 12.0,
-          "pm10": 14.7,
-          "ozone": 43.0,
-          "nitrogen_dioxide": 9.6,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 13.9,
+          "pm10": 14.6,
+          "ozone": 11.0,
+          "nitrogen_dioxide": 28.3,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1554,16 +1598,16 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 18 at 3:52AM PST until December 21 at 4:00PM PST by NWS Hanford CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 3:36AM PST until December 21 at 4:00PM PST by NWS Hanford CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-18T03:52:00-08:00",
-            "expires": "2026-12-18T12:00:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-19T03:36:00-08:00",
+            "expires": "2026-12-19T11:45:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8589a7882543ad696cc66259f0b1071fa64b310.002.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eedf4fbed671ba05c9764de3cfd0c56dff557fd0.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8589a7882543ad696cc66259f0b1071fa64b310.002.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eedf4fbed671ba05c9764de3cfd0c56dff557fd0.001.1"
             ],
             "count": 1
           }
@@ -1589,20 +1633,19 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 100,
+          "precip_probability_pct": 98,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 64.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 64.0,
-          "low_apparent_temp_f": 38.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 5.8,
-          "thunder_probability_pct": 13,
+          "high_temp_f": 65.0,
+          "low_temp_f": 43.0,
+          "high_apparent_temp_f": 65.0,
+          "low_apparent_temp_f": 41.0,
+          "max_wind_mph": 4.6,
+          "max_wind_gust_mph": 9.2,
+          "thunder_probability_pct": 9,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "thunderstorms",
+            "moderate rain",
             "light rain",
             "light snow"
           ],
@@ -1610,15 +1653,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 40,
+          "us_aqi": 43,
           "category": "Good",
           "aqi_24h_max": 45,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.9,
-          "pm10": 5.3,
-          "ozone": 33.0,
-          "nitrogen_dioxide": 2.3,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 4.7,
+          "pm10": 5.6,
+          "ozone": 40.0,
+          "nitrogen_dioxide": 1.9,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1650,36 +1693,33 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 2,
+          "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 57.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 57.0,
-          "low_apparent_temp_f": 40.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 4.6,
-          "thunder_probability_pct": 18,
+          "high_temp_f": 60.0,
+          "low_temp_f": 43.0,
+          "high_apparent_temp_f": 60.0,
+          "low_apparent_temp_f": 41.0,
+          "max_wind_mph": 4.6,
+          "max_wind_gust_mph": 5.8,
+          "thunder_probability_pct": 11,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "moderate rain",
-            "light rain showers",
-            "thunderstorms"
+            "fog"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 18,
+          "us_aqi": 25,
           "category": "Good",
-          "aqi_24h_max": 31,
+          "aqi_24h_max": 30,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.0,
-          "pm10": 6.5,
-          "ozone": 38.0,
-          "nitrogen_dioxide": 8.3,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 3.4,
+          "pm10": 3.6,
+          "ozone": 22.0,
+          "nitrogen_dioxide": 8.8,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1711,33 +1751,34 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 71,
+          "precip_probability_pct": 80,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 54.0,
+          "high_temp_f": 55.0,
           "low_temp_f": 37.0,
-          "high_apparent_temp_f": 54.0,
-          "low_apparent_temp_f": 36.0,
+          "high_apparent_temp_f": 55.0,
+          "low_apparent_temp_f": 37.0,
           "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 5.8,
+          "max_wind_gust_mph": 6.9,
           "thunder_probability_pct": 5,
           "lightning_activity_level": null,
           "weather": [
-            "heavy fog"
+            "heavy fog",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 64,
+          "us_aqi": 75,
           "category": "Moderate",
-          "aqi_24h_max": 64,
+          "aqi_24h_max": 78,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 17.3,
-          "pm10": 18.8,
-          "ozone": 19.0,
-          "nitrogen_dioxide": 23.3,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 23.5,
+          "pm10": 24.7,
+          "ozone": 22.0,
+          "nitrogen_dioxide": 26.1,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1750,17 +1791,18 @@
         "weather": [
           {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 18 at 1:35AM PST until December 21 at 4:00AM PST by NWS Reno NV",
+            "headline": "High Wind Warning issued December 19 at 1:03AM PST until December 20 at 10:00PM PST by NWS Medford OR",
             "severity": "Severe",
             "urgency": "Expected",
             "effective": "2026-12-18T01:35:00-08:00",
-            "expires": "2026-12-19T15:15:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.001.2",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a8fca03d227e16f1569060c6bb30907330a82a61.002.1",
             "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a8fca03d227e16f1569060c6bb30907330a82a61.002.1",
               "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.001.2"
             ],
-            "count": 1
+            "count": 2
           }
         ],
         "protest": [],
@@ -1788,12 +1830,12 @@
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 52.0,
-          "low_temp_f": 31.0,
+          "low_temp_f": 33.0,
           "high_apparent_temp_f": 52.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 9.2,
-          "max_wind_gust_mph": 13.8,
-          "thunder_probability_pct": 9,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 15.0,
+          "max_wind_gust_mph": 23.0,
+          "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
@@ -1803,15 +1845,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 53,
-          "category": "Moderate",
-          "aqi_24h_max": 53,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 4.2,
-          "pm10": 4.8,
-          "ozone": 50.0,
-          "nitrogen_dioxide": 8.8,
-          "observed_at": "2026-12-18T13:00",
+          "us_aqi": 30,
+          "category": "Good",
+          "aqi_24h_max": 48,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 4.1,
+          "pm10": 4.7,
+          "ozone": 66.0,
+          "nitrogen_dioxide": 3.5,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1822,6 +1864,20 @@
       "state": "CA",
       "alerts": {
         "weather": [
+          {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 2:10AM PST until December 21 at 10:00AM PST by NWS Reno NV",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-19T02:10:00-08:00",
+            "expires": "2026-12-19T15:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.002.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.002.1"
+            ],
+            "count": 1
+          },
           {
             "event": "High Wind Warning",
             "headline": "High Wind Warning issued December 18 at 1:35AM PST until December 21 at 4:00AM PST by NWS Reno NV",
@@ -1854,20 +1910,20 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 96,
+          "precip_probability_pct": 92,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 51.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 51.0,
-          "low_apparent_temp_f": 29.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 6.9,
-          "thunder_probability_pct": 6,
+          "high_temp_f": 52.0,
+          "low_temp_f": 36.0,
+          "high_apparent_temp_f": 52.0,
+          "low_apparent_temp_f": 32.0,
+          "max_wind_mph": 6.9,
+          "max_wind_gust_mph": 12.7,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
             "light snow"
@@ -1876,15 +1932,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 26,
+          "us_aqi": 23,
           "category": "Good",
-          "aqi_24h_max": 37,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.3,
-          "pm10": 5.9,
-          "ozone": 52.0,
-          "nitrogen_dioxide": 2.5,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 4.1,
+          "pm10": 4.6,
+          "ozone": 35.0,
+          "nitrogen_dioxide": 2.6,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1916,16 +1972,16 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 90,
+          "precip_probability_pct": 99,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 68.0,
-          "low_temp_f": 43.0,
+          "low_temp_f": 45.0,
           "high_apparent_temp_f": 68.0,
-          "low_apparent_temp_f": 43.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 11.5,
-          "thunder_probability_pct": 13,
+          "low_apparent_temp_f": 45.0,
+          "max_wind_mph": 2.3,
+          "max_wind_gust_mph": 6.9,
+          "thunder_probability_pct": 5,
           "lightning_activity_level": null,
           "weather": [
             "light rain"
@@ -1934,15 +1990,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 27,
+          "us_aqi": 25,
           "category": "Good",
-          "aqi_24h_max": 37,
+          "aqi_24h_max": 38,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.9,
-          "pm10": 7.1,
-          "ozone": 40.0,
-          "nitrogen_dioxide": 13.1,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 9.0,
+          "pm10": 9.7,
+          "ozone": 37.0,
+          "nitrogen_dioxide": 13.9,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1974,34 +2030,34 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 83,
+          "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 61.0,
+          "high_temp_f": 62.0,
           "low_temp_f": 43.0,
-          "high_apparent_temp_f": 61.0,
+          "high_apparent_temp_f": 62.0,
           "low_apparent_temp_f": 43.0,
           "max_wind_mph": 2.3,
-          "max_wind_gust_mph": 6.9,
-          "thunder_probability_pct": 5,
+          "max_wind_gust_mph": 5.8,
+          "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "frost"
+            "fog",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 58,
+          "us_aqi": 54,
           "category": "Moderate",
-          "aqi_24h_max": 65,
+          "aqi_24h_max": 55,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 10.5,
+          "pm2_5": 10.6,
           "pm10": 10.6,
-          "ozone": 7.0,
-          "nitrogen_dioxide": 22.3,
-          "observed_at": "2026-12-18T13:00",
+          "ozone": 1.0,
+          "nitrogen_dioxide": 20.6,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2012,6 +2068,21 @@
       "state": "CA",
       "alerts": {
         "weather": [
+          {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 2:10AM PST until December 21 at 10:00AM PST by NWS Reno NV",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-18T23:57:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1"
+            ],
+            "count": 2
+          },
           {
             "event": "High Wind Warning",
             "headline": "High Wind Warning issued December 18 at 1:35AM PST until December 21 at 4:00AM PST by NWS Reno NV",
@@ -2025,21 +2096,6 @@
               "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.002.2"
             ],
             "count": 1
-          },
-          {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 10:51AM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
-            "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T08:50:00-08:00",
-            "expires": "2026-12-18T16:15:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.526bab37e8d7f08de917fcc5b13c3c9b6d10f668.001.1"
-            ],
-            "count": 2
           }
         ],
         "protest": [],
@@ -2066,34 +2122,33 @@
           "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 61.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 61.0,
-          "low_apparent_temp_f": 36.0,
-          "max_wind_mph": 5.8,
-          "max_wind_gust_mph": 15.0,
-          "thunder_probability_pct": 15,
+          "high_temp_f": 60.0,
+          "low_temp_f": 45.0,
+          "high_apparent_temp_f": 60.0,
+          "low_apparent_temp_f": 45.0,
+          "max_wind_mph": 3.5,
+          "max_wind_gust_mph": 9.2,
+          "thunder_probability_pct": 14,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain showers",
-            "thunderstorms",
             "moderate rain",
-            "light snow"
+            "light snow",
+            "moderate snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 26,
+          "us_aqi": 30,
           "category": "Good",
-          "aqi_24h_max": 41,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 2.8,
-          "pm10": 2.9,
-          "ozone": 66.0,
-          "nitrogen_dioxide": 9.4,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 4.5,
+          "pm10": 4.9,
+          "ozone": 63.0,
+          "nitrogen_dioxide": 6.7,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2117,24 +2172,37 @@
         "wildfires": [],
         "transit": [],
         "amtrak": [],
-        "aviation": [],
+        "aviation": [
+          {
+            "kind": "airport_closure",
+            "code": "SNA",
+            "name": "John Wayne / Orange County",
+            "city": "Santa Ana",
+            "state": "CA",
+            "reason": "!SNA 12/045 SNA AD AP CLSD 2612190700-2612191415",
+            "start": "Dec 19 at 07:00 UTC.",
+            "reopen": "Dec 19 at 14:15 UTC.",
+            "source": "FAA NAS Status",
+            "url": "https://nasstatus.faa.gov/"
+          }
+        ],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 61,
+          "precip_probability_pct": 62,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 78.0,
-          "low_temp_f": 52.0,
-          "high_apparent_temp_f": 78.0,
-          "low_apparent_temp_f": 52.0,
-          "max_wind_mph": 5.8,
-          "max_wind_gust_mph": 11.5,
-          "thunder_probability_pct": 10,
+          "high_temp_f": 79.0,
+          "low_temp_f": 54.0,
+          "high_apparent_temp_f": 79.0,
+          "low_apparent_temp_f": 54.0,
+          "max_wind_mph": 4.6,
+          "max_wind_gust_mph": 10.4,
+          "thunder_probability_pct": 5,
           "lightning_activity_level": null,
           "weather": [
             "light rain showers"
@@ -2143,15 +2211,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 56,
+          "us_aqi": 55,
           "category": "Moderate",
           "aqi_24h_max": 56,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 10.1,
-          "pm10": 11.2,
-          "ozone": 4.0,
-          "nitrogen_dioxide": 40.1,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 12.5,
+          "pm10": 13.9,
+          "ozone": 1.0,
+          "nitrogen_dioxide": 39.4,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2162,6 +2230,21 @@
       "state": "CA",
       "alerts": {
         "weather": [
+          {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 2:10AM PST until December 21 at 10:00AM PST by NWS Reno NV",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-18T23:57:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ef78628d45788ccf9fc067566b3a9d4bb8b2c217.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1"
+            ],
+            "count": 2
+          },
           {
             "event": "High Wind Warning",
             "headline": "High Wind Warning issued December 18 at 1:35AM PST until December 21 at 4:00AM PST by NWS Reno NV",
@@ -2175,21 +2258,6 @@
               "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.002.2"
             ],
             "count": 1
-          },
-          {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 10:51AM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
-            "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T08:50:00-08:00",
-            "expires": "2026-12-18T16:15:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.526bab37e8d7f08de917fcc5b13c3c9b6d10f668.001.1"
-            ],
-            "count": 2
           }
         ],
         "protest": [],
@@ -2216,34 +2284,32 @@
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 66.0,
-          "low_temp_f": 41.0,
-          "high_apparent_temp_f": 66.0,
-          "low_apparent_temp_f": 39.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 8.1,
-          "thunder_probability_pct": 15,
+          "high_temp_f": 68.0,
+          "low_temp_f": 47.0,
+          "high_apparent_temp_f": 68.0,
+          "low_apparent_temp_f": 47.0,
+          "max_wind_mph": 3.5,
+          "max_wind_gust_mph": 5.8,
+          "thunder_probability_pct": 13,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "moderate rain showers",
-            "thunderstorms",
             "moderate rain",
+            "light rain",
             "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 26,
+          "us_aqi": 30,
           "category": "Good",
-          "aqi_24h_max": 41,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 2.8,
-          "pm10": 2.9,
-          "ozone": 66.0,
-          "nitrogen_dioxide": 9.4,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 4.5,
+          "pm10": 4.9,
+          "ozone": 63.0,
+          "nitrogen_dioxide": 6.7,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2255,6 +2321,20 @@
       "alerts": {
         "weather": [
           {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 18 at 11:57PM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-18T23:57:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1"
+            ],
+            "count": 1
+          },
+          {
             "event": "High Wind Warning",
             "headline": "High Wind Warning issued December 18 at 1:35AM PST until December 21 at 4:00AM PST by NWS Reno NV",
             "severity": "Severe",
@@ -2265,20 +2345,6 @@
             "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.001.2",
             "urls": [
               "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.001.2"
-            ],
-            "count": 1
-          },
-          {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 10:51AM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
-            "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T10:51:00-08:00",
-            "expires": "2026-12-18T16:15:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1"
             ],
             "count": 1
           }
@@ -2307,34 +2373,33 @@
           "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 49.0,
-          "low_temp_f": 28.0,
+          "high_temp_f": 50.0,
+          "low_temp_f": 34.0,
           "high_apparent_temp_f": 49.0,
-          "low_apparent_temp_f": 23.0,
-          "max_wind_mph": 6.9,
-          "max_wind_gust_mph": 11.5,
-          "thunder_probability_pct": 15,
+          "low_apparent_temp_f": 34.0,
+          "max_wind_mph": 4.6,
+          "max_wind_gust_mph": 8.1,
+          "thunder_probability_pct": 10,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain showers",
-            "light snow showers",
-            "thunderstorms",
+            "moderate rain",
+            "moderate snow",
             "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 60,
-          "category": "Moderate",
-          "aqi_24h_max": 62,
+          "us_aqi": 49,
+          "category": "Good",
+          "aqi_24h_max": 60,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 19.2,
-          "pm10": 19.8,
-          "ozone": 52.0,
-          "nitrogen_dioxide": 17.4,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 6.4,
+          "pm10": 6.8,
+          "ozone": 73.0,
+          "nitrogen_dioxide": 12.1,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2358,41 +2423,55 @@
         "wildfires": [],
         "transit": [],
         "amtrak": [],
-        "aviation": [],
+        "aviation": [
+          {
+            "kind": "airport_closure",
+            "code": "SNA",
+            "name": "John Wayne / Orange County",
+            "city": "Santa Ana",
+            "state": "CA",
+            "reason": "!SNA 12/045 SNA AD AP CLSD 2612190700-2612191415",
+            "start": "Dec 19 at 07:00 UTC.",
+            "reopen": "Dec 19 at 14:15 UTC.",
+            "source": "FAA NAS Status",
+            "url": "https://nasstatus.faa.gov/"
+          }
+        ],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 37,
+          "precip_probability_pct": 26,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 73.0,
-          "low_temp_f": 46.0,
+          "low_temp_f": 49.0,
           "high_apparent_temp_f": 73.0,
-          "low_apparent_temp_f": 41.0,
-          "max_wind_mph": 18.4,
-          "max_wind_gust_mph": 29.9,
-          "thunder_probability_pct": 8,
+          "low_apparent_temp_f": 45.0,
+          "max_wind_mph": 19.6,
+          "max_wind_gust_mph": 31.1,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
+            "blowing dust",
             "light rain showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 31,
+          "us_aqi": 24,
           "category": "Good",
-          "aqi_24h_max": 41,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.1,
-          "pm10": 16.5,
-          "ozone": 35.0,
-          "nitrogen_dioxide": 10.3,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 3.9,
+          "pm10": 7.4,
+          "ozone": 28.0,
+          "nitrogen_dioxide": 12.2,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2424,34 +2503,34 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 78,
+          "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 56.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 56.0,
-          "low_apparent_temp_f": 34.0,
+          "high_temp_f": 55.0,
+          "low_temp_f": 37.0,
+          "high_apparent_temp_f": 55.0,
+          "low_apparent_temp_f": 37.0,
           "max_wind_mph": 2.3,
-          "max_wind_gust_mph": 5.8,
-          "thunder_probability_pct": 12,
+          "max_wind_gust_mph": 4.6,
+          "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
             "fog",
-            "frost"
+            "heavy fog"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 69,
+          "us_aqi": 80,
           "category": "Moderate",
-          "aqi_24h_max": 72,
+          "aqi_24h_max": 91,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 14.3,
-          "pm10": 15.1,
+          "pm2_5": 28.1,
+          "pm10": 28.2,
           "ozone": 2.0,
-          "nitrogen_dioxide": 30.1,
-          "observed_at": "2026-12-18T13:00",
+          "nitrogen_dioxide": 23.7,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2483,16 +2562,16 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 90,
+          "precip_probability_pct": 99,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 58.0,
-          "low_temp_f": 39.0,
-          "high_apparent_temp_f": 58.0,
-          "low_apparent_temp_f": 35.0,
-          "max_wind_mph": 5.8,
-          "max_wind_gust_mph": 12.7,
-          "thunder_probability_pct": 13,
+          "high_temp_f": 62.0,
+          "low_temp_f": 42.0,
+          "high_apparent_temp_f": 62.0,
+          "low_apparent_temp_f": 38.0,
+          "max_wind_mph": 8.1,
+          "max_wind_gust_mph": 11.5,
+          "thunder_probability_pct": 5,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
@@ -2502,15 +2581,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 33,
+          "us_aqi": 34,
           "category": "Good",
-          "aqi_24h_max": 38,
+          "aqi_24h_max": 47,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 8.5,
-          "pm10": 8.9,
-          "ozone": 49.0,
-          "nitrogen_dioxide": 7.5,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 11.8,
+          "pm10": 12.8,
+          "ozone": 42.0,
+          "nitrogen_dioxide": 7.1,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2521,7 +2600,30 @@
       "state": "CA",
       "alerts": {
         "weather": [],
-        "protest": [],
+        "protest": [
+          {
+            "title": "Protesters demand answers after ICE arrest at Long Beach Airport",
+            "url": "https://lbpost.com/news/immigration/ice-protest-long-beach-airport-arrest-texas-firefighter",
+            "domain": "lbpost.com",
+            "seendate": "20261219021500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://lbpost.com/news/immigration/ice-protest-long-beach-airport-arrest-texas-firefighter",
+                "domain": "lbpost.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "transportation",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": true,
+            "event_date": "2026-12-18"
+          }
+        ],
         "utility_outage": [],
         "transit_disruption": [],
         "service_provider_outage": [],
@@ -2534,43 +2636,55 @@
         "wildfires": [],
         "transit": [],
         "amtrak": [],
-        "aviation": [],
+        "aviation": [
+          {
+            "kind": "airport_closure",
+            "code": "SNA",
+            "name": "John Wayne / Orange County",
+            "city": "Santa Ana",
+            "state": "CA",
+            "reason": "!SNA 12/045 SNA AD AP CLSD 2612190700-2612191415",
+            "start": "Dec 19 at 07:00 UTC.",
+            "reopen": "Dec 19 at 14:15 UTC.",
+            "source": "FAA NAS Status",
+            "url": "https://nasstatus.faa.gov/"
+          }
+        ],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 23,
+          "precip_probability_pct": 15,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 69.0,
-          "low_temp_f": 39.0,
-          "high_apparent_temp_f": 69.0,
-          "low_apparent_temp_f": 36.0,
-          "max_wind_mph": 9.2,
-          "max_wind_gust_mph": 13.8,
-          "thunder_probability_pct": 4,
+          "high_temp_f": 71.0,
+          "low_temp_f": 42.0,
+          "high_apparent_temp_f": 71.0,
+          "low_apparent_temp_f": 39.0,
+          "max_wind_mph": 8.1,
+          "max_wind_gust_mph": 11.5,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
             "blowing dust",
-            "light snow showers"
+            "light rain showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 25,
+          "us_aqi": 16,
           "category": "Good",
-          "aqi_24h_max": 43,
+          "aqi_24h_max": 30,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 2.5,
-          "pm10": 2.8,
-          "ozone": 31.0,
-          "nitrogen_dioxide": 9.4,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 2.3,
+          "pm10": 2.5,
+          "ozone": 29.0,
+          "nitrogen_dioxide": 10.1,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2581,86 +2695,28 @@
       "state": "CA",
       "alerts": {
         "weather": [],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 0,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 90,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 75.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 75.0,
-          "low_apparent_temp_f": 38.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 19.6,
-          "thunder_probability_pct": 12,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain showers"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 15,
-          "category": "Good",
-          "aqi_24h_max": 42,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 1.1,
-          "pm10": 1.9,
-          "ozone": 27.0,
-          "nitrogen_dioxide": 1.6,
-          "observed_at": "2026-12-18T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "06075": {
-      "fips": "06075",
-      "name": "San Francisco County",
-      "state": "CA",
-      "alerts": {
-        "weather": [],
         "protest": [
           {
-            "title": "SF students protest school's switch to Mandarin immersion – NBC Bay Area",
-            "url": "https://www.nbcbayarea.com/news/local/san-francisco-students-protest-mandarin-immersion/4192702/",
-            "domain": "nbcbayarea.com",
-            "seendate": "20261218030000",
+            "title": "Nampa seniors protest 13% rent hike at mobile home park",
+            "url": "http://www.idahopress.com/news/local/nampa-seniors-fight-corporate-landlords-over-rent-hike/article_08899f55-deab-4d23-9ce4-4ea9ce65a8fe.html",
+            "domain": "idahopress.com",
+            "seendate": "20261219030000",
             "is_new": true,
             "sources": [
               {
-                "url": "https://www.nbcbayarea.com/news/local/san-francisco-students-protest-mandarin-immersion/4192702/",
-                "domain": "nbcbayarea.com"
+                "url": "http://www.idahopress.com/news/local/nampa-seniors-fight-corporate-landlords-over-rent-hike/article_08899f55-deab-4d23-9ce4-4ea9ce65a8fe.html",
+                "domain": "idahopress.com"
               }
             ],
             "llm_verified": true,
             "subtype": "demonstration",
-            "target_type": "school",
+            "target_type": "residential",
             "financial_institution": false,
             "violent": false,
             "fatalities": null,
             "injuries": null,
             "arrest": null,
-            "event_date": "2026-12-17"
+            "event_date": "2026-12-19"
           }
         ],
         "utility_outage": [],
@@ -2683,16 +2739,97 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 93,
+          "precip_probability_pct": 91,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 77.0,
+          "low_temp_f": 43.0,
+          "high_apparent_temp_f": 77.0,
+          "low_apparent_temp_f": 41.0,
+          "max_wind_mph": 10.4,
+          "max_wind_gust_mph": 18.4,
+          "thunder_probability_pct": 6,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain showers"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 17,
+          "category": "Good",
+          "aqi_24h_max": 42,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 2.0,
+          "pm10": 3.9,
+          "ozone": 28.0,
+          "nitrogen_dioxide": 1.2,
+          "observed_at": "2026-12-19T13:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "06075": {
+      "fips": "06075",
+      "name": "San Francisco County",
+      "state": "CA",
+      "alerts": {
+        "weather": [],
+        "protest": [
+          {
+            "title": "Photos: Lowell High mourns one of its own at Olivia Kim Quinn vigil",
+            "url": "https://missionlocal.org/2026/12/olivia-kim-quinn-vigil-lowell-photos/",
+            "domain": "missionlocal.org",
+            "seendate": "20261219033000",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://missionlocal.org/2026/12/olivia-kim-quinn-vigil-lowell-photos/",
+                "domain": "missionlocal.org"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "vigil",
+            "target_type": "school",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-19"
+          }
+        ],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 99,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 61.0,
-          "low_temp_f": 58.0,
+          "low_temp_f": 57.0,
           "high_apparent_temp_f": 61.0,
-          "low_apparent_temp_f": 58.0,
-          "max_wind_mph": 20.7,
-          "max_wind_gust_mph": 24.2,
-          "thunder_probability_pct": 13,
+          "low_apparent_temp_f": 57.0,
+          "max_wind_mph": 13.8,
+          "max_wind_gust_mph": 17.3,
+          "thunder_probability_pct": 8,
           "lightning_activity_level": null,
           "weather": [
             "light rain"
@@ -2701,15 +2838,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 43,
-          "category": "Good",
-          "aqi_24h_max": 54,
+          "us_aqi": 55,
+          "category": "Moderate",
+          "aqi_24h_max": 57,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 13.8,
-          "pm10": 23.3,
-          "ozone": 78.0,
-          "nitrogen_dioxide": 0.3,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 8.0,
+          "pm10": 12.8,
+          "ozone": 65.0,
+          "nitrogen_dioxide": 5.2,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2741,34 +2878,34 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 73,
+          "precip_probability_pct": 91,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 55.0,
-          "low_temp_f": 35.0,
+          "low_temp_f": 38.0,
           "high_apparent_temp_f": 55.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 9.2,
-          "thunder_probability_pct": 13,
+          "low_apparent_temp_f": 38.0,
+          "max_wind_mph": 2.3,
+          "max_wind_gust_mph": 8.1,
+          "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
             "fog",
-            "frost"
+            "heavy fog"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 69,
+          "us_aqi": 90,
           "category": "Moderate",
-          "aqi_24h_max": 71,
+          "aqi_24h_max": 100,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 15.8,
-          "pm10": 16.4,
-          "ozone": 4.0,
-          "nitrogen_dioxide": 30.7,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 34.6,
+          "pm10": 35.0,
+          "ozone": 2.0,
+          "nitrogen_dioxide": 27.9,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2778,7 +2915,22 @@
       "name": "San Luis Obispo County",
       "state": "CA",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "High Surf Warning",
+            "headline": "High Surf Warning issued December 19 at 12:32AM PST until December 19 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+            "severity": "Moderate",
+            "urgency": "Expected",
+            "effective": "2026-12-19T00:32:00-08:00",
+            "expires": "2026-12-19T09:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dedf9bb156145dcc07c93cd732f899be684c8fb9.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dedf9bb156145dcc07c93cd732f899be684c8fb9.001.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -2796,38 +2948,37 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 78,
+          "precip_probability_pct": 85,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 66.0,
-          "low_temp_f": 43.0,
-          "high_apparent_temp_f": 66.0,
-          "low_apparent_temp_f": 35.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 35.7,
-          "thunder_probability_pct": 10,
+          "high_temp_f": 70.0,
+          "low_temp_f": 44.0,
+          "high_apparent_temp_f": 70.0,
+          "low_apparent_temp_f": 38.0,
+          "max_wind_mph": 10.4,
+          "max_wind_gust_mph": 15.0,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light rain showers"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 57,
+          "us_aqi": 66,
           "category": "Moderate",
-          "aqi_24h_max": 60,
+          "aqi_24h_max": 68,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 18.8,
-          "pm10": 19.3,
-          "ozone": 27.0,
-          "nitrogen_dioxide": 4.0,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 23.2,
+          "pm10": 24.4,
+          "ozone": 19.0,
+          "nitrogen_dioxide": 7.5,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2859,35 +3010,33 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 80,
+          "precip_probability_pct": 99,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 63.0,
+          "high_temp_f": 67.0,
           "low_temp_f": 48.0,
-          "high_apparent_temp_f": 63.0,
-          "low_apparent_temp_f": 48.0,
+          "high_apparent_temp_f": 67.0,
+          "low_apparent_temp_f": 46.0,
           "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 9.2,
-          "thunder_probability_pct": 16,
+          "max_wind_gust_mph": 10.4,
+          "thunder_probability_pct": 7,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light rain showers",
-            "thunderstorms"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 60,
+          "us_aqi": 68,
           "category": "Moderate",
-          "aqi_24h_max": 62,
+          "aqi_24h_max": 73,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 10.9,
-          "pm10": 13.4,
-          "ozone": 41.0,
-          "nitrogen_dioxide": 17.3,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 18.9,
+          "pm10": 19.0,
+          "ozone": 0.0,
+          "nitrogen_dioxide": 46.9,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2897,113 +3046,23 @@
       "name": "Santa Barbara County",
       "state": "CA",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "High Surf Warning",
+            "headline": "High Surf Warning issued December 19 at 12:32AM PST until December 19 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+            "severity": "Moderate",
+            "urgency": "Expected",
+            "effective": "2026-12-19T00:32:00-08:00",
+            "expires": "2026-12-19T09:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dedf9bb156145dcc07c93cd732f899be684c8fb9.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dedf9bb156145dcc07c93cd732f899be684c8fb9.001.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
-        "utility_outage": [
-          {
-            "title": "Power Outage Triggers 9,000-Gallon Wastewater Overflow Into Creek Near Tajiguas Landfill",
-            "url": "https://www.noozhawk.com/power-outage-triggers-9000-gallon-wastewater-overflow-into-creek-near-tajiguas-landfill/",
-            "domain": "noozhawk.com",
-            "seendate": "20261218094500",
-            "is_new": true,
-            "sources": [
-              {
-                "url": "https://www.noozhawk.com/power-outage-triggers-9000-gallon-wastewater-overflow-into-creek-near-tajiguas-landfill/",
-                "domain": "noozhawk.com"
-              }
-            ],
-            "llm_verified": true,
-            "subtype": "power_outage",
-            "target_type": "industrial",
-            "financial_institution": false,
-            "violent": false,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": "2026-12-18"
-          }
-        ],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 1,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 73,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 73.0,
-          "low_temp_f": 54.0,
-          "high_apparent_temp_f": 73.0,
-          "low_apparent_temp_f": 54.0,
-          "max_wind_mph": 8.1,
-          "max_wind_gust_mph": 10.4,
-          "thunder_probability_pct": 12,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "light rain showers"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 47,
-          "category": "Good",
-          "aqi_24h_max": 51,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 10.9,
-          "pm10": 11.7,
-          "ozone": 29.0,
-          "nitrogen_dioxide": 8.7,
-          "observed_at": "2026-12-18T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "06085": {
-      "fips": "06085",
-      "name": "Santa Clara County",
-      "state": "CA",
-      "alerts": {
-        "weather": [],
-        "protest": [
-          {
-            "title": "Socialist Councilman Holds Day 1 Protest Against Pledge of Allegiance",
-            "url": "https://www.newsweek.com/socialist-councilman-holds-day-1-protest-against-pledge-of-allegiance-12835167",
-            "domain": "newsweek.com",
-            "seendate": "20261217163000",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://www.newsweek.com/socialist-councilman-holds-day-1-protest-against-pledge-of-allegiance-12835167",
-                "domain": "newsweek.com"
-              }
-            ],
-            "llm_verified": true,
-            "subtype": "demonstration",
-            "target_type": "government",
-            "financial_institution": false,
-            "violent": false,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": "2026-12-17"
-          }
-        ],
         "utility_outage": [],
         "transit_disruption": [],
         "service_provider_outage": [],
@@ -3024,16 +3083,16 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 89,
+          "precip_probability_pct": 72,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 64.0,
-          "low_temp_f": 42.0,
-          "high_apparent_temp_f": 64.0,
-          "low_apparent_temp_f": 43.0,
-          "max_wind_mph": 6.9,
-          "max_wind_gust_mph": 11.5,
-          "thunder_probability_pct": 15,
+          "high_temp_f": 74.0,
+          "low_temp_f": 54.0,
+          "high_apparent_temp_f": 74.0,
+          "low_apparent_temp_f": 54.0,
+          "max_wind_mph": 5.8,
+          "max_wind_gust_mph": 8.1,
+          "thunder_probability_pct": 4,
           "lightning_activity_level": null,
           "weather": [
             "light rain"
@@ -3042,15 +3101,73 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 53,
+          "us_aqi": 45,
+          "category": "Good",
+          "aqi_24h_max": 45,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 9.1,
+          "pm10": 9.7,
+          "ozone": 33.0,
+          "nitrogen_dioxide": 7.1,
+          "observed_at": "2026-12-19T13:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "06085": {
+      "fips": "06085",
+      "name": "Santa Clara County",
+      "state": "CA",
+      "alerts": {
+        "weather": [],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 0,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 99,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 65.0,
+          "low_temp_f": 43.0,
+          "high_apparent_temp_f": 65.0,
+          "low_apparent_temp_f": 42.0,
+          "max_wind_mph": 5.8,
+          "max_wind_gust_mph": 10.4,
+          "thunder_probability_pct": 7,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 55,
           "category": "Moderate",
-          "aqi_24h_max": 54,
+          "aqi_24h_max": 56,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 14.6,
-          "pm10": 14.9,
-          "ozone": 25.0,
-          "nitrogen_dioxide": 28.0,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 16.1,
+          "pm10": 16.4,
+          "ozone": 17.0,
+          "nitrogen_dioxide": 21.6,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3082,35 +3199,33 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 91,
+          "precip_probability_pct": 99,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 66.0,
-          "low_temp_f": 43.0,
-          "high_apparent_temp_f": 66.0,
-          "low_apparent_temp_f": 42.0,
+          "high_temp_f": 70.0,
+          "low_temp_f": 44.0,
+          "high_apparent_temp_f": 70.0,
+          "low_apparent_temp_f": 43.0,
           "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 10.4,
-          "thunder_probability_pct": 16,
+          "max_wind_gust_mph": 9.2,
+          "thunder_probability_pct": 7,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light rain showers",
-            "thunderstorms"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 57,
+          "us_aqi": 59,
           "category": "Moderate",
-          "aqi_24h_max": 60,
+          "aqi_24h_max": 59,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 16.6,
-          "pm10": 17.2,
-          "ozone": 9.0,
-          "nitrogen_dioxide": 36.7,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 14.3,
+          "pm10": 14.7,
+          "ozone": 4.0,
+          "nitrogen_dioxide": 37.7,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3122,16 +3237,16 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 10:51AM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 18 at 11:57PM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T10:51:00-08:00",
-            "expires": "2026-12-18T16:15:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-18T23:57:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1"
             ],
             "count": 1
           }
@@ -3157,36 +3272,35 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 1,
+          "precip_probability_pct": 2,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 60.0,
-          "low_temp_f": 40.0,
+          "low_temp_f": 44.0,
           "high_apparent_temp_f": 60.0,
-          "low_apparent_temp_f": 38.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 9.2,
-          "thunder_probability_pct": 15,
+          "low_apparent_temp_f": 44.0,
+          "max_wind_mph": 2.3,
+          "max_wind_gust_mph": 8.1,
+          "thunder_probability_pct": 9,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "light rain showers",
-            "thunderstorms",
+            "moderate rain",
             "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 20,
+          "us_aqi": 30,
           "category": "Good",
-          "aqi_24h_max": 35,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 3.4,
-          "pm10": 3.8,
-          "ozone": 42.0,
-          "nitrogen_dioxide": 5.2,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 5.6,
+          "pm10": 6.0,
+          "ozone": 41.0,
+          "nitrogen_dioxide": 4.4,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3198,6 +3312,20 @@
       "alerts": {
         "weather": [
           {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 18 at 11:57PM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-18T23:57:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1"
+            ],
+            "count": 1
+          },
+          {
             "event": "High Wind Warning",
             "headline": "High Wind Warning issued December 18 at 1:35AM PST until December 21 at 4:00AM PST by NWS Reno NV",
             "severity": "Severe",
@@ -3208,20 +3336,6 @@
             "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.001.2",
             "urls": [
               "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3464fd00cd4f1d4e82281e0ffcba3bd0001cf608.001.2"
-            ],
-            "count": 1
-          },
-          {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 10:51AM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
-            "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T10:51:00-08:00",
-            "expires": "2026-12-18T16:15:00-08:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1"
             ],
             "count": 1
           }
@@ -3247,21 +3361,19 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 1,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 50.0,
-          "low_temp_f": 27.0,
-          "high_apparent_temp_f": 48.0,
-          "low_apparent_temp_f": 18.0,
-          "max_wind_mph": 10.4,
-          "max_wind_gust_mph": 17.3,
-          "thunder_probability_pct": 15,
+          "high_temp_f": 47.0,
+          "low_temp_f": 34.0,
+          "high_apparent_temp_f": 43.0,
+          "low_apparent_temp_f": 26.0,
+          "max_wind_mph": 9.2,
+          "max_wind_gust_mph": 19.6,
+          "thunder_probability_pct": 12,
           "lightning_activity_level": null,
           "weather": [
             "light snow",
-            "heavy snow showers",
-            "thunderstorms",
             "heavy snow",
             "moderate snow"
           ],
@@ -3269,15 +3381,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 32,
+          "us_aqi": 38,
           "category": "Good",
-          "aqi_24h_max": 46,
+          "aqi_24h_max": 42,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 9.6,
-          "pm10": 10.0,
-          "ozone": 63.0,
-          "nitrogen_dioxide": 24.5,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 6.0,
+          "pm10": 6.5,
+          "ozone": 87.0,
+          "nitrogen_dioxide": 8.8,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3289,18 +3401,34 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 18 at 3:55AM PST until December 22 at 4:00AM PST by NWS Medford OR",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 1:42AM PST until December 22 at 4:00AM PST by NWS Medford OR",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-18T03:55:00-08:00",
-            "expires": "2026-12-18T16:00:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-19T01:42:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bd5724214e347509a9151fc46e3989eeea90b80d.002.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.84967a98d125ec85c97269f9d6be6fec802b0166.004.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bd5724214e347509a9151fc46e3989eeea90b80d.002.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.84967a98d125ec85c97269f9d6be6fec802b0166.004.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.84967a98d125ec85c97269f9d6be6fec802b0166.003.1"
             ],
-            "count": 1
+            "count": 2
+          },
+          {
+            "event": "High Wind Warning",
+            "headline": "High Wind Warning issued December 19 at 1:03AM PST until December 20 at 7:00PM PST by NWS Medford OR",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-19T01:03:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a8fca03d227e16f1569060c6bb30907330a82a61.004.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a8fca03d227e16f1569060c6bb30907330a82a61.004.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a8fca03d227e16f1569060c6bb30907330a82a61.002.1"
+            ],
+            "count": 2
           }
         ],
         "protest": [],
@@ -3320,20 +3448,20 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 5,
+          "precip_probability_pct": 29,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 53.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 53.0,
-          "low_apparent_temp_f": 23.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 20.7,
-          "thunder_probability_pct": 11,
+          "high_temp_f": 55.0,
+          "low_temp_f": 37.0,
+          "high_apparent_temp_f": 55.0,
+          "low_apparent_temp_f": 27.0,
+          "max_wind_mph": 25.3,
+          "max_wind_gust_mph": 38.0,
+          "thunder_probability_pct": 13,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
@@ -3345,15 +3473,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 37,
+          "us_aqi": 48,
           "category": "Good",
-          "aqi_24h_max": 47,
+          "aqi_24h_max": 49,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.6,
-          "pm10": 7.4,
-          "ozone": 31.0,
-          "nitrogen_dioxide": 23.9,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 3.6,
+          "pm10": 3.7,
+          "ozone": 42.0,
+          "nitrogen_dioxide": 10.0,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3385,33 +3513,35 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 63,
+          "precip_probability_pct": 83,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 56.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 56.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 2.3,
-          "max_wind_gust_mph": 4.6,
-          "thunder_probability_pct": 7,
+          "high_temp_f": 55.0,
+          "low_temp_f": 34.0,
+          "high_apparent_temp_f": 55.0,
+          "low_apparent_temp_f": 34.0,
+          "max_wind_mph": 3.5,
+          "max_wind_gust_mph": 5.8,
+          "thunder_probability_pct": 5,
           "lightning_activity_level": null,
           "weather": [
-            "frost"
+            "frost",
+            "fog",
+            "heavy fog"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 58,
+          "us_aqi": 59,
           "category": "Moderate",
-          "aqi_24h_max": 61,
+          "aqi_24h_max": 60,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 12.3,
-          "pm10": 12.6,
-          "ozone": 15.0,
-          "nitrogen_dioxide": 24.5,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 13.6,
+          "pm10": 13.6,
+          "ozone": 0.0,
+          "nitrogen_dioxide": 24.1,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3446,30 +3576,32 @@
           "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 59.0,
-          "low_temp_f": 44.0,
-          "high_apparent_temp_f": 59.0,
-          "low_apparent_temp_f": 42.0,
-          "max_wind_mph": 5.8,
-          "max_wind_gust_mph": 8.1,
-          "thunder_probability_pct": 10,
+          "high_temp_f": 60.0,
+          "low_temp_f": 46.0,
+          "high_apparent_temp_f": 60.0,
+          "low_apparent_temp_f": 44.0,
+          "max_wind_mph": 3.5,
+          "max_wind_gust_mph": 4.6,
+          "thunder_probability_pct": 7,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "fog",
+            "light rain",
+            "moderate rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 47,
-          "category": "Good",
-          "aqi_24h_max": 51,
+          "us_aqi": 61,
+          "category": "Moderate",
+          "aqi_24h_max": 61,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 7.9,
-          "pm10": 8.0,
-          "ozone": 17.0,
-          "nitrogen_dioxide": 14.1,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 14.5,
+          "pm10": 14.6,
+          "ozone": 0.0,
+          "nitrogen_dioxide": 18.3,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3501,16 +3633,16 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 73,
+          "precip_probability_pct": 88,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 54.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 54.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 10.4,
-          "thunder_probability_pct": 15,
+          "high_temp_f": 55.0,
+          "low_temp_f": 36.0,
+          "high_apparent_temp_f": 55.0,
+          "low_apparent_temp_f": 36.0,
+          "max_wind_mph": 3.5,
+          "max_wind_gust_mph": 9.2,
+          "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
             "fog",
@@ -3521,15 +3653,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 63,
+          "us_aqi": 80,
           "category": "Moderate",
-          "aqi_24h_max": 64,
+          "aqi_24h_max": 86,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 14.1,
-          "pm10": 14.5,
-          "ozone": 16.0,
-          "nitrogen_dioxide": 30.4,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 27.6,
+          "pm10": 28.4,
+          "ozone": 15.0,
+          "nitrogen_dioxide": 30.9,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3561,34 +3693,35 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 62,
+          "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 54.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 54.0,
-          "low_apparent_temp_f": 33.0,
+          "high_temp_f": 55.0,
+          "low_temp_f": 37.0,
+          "high_apparent_temp_f": 55.0,
+          "low_apparent_temp_f": 37.0,
           "max_wind_mph": 2.3,
-          "max_wind_gust_mph": 5.8,
-          "thunder_probability_pct": 6,
+          "max_wind_gust_mph": 4.6,
+          "thunder_probability_pct": 5,
           "lightning_activity_level": null,
           "weather": [
             "fog",
-            "frost"
+            "frost",
+            "heavy fog"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 58,
+          "us_aqi": 66,
           "category": "Moderate",
-          "aqi_24h_max": 62,
+          "aqi_24h_max": 68,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 14.1,
-          "pm10": 14.5,
-          "ozone": 9.0,
-          "nitrogen_dioxide": 24.2,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 18.5,
+          "pm10": 19.2,
+          "ozone": 3.0,
+          "nitrogen_dioxide": 17.0,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3600,16 +3733,16 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 10:51AM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 18 at 11:57PM PST until December 21 at 4:00PM PST by NWS Sacramento CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T10:51:00-08:00",
-            "expires": "2026-12-18T16:15:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-18T23:57:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1"
             ],
             "count": 1
           }
@@ -3638,30 +3771,31 @@
           "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 57.0,
-          "low_temp_f": 38.0,
-          "high_apparent_temp_f": 57.0,
-          "low_apparent_temp_f": 34.0,
-          "max_wind_mph": 5.8,
-          "max_wind_gust_mph": 10.4,
-          "thunder_probability_pct": 9,
+          "high_temp_f": 60.0,
+          "low_temp_f": 42.0,
+          "high_apparent_temp_f": 60.0,
+          "low_apparent_temp_f": 40.0,
+          "max_wind_mph": 3.5,
+          "max_wind_gust_mph": 6.9,
+          "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
+            "fog",
             "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 20,
+          "us_aqi": 34,
           "category": "Good",
-          "aqi_24h_max": 29,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 2.9,
-          "pm10": 2.9,
-          "ozone": 24.0,
-          "nitrogen_dioxide": 7.6,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 6.7,
+          "pm10": 6.8,
+          "ozone": 20.0,
+          "nitrogen_dioxide": 9.0,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3673,17 +3807,17 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 17 at 11:18PM PST until December 22 at 3:00AM PST by NWS Eureka CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 5:19AM PST until December 22 at 3:00AM PST by NWS Eureka CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T23:18:00-08:00",
-            "expires": "2026-12-18T11:00:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-19T05:19:00-08:00",
+            "expires": "2026-12-19T15:00:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.31ec561ac7d4f6b1887feed729b987b463dff5b0.004.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e5d9dc0df9e8587414b99000f13b1a4f54fdd03f.001.2",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.31ec561ac7d4f6b1887feed729b987b463dff5b0.004.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.31ec561ac7d4f6b1887feed729b987b463dff5b0.005.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e5d9dc0df9e8587414b99000f13b1a4f54fdd03f.001.2",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e5d9dc0df9e8587414b99000f13b1a4f54fdd03f.002.2"
             ],
             "count": 2
           }
@@ -3709,35 +3843,35 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 2,
+          "precip_probability_pct": 98,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 51.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 51.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 9.2,
-          "max_wind_gust_mph": 13.8,
-          "thunder_probability_pct": 14,
+          "high_temp_f": 50.0,
+          "low_temp_f": 37.0,
+          "high_apparent_temp_f": 49.0,
+          "low_apparent_temp_f": 32.0,
+          "max_wind_mph": 6.9,
+          "max_wind_gust_mph": 10.4,
+          "thunder_probability_pct": 11,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain",
+            "moderate snow",
             "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 27,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.2,
-          "pm10": 6.7,
-          "ozone": 60.0,
-          "nitrogen_dioxide": 1.6,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 1.6,
+          "pm10": 1.8,
+          "ozone": 67.0,
+          "nitrogen_dioxide": 0.8,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3749,16 +3883,16 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 18 at 3:52AM PST until December 21 at 4:00PM PST by NWS Hanford CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 3:36AM PST until December 21 at 4:00PM PST by NWS Hanford CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-18T03:52:00-08:00",
-            "expires": "2026-12-18T12:00:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-19T03:36:00-08:00",
+            "expires": "2026-12-19T11:45:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8589a7882543ad696cc66259f0b1071fa64b310.002.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eedf4fbed671ba05c9764de3cfd0c56dff557fd0.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8589a7882543ad696cc66259f0b1071fa64b310.002.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eedf4fbed671ba05c9764de3cfd0c56dff557fd0.001.1"
             ],
             "count": 1
           }
@@ -3784,38 +3918,36 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 97,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 63.0,
-          "low_temp_f": 35.0,
-          "high_apparent_temp_f": 63.0,
-          "low_apparent_temp_f": 30.0,
+          "high_temp_f": 65.0,
+          "low_temp_f": 38.0,
+          "high_apparent_temp_f": 65.0,
+          "low_apparent_temp_f": 37.0,
           "max_wind_mph": 5.8,
           "max_wind_gust_mph": 9.2,
-          "thunder_probability_pct": 12,
+          "thunder_probability_pct": 8,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain showers",
-            "thunderstorms",
+            "moderate rain",
             "light snow",
-            "light snow showers",
             "heavy fog"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 35,
+          "us_aqi": 45,
           "category": "Good",
-          "aqi_24h_max": 44,
+          "aqi_24h_max": 45,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.3,
-          "pm10": 6.8,
-          "ozone": 64.0,
+          "pm2_5": 5.5,
+          "pm10": 7.4,
+          "ozone": 74.0,
           "nitrogen_dioxide": 0.4,
-          "observed_at": "2026-12-18T13:00",
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3827,17 +3959,17 @@
       "alerts": {
         "weather": [
           {
-            "event": "Winter Storm Watch",
-            "headline": "Winter Storm Watch issued December 18 at 3:52AM PST until December 21 at 4:00PM PST by NWS Hanford CA",
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 19 at 3:36AM PST until December 21 at 4:00PM PST by NWS Hanford CA",
             "severity": "Severe",
-            "urgency": "Future",
-            "effective": "2026-12-17T10:51:00-08:00",
-            "expires": "2026-12-18T16:15:00-08:00",
+            "urgency": "Expected",
+            "effective": "2026-12-18T23:57:00-08:00",
+            "expires": "2026-12-19T16:00:00-08:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8589a7882543ad696cc66259f0b1071fa64b310.002.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eedf4fbed671ba05c9764de3cfd0c56dff557fd0.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8589a7882543ad696cc66259f0b1071fa64b310.002.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71926311460ea05b6abfca6b7c289722dbade94e.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eedf4fbed671ba05c9764de3cfd0c56dff557fd0.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.909214dec193f02e75541e278960bba8c70e1518.001.1"
             ],
             "count": 2
           }
@@ -3866,18 +3998,16 @@
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 61.0,
-          "low_temp_f": 35.0,
-          "high_apparent_temp_f": 61.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 6.9,
-          "max_wind_gust_mph": 13.8,
-          "thunder_probability_pct": 15,
+          "high_temp_f": 63.0,
+          "low_temp_f": 43.0,
+          "high_apparent_temp_f": 63.0,
+          "low_apparent_temp_f": 40.0,
+          "max_wind_mph": 5.8,
+          "max_wind_gust_mph": 11.5,
+          "thunder_probability_pct": 9,
           "lightning_activity_level": null,
           "weather": [
-            "moderate rain showers",
-            "thunderstorms",
-            "light snow showers",
+            "moderate rain",
             "light snow",
             "moderate snow"
           ],
@@ -3885,15 +4015,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 50,
+          "us_aqi": 30,
           "category": "Good",
-          "aqi_24h_max": 56,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 2.8,
-          "pm10": 3.0,
-          "ozone": 64.0,
-          "nitrogen_dioxide": 1.5,
-          "observed_at": "2026-12-18T13:00",
+          "aqi_24h_max": 40,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 4.7,
+          "pm10": 5.1,
+          "ozone": 62.0,
+          "nitrogen_dioxide": 1.2,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3903,7 +4033,22 @@
       "name": "Ventura County",
       "state": "CA",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 18 at 8:48PM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-18T20:48:00-08:00",
+            "expires": "2026-12-19T10:00:00-08:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5690cc20acb4ec684800c43c94e002abcd9da4f0.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5690cc20acb4ec684800c43c94e002abcd9da4f0.001.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -3917,42 +4062,54 @@
         "wildfires": [],
         "transit": [],
         "amtrak": [],
-        "aviation": [],
+        "aviation": [
+          {
+            "kind": "airport_closure",
+            "code": "SNA",
+            "name": "John Wayne / Orange County",
+            "city": "Santa Ana",
+            "state": "CA",
+            "reason": "!SNA 12/045 SNA AD AP CLSD 2612190700-2612191415",
+            "start": "Dec 19 at 07:00 UTC.",
+            "reopen": "Dec 19 at 14:15 UTC.",
+            "source": "FAA NAS Status",
+            "url": "https://nasstatus.faa.gov/"
+          }
+        ],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 65,
+          "precip_probability_pct": 71,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 80.0,
-          "low_temp_f": 48.0,
+          "low_temp_f": 51.0,
           "high_apparent_temp_f": 79.0,
-          "low_apparent_temp_f": 43.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 16.1,
-          "thunder_probability_pct": 8,
+          "low_apparent_temp_f": 51.0,
+          "max_wind_mph": 8.1,
+          "max_wind_gust_mph": 11.5,
+          "thunder_probability_pct": 4,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light rain showers"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 48,
+          "us_aqi": 35,
           "category": "Good",
-          "aqi_24h_max": 50,
+          "aqi_24h_max": 43,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 9.5,
-          "pm10": 10.3,
-          "ozone": 32.0,
-          "nitrogen_dioxide": 7.4,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 5.7,
+          "pm10": 6.0,
+          "ozone": 24.0,
+          "nitrogen_dioxide": 12.5,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3984,34 +4141,33 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 58,
+          "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 54.0,
-          "low_temp_f": 35.0,
-          "high_apparent_temp_f": 54.0,
-          "low_apparent_temp_f": 35.0,
+          "high_temp_f": 55.0,
+          "low_temp_f": 38.0,
+          "high_apparent_temp_f": 55.0,
+          "low_apparent_temp_f": 38.0,
           "max_wind_mph": 2.3,
           "max_wind_gust_mph": 6.9,
           "thunder_probability_pct": 4,
           "lightning_activity_level": null,
           "weather": [
-            "fog",
-            "frost"
+            "fog"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 36,
+          "us_aqi": 42,
           "category": "Good",
-          "aqi_24h_max": 41,
+          "aqi_24h_max": 43,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.7,
-          "pm10": 4.8,
-          "ozone": 33.0,
-          "nitrogen_dioxide": 9.5,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 7.4,
+          "pm10": 7.5,
+          "ozone": 21.0,
+          "nitrogen_dioxide": 12.0,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -4043,36 +4199,33 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 86,
+          "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 55.0,
-          "low_temp_f": 37.0,
-          "high_apparent_temp_f": 55.0,
-          "low_apparent_temp_f": 37.0,
-          "max_wind_mph": 3.5,
+          "high_temp_f": 56.0,
+          "low_temp_f": 42.0,
+          "high_apparent_temp_f": 56.0,
+          "low_apparent_temp_f": 42.0,
+          "max_wind_mph": 2.3,
           "max_wind_gust_mph": 5.8,
-          "thunder_probability_pct": 15,
+          "thunder_probability_pct": 9,
           "lightning_activity_level": null,
           "weather": [
-            "frost",
-            "light rain",
-            "light rain showers",
-            "thunderstorms"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 22,
+          "us_aqi": 41,
           "category": "Good",
-          "aqi_24h_max": 32,
+          "aqi_24h_max": 42,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 2.5,
-          "pm10": 2.6,
-          "ozone": 36.0,
-          "nitrogen_dioxide": 9.9,
-          "observed_at": "2026-12-18T13:00",
+          "pm2_5": 3.4,
+          "pm10": 3.6,
+          "ozone": 25.0,
+          "nitrogen_dioxide": 8.8,
+          "observed_at": "2026-12-19T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }

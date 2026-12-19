@@ -10,30 +10,44 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Watch",
-        "headline": "Winter Storm Watch issued December 18 at 3:55AM PST until December 22 at 4:00AM PST by NWS Medford OR",
-        "severity": "Severe",
-        "urgency": "Future",
-        "effective": "2026-12-18T03:55:00-08:00",
-        "expires": "2026-12-18T16:00:00-08:00",
+        "event": "High Surf Warning",
+        "headline": "High Surf Warning issued December 19 at 2:42AM PST until December 20 at 4:00PM PST by NWS Medford OR",
+        "severity": "Moderate",
+        "urgency": "Expected",
+        "effective": "2026-12-19T02:42:00-08:00",
+        "expires": "2026-12-19T16:00:00-08:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bd5724214e347509a9151fc46e3989eeea90b80d.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.055d1fe7037307063b2f353d693f606acad26df9.001.2",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bd5724214e347509a9151fc46e3989eeea90b80d.001.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.055d1fe7037307063b2f353d693f606acad26df9.001.2"
         ],
         "count": 1
       },
       {
-        "event": "High Surf Warning",
-        "headline": "High Surf Warning issued December 18 at 2:29AM PST until December 19 at 4:00PM PST by NWS Medford OR",
-        "severity": "Moderate",
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 19 at 1:42AM PST until December 22 at 4:00AM PST by NWS Medford OR",
+        "severity": "Severe",
         "urgency": "Expected",
-        "effective": "2026-12-18T02:29:00-08:00",
-        "expires": "2026-12-18T16:00:00-08:00",
+        "effective": "2026-12-19T01:42:00-08:00",
+        "expires": "2026-12-19T16:00:00-08:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2ca01031bfa75be7dfcfa34ee38a329ccaeb7024.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.84967a98d125ec85c97269f9d6be6fec802b0166.005.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2ca01031bfa75be7dfcfa34ee38a329ccaeb7024.001.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.84967a98d125ec85c97269f9d6be6fec802b0166.005.1"
+        ],
+        "count": 1
+      },
+      {
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 19 at 1:03AM PST until December 20 at 4:00PM PST by NWS Medford OR",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-19T01:03:00-08:00",
+        "expires": "2026-12-19T16:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a8fca03d227e16f1569060c6bb30907330a82a61.003.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a8fca03d227e16f1569060c6bb30907330a82a61.003.1"
         ],
         "count": 1
       }
@@ -55,41 +69,43 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.2,
-      "precip_probability_pct": 81,
+      "precip_in_24h": 0.7,
+      "precip_probability_pct": 93,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
       "high_temp_f": 54.0,
-      "low_temp_f": 48.0,
+      "low_temp_f": 50.0,
       "high_apparent_temp_f": 54.0,
-      "low_apparent_temp_f": 45.0,
-      "max_wind_mph": 8.1,
-      "max_wind_gust_mph": 12.7,
-      "thunder_probability_pct": 4,
+      "low_apparent_temp_f": 48.0,
+      "max_wind_mph": 10.4,
+      "max_wind_gust_mph": 16.1,
+      "thunder_probability_pct": 16,
       "lightning_activity_level": null,
       "weather": [
+        "light rain",
         "fog",
-        "light rain"
+        "light rain showers",
+        "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 56,
-      "category": "Moderate",
-      "aqi_24h_max": 57,
+      "us_aqi": 34,
+      "category": "Good",
+      "aqi_24h_max": 54,
       "aqi_24h_max_category": "Moderate",
-      "pm2_5": 7.7,
-      "pm10": 11.5,
-      "ozone": 72.0,
-      "nitrogen_dioxide": 0.6,
-      "observed_at": "2026-12-18T13:00",
+      "pm2_5": 0.6,
+      "pm10": 0.7,
+      "ozone": 75.0,
+      "nitrogen_dioxide": 0.4,
+      "observed_at": "2026-12-19T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-18",
-  "generated_at": "2026-12-18T13:34:53.131586+00:00"
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T13:44:10.603793+00:00"
 }
