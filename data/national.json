@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-19T13:44:10.603793+00:00",
-  "date": "2026-12-19",
+  "generated_at": "2026-12-20T13:51:21.007902+00:00",
+  "date": "2026-12-20",
   "data_windows": {
     "national.cdc_han": "7d",
     "national.cdc_outbreaks": "active (CDC US-based outbreaks, workplace-relevant)",
@@ -13,13 +13,13 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 347
+      "counties_with_alerts": 327
     },
     "weather_nws_forecast": {
       "status": "ok",
       "counties_queried": 3222,
       "counties_with_conditions": 3222,
-      "counties_over_threshold": 27,
+      "counties_over_threshold": 23,
       "retries_used": 0,
       "retry_budget_exhausted": false,
       "first_pass_errors": {
@@ -35,163 +35,163 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 92,
+      "counties_with_matches": 45,
       "items_pre_llm": {
-        "protest": 81,
-        "utility_outage": 43,
-        "transit_disruption": 15,
-        "service_provider_outage": 0,
-        "hazmat_incident": 7,
-        "road_closure": 13,
-        "bank_incident": 6,
-        "workplace_violence": 30,
-        "executive_threat": 31,
-        "online_threat": 2
+        "protest": 63,
+        "utility_outage": 19,
+        "transit_disruption": 1,
+        "service_provider_outage": 6,
+        "hazmat_incident": 3,
+        "road_closure": 0,
+        "bank_incident": 7,
+        "workplace_violence": 31,
+        "executive_threat": 3,
+        "online_threat": 11
       },
-      "window_start": "2026-12-18T13:16:00+00:00",
-      "window_end": "2026-12-19T13:28:00+00:00",
-      "rows": 798,
+      "window_start": "2026-12-19T13:28:00+00:00",
+      "window_end": "2026-12-20T13:40:00+00:00",
+      "rows": 981,
       "row_limit_hit": false,
-      "bytes_processed": 879418075,
+      "bytes_processed": 623439366,
       "titles_passed": {
-        "protest": 250,
-        "utility_outage": 119,
-        "transit_disruption": 12,
-        "service_provider_outage": 0,
-        "hazmat_incident": 4,
-        "road_closure": 9,
-        "bank_incident": 4,
-        "workplace_violence": 65,
-        "executive_threat": 27,
-        "online_threat": 32
+        "protest": 609,
+        "utility_outage": 11,
+        "transit_disruption": 1,
+        "service_provider_outage": 3,
+        "hazmat_incident": 3,
+        "road_closure": 0,
+        "bank_incident": 3,
+        "workplace_violence": 37,
+        "executive_threat": 1,
+        "online_threat": 12
       },
       "counties_by_category": {
-        "protest": 42,
-        "utility_outage": 6,
-        "transit_disruption": 10,
-        "service_provider_outage": 0,
-        "hazmat_incident": 7,
-        "road_closure": 11,
-        "bank_incident": 4,
-        "workplace_violence": 17,
-        "executive_threat": 17,
-        "online_threat": 2
+        "protest": 15,
+        "utility_outage": 7,
+        "transit_disruption": 1,
+        "service_provider_outage": 4,
+        "hazmat_incident": 1,
+        "road_closure": 0,
+        "bank_incident": 7,
+        "workplace_violence": 16,
+        "executive_threat": 3,
+        "online_threat": 6
       },
       "state_only_by_category": {
-        "protest": 8,
-        "utility_outage": 8,
-        "transit_disruption": 2,
-        "service_provider_outage": 0,
-        "hazmat_incident": 0,
-        "road_closure": 2,
-        "bank_incident": 2,
-        "workplace_violence": 6,
-        "executive_threat": 4,
+        "protest": 3,
+        "utility_outage": 11,
+        "transit_disruption": 0,
+        "service_provider_outage": 1,
+        "hazmat_incident": 2,
+        "road_closure": 0,
+        "bank_incident": 0,
+        "workplace_violence": 3,
+        "executive_threat": 0,
         "online_threat": 0
       },
       "no_us_location": {
-        "protest": 26,
-        "utility_outage": 1,
+        "protest": 48,
+        "utility_outage": 2,
         "transit_disruption": 0,
         "service_provider_outage": 0,
         "hazmat_incident": 0,
         "road_closure": 0,
         "bank_incident": 1,
-        "workplace_violence": 2,
-        "executive_threat": 1,
-        "online_threat": 2
+        "workplace_violence": 1,
+        "executive_threat": 0,
+        "online_threat": 4
       },
       "unknown_fips": [],
       "gap_before_window": null
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 32,
+      "counties_with_matches": 11,
       "items_post_llm": {
-        "protest": 22,
-        "utility_outage": 8,
-        "transit_disruption": 4,
+        "protest": 13,
+        "utility_outage": 3,
+        "transit_disruption": 0,
         "service_provider_outage": 0,
-        "hazmat_incident": 0,
-        "road_closure": 6,
+        "hazmat_incident": 1,
+        "road_closure": 0,
         "bank_incident": 0,
-        "workplace_violence": 3,
+        "workplace_violence": 2,
         "executive_threat": 0,
-        "online_threat": 0
+        "online_threat": 5
       },
       "precedence_removed": 0,
-      "unique_articles": 156,
-      "calls_used": 156,
+      "unique_articles": 101,
+      "calls_used": 101,
       "cap": 300,
       "cap_hit": false,
       "errors": 0,
       "error_kinds": {},
       "aborted_after_consecutive_errors": false,
       "unverified_articles": 0,
-      "verified_articles": 156,
-      "rejected_articles": 129,
-      "rejected_stale": 1,
+      "verified_articles": 101,
+      "rejected_articles": 81,
+      "rejected_stale": 0,
       "by_category": {
         "protest": {
-          "unique": 54,
-          "verified_kept": 14,
-          "rejected": 40,
+          "unique": 56,
+          "verified_kept": 10,
+          "rejected": 46,
           "rejected_stale": 0,
           "unverified": 0
         },
-        "transit_disruption": {
-          "unique": 9,
-          "verified_kept": 2,
-          "rejected": 7,
-          "rejected_stale": 0,
-          "unverified": 0
-        },
-        "executive_threat": {
-          "unique": 20,
-          "verified_kept": 0,
-          "rejected": 20,
-          "rejected_stale": 1,
-          "unverified": 0
-        },
-        "road_closure": {
-          "unique": 8,
-          "verified_kept": 4,
+        "utility_outage": {
+          "unique": 7,
+          "verified_kept": 3,
           "rejected": 4,
           "rejected_stale": 0,
           "unverified": 0
         },
-        "bank_incident": {
+        "workplace_violence": {
+          "unique": 22,
+          "verified_kept": 2,
+          "rejected": 20,
+          "rejected_stale": 0,
+          "unverified": 0
+        },
+        "service_provider_outage": {
           "unique": 3,
           "verified_kept": 0,
           "rejected": 3,
           "rejected_stale": 0,
           "unverified": 0
         },
-        "utility_outage": {
-          "unique": 36,
-          "verified_kept": 5,
-          "rejected": 31,
-          "rejected_stale": 0,
-          "unverified": 0
-        },
-        "workplace_violence": {
-          "unique": 21,
-          "verified_kept": 2,
-          "rejected": 19,
+        "hazmat_incident": {
+          "unique": 3,
+          "verified_kept": 1,
+          "rejected": 2,
           "rejected_stale": 0,
           "unverified": 0
         },
         "online_threat": {
+          "unique": 6,
+          "verified_kept": 4,
+          "rejected": 2,
+          "rejected_stale": 0,
+          "unverified": 0
+        },
+        "bank_incident": {
           "unique": 2,
           "verified_kept": 0,
           "rejected": 2,
           "rejected_stale": 0,
           "unverified": 0
         },
-        "hazmat_incident": {
-          "unique": 3,
+        "transit_disruption": {
+          "unique": 1,
           "verified_kept": 0,
-          "rejected": 3,
+          "rejected": 1,
+          "rejected_stale": 0,
+          "unverified": 0
+        },
+        "executive_threat": {
+          "unique": 1,
+          "verified_kept": 0,
+          "rejected": 1,
           "rejected_stale": 0,
           "unverified": 0
         }
@@ -200,17 +200,17 @@
     },
     "event_log": {
       "status": "ok",
-      "incidents_in": 27,
-      "new": 24,
+      "incidents_in": 20,
+      "new": 18,
       "new_by_category": {
-        "utility_outage": 5,
-        "protest": 12,
-        "road_closure": 3,
-        "transit_disruption": 2,
+        "protest": 9,
+        "hazmat_incident": 1,
+        "online_threat": 3,
+        "utility_outage": 3,
         "workplace_violence": 2
       },
       "merged_url": 0,
-      "merged_similar": 3,
+      "merged_similar": 2,
       "months_written": [
         "2026-12"
       ]
@@ -313,7 +313,7 @@
       "counties_with_detections": 13,
       "data_through": "2026-12-14",
       "window_start": "2026-11-30",
-      "lag_days": 5
+      "lag_days": 6
     },
     "nndss_notifiable": {
       "status": "ok",
@@ -326,11 +326,11 @@
     "aviation_faa": {
       "status": "ok",
       "national_items": 1,
-      "counties_with_alerts": 5
+      "counties_with_alerts": 1
     },
     "service_status": {
       "status": "ok",
-      "active_incidents": 3,
+      "active_incidents": 4,
       "providers_ok": 27,
       "providers_total": 27,
       "providers": [
@@ -386,7 +386,7 @@
           "key": "anthropic",
           "name": "Anthropic",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "oracle",
@@ -416,7 +416,7 @@
           "key": "docusign",
           "name": "DocuSign",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "cisco_meraki",
@@ -464,7 +464,7 @@
           "key": "m4kp",
           "name": "m4kp",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "key": "x9tz",
@@ -810,13 +810,13 @@
   "faa_advisories": [
     {
       "kind": "airport_closure",
-      "code": "SNA",
-      "name": "John Wayne / Orange County",
-      "city": "Santa Ana",
+      "code": "SAN",
+      "name": "San Diego Intl",
+      "city": "San Diego",
       "state": "CA",
-      "reason": "!SNA 12/045 SNA AD AP CLSD 2612190700-2612191415",
-      "start": "Dec 19 at 07:00 UTC.",
-      "reopen": "Dec 19 at 14:15 UTC.",
+      "reason": "!SAN 12/065 SAN AD AP CLSD 2612200900-2612201400",
+      "start": "Dec 20 at 09:00 UTC.",
+      "reopen": "Dec 20 at 14:00 UTC.",
       "source": "FAA NAS Status",
       "url": "https://nasstatus.faa.gov/"
     }
@@ -825,35 +825,43 @@
     {
       "provider": "Cloudflare",
       "key": "cloudflare",
-      "title": "Partially Degraded Service",
+      "title": "Network Performance Issues in São Paulo, Brazil",
       "impact": "minor",
-      "status": "active",
-      "started": "",
-      "updated": "",
-      "url": "https://www.cloudflarestatus.com",
+      "status": "monitoring",
+      "started": "2026-12-19T19:35:20.033Z",
+      "updated": "2026-12-20T07:36:49.924Z",
+      "url": "https://www.cloudflarestatus.com/incidents/1se6byabmz0c",
       "source": "provider status page"
     },
     {
-      "provider": "DocuSign",
-      "key": "docusign",
-      "title": "Maintenance for CLM customers on January 5, 2027 at 02:00 UTC (Maint 6553)",
-      "impact": "major",
-      "status": "scheduled",
-      "started": "2026-12-18T21:15:06.291185Z",
-      "updated": "2026-12-18T22:03:03.60098Z",
-      "url": "https://health.docusign.com/status/incidents?id=e8c1567e26a10a0d6b89e29e78bdd6d9",
+      "provider": "Anthropic",
+      "key": "anthropic",
+      "title": "Some users unable to sign in with Apple on the Claude iOS app",
+      "impact": "minor",
+      "status": "investigating",
+      "started": "2026-12-19T17:55:43.002Z",
+      "updated": "2026-12-20T04:11:30.598Z",
+      "url": "https://stspg.io/l42xrw8rf59h",
       "source": "provider status page"
     },
     {
       "provider": "Palo Alto Networks",
       "key": "palo_alto",
-      "title": "Enterprise DLP: US West Increased Latency and Error Rates",
+      "title": "Partially Degraded Service",
       "impact": "minor",
-      "status": "monitoring",
-      "started": "2026-12-18T18:42:16.404Z",
-      "updated": "2026-12-18T19:49:11.226Z",
-      "url": "https://stspg.io/4q8xrql50v12",
+      "status": "active",
+      "started": "",
+      "updated": "",
+      "url": "https://status.paloaltonetworks.com",
       "source": "provider status page"
+    },
+    {
+      "provider": "m4kp",
+      "impact": "maintenance",
+      "active_incidents": 1,
+      "status": "active",
+      "coded": true,
+      "source": "provider status page (coded)"
     }
   ]
 }
