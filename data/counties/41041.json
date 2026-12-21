@@ -10,15 +10,45 @@
   "alerts": {
     "weather": [
       {
-        "event": "Heavy Precipitation Forecast",
-        "headline": "~2.9\" rain expected in next 24h",
-        "severity": "Moderate",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=44.6411&lon=-123.9112"
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 20 at 10:52PM PST until December 21 at 4:00AM PST by NWS Portland OR",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-20T22:52:00-08:00",
+        "expires": "2026-12-21T04:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0bdd49dd79e2e6c4849a86852ce85ca2edf50f3b.002.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0bdd49dd79e2e6c4849a86852ce85ca2edf50f3b.002.1"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
-    "utility_outage": [],
+    "utility_outage": [
+      {
+        "title": "Wind and rain lead to power outages, road closures across western Oregon",
+        "url": "https://www.klcc.org/breaking/2026-12-20/high-winds-heavy-rain-leads-to-power-outages-road-closures-across-western-oregon",
+        "domain": "klcc.org",
+        "seendate": "20261221071500",
+        "is_new": true,
+        "sources": [
+          {
+            "url": "https://www.klcc.org/breaking/2026-12-20/high-winds-heavy-rain-leads-to-power-outages-road-closures-across-western-oregon",
+            "domain": "klcc.org"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "power_outage",
+        "target_type": "other",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-20"
+      }
+    ],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
@@ -34,43 +64,43 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 2.87,
-      "precip_probability_pct": 100,
+      "precip_in_24h": 0.63,
+      "precip_probability_pct": 93,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 48.0,
-      "low_temp_f": 36.0,
-      "high_apparent_temp_f": 43.0,
+      "high_temp_f": 45.0,
+      "low_temp_f": 37.0,
+      "high_apparent_temp_f": 39.0,
       "low_apparent_temp_f": 30.0,
-      "max_wind_mph": 18.4,
-      "max_wind_gust_mph": 39.1,
-      "thunder_probability_pct": 19,
+      "max_wind_mph": 24.2,
+      "max_wind_gust_mph": 48.3,
+      "thunder_probability_pct": 15,
       "lightning_activity_level": null,
       "weather": [
         "moderate rain",
-        "moderate rain showers",
-        "thunderstorms",
-        "light rain"
+        "light rain",
+        "light rain showers",
+        "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 34,
+      "us_aqi": 36,
       "category": "Good",
       "aqi_24h_max": 41,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.2,
-      "pm10": 0.2,
-      "ozone": 67.0,
-      "nitrogen_dioxide": 2.4,
-      "observed_at": "2026-12-20T13:00",
+      "pm2_5": 11.1,
+      "pm10": 19.4,
+      "ozone": 83.0,
+      "nitrogen_dioxide": 0.2,
+      "observed_at": "2026-12-21T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-20",
-  "generated_at": "2026-12-20T13:51:21.007902+00:00"
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T09:37:08.582228+00:00"
 }
