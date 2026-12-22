@@ -8,35 +8,42 @@
     "lon": -122.417363
   },
   "alerts": {
-    "weather": [
+    "weather": [],
+    "protest": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 20 at 10:29PM PST until December 22 at 4:00AM PST by NWS Portland OR",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-20T22:29:00-08:00",
-        "expires": "2026-12-21T10:00:00-08:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d90ff394f5feb725c560032c63bc126e43d71748.002.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d90ff394f5feb725c560032c63bc126e43d71748.002.1",
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d90ff394f5feb725c560032c63bc126e43d71748.004.1"
-        ],
-        "count": 2
-      }
-    ],
-    "protest": [],
-    "utility_outage": [
-      {
-        "title": "Wind and rain lead to power outages, road closures across western Oregon",
-        "url": "https://www.klcc.org/breaking/2026-12-20/high-winds-heavy-rain-leads-to-power-outages-road-closures-across-western-oregon",
-        "domain": "klcc.org",
-        "seendate": "20261221071500",
+        "title": "Protesters rally ahead of Christmas, demand ICE leave U.S. airports",
+        "url": "https://timesofsandiego.com/immigration/2026/12/21/protesters-demand-ice-out-airports/",
+        "domain": "timesofsandiego.com",
+        "seendate": "20261222031500",
         "is_new": true,
         "sources": [
           {
-            "url": "https://www.klcc.org/breaking/2026-12-20/high-winds-heavy-rain-leads-to-power-outages-road-closures-across-western-oregon",
-            "domain": "klcc.org"
+            "url": "https://timesofsandiego.com/immigration/2026/12/21/protesters-demand-ice-out-airports/",
+            "domain": "timesofsandiego.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "rally",
+        "target_type": "transportation",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-21"
+      }
+    ],
+    "utility_outage": [
+      {
+        "title": "Winter storm brings mountain snow, heavy rain and power outages to Oregon",
+        "url": "https://katu.com/news/local/winter-storm-brings-snow-heavy-rain-and-power-outages-across-oregon-washington-coast-cascades-mt-hood-weather-forecast",
+        "domain": "katu.com",
+        "seendate": "20261221163000",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://katu.com/news/local/winter-storm-brings-snow-heavy-rain-and-power-outages-across-oregon-washington-coast-cascades-mt-hood-weather-forecast",
+            "domain": "katu.com"
           }
         ],
         "llm_verified": true,
@@ -47,7 +54,29 @@
         "fatalities": null,
         "injuries": null,
         "arrest": null,
-        "event_date": "2026-12-20"
+        "event_date": "2026-12-21"
+      },
+      {
+        "title": "Douglas County dealing with storm damage, road impacts power outages",
+        "url": "https://www.nrtoday.com/news/douglas-county-dealing-with-storm-damage-road-impacts-power-outages/article_0957899e-8e84-4e2d-b4f2-c65dc6d3dd5d.html",
+        "domain": "nrtoday.com",
+        "seendate": "20261221153000",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://www.nrtoday.com/news/douglas-county-dealing-with-storm-damage-road-impacts-power-outages/article_0957899e-8e84-4e2d-b4f2-c65dc6d3dd5d.html",
+            "domain": "nrtoday.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "power_outage",
+        "target_type": "other",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-21"
       }
     ],
     "transit_disruption": [],
@@ -65,42 +94,41 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.68,
-      "precip_probability_pct": 93,
+      "precip_in_24h": 0.03,
+      "precip_probability_pct": 72,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 41.0,
+      "high_temp_f": 42.0,
       "low_temp_f": 36.0,
-      "high_apparent_temp_f": 33.0,
-      "low_apparent_temp_f": 27.0,
-      "max_wind_mph": 19.6,
-      "max_wind_gust_mph": 39.1,
-      "thunder_probability_pct": 13,
+      "high_apparent_temp_f": 42.0,
+      "low_apparent_temp_f": 32.0,
+      "max_wind_mph": 5.8,
+      "max_wind_gust_mph": 11.5,
+      "thunder_probability_pct": 4,
       "lightning_activity_level": null,
       "weather": [
-        "moderate rain",
-        "light snow",
-        "light rain"
+        "light rain",
+        "light snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 27,
+      "us_aqi": 29,
       "category": "Good",
-      "aqi_24h_max": 35,
+      "aqi_24h_max": 30,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 6.0,
-      "pm10": 9.3,
-      "ozone": 75.0,
-      "nitrogen_dioxide": 3.8,
-      "observed_at": "2026-12-21T09:00",
+      "pm2_5": 3.7,
+      "pm10": 3.9,
+      "ozone": 51.0,
+      "nitrogen_dioxide": 13.3,
+      "observed_at": "2026-12-22T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-21",
-  "generated_at": "2026-12-21T09:37:08.582228+00:00"
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T09:52:28.558201+00:00"
 }

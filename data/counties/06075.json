@@ -8,47 +8,38 @@
     "lon": -123.032229
   },
   "alerts": {
-    "weather": [],
-    "protest": [
+    "weather": [
       {
-        "title": "25,000 California healthcare workers set to strike at Kaiser and Sutter against AI-driven exploitation",
-        "url": "https://www.wsws.org/en/articles/2026/12/21/wppj-d21.html",
-        "domain": "wsws.org",
-        "seendate": "20261221054500",
-        "is_new": true,
-        "sources": [
-          {
-            "url": "https://www.wsws.org/en/articles/2026/12/21/wppj-d21.html",
-            "domain": "wsws.org"
-          }
+        "event": "Coastal Flood Warning",
+        "headline": "Coastal Flood Warning issued December 21 at 8:54PM PST until December 26 at 3:00PM PST by NWS San Francisco CA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-21T20:54:00-08:00",
+        "expires": "2026-12-22T05:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71a10afa3875a5a3b654e681fe343c6170575d78.001.3",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71a10afa3875a5a3b654e681fe343c6170575d78.001.3"
         ],
-        "llm_verified": true,
-        "subtype": "strike_picket",
-        "target_type": "healthcare",
-        "financial_institution": false,
-        "violent": false,
-        "fatalities": null,
-        "injuries": null,
-        "arrest": null,
-        "event_date": "2026-12-21"
+        "count": 1
       }
     ],
-    "utility_outage": [
+    "protest": [
       {
-        "title": "Winter storm leaves nearly 400,000 people without power in Washington",
-        "url": "http://thepeninsulaqatar.com/article/21/12/2026/winter-storm-leaves-nearly-400000-people-without-power-in-washington",
-        "domain": "thepeninsulaqatar.com",
-        "seendate": "20261221090000",
+        "title": "Protesters rally ahead of Christmas, demand ICE leave U.S. airports",
+        "url": "https://timesofsandiego.com/immigration/2026/12/21/protesters-demand-ice-out-airports/",
+        "domain": "timesofsandiego.com",
+        "seendate": "20261222031500",
         "is_new": true,
         "sources": [
           {
-            "url": "http://thepeninsulaqatar.com/article/21/12/2026/winter-storm-leaves-nearly-400000-people-without-power-in-washington",
-            "domain": "thepeninsulaqatar.com"
+            "url": "https://timesofsandiego.com/immigration/2026/12/21/protesters-demand-ice-out-airports/",
+            "domain": "timesofsandiego.com"
           }
         ],
         "llm_verified": true,
-        "subtype": "power_outage",
-        "target_type": "other",
+        "subtype": "rally",
+        "target_type": "transportation",
         "financial_institution": false,
         "violent": false,
         "fatalities": null,
@@ -57,24 +48,42 @@
         "event_date": "2026-12-21"
       },
       {
-        "title": "Power outage affects several PG&E customers in San Francisco",
-        "url": "https://cedarnews.net/newstasks/1313857/power-outage-affects-several-pg-e-customers/",
-        "domain": "cedarnews.net",
-        "seendate": "20261221053000",
+        "title": "Protesters rally against ICE operations at Eugene Airport",
+        "url": "https://www.klcc.org/crime-law-justice/2026-12-21/protesters-rally-against-ice-operations-at-eugene-airport",
+        "domain": "klcc.org",
+        "seendate": "20261222014500",
         "is_new": true,
         "sources": [
           {
-            "url": "https://cedarnews.net/newstasks/1313857/power-outage-affects-several-pg-e-customers/",
-            "domain": "cedarnews.net"
-          },
-          {
-            "url": "https://www.nbcbayarea.com/news/local/power-outage-san-francisco-pge/4193824/",
-            "domain": "nbcbayarea.com"
+            "url": "https://www.klcc.org/crime-law-justice/2026-12-21/protesters-rally-against-ice-operations-at-eugene-airport",
+            "domain": "klcc.org"
           }
         ],
         "llm_verified": true,
-        "subtype": "power_outage",
-        "target_type": "residential",
+        "subtype": "rally",
+        "target_type": "government",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-21"
+      },
+      {
+        "title": "'ICE Out' protest calls for end of deportation flights out of San Diego",
+        "url": "https://www.kpbs.org/news/border-immigration/2026/12/21/ice-out-protest-calls-for-end-of-deportation-flights-out-of-san-diego",
+        "domain": "kpbs.org",
+        "seendate": "20261222053000",
+        "is_new": true,
+        "sources": [
+          {
+            "url": "https://www.kpbs.org/news/border-immigration/2026/12/21/ice-out-protest-calls-for-end-of-deportation-flights-out-of-san-diego",
+            "domain": "kpbs.org"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "demonstration",
+        "target_type": "government",
         "financial_institution": false,
         "violent": false,
         "fatalities": null,
@@ -83,6 +92,7 @@
         "event_date": "2026-12-21"
       }
     ],
+    "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
@@ -98,20 +108,20 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 3,
+  "alert_count": 4,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.43,
-      "precip_probability_pct": 96,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 36,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 56.0,
-      "low_temp_f": 50.0,
+      "high_temp_f": 57.0,
+      "low_temp_f": 54.0,
       "high_apparent_temp_f": 57.0,
-      "low_apparent_temp_f": 43.0,
-      "max_wind_mph": 32.2,
+      "low_apparent_temp_f": 54.0,
+      "max_wind_mph": 33.4,
       "max_wind_gust_mph": 38.0,
-      "thunder_probability_pct": 10,
+      "thunder_probability_pct": 15,
       "lightning_activity_level": null,
       "weather": [
         "light rain"
@@ -120,18 +130,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 51,
-      "category": "Moderate",
-      "aqi_24h_max": 51,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 8.1,
-      "pm10": 14.5,
-      "ozone": 86.0,
+      "us_aqi": 40,
+      "category": "Good",
+      "aqi_24h_max": 43,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 7.2,
+      "pm10": 12.8,
+      "ozone": 92.0,
       "nitrogen_dioxide": 0.1,
-      "observed_at": "2026-12-21T09:00",
+      "observed_at": "2026-12-22T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-21",
-  "generated_at": "2026-12-21T09:37:08.582228+00:00"
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T09:52:28.558201+00:00"
 }

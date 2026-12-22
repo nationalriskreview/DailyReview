@@ -10,33 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 20 at 8:16PM MST until December 21 at 8:00AM MST by NWS Missoula MT",
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -2.0°F in next 24h",
         "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-20T20:16:00-07:00",
-        "expires": "2026-12-21T08:15:00-07:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.22661a5e9373e12964a745164b2d090d72fa8d70.006.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.22661a5e9373e12964a745164b2d090d72fa8d70.006.1",
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.22661a5e9373e12964a745164b2d090d72fa8d70.007.1"
-        ],
-        "count": 2
-      },
-      {
-        "event": "Avalanche Warning",
-        "headline": "Avalanche Warning issued December 20 at 5:04AM MST by NWS Missoula MT",
-        "severity": "Unknown",
-        "urgency": "Unknown",
-        "effective": "2026-12-20T05:04:00-07:00",
-        "expires": "2026-12-21T05:00:00-07:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.75b4e33f4445aa7454c78fce78e3c4a033ed23e1.001.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.75b4e33f4445aa7454c78fce78e3c4a033ed23e1.001.1"
-        ],
-        "count": 1
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=46.3960&lon=-113.4274"
       }
     ],
     "protest": [],
@@ -56,20 +34,20 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.02,
-      "precip_probability_pct": 37,
-      "snow_in_24h": 0.37,
+      "precip_in_24h": 0.03,
+      "precip_probability_pct": 56,
+      "snow_in_24h": 0.5,
       "ice_in_24h": 0.0,
-      "high_temp_f": 36.0,
-      "low_temp_f": 16.0,
-      "high_apparent_temp_f": 26.0,
-      "low_apparent_temp_f": 0.0,
-      "max_wind_mph": 24.2,
-      "max_wind_gust_mph": 40.3,
-      "thunder_probability_pct": 3,
+      "high_temp_f": 16.0,
+      "low_temp_f": 8.0,
+      "high_apparent_temp_f": 4.0,
+      "low_apparent_temp_f": -2.0,
+      "max_wind_mph": 15.0,
+      "max_wind_gust_mph": 29.9,
+      "thunder_probability_pct": 4,
       "lightning_activity_level": null,
       "weather": [
         "light snow"
@@ -78,18 +56,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 44,
+      "us_aqi": 40,
       "category": "Good",
-      "aqi_24h_max": 45,
+      "aqi_24h_max": 42,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 7.2,
-      "pm10": 8.9,
-      "ozone": 98.0,
-      "nitrogen_dioxide": 0.4,
-      "observed_at": "2026-12-21T09:00",
+      "pm2_5": 2.9,
+      "pm10": 4.0,
+      "ozone": 84.0,
+      "nitrogen_dioxide": 0.5,
+      "observed_at": "2026-12-22T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-21",
-  "generated_at": "2026-12-21T09:37:08.582228+00:00"
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T09:52:28.558201+00:00"
 }

@@ -10,18 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 20 at 11:48PM PST until December 21 at 10:00AM PST by NWS Spokane WA",
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -4.0°F in next 24h",
         "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-20T23:48:00-08:00",
-        "expires": "2026-12-21T10:00:00-08:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4edca7e0bdd9ea51a40514e6764815aba5ddd202.004.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4edca7e0bdd9ea51a40514e6764815aba5ddd202.004.1"
-        ],
-        "count": 1
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=48.5485&lon=-119.2127"
       }
     ],
     "protest": [],
@@ -59,38 +52,38 @@
   "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.38,
-      "precip_probability_pct": 100,
-      "snow_in_24h": 6.0,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 57,
+      "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 32.0,
-      "low_temp_f": 13.0,
-      "high_apparent_temp_f": 30.0,
-      "low_apparent_temp_f": 4.0,
-      "max_wind_mph": 19.6,
-      "max_wind_gust_mph": 35.7,
-      "thunder_probability_pct": 3,
+      "high_temp_f": 27.0,
+      "low_temp_f": 6.0,
+      "high_apparent_temp_f": 27.0,
+      "low_apparent_temp_f": -4.0,
+      "max_wind_mph": 9.2,
+      "max_wind_gust_mph": 16.1,
+      "thunder_probability_pct": 4,
       "lightning_activity_level": null,
       "weather": [
-        "moderate snow",
-        "light snow"
+        "light snow",
+        "moderate snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 35,
+      "us_aqi": 34,
       "category": "Good",
-      "aqi_24h_max": 36,
+      "aqi_24h_max": 37,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 5.2,
-      "pm10": 6.1,
-      "ozone": 76.0,
-      "nitrogen_dioxide": 2.2,
-      "observed_at": "2026-12-21T09:00",
+      "pm2_5": 5.5,
+      "pm10": 7.0,
+      "ozone": 71.0,
+      "nitrogen_dioxide": 4.3,
+      "observed_at": "2026-12-22T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-21",
-  "generated_at": "2026-12-21T09:37:08.582228+00:00"
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T09:52:28.558201+00:00"
 }

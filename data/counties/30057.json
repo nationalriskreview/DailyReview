@@ -10,18 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "High Wind Warning",
-        "headline": "High Wind Warning issued December 21 at 2:10AM MST until December 21 at 11:00AM MST by NWS Great Falls MT",
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -5.0°F in next 24h",
         "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-21T02:10:00-07:00",
-        "expires": "2026-12-21T11:00:00-07:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a88da723a7b4bacac35a967313012e76fc9c421b.003.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a88da723a7b4bacac35a967313012e76fc9c421b.003.1"
-        ],
-        "count": 1
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=45.3253&lon=-111.9138"
       }
     ],
     "protest": [],
@@ -44,17 +37,17 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.02,
-      "precip_probability_pct": 27,
-      "snow_in_24h": 0.1,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 26,
+      "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 38.0,
-      "low_temp_f": 20.0,
-      "high_apparent_temp_f": 26.0,
-      "low_apparent_temp_f": 4.0,
-      "max_wind_mph": 35.7,
-      "max_wind_gust_mph": 48.3,
-      "thunder_probability_pct": 3,
+      "high_temp_f": 14.0,
+      "low_temp_f": 10.0,
+      "high_apparent_temp_f": 4.0,
+      "low_apparent_temp_f": -5.0,
+      "max_wind_mph": 21.9,
+      "max_wind_gust_mph": 35.7,
+      "thunder_probability_pct": 2,
       "lightning_activity_level": null,
       "weather": [
         "light snow"
@@ -63,18 +56,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 41,
+      "us_aqi": 39,
       "category": "Good",
-      "aqi_24h_max": 42,
+      "aqi_24h_max": 43,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 7.0,
-      "pm10": 8.4,
-      "ozone": 87.0,
-      "nitrogen_dioxide": 1.4,
-      "observed_at": "2026-12-21T09:00",
+      "pm2_5": 2.0,
+      "pm10": 3.3,
+      "ozone": 78.0,
+      "nitrogen_dioxide": 0.6,
+      "observed_at": "2026-12-22T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-21",
-  "generated_at": "2026-12-21T09:37:08.582228+00:00"
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T09:52:28.558201+00:00"
 }

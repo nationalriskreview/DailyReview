@@ -8,7 +8,22 @@
     "lon": -122.746396
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Coastal Flood Warning",
+        "headline": "Coastal Flood Warning issued December 21 at 8:54PM PST until December 26 at 3:00PM PST by NWS San Francisco CA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-21T20:54:00-08:00",
+        "expires": "2026-12-22T05:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71a10afa3875a5a3b654e681fe343c6170575d78.004.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71a10afa3875a5a3b654e681fe343c6170575d78.004.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -26,40 +41,44 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.28,
-      "precip_probability_pct": 96,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 4,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 50.0,
+      "high_temp_f": 52.0,
       "low_temp_f": 42.0,
-      "high_apparent_temp_f": 45.0,
+      "high_apparent_temp_f": 52.0,
       "low_apparent_temp_f": 37.0,
-      "max_wind_mph": 21.9,
-      "max_wind_gust_mph": 40.3,
-      "thunder_probability_pct": 10,
+      "max_wind_mph": 15.0,
+      "max_wind_gust_mph": 28.8,
+      "thunder_probability_pct": 19,
       "lightning_activity_level": null,
       "weather": [
-        "light rain"
+        "frost",
+        "light rain",
+        "moderate rain",
+        "moderate rain showers",
+        "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 56,
-      "category": "Moderate",
-      "aqi_24h_max": 63,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 5.1,
-      "pm10": 8.8,
-      "ozone": 81.0,
-      "nitrogen_dioxide": 0.7,
-      "observed_at": "2026-12-21T09:00",
+      "us_aqi": 36,
+      "category": "Good",
+      "aqi_24h_max": 37,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 3.1,
+      "pm10": 5.0,
+      "ozone": 78.0,
+      "nitrogen_dioxide": 1.4,
+      "observed_at": "2026-12-22T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-21",
-  "generated_at": "2026-12-21T09:37:08.582228+00:00"
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T09:52:28.558201+00:00"
 }

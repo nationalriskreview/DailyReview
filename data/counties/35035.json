@@ -10,16 +10,45 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Watch",
-        "headline": "Winter Storm Watch issued December 20 at 9:41PM MST until December 22 at 5:00PM MST by NWS El Paso Tx/Santa Teresa NM",
-        "severity": "Severe",
-        "urgency": "Future",
-        "effective": "2026-12-20T21:41:00-07:00",
-        "expires": "2026-12-21T07:00:00-07:00",
+        "event": "Blizzard Warning",
+        "headline": "Blizzard Warning issued December 21 at 10:15PM MST until December 22 at 5:00PM MST by NWS El Paso Tx/Santa Teresa NM",
+        "severity": "Extreme",
+        "urgency": "Expected",
+        "effective": "2026-12-21T22:15:00-07:00",
+        "expires": "2026-12-22T07:00:00-07:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8636bed87624f22974fc9006d8350924fb8c25b4.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f6a41fbeb89589813b442e72bc0ee27937906739.001.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8636bed87624f22974fc9006d8350924fb8c25b4.001.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f6a41fbeb89589813b442e72bc0ee27937906739.001.1"
+        ],
+        "count": 1
+      },
+      {
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 21 at 10:15PM MST until December 22 at 8:00PM MST by NWS El Paso Tx/Santa Teresa NM",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-21T22:15:00-07:00",
+        "expires": "2026-12-22T06:15:00-07:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c68cade08904c713f0f3bb7b5057f000879df33.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c68cade08904c713f0f3bb7b5057f000879df33.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c68cade08904c713f0f3bb7b5057f000879df33.002.1"
+        ],
+        "count": 2
+      },
+      {
+        "event": "Extreme Cold Warning",
+        "headline": "Extreme Cold Warning issued December 21 at 10:15PM MST until December 24 at 8:00AM MST by NWS El Paso Tx/Santa Teresa NM",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-21T22:15:00-07:00",
+        "expires": "2026-12-22T06:15:00-07:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c68cade08904c713f0f3bb7b5057f000879df33.001.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c68cade08904c713f0f3bb7b5057f000879df33.001.2"
         ],
         "count": 1
       }
@@ -56,43 +85,45 @@
     ],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 4,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 74,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 0.35,
+      "precip_probability_pct": 93,
+      "snow_in_24h": 5.5,
       "ice_in_24h": 0.0,
-      "high_temp_f": 66.0,
-      "low_temp_f": 33.0,
-      "high_apparent_temp_f": 66.0,
-      "low_apparent_temp_f": 24.0,
-      "max_wind_mph": 26.5,
-      "max_wind_gust_mph": 38.0,
-      "thunder_probability_pct": 9,
+      "high_temp_f": 64.0,
+      "low_temp_f": 22.0,
+      "high_apparent_temp_f": 64.0,
+      "low_apparent_temp_f": 3.0,
+      "max_wind_mph": 35.7,
+      "max_wind_gust_mph": 58.7,
+      "thunder_probability_pct": 8,
       "lightning_activity_level": null,
       "weather": [
         "light rain showers",
         "light snow showers",
         "blowing snow",
-        "moderate snow showers"
+        "moderate snow showers",
+        "heavy snow showers",
+        "blowing dust"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 40,
+      "us_aqi": 38,
       "category": "Good",
-      "aqi_24h_max": 46,
+      "aqi_24h_max": 43,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 3.3,
-      "pm10": 3.5,
-      "ozone": 89.0,
-      "nitrogen_dioxide": 2.0,
-      "observed_at": "2026-12-21T09:00",
+      "pm2_5": 3.1,
+      "pm10": 10.9,
+      "ozone": 76.0,
+      "nitrogen_dioxide": 1.5,
+      "observed_at": "2026-12-22T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-21",
-  "generated_at": "2026-12-21T09:37:08.582228+00:00"
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T09:52:28.558201+00:00"
 }

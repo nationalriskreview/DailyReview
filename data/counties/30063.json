@@ -10,34 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 20 at 8:16PM MST until December 21 at 8:00AM MST by NWS Missoula MT",
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -8.0°F in next 24h",
         "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-20T20:16:00-07:00",
-        "expires": "2026-12-21T08:15:00-07:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.22661a5e9373e12964a745164b2d090d72fa8d70.005.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.22661a5e9373e12964a745164b2d090d72fa8d70.005.1",
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.22661a5e9373e12964a745164b2d090d72fa8d70.006.1",
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.22661a5e9373e12964a745164b2d090d72fa8d70.007.1"
-        ],
-        "count": 3
-      },
-      {
-        "event": "Avalanche Warning",
-        "headline": "Avalanche Warning issued December 20 at 5:04AM MST by NWS Missoula MT",
-        "severity": "Unknown",
-        "urgency": "Unknown",
-        "effective": "2026-12-20T05:04:00-07:00",
-        "expires": "2026-12-21T05:00:00-07:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.75b4e33f4445aa7454c78fce78e3c4a033ed23e1.001.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.75b4e33f4445aa7454c78fce78e3c4a033ed23e1.001.1"
-        ],
-        "count": 1
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=47.0273&lon=-113.8927"
       }
     ],
     "protest": [],
@@ -45,7 +22,30 @@
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
-    "road_closure": [],
+    "road_closure": [
+      {
+        "title": "Crash reported on I-15, chains required over passes, U.S. 93 blocked",
+        "url": "https://nbcmontana.com/news/local/hazardous-road-conditions-reported-across-western-montana-chains-required-on-lookout-pass",
+        "domain": "nbcmontana.com",
+        "seendate": "20261221161500",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://nbcmontana.com/news/local/hazardous-road-conditions-reported-across-western-montana-chains-required-on-lookout-pass",
+            "domain": "nbcmontana.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "crash",
+        "target_type": "transportation",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-21"
+      }
+    ],
     "bank_incident": [],
     "workplace_violence": [],
     "executive_threat": [],
@@ -60,17 +60,17 @@
   "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.03,
-      "precip_probability_pct": 56,
-      "snow_in_24h": 0.67,
+      "precip_in_24h": 0.06,
+      "precip_probability_pct": 67,
+      "snow_in_24h": 1.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 27.0,
-      "low_temp_f": 11.0,
-      "high_apparent_temp_f": 14.0,
-      "low_apparent_temp_f": -6.0,
-      "max_wind_mph": 33.4,
-      "max_wind_gust_mph": 57.5,
-      "thunder_probability_pct": 6,
+      "high_temp_f": 12.0,
+      "low_temp_f": 5.0,
+      "high_apparent_temp_f": -2.0,
+      "low_apparent_temp_f": -8.0,
+      "max_wind_mph": 16.1,
+      "max_wind_gust_mph": 34.5,
+      "thunder_probability_pct": 5,
       "lightning_activity_level": null,
       "weather": [
         "light snow"
@@ -79,18 +79,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 35,
+      "us_aqi": 36,
       "category": "Good",
       "aqi_24h_max": 39,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 20.5,
-      "pm10": 22.2,
+      "pm2_5": 3.8,
+      "pm10": 5.3,
       "ozone": 72.0,
-      "nitrogen_dioxide": 8.3,
-      "observed_at": "2026-12-21T09:00",
+      "nitrogen_dioxide": 5.9,
+      "observed_at": "2026-12-22T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-21",
-  "generated_at": "2026-12-21T09:37:08.582228+00:00"
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T09:52:28.558201+00:00"
 }
