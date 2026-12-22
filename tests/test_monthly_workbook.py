@@ -35,7 +35,7 @@ class Workbook(unittest.TestCase):
             out = W.build_workbook(d)
             self.assertEqual(out.name, "rollup_2026-11.xlsx")
             wb = load_workbook(out)
-            self.assertEqual(wb.sheetnames, ["About", "Outlook", "National", "State", "District",
+            self.assertEqual(wb.sheetnames, ["Summary", "About", "Outlook", "National", "State", "District",
                                              "County", "Incidents", "Internal metrics"])
             self.assertEqual(wb["Outlook"]["C2"].value, 2.5)
             self.assertEqual(wb["Outlook"]["B2"].fill.fgColor.rgb[-6:], "F3DCCB")
@@ -44,6 +44,10 @@ class Workbook(unittest.TestCase):
             self.assertEqual(cell.data_type, "s")  # a title is never a formula
             self.assertIn("not found", wb["National"]["A1"].value)
             self.assertEqual(wb["Internal metrics"]["A1"].value, "month")
+            text = [c for r in wb["Summary"].iter_rows(values_only=True) for c in r if c is not None]
+            self.assertIn("Monthly threat summary — 2026-11", text)
+            self.assertIn("fbi", text)          # data health lists every source
+            self.assertIn("partial", text)
             sections = [r[3] for r in wb["Internal metrics"].iter_rows(values_only=True) if r[3:4] and r[3]]
             self.assertEqual(len(sections), 7)  # header + six report sections
 

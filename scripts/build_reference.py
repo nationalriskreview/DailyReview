@@ -51,7 +51,11 @@ def fetch_gazetteer() -> list[dict]:
 
     with zipfile.ZipFile(io.BytesIO(data)) as zf:
         with zf.open(GAZETTEER_FILE_IN_ZIP) as f:
-            content = f.read().decode("latin-1")
+            raw = f.read()
+            try:
+                content = raw.decode("utf-8")  # the Gazetteer is UTF-8 (Doña Ana, Añasco)
+            except UnicodeDecodeError:
+                content = raw.decode("latin-1")
 
     lines = content.splitlines()
     header = [h.strip() for h in lines[0].split("\t")]
