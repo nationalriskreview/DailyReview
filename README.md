@@ -25,6 +25,7 @@ CDN alternative: `https://cdn.jsdelivr.net/gh/nationalriskreview/DailyReview@mai
 | `monthly/{YYYY-MM}/county.csv` · `state.csv` · `district.csv` · `national.csv` | Monthly rollup per county / state / federal judicial district / nation: incident counts (coverage-adjusted) and economic-stress measures, with month-on-month, year-on-year and baseline trend columns. See [Monthly rollup](#monthly-rollup-datamonthly). |
 | `monthly/{YYYY-MM}/outlook.csv` | Outlook rating per geography and category (Elevated / Stable / Lowered / Insufficient data) with the numbers behind it. |
 | `monthly/{YYYY-MM}/incidents.csv` · `manifest.json` | The month's incidents (one row each); sources, data-through dates, coverage and thresholds. |
+| `monthly/{YYYY-MM}/rollup_{YYYY-MM}.xlsx` | All of the month's files in one workbook: About (source status, thresholds), Outlook (colour-coded ratings), National, State, District, County, Incidents, and an empty Internal metrics template. |
 | `monthly/index.json` | Months available. |
 | `fbi/…` | FBI agency sync: selected agencies (`agencies.json`), per-agency monthly offenses (`agencies/{ST}/{ORI}.csv`), bank robberies (`bank_robbery.csv`, `bank_robbery_agency.csv`), progress (`sync_state.json`). See [FBI agency sync](#monthly-rollup-datamonthly). |
 
@@ -239,6 +240,7 @@ The other GDELT categories (utility, transit, service-provider, hazmat, road) ar
   - `value` is this month's value (blank if not yet published); `latest_value` / `latest_period` give the most recent published value up to this month (e.g. last quarter for quarterly series).
 - `outlook.csv` — one row per geography × category × `basis` (the measure rated: `incidents_adjusted`, `ccc_events`, `police_*`, `doj_threat_releases`, `unemployment_rate`): `rating`, `reason`, `recent_3m_mean`, `baseline_mean`, `baseline_sd`, `baseline_months`, `z_score`, `annual_rate`, `likelihood_hint`, `likelihood_label`, `period`.
 - `incidents.csv` — the month's incidents, one row each (category, subtype, target, LLM fields, counties, states, title, url, number of sources).
+- `rollup_{YYYY-MM}.xlsx` — the same data as one Excel workbook for review (`scripts/monthly_workbook.py`, built by the rollup; rebuild a month with `python scripts/monthly_workbook.py 2026-11`). Public data only; the Internal metrics sheet is an empty template.
 - `manifest.json` — each source's status and data-through dates, incident-log coverage per category, verification counts, unknown county codes, thresholds and row counts.
 
 **Incident measures** (per category): `incidents` (confirmed: `llm_verified` true, or null for the archive import, whose verdicts weren't kept), `incidents_adjusted` (`incidents / coverage_ratio`; blank below 50% coverage), `incidents_unverified` (excluded from `incidents`), `incidents_financial_institution`, `incidents_violent`, `fatalities`, `injuries`, and `incidents:<subtype>`. A multi-county incident counts once in each county it names, once per state, and once nationally. `coverage_ratio` is the fraction of the month's hours covered by successful collections of that category (`events/coverage.json`, `events/history/coverage.json`).

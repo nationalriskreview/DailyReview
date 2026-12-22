@@ -13,6 +13,7 @@ data/monthly/YYYY-MM/
   incidents.csv  every incident of the month, one row per incident
   manifest.json  sources and their data-through dates, incident-log
                  coverage per category, thresholds, row counts
+  rollup_YYYY-MM.xlsx  all of the above in one workbook (monthly_workbook.py)
 data/monthly/index.json  months available
 
 Months are Pacific calendar months (the incident log's `date`). Only complete
@@ -610,6 +611,11 @@ def write_month(m: str, tables: dict, manifest: dict, out_dir: Path) -> None:
     _write_csv(d / "outlook.csv", OUTLOOK_COLUMNS, tables["outlook"])
     _write_csv(d / "incidents.csv", INCIDENT_COLUMNS, tables["incidents"])
     (d / "manifest.json").write_text(json.dumps(manifest, indent=2, default=str) + "\n")
+    try:
+        from monthly_workbook import build_workbook
+        build_workbook(d)
+    except Exception as e:  # the CSVs are the product; a workbook failure must not lose them
+        log.warning("Workbook for %s failed: %s", m, e)
 
 
 def update_index(out_dir: Path) -> None:
