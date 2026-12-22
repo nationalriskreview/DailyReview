@@ -283,3 +283,23 @@ class Batching(unittest.TestCase):
         kept = {a["title"]: a["llm_verified"] for a in out["01001"]["protest"]}
         self.assertEqual(kept, {"march": False, "vigil": True})
         self.assertEqual(st["batch_size"], 2)
+
+
+class Concurrency(unittest.TestCase):
+    def test_parallel_matches_sequential(self):
+        art = lambda u: {"url": u, "title": u, "domain": "x.com", "seendate": "20261217000000"}
+        data = {"01001": {"protest": [art(f"p{i}") for i in range(10)],
+                          "bank_incident": [art("b1"), art("b2")]}}
+
+        def fake(prompt, schema=None, max_tokens=None):
+            return '{"match": false}' if "Title: p3" in prompt else _verdict()
+        with mock.patch.object(L, "API_KEY", "k"), \
+             mock.patch.object(L, "DELAY_BETWEEN_CALLS", 0), \
+             mock.patch.object(L, "CONCURRENCY", 4), \
+             mock.patch.object(L, "_call_gemini_once", side_effect=fake):
+            out, st = L.filter_gdelt_results(data, max_calls=11)
+        self.assertEqual(st["calls_used"], 11)
+        self.assertTrue(st["cap_hit"])            # 12 articles, cap 11
+        self.assertEqual(st["unverified_articles"], 1)
+        self.assertEqual(st["rejected_articles"], 1)
+        self.assertEqual(st["concurrency"], 4)

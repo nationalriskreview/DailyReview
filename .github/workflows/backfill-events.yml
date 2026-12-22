@@ -49,6 +49,10 @@ name: Backfill Incident History
         description: "Articles per Gemini call (1 = one call per article)"
         type: string
         default: ""
+      concurrency:
+        description: "Parallel Gemini calls (paid key only; 1 = sequential)"
+        type: string
+        default: ""
       delay_sec:
         description: "Seconds between Gemini calls (4.5 suits the free tier's 15/min)"
         type: string
@@ -105,9 +109,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_BACKFILL_API_KEY || secrets.GEMINI_API_KEY }}
           BATCH_SIZE: ${{ inputs.batch_size }}
           DELAY_SEC: ${{ inputs.delay_sec }}
+          CONCURRENCY: ${{ inputs.concurrency }}
         run: |
           export GEMINI_BATCH_SIZE="${BATCH_SIZE:-$SCHEDULE_BATCH_SIZE}"
           export GEMINI_DELAY_SEC="${DELAY_SEC:-4.5}"
+          export GEMINI_CONCURRENCY="${CONCURRENCY:-1}"
           # Scheduled runs: continue the default backfill up to today.
           START="${START:-$SCHEDULE_START}"
           END="${END:-$(date -u +%Y-%m-%d)}"

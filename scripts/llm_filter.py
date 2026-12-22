@@ -52,6 +52,9 @@ RETRY_BACKOFF_SEC = float(os.environ.get("GEMINI_RETRY_BACKOFF_SEC", "10"))
 MAX_CONSECUTIVE_ERRORS = int(os.environ.get("GEMINI_MAX_CONSECUTIVE_ERRORS", "10"))
 MAX_OUTPUT_TOKENS = int(os.environ.get("GEMINI_MAX_OUTPUT_TOKENS", "256"))
 BATCH_SIZE = max(1, int(os.environ.get("GEMINI_BATCH_SIZE", "1")))
+# Parallel calls per wave (paid tier only; the free tier allows ~15 a minute).
+# With CONCURRENCY > 1, DELAY_BETWEEN_CALLS is the pause between waves.
+CONCURRENCY = max(1, int(os.environ.get("GEMINI_CONCURRENCY", "1")))
 # Output budget per article in a batch reply (one verdict object is ~60-90 tokens).
 BATCH_TOKENS_PER_ITEM = int(os.environ.get("GEMINI_BATCH_TOKENS_PER_ITEM", "160"))
 LOG_SAMPLES = int(os.environ.get("GDELT_LOG_SAMPLES", "5"))
@@ -623,47 +626,74 @@ def filter_gdelt_results(
     else:
         log.info("LLM filter: %d unique articles to classify (model=%s, cap=%d)",
                  len(unique), MODEL, cap)
-    for unit in _work_units(order, BATCH_SIZE):
+    def classify(unit):
+        """One call -> ({key: verdict}, articles missing from a batch reply)."""
         category = unit[0][0]
-        if skipped_reason:
-            continue
-        if calls_used >= cap:
-            cap_hit = True
-        if cap_hit or aborted:
-            continue
-        calls_used += 1
+        if len(unit) == 1 and BATCH_SIZE <= 1:
+            key = unit[0]
+            return {key: parse_verdict(category, _call_gemini(
+                _build_prompt(category, unique[key])))}, 0
+        text = _call_gemini(
+            _build_batch_prompt(category, [unique[k] for k in unit]),
+            schema=BATCH_RESPONSE_SCHEMA,
+            max_tokens=MAX_OUTPUT_TOKENS + BATCH_TOKENS_PER_ITEM * len(unit))
+        by_id = parse_batch(category, text, len(unit))
+        got = {unit[i - 1]: v for i, v in by_id.items()}
+        if not got:
+            raise GeminiError("bad_output", "no usable results in batch reply")
+        return got, len(unit) - len(got)
+
+    def run_one(unit):
         try:
-            if len(unit) == 1 and BATCH_SIZE <= 1:
-                key = unit[0]
-                v = parse_verdict(category, _call_gemini(_build_prompt(category, unique[key])))
-                got = {key: v}
-            else:
-                text = _call_gemini(
-                    _build_batch_prompt(category, [unique[k] for k in unit]),
-                    schema=BATCH_RESPONSE_SCHEMA,
-                    max_tokens=MAX_OUTPUT_TOKENS + BATCH_TOKENS_PER_ITEM * len(unit))
-                by_id = parse_batch(category, text, len(unit))
-                got = {unit[i - 1]: v for i, v in by_id.items()}
-                missing = len(unit) - len(got)
-                if missing:
-                    error_kinds["batch_missing"] = error_kinds.get("batch_missing", 0) + missing
-                    if not got:
-                        raise GeminiError("bad_output", "no usable results in batch reply")
-            for key, v in got.items():
-                if is_stale(v, unique[key]):
-                    v = {**v, "match": False, "stale": True}
-                verdicts[key] = v
-            consecutive_errors = 0
+            return unit, classify(unit), None
         except GeminiError as e:
-            errors += 1
-            consecutive_errors += 1
-            error_kinds[e.kind] = error_kinds.get(e.kind, 0) + 1
-            if consecutive_errors >= MAX_CONSECUTIVE_ERRORS:
-                aborted = True
-                log.error("LLM filter: %d consecutive Gemini failures (last: %s); "
-                          "passing the remaining articles through unverified",
-                          consecutive_errors, e)
-        time.sleep(DELAY_BETWEEN_CALLS)
+            return unit, None, e
+        finally:
+            if CONCURRENCY <= 1:
+                time.sleep(DELAY_BETWEEN_CALLS)
+
+    units = [] if skipped_reason else _work_units(order, BATCH_SIZE)
+    if len(units) > cap:
+        cap_hit = True
+        units = units[:cap]
+    # Waves of CONCURRENCY parallel calls (1 = sequential, the free-tier pace).
+    wave = max(1, CONCURRENCY)
+    pool = None
+    if wave > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        pool = ThreadPoolExecutor(max_workers=wave)
+    try:
+        for i in range(0, len(units), wave):
+            if aborted:
+                break
+            batch_units = units[i:i + wave]
+            calls_used += len(batch_units)
+            results = (list(pool.map(run_one, batch_units)) if pool
+                       else [run_one(u) for u in batch_units])
+            for unit, res, err in results:
+                if err is None:
+                    got, missing = res
+                    if missing:
+                        error_kinds["batch_missing"] = error_kinds.get("batch_missing", 0) + missing
+                    for key, v in got.items():
+                        if is_stale(v, unique[key]):
+                            v = {**v, "match": False, "stale": True}
+                        verdicts[key] = v
+                    consecutive_errors = 0
+                    continue
+                errors += 1
+                consecutive_errors += 1
+                error_kinds[err.kind] = error_kinds.get(err.kind, 0) + 1
+                if consecutive_errors >= MAX_CONSECUTIVE_ERRORS and not aborted:
+                    aborted = True
+                    log.error("LLM filter: %d consecutive Gemini failures (last: %s); "
+                              "passing the remaining articles through unverified",
+                              consecutive_errors, err)
+            if pool and DELAY_BETWEEN_CALLS:
+                time.sleep(DELAY_BETWEEN_CALLS)
+    finally:
+        if pool:
+            pool.shutdown(wait=True)
 
     logged: dict[tuple[str, bool], int] = {}
     for key in unique:
@@ -734,6 +764,7 @@ def filter_gdelt_results(
         "by_category": by_cat,
         "model": MODEL,
         "batch_size": BATCH_SIZE,
+        "concurrency": CONCURRENCY,
     }
     if skipped_reason:
         stats["skipped_reason"] = skipped_reason
