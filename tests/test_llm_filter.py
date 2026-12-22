@@ -217,3 +217,69 @@ class FilterRun(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Batching(unittest.TestCase):
+    def setUp(self):
+        self.patches = [mock.patch.object(L, "API_KEY", "k"),
+                        mock.patch.object(L, "DELAY_BETWEEN_CALLS", 0),
+                        mock.patch.object(L, "RETRY_BACKOFF_SEC", 0),
+                        mock.patch.object(L, "_use_schema", True),
+                        mock.patch.object(L, "BATCH_SIZE", 2)]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+
+    def _data(self):
+        art = lambda u, t: {"url": u, "title": t, "domain": "x.com", "seendate": "20261217000000"}
+        return {"01001": {"protest": [art("p1", "rally"), art("p2", "march"), art("p3", "vigil")],
+                          "bank_incident": [art("b1", "bank robbed")]}}
+
+    def test_parse_batch(self):
+        text = json.dumps({"results": [
+            {"id": 2, "match": True, "subtype": "march", "target_type": "public_space"},
+            {"id": 1, "match": False},
+            {"id": 9, "match": True},          # out of range: skipped
+            {"id": 2, "match": False},         # duplicate: first wins
+            {"id": 3}]})                        # no match: skipped
+        out = L.parse_batch("protest", text, 3)
+        self.assertEqual(sorted(out), [1, 2])
+        self.assertTrue(out[2]["match"])
+        self.assertEqual(out[2]["subtype"], "march")
+        with self.assertRaises(L.GeminiError):
+            L.parse_batch("protest", "nope", 3)
+
+    def test_units_stay_within_category(self):
+        keys = [("bank_incident", "b1"), ("protest", "p1"), ("protest", "p2"), ("protest", "p3")]
+        self.assertEqual(L._work_units(keys, 2),
+                         [[keys[0]], [keys[1], keys[2]], [keys[3]]])
+        self.assertEqual(L.calls_needed(self._data()), 3)
+        self.assertEqual(L.calls_needed(self._data(), batch_size=1), 4)
+
+    def test_batched_filter(self):
+        calls = []
+
+        def fake(prompt, schema=None, max_tokens=None):
+            calls.append((prompt, schema, max_tokens))
+            n = prompt.count("    URL: ")
+            # The reply omits "march" so it stays unverified; "rally" is rejected.
+            res = []
+            for i in range(1, n + 1):
+                line = prompt.split(f"[{i}] Title: ")[1].split("\n")[0]
+                if line == "march":
+                    continue
+                res.append({"id": i, "match": line != "rally", "subtype": None,
+                            "target_type": "unknown"})
+            return json.dumps({"results": res})
+        with mock.patch.object(L, "_call_gemini_once", side_effect=fake):
+            out, st = L.filter_gdelt_results(self._data())
+        self.assertEqual(st["calls_used"], 3)
+        self.assertTrue(all(c[1] is L.BATCH_RESPONSE_SCHEMA for c in calls))
+        self.assertEqual(st["error_kinds"].get("batch_missing"), 1)
+        self.assertEqual(st["unverified_articles"], 1)
+        kept = {a["title"]: a["llm_verified"] for a in out["01001"]["protest"]}
+        self.assertEqual(kept, {"march": False, "vigil": True})
+        self.assertEqual(st["batch_size"], 2)

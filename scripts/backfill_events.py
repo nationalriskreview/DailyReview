@@ -16,6 +16,10 @@ Modes
             whose articles would exceed the remaining LLM budget, when the
             time budget is spent, or when Gemini keeps failing; the summary
             says where to resume.
+  compare   Accuracy check for batched classification: classify a sample
+            of one window's articles one per call and GEMINI_BATCH_SIZE (or
+            --batch-size) per call, and report where the verdicts differ.
+            Nothing written. Uses about sample * (1 + 1/batch) LLM calls.
   import-archive
             Import the six original GDELT categories from the old daily
             snapshots in data/archive/ (2026-05-14 onward). Their LLM
@@ -128,7 +132,7 @@ def cmd_probe(args) -> int:
 
 
 def cmd_run(args) -> int:
-    from llm_filter import filter_gdelt_results, API_KEY
+    from llm_filter import filter_gdelt_results, calls_needed, API_KEY
 
     if not API_KEY:
         raise SystemExit("GEMINI_API_KEY is not set: history must be LLM-verified.")
@@ -158,8 +162,7 @@ def cmd_run(args) -> int:
             break
         by_fips, gstats = collect_gdelt_by_county(a, b, args.categories,
                                                   max_gb=args.max_gb, client=client)
-        needed = len({(c, x.get("url") or x.get("title"))
-                      for bk in by_fips.values() for c, xs in bk.items() for x in xs})
+        needed = calls_needed(by_fips)
         if needed > args.max_llm_calls and b - a > timedelta(days=1):
             # Can never fit one run's budget: retry it one day at a time
             # (else a scheduled run would stop at this chunk every day).
@@ -220,6 +223,68 @@ def cmd_run(args) -> int:
               "totals": totals,
               "total_gb": round(sum(c["gb"] for c in done), 2),
               "chunks": done[-10:]})
+    return 0
+
+
+def cmd_compare(args) -> int:
+    import llm_filter as L
+
+    if not L.API_KEY:
+        raise SystemExit("GEMINI_API_KEY is not set.")
+    batch = args.batch_size or L.BATCH_SIZE
+    if batch < 2:
+        raise SystemExit("Set --batch-size (or GEMINI_BATCH_SIZE) to 2 or more.")
+    start, end = _day(args.start), _history_end(_day(args.end), required=False)
+    by_fips, _ = collect_gdelt_by_county(start, end, args.categories,
+                                         max_gb=args.max_gb, client=_build_client())
+    unique = L._unique_articles(by_fips)
+    # An even spread of the sample over the categories, in a stable order.
+    per_cat: dict[str, list] = {}
+    for k in sorted(unique):
+        per_cat.setdefault(k[0], []).append(k)
+    sample, i = [], 0
+    while len(sample) < args.sample and any(per_cat.values()):
+        cat = sorted(per_cat)[i % len(per_cat)]
+        if per_cat[cat]:
+            sample.append(per_cat[cat].pop(0))
+        i += 1
+        per_cat = {c: v for c, v in per_cat.items() if v}
+        if not per_cat:
+            break
+    fields = ("match", "subtype", "target_type", "financial_institution", "violent",
+              "fatalities", "injuries", "arrest", "event_date")
+    single: dict = {}
+    for k in sample:
+        try:
+            single[k] = L.parse_verdict(k[0], L._call_gemini(L._build_prompt(k[0], unique[k])))
+        except L.GeminiError as e:
+            log.warning("single call failed: %s", e)
+        time.sleep(L.DELAY_BETWEEN_CALLS)
+    batched: dict = {}
+    for unit in L._work_units(sorted(sample, key=lambda k: (L._priority(k[0]), k[1])), batch):
+        try:
+            text = L._call_gemini(L._build_batch_prompt(unit[0][0], [unique[k] for k in unit]),
+                                  schema=L.BATCH_RESPONSE_SCHEMA,
+                                  max_tokens=L.MAX_OUTPUT_TOKENS + L.BATCH_TOKENS_PER_ITEM * len(unit))
+            for j, v in L.parse_batch(unit[0][0], text, len(unit)).items():
+                batched[unit[j - 1]] = v
+        except L.GeminiError as e:
+            log.warning("batch call failed: %s", e)
+        time.sleep(L.DELAY_BETWEEN_CALLS)
+    both = [k for k in sample if k in single and k in batched]
+    agree = {f: sum(single[k][f] == batched[k][f] for k in both) for f in fields}
+    flips = [{"category": k[0], "title": unique[k].get("title"),
+              "single": single[k]["match"], "batched": batched[k]["match"]}
+             for k in both if single[k]["match"] != batched[k]["match"]]
+    kept_single = sum(single[k]["match"] for k in both)
+    kept_batched = sum(batched[k]["match"] for k in both)
+    _summary({"mode": "compare", "window": [start.isoformat(), end.isoformat()],
+              "batch_size": batch, "model": L.MODEL, "sample": len(sample),
+              "single_ok": len(single), "batched_ok": len(batched), "compared": len(both),
+              "kept_single": kept_single, "kept_batched": kept_batched,
+              "agreement_pct": {f: round(100 * n / len(both), 1) if both else None
+                                for f, n in agree.items()},
+              "match_flips": flips[:40]})
     return 0
 
 
@@ -294,7 +359,7 @@ def main(argv=None) -> int:
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("mode", choices=["estimate", "probe", "run", "import-archive"])
+    p.add_argument("mode", choices=["estimate", "probe", "run", "compare", "import-archive"])
     p.add_argument("--start", help="first UTC day, YYYY-MM-DD (inclusive)")
     p.add_argument("--end", help="last UTC day, YYYY-MM-DD (exclusive)")
     p.add_argument("--categories", default=",".join(THREAT_CATEGORIES),
@@ -306,6 +371,10 @@ def main(argv=None) -> int:
                    help="refuse any chunk that would scan more than this")
     p.add_argument("--max-minutes", type=float, default=300.0,
                    help="stop starting new chunks after this long")
+    p.add_argument("--sample", type=int, default=120,
+                   help="compare: articles to classify both ways")
+    p.add_argument("--batch-size", type=int, default=0,
+                   help="compare: articles per batched call (default GEMINI_BATCH_SIZE)")
     args = p.parse_args(argv)
     args.categories = [c.strip() for c in args.categories.split(",") if c.strip()]
     bad = [c for c in args.categories if c not in GDELT_CATEGORIES]
@@ -316,7 +385,7 @@ def main(argv=None) -> int:
     if args.chunk_days < 1:
         p.error("--chunk-days must be >= 1")
     return {"estimate": cmd_estimate, "probe": cmd_probe, "run": cmd_run,
-            "import-archive": cmd_import_archive}[args.mode](args)
+            "compare": cmd_compare, "import-archive": cmd_import_archive}[args.mode](args)
 
 
 if __name__ == "__main__":

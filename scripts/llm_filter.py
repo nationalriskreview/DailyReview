@@ -10,7 +10,11 @@ annotated with those fields (see ANNOTATION_FIELDS).
 
 Sized for Gemini Flash free tier:
   - 15 RPM   (we sleep ~4.5s between calls)
-  - 1500 RPD (we cap at MAX_CALLS_PER_RUN)
+  - a daily request cap (we cap at MAX_CALLS_PER_RUN)
+The free tier limits requests, not tokens, so GEMINI_BATCH_SIZE > 1 classifies
+that many articles of one category per call (one JSON result per article, by
+id). An article missing from a batch reply is left unverified, like a failed
+call. GEMINI_BATCH_SIZE=1 (the default) keeps one call per article.
 
 Gracefully degrades: if GEMINI_API_KEY is unset or a call fails (after
 retrying 429/5xx/network errors), that article is passed through unchanged
@@ -47,6 +51,9 @@ MAX_ATTEMPTS = int(os.environ.get("GEMINI_MAX_ATTEMPTS", "3"))
 RETRY_BACKOFF_SEC = float(os.environ.get("GEMINI_RETRY_BACKOFF_SEC", "10"))
 MAX_CONSECUTIVE_ERRORS = int(os.environ.get("GEMINI_MAX_CONSECUTIVE_ERRORS", "10"))
 MAX_OUTPUT_TOKENS = int(os.environ.get("GEMINI_MAX_OUTPUT_TOKENS", "256"))
+BATCH_SIZE = max(1, int(os.environ.get("GEMINI_BATCH_SIZE", "1")))
+# Output budget per article in a batch reply (one verdict object is ~60-90 tokens).
+BATCH_TOKENS_PER_ITEM = int(os.environ.get("GEMINI_BATCH_TOKENS_PER_ITEM", "160"))
 LOG_SAMPLES = int(os.environ.get("GDELT_LOG_SAMPLES", "5"))
 # A "match" whose event_date is more than this many days before publication
 # is coverage of an old incident (arrest, trial, sentencing): rejected as stale.
@@ -170,6 +177,20 @@ RESPONSE_SCHEMA = {
     "required": ["match", "subtype", "target_type", "financial_institution",
                  "violent", "fatalities", "injuries", "arrest", "event_date"],
 }
+BATCH_RESPONSE_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "results": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {"id": {"type": "INTEGER"}, **RESPONSE_SCHEMA["properties"]},
+                "required": ["id", *RESPONSE_SCHEMA["required"]],
+            },
+        },
+    },
+    "required": ["results"],
+}
 # Set to False for the rest of the run if the API rejects the schema (HTTP 400
 # naming it); the prompt still asks for the same JSON object.
 _use_schema = True
@@ -242,6 +263,62 @@ def _build_prompt(category: str, article: dict) -> str:
     )
 
 
+_FIELDS_SPEC = (
+    '  "target_type": one of [{targets}]\n'
+    '  "financial_institution": true if a bank, credit union, ATM, armored '
+    "cash vehicle, or other financial institution or its staff is the "
+    "location or target, else false\n"
+    '  "violent": true if anyone was physically attacked or weapons were '
+    "used, false if not, null if unknown\n"
+    '  "fatalities": number killed if the title states it, else null\n'
+    '  "injuries": number injured if the title states it, else null\n'
+    '  "arrest": true if an arrest or charge is reported, else null\n'
+    '  "event_date": the date the underlying incident occurred (or is '
+    "scheduled), as YYYY-MM-DD, if it can be determined — for arrests or "
+    "court news, the date of the original incident, not of the arrest or "
+    "hearing; else null\n"
+)
+
+
+def _build_batch_prompt(category: str, articles: list[dict]) -> str:
+    """The single-article prompt's rules, applied to several articles of one
+    category at once; each is judged on its own and answered by its id."""
+    definition = CATEGORY_DEFINITIONS.get(category, category)
+    subtypes = ", ".join(SUBTYPES.get(category, ["other"]))
+    listing = "".join(
+        f"[{i}] Title: {a.get('title') or '(no title)'}\n"
+        f"    Domain: {a.get('domain') or ''}\n"
+        f"    URL: {a.get('url') or ''}\n"
+        f"    Published: {_published(a)}\n"
+        for i, a in enumerate(articles, 1))
+    return (
+        "You are evaluating news articles to identify real-world events.\n"
+        "Consider the domain's reputation. Prioritize local news, .gov, or .edu. "
+        "Be highly skeptical of generic content aggregator sites.\n\n"
+        f'Category "{category}" means: {definition}.\n\n'
+        f"Articles ({len(articles)}):\n{listing}\n"
+        "Judge EACH article independently. For each, decide whether it reports "
+        "a real event matching that definition, at a specific location in the "
+        "United States, whose underlying incident is recent relative to its "
+        "publication time (happening now, within the past 7 days, or scheduled "
+        "for the next few days). An arrest, charge, court hearing, or sentencing "
+        "for an incident that happened more than 7 days before publication is "
+        "NOT a match — the incident was already counted when it happened. "
+        "match=false also for opinion/analysis, historical retrospectives, "
+        "anniversaries, planned-then-cancelled or resolved events, fiction, or "
+        "unrelated topics. Several articles may describe the same incident: "
+        "judge each one on its own anyway.\n\n"
+        'Reply with a JSON object only: {"results": [...]}, one entry per '
+        "article, each with:\n"
+        '  "id": the article\'s number in brackets\n'
+        '  "match": true or false\n'
+        f'  "subtype": one of [{subtypes}], or null when match is false\n'
+        + _FIELDS_SPEC.format(targets=", ".join(TARGET_TYPES))
+        + "Base every field only on that article's title, domain, and URL; use "
+        "null rather than guessing."
+    )
+
+
 class GeminiError(Exception):
     """A call that produced no usable verdict; `kind` is a short label for stats."""
 
@@ -250,14 +327,15 @@ class GeminiError(Exception):
         self.kind = kind
 
 
-def _call_gemini_once(prompt: str) -> str:
+def _call_gemini_once(prompt: str, schema: dict | None = None,
+                      max_tokens: int | None = None) -> str:
     gen = {
         "temperature": 0.0,
-        "maxOutputTokens": MAX_OUTPUT_TOKENS,
+        "maxOutputTokens": max_tokens or MAX_OUTPUT_TOKENS,
         "responseMimeType": "application/json",
     }
     if _use_schema:
-        gen["responseSchema"] = RESPONSE_SCHEMA
+        gen["responseSchema"] = schema or RESPONSE_SCHEMA
     body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen}
     url = f"{ENDPOINT}?key={API_KEY}"
     req = urllib.request.Request(
@@ -300,20 +378,26 @@ def _schema_rejected(err: GeminiError) -> bool:
                            "generation_config", "generationconfig"))
 
 
-def _call_gemini(prompt: str) -> str:
+def _call_gemini(prompt: str, schema: dict | None = None,
+                 max_tokens: int | None = None) -> str:
     """Raw model text; retries rate limits, 5xx and network errors.
     Raises GeminiError when no response could be obtained."""
     global _use_schema
+    kw = {}
+    if schema is not None:
+        kw["schema"] = schema
+    if max_tokens is not None:
+        kw["max_tokens"] = max_tokens
     for attempt in range(MAX_ATTEMPTS):
         try:
-            return _call_gemini_once(prompt)
+            return _call_gemini_once(prompt, **kw)
         except GeminiError as e:
             if _use_schema and _schema_rejected(e):
                 log.warning("Gemini rejected the response schema (%s); "
                             "continuing without it", e)
                 _use_schema = False
                 try:
-                    return _call_gemini_once(prompt)
+                    return _call_gemini_once(prompt, **kw)
                 except GeminiError as e2:
                     e = e2
                     if attempt + 1 >= MAX_ATTEMPTS or not _retryable(e):
@@ -368,6 +452,35 @@ def parse_verdict(category: str, text: str) -> dict:
             raise GeminiError("bad_output", t[:80])
     if not isinstance(obj, dict) or not isinstance(obj.get("match"), bool):
         raise GeminiError("bad_output", t[:80])
+    return _normalize(category, obj)
+
+
+def parse_batch(category: str, text: str, n: int) -> dict[int, dict]:
+    """Batch reply -> {id (1..n): verdict}. Entries with a bad id or no usable
+    `match` are skipped (those articles stay unverified); a reply that is not a
+    results object raises GeminiError('bad_output')."""
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    try:
+        obj = json.loads(t)
+    except json.JSONDecodeError:
+        raise GeminiError("bad_output", t[:80])
+    results = obj.get("results") if isinstance(obj, dict) else obj
+    if not isinstance(results, list):
+        raise GeminiError("bad_output", t[:80])
+    out: dict[int, dict] = {}
+    for r in results:
+        if not isinstance(r, dict) or not isinstance(r.get("match"), bool):
+            continue
+        i = r.get("id")
+        if isinstance(i, str) and i.strip().isdigit():
+            i = int(i.strip())
+        if isinstance(i, bool) or not isinstance(i, int) or not 1 <= i <= n or i in out:
+            continue
+        out[i] = _normalize(category, r)
+    return out
+
+
+def _normalize(category: str, obj: dict) -> dict:
     match = obj["match"]
     subtype = obj.get("subtype")
     allowed = SUBTYPES.get(category, ["other"])
@@ -440,6 +553,36 @@ def _priority(category: str) -> int:
         return len(CATEGORY_PRIORITY)
 
 
+def _unique_articles(gdelt_by_fips) -> dict[tuple[str, str], dict]:
+    unique: dict[tuple[str, str], dict] = {}
+    for buckets in gdelt_by_fips.values():
+        for category, articles in buckets.items():
+            for art in articles:
+                unique.setdefault(_article_key(category, art), art | {"_category": category})
+    return unique
+
+
+def _work_units(keys: list[tuple[str, str]], batch_size: int) -> list[list[tuple[str, str]]]:
+    """Ordered keys -> call units: single keys, or up to batch_size keys of
+    one category."""
+    if batch_size <= 1:
+        return [[k] for k in keys]
+    units: list[list[tuple[str, str]]] = []
+    for k in keys:
+        if units and units[-1][0][0] == k[0] and len(units[-1]) < batch_size:
+            units[-1].append(k)
+        else:
+            units.append([k])
+    return units
+
+
+def calls_needed(gdelt_by_fips, batch_size: int | None = None) -> int:
+    """Gemini calls filter_gdelt_results needs to classify every article."""
+    unique = _unique_articles(gdelt_by_fips)
+    order = sorted(unique, key=lambda k: (_priority(k[0]), k[1]))
+    return len(_work_units(order, BATCH_SIZE if batch_size is None else batch_size))
+
+
 def filter_gdelt_results(
     gdelt_by_fips: dict[str, dict[str, list[dict]]],
     counties_by_fips: dict[str, dict] | None = None,
@@ -456,11 +599,7 @@ def filter_gdelt_results(
     cap = MAX_CALLS_PER_RUN if max_calls is None else max_calls
     # 1. Collect each unique (category, article) once — an article tagged to N
     #    counties would otherwise be classified N times with the same answer.
-    unique: dict[tuple[str, str], dict] = {}
-    for buckets in gdelt_by_fips.values():
-        for category, articles in buckets.items():
-            for art in articles:
-                unique.setdefault(_article_key(category, art), art | {"_category": category})
+    unique = _unique_articles(gdelt_by_fips)
     order = sorted(unique, key=lambda k: (_priority(k[0]), k[1]))
 
     by_cat: dict[str, dict[str, int]] = {}
@@ -484,8 +623,8 @@ def filter_gdelt_results(
     else:
         log.info("LLM filter: %d unique articles to classify (model=%s, cap=%d)",
                  len(unique), MODEL, cap)
-    for key in order:
-        category = key[0]
+    for unit in _work_units(order, BATCH_SIZE):
+        category = unit[0][0]
         if skipped_reason:
             continue
         if calls_used >= cap:
@@ -494,11 +633,26 @@ def filter_gdelt_results(
             continue
         calls_used += 1
         try:
-            text = _call_gemini(_build_prompt(category, unique[key]))
-            v = parse_verdict(category, text)
-            if is_stale(v, unique[key]):
-                v = {**v, "match": False, "stale": True}
-            verdicts[key] = v
+            if len(unit) == 1 and BATCH_SIZE <= 1:
+                key = unit[0]
+                v = parse_verdict(category, _call_gemini(_build_prompt(category, unique[key])))
+                got = {key: v}
+            else:
+                text = _call_gemini(
+                    _build_batch_prompt(category, [unique[k] for k in unit]),
+                    schema=BATCH_RESPONSE_SCHEMA,
+                    max_tokens=MAX_OUTPUT_TOKENS + BATCH_TOKENS_PER_ITEM * len(unit))
+                by_id = parse_batch(category, text, len(unit))
+                got = {unit[i - 1]: v for i, v in by_id.items()}
+                missing = len(unit) - len(got)
+                if missing:
+                    error_kinds["batch_missing"] = error_kinds.get("batch_missing", 0) + missing
+                    if not got:
+                        raise GeminiError("bad_output", "no usable results in batch reply")
+            for key, v in got.items():
+                if is_stale(v, unique[key]):
+                    v = {**v, "match": False, "stale": True}
+                verdicts[key] = v
             consecutive_errors = 0
         except GeminiError as e:
             errors += 1
@@ -579,6 +733,7 @@ def filter_gdelt_results(
         "rejected_stale": sum(s["rejected_stale"] for s in by_cat.values()),
         "by_category": by_cat,
         "model": MODEL,
+        "batch_size": BATCH_SIZE,
     }
     if skipped_reason:
         stats["skipped_reason"] = skipped_reason

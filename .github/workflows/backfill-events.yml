@@ -17,9 +17,9 @@ name: Backfill Incident History
   workflow_dispatch:
     inputs:
       mode:
-        description: "estimate (free dry run) | probe (query + filters, no LLM) | run | import-archive"
+        description: "estimate (free dry run) | probe (query + filters, no LLM) | run | compare (batched vs single verdicts, nothing written) | import-archive"
         type: choice
-        options: [estimate, probe, run, import-archive]
+        options: [estimate, probe, run, compare, import-archive]
         default: estimate
       start:
         description: "First UTC day, YYYY-MM-DD (not used by import-archive)"
@@ -45,6 +45,14 @@ name: Backfill Incident History
         description: "Days per chunk (7 scans ~45% fewer bytes than 1: each chunk also reads the following day)"
         type: string
         default: "7"
+      batch_size:
+        description: "Articles per Gemini call (1 = one call per article)"
+        type: string
+        default: ""
+      delay_sec:
+        description: "Seconds between Gemini calls (4.5 suits the free tier's 15/min)"
+        type: string
+        default: ""
       publish:
         description: "Commit and push data/events/history (run / import-archive)"
         type: boolean
@@ -61,6 +69,7 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
   SCHEDULE_START: "2025-12-01"
   SCHEDULE_MAX_LLM_CALLS: "700"
+  SCHEDULE_BATCH_SIZE: "1"
 
 jobs:
   backfill:
@@ -92,7 +101,11 @@ jobs:
           CHUNK_DAYS: ${{ inputs.chunk_days || '7' }}
           GCP_SA_KEY_JSON: ${{ secrets.GCP_SA_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BATCH_SIZE: ${{ inputs.batch_size }}
+          DELAY_SEC: ${{ inputs.delay_sec }}
         run: |
+          export GEMINI_BATCH_SIZE="${BATCH_SIZE:-$SCHEDULE_BATCH_SIZE}"
+          export GEMINI_DELAY_SEC="${DELAY_SEC:-4.5}"
           # Scheduled runs: continue the default backfill up to today.
           START="${START:-$SCHEDULE_START}"
           END="${END:-$(date -u +%Y-%m-%d)}"
