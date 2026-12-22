@@ -100,7 +100,9 @@ jobs:
           MAX_GB: ${{ inputs.max_gb || '300' }}
           CHUNK_DAYS: ${{ inputs.chunk_days || '7' }}
           GCP_SA_KEY_JSON: ${{ secrets.GCP_SA_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # A separate (paid) key for the backfill, when set, so it never shares
+          # the daily collection's free-tier quota; else the daily key.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_BACKFILL_API_KEY || secrets.GEMINI_API_KEY }}
           BATCH_SIZE: ${{ inputs.batch_size }}
           DELAY_SEC: ${{ inputs.delay_sec }}
         run: |
