@@ -10,60 +10,63 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 21 at 8:49PM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
+        "event": "Freeze Warning",
+        "headline": "Freeze Warning issued December 22 at 6:50PM PST until December 24 at 8:00AM PST by NWS Los Angeles/Oxnard CA",
         "severity": "Severe",
         "urgency": "Expected",
-        "effective": "2026-12-21T20:49:00-08:00",
-        "expires": "2026-12-22T09:00:00-08:00",
+        "effective": "2026-12-22T18:50:00-08:00",
+        "expires": "2026-12-23T09:00:00-08:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.093a8373f743a1617c5af5aab209e269214c4a54.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.58e81f9babbd48ba020e6f3f598222a5b1482bea.002.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.093a8373f743a1617c5af5aab209e269214c4a54.001.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.58e81f9babbd48ba020e6f3f598222a5b1482bea.002.1"
         ],
         "count": 1
       },
       {
-        "event": "High Wind Warning",
-        "headline": "High Wind Warning issued December 21 at 7:17PM PST until December 22 at 6:00PM PST by NWS Los Angeles/Oxnard CA",
+        "event": "Extreme Cold Warning",
+        "headline": "Extreme Cold Warning issued December 22 at 6:50PM PST until December 23 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
         "severity": "Severe",
         "urgency": "Expected",
-        "effective": "2026-12-21T19:17:00-08:00",
-        "expires": "2026-12-22T10:00:00-08:00",
+        "effective": "2026-12-22T18:50:00-08:00",
+        "expires": "2026-12-23T09:00:00-08:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2ad2a0c9c936988cb2ca0818d6fb6fcb4d6f0270.002.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.58e81f9babbd48ba020e6f3f598222a5b1482bea.001.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2ad2a0c9c936988cb2ca0818d6fb6fcb4d6f0270.002.1",
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2ad2a0c9c936988cb2ca0818d6fb6fcb4d6f0270.001.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.58e81f9babbd48ba020e6f3f598222a5b1482bea.001.1"
         ],
-        "count": 2
+        "count": 1
       }
     ],
-    "protest": [
+    "protest": [],
+    "utility_outage": [
       {
-        "title": "Protesters rally ahead of Christmas, demand ICE leave U.S. airports",
-        "url": "https://timesofsandiego.com/immigration/2026/12/21/protesters-demand-ice-out-airports/",
-        "domain": "timesofsandiego.com",
-        "seendate": "20261222031500",
-        "is_new": true,
+        "title": "Outage in West LA, Koreatown leaves thousands of LADWP customers without power",
+        "url": "https://www.nbclosangeles.com/news/local/outage-in-west-la-koreatown-leaves-thousands-of-ladwp-customers-without-power/3985392/",
+        "domain": "nbclosangeles.com",
+        "seendate": "20261222171500",
+        "is_new": false,
         "sources": [
           {
-            "url": "https://timesofsandiego.com/immigration/2026/12/21/protesters-demand-ice-out-airports/",
-            "domain": "timesofsandiego.com"
+            "url": "https://www.nbclosangeles.com/news/local/outage-in-west-la-koreatown-leaves-thousands-of-ladwp-customers-without-power/3985392/",
+            "domain": "nbclosangeles.com"
+          },
+          {
+            "url": "https://cedarnews.net/newstasks/1322084/outage-west-la-koreatown-leaves-thousands-ladwp/",
+            "domain": "cedarnews.net"
           }
         ],
         "llm_verified": true,
-        "subtype": "rally",
-        "target_type": "transportation",
+        "subtype": "power_outage",
+        "target_type": "residential",
         "financial_institution": false,
         "violent": false,
         "fatalities": null,
         "injuries": null,
         "arrest": null,
-        "event_date": "2026-12-21"
+        "event_date": "2026-12-22"
       }
     ],
-    "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
@@ -71,30 +74,7 @@
     "bank_incident": [],
     "workplace_violence": [],
     "executive_threat": [],
-    "online_threat": [
-      {
-        "title": "Male Juvenile Arrested on Suspicion of Online Threats to Coachella Mosque",
-        "url": "https://mynewsla.com/crime/2026/12/21/male-juvenile-arrested-on-suspicion-of-online-threats-to-coachella-mosque/",
-        "domain": "mynewsla.com",
-        "seendate": "20261221210000",
-        "is_new": false,
-        "sources": [
-          {
-            "url": "https://mynewsla.com/crime/2026/12/21/male-juvenile-arrested-on-suspicion-of-online-threats-to-coachella-mosque/",
-            "domain": "mynewsla.com"
-          }
-        ],
-        "llm_verified": true,
-        "subtype": "threat_post",
-        "target_type": "religious",
-        "financial_institution": false,
-        "violent": false,
-        "fatalities": null,
-        "injuries": null,
-        "arrest": true,
-        "event_date": "2026-12-21"
-      }
-    ],
+    "online_threat": [],
     "wildfires": [],
     "transit": [],
     "amtrak": [],
@@ -102,41 +82,40 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 4,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 4,
+      "precip_probability_pct": 8,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 63.0,
+      "high_temp_f": 65.0,
       "low_temp_f": 33.0,
-      "high_apparent_temp_f": 63.0,
-      "low_apparent_temp_f": 26.0,
-      "max_wind_mph": 24.2,
-      "max_wind_gust_mph": 35.7,
-      "thunder_probability_pct": 4,
+      "high_apparent_temp_f": 65.0,
+      "low_apparent_temp_f": 21.0,
+      "max_wind_mph": 23.0,
+      "max_wind_gust_mph": 34.5,
+      "thunder_probability_pct": 6,
       "lightning_activity_level": null,
       "weather": [
-        "light rain",
-        "moderate rain"
+        "light rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 52,
-      "category": "Moderate",
-      "aqi_24h_max": 64,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 6.5,
-      "pm10": 8.4,
-      "ozone": 40.0,
-      "nitrogen_dioxide": 26.1,
-      "observed_at": "2026-12-22T09:00",
+      "us_aqi": 25,
+      "category": "Good",
+      "aqi_24h_max": 42,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 9.6,
+      "pm10": 9.9,
+      "ozone": 0.0,
+      "nitrogen_dioxide": 47.4,
+      "observed_at": "2026-12-23T10:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T09:52:28.558201+00:00"
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T10:48:32.182826+00:00"
 }

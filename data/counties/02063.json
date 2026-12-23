@@ -10,11 +10,32 @@
   "alerts": {
     "weather": [
       {
-        "event": "Extreme Cold Forecast",
-        "headline": "Apparent temperature expected to drop to -1.0°F in next 24h",
+        "event": "Blizzard Warning",
+        "headline": "Blizzard Warning issued December 22 at 11:14PM AKST until December 24 at 3:00AM AKST by NWS Anchorage AK",
+        "severity": "Extreme",
+        "urgency": "Expected",
+        "effective": "2026-12-22T23:14:00-09:00",
+        "expires": "2026-12-23T16:00:00-09:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8805ff1ba4505b9275d46701295c952f1eea0bf7.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8805ff1ba4505b9275d46701295c952f1eea0bf7.001.1"
+        ],
+        "count": 1
+      },
+      {
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 22 at 8:29PM AKST until December 23 at 6:00PM AKST by NWS Anchorage AK",
         "severity": "Severe",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=60.9601&lon=-146.2031"
+        "urgency": "Expected",
+        "effective": "2026-12-22T20:29:00-09:00",
+        "expires": "2026-12-23T06:00:00-09:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0b99444a3775abc30cb4ed9f371b93b93954a784.001.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0b99444a3775abc30cb4ed9f371b93b93954a784.001.2"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -34,43 +55,46 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.52,
+      "precip_in_24h": 1.49,
       "precip_probability_pct": 100,
-      "snow_in_24h": 2.5,
+      "snow_in_24h": 12.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 42.0,
-      "low_temp_f": 10.0,
-      "high_apparent_temp_f": 29.0,
-      "low_apparent_temp_f": -1.0,
-      "max_wind_mph": 50.6,
-      "max_wind_gust_mph": 64.4,
+      "high_temp_f": 43.0,
+      "low_temp_f": 22.0,
+      "high_apparent_temp_f": 32.0,
+      "low_apparent_temp_f": 5.0,
+      "max_wind_mph": 67.9,
+      "max_wind_gust_mph": 82.9,
       "thunder_probability_pct": null,
       "lightning_activity_level": null,
       "weather": [
-        "light snow",
         "light rain",
-        "moderate rain",
-        "moderate snow"
+        "light snow",
+        "heavy snow",
+        "blowing snow",
+        "moderate snow",
+        "heavy rain",
+        "moderate rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 37,
+      "us_aqi": 40,
       "category": "Good",
       "aqi_24h_max": 41,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.2,
-      "pm10": 2.0,
-      "ozone": 85.0,
-      "nitrogen_dioxide": 0.1,
-      "observed_at": "2026-12-22T09:00",
+      "pm2_5": 0.3,
+      "pm10": 0.3,
+      "ozone": 88.0,
+      "nitrogen_dioxide": 0.4,
+      "observed_at": "2026-12-23T10:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T09:52:28.558201+00:00"
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T10:48:32.182826+00:00"
 }

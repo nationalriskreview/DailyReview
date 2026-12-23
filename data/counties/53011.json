@@ -8,9 +8,47 @@
     "lon": -122.485953
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 23 at 1:30AM PST until December 25 at 4:00PM PST by NWS Portland OR",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-23T01:30:00-08:00",
+        "expires": "2026-12-23T16:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cdd0aee2de920e6733394775de0754fc42fbb94c.001.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cdd0aee2de920e6733394775de0754fc42fbb94c.001.2"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
-    "utility_outage": [],
+    "utility_outage": [
+      {
+        "title": "Nearly 150,000 remain without power across WA as storm recovery continues",
+        "url": "https://www.kiro7.com/news/local/nearly-150000-remain-without-power-across-wa-storm-recovery-continues/JERN5ZRYK5DBXE3OH3LS53E77A/",
+        "domain": "kiro7.com",
+        "seendate": "20261222203000",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://www.kiro7.com/news/local/nearly-150000-remain-without-power-across-wa-storm-recovery-continues/JERN5ZRYK5DBXE3OH3LS53E77A/",
+            "domain": "kiro7.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "power_outage",
+        "target_type": "residential",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-22"
+      }
+    ],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
@@ -26,41 +64,40 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.04,
-      "precip_probability_pct": 48,
+      "precip_in_24h": 0.1,
+      "precip_probability_pct": 68,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 41.0,
-      "low_temp_f": 33.0,
+      "high_temp_f": 45.0,
+      "low_temp_f": 38.0,
       "high_apparent_temp_f": 41.0,
-      "low_apparent_temp_f": 33.0,
-      "max_wind_mph": 3.5,
-      "max_wind_gust_mph": 5.8,
-      "thunder_probability_pct": 3,
+      "low_apparent_temp_f": 36.0,
+      "max_wind_mph": 9.2,
+      "max_wind_gust_mph": 18.4,
+      "thunder_probability_pct": 4,
       "lightning_activity_level": null,
       "weather": [
-        "light rain",
-        "light snow"
+        "light rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 29,
+      "us_aqi": 44,
       "category": "Good",
-      "aqi_24h_max": 30,
+      "aqi_24h_max": 47,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 3.7,
-      "pm10": 3.9,
-      "ozone": 51.0,
-      "nitrogen_dioxide": 13.3,
-      "observed_at": "2026-12-22T09:00",
+      "pm2_5": 7.0,
+      "pm10": 7.7,
+      "ozone": 48.0,
+      "nitrogen_dioxide": 17.3,
+      "observed_at": "2026-12-23T10:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T09:52:28.558201+00:00"
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T10:48:32.182826+00:00"
 }

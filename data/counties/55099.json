@@ -8,7 +8,22 @@
     "lon": -90.35965
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 23 at 12:42AM CST until December 24 at 12:00PM CST by NWS Duluth MN",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-23T00:42:00-06:00",
+        "expires": "2026-12-23T12:45:00-06:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6399b071d79410c5641c1f559fd94d6e03b8e080.002.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6399b071d79410c5641c1f559fd94d6e03b8e080.002.2"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -26,43 +41,44 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.08,
-      "precip_probability_pct": 58,
-      "snow_in_24h": 0.0,
-      "ice_in_24h": 0.01,
-      "high_temp_f": 41.0,
-      "low_temp_f": 28.0,
-      "high_apparent_temp_f": 41.0,
-      "low_apparent_temp_f": 17.0,
-      "max_wind_mph": 15.0,
-      "max_wind_gust_mph": 28.8,
+      "precip_in_24h": 0.72,
+      "precip_probability_pct": 98,
+      "snow_in_24h": 1.5,
+      "ice_in_24h": 0.04,
+      "high_temp_f": 38.0,
+      "low_temp_f": 29.0,
+      "high_apparent_temp_f": 38.0,
+      "low_apparent_temp_f": 20.0,
+      "max_wind_mph": 10.4,
+      "max_wind_gust_mph": 20.7,
       "thunder_probability_pct": 7,
       "lightning_activity_level": null,
       "weather": [
-        "light snow",
-        "light freezing drizzle",
         "light drizzle",
-        "light rain"
+        "very_light drizzle",
+        "light freezing rain",
+        "light snow",
+        "light sleet"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 39,
+      "us_aqi": 30,
       "category": "Good",
-      "aqi_24h_max": 41,
+      "aqi_24h_max": 38,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 8.9,
-      "pm10": 12.2,
-      "ozone": 62.0,
-      "nitrogen_dioxide": 5.0,
-      "observed_at": "2026-12-22T09:00",
+      "pm2_5": 2.1,
+      "pm10": 2.5,
+      "ozone": 50.0,
+      "nitrogen_dioxide": 3.5,
+      "observed_at": "2026-12-23T10:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T09:52:28.558201+00:00"
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T10:48:32.182826+00:00"
 }

@@ -8,7 +8,22 @@
     "lon": -94.405321
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 22 at 9:50PM CST until December 23 at 3:00PM CST by NWS Kansas City/Pleasant Hill MO",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-22T21:50:00-06:00",
+        "expires": "2026-12-23T12:00:00-06:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6ff5b801409cd311e36cbd5a916bd5e283ac0a4.001.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d6ff5b801409cd311e36cbd5a916bd5e283ac0a4.001.2"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -26,41 +41,44 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.17,
-      "precip_probability_pct": 62,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 1.21,
+      "precip_probability_pct": 100,
+      "snow_in_24h": 4.1,
       "ice_in_24h": 0.0,
-      "high_temp_f": 62.0,
-      "low_temp_f": 50.0,
-      "high_apparent_temp_f": 62.0,
-      "low_apparent_temp_f": 46.0,
-      "max_wind_mph": 18.4,
-      "max_wind_gust_mph": 29.9,
-      "thunder_probability_pct": 11,
+      "high_temp_f": 40.0,
+      "low_temp_f": 22.0,
+      "high_apparent_temp_f": 36.0,
+      "low_apparent_temp_f": 7.0,
+      "max_wind_mph": 24.2,
+      "max_wind_gust_mph": 43.7,
+      "thunder_probability_pct": 14,
       "lightning_activity_level": null,
       "weather": [
-        "light rain",
-        "moderate rain"
+        "moderate rain",
+        "light snow",
+        "light sleet",
+        "moderate snow",
+        "blowing snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 36,
+      "us_aqi": 31,
       "category": "Good",
-      "aqi_24h_max": 51,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 2.0,
-      "pm10": 2.1,
-      "ozone": 63.0,
-      "nitrogen_dioxide": 2.8,
-      "observed_at": "2026-12-22T09:00",
+      "aqi_24h_max": 39,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 4.3,
+      "pm10": 5.6,
+      "ozone": 59.0,
+      "nitrogen_dioxide": 2.0,
+      "observed_at": "2026-12-23T10:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T09:52:28.558201+00:00"
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T10:48:32.182826+00:00"
 }

@@ -10,16 +10,31 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 22 at 1:49AM MST until December 23 at 5:00PM MST by NWS Albuquerque NM",
+        "event": "Extreme Cold Warning",
+        "headline": "Extreme Cold Warning issued December 23 at 1:40AM MST until December 24 at 8:00AM MST by NWS Albuquerque NM",
         "severity": "Severe",
         "urgency": "Expected",
-        "effective": "2026-12-22T01:49:00-07:00",
-        "expires": "2026-12-22T11:15:00-07:00",
+        "effective": "2026-12-23T01:40:00-07:00",
+        "expires": "2026-12-23T11:15:00-07:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d7e7da06d1afb0b3b12da6d62dc91ad6d19d1111.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d7c7cc8690730162574b312bcf965db036337daf.001.2",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d7e7da06d1afb0b3b12da6d62dc91ad6d19d1111.001.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d7c7cc8690730162574b312bcf965db036337daf.001.2",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d7c7cc8690730162574b312bcf965db036337daf.005.1"
+        ],
+        "count": 2
+      },
+      {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 22 at 10:37PM MST until December 23 at 5:00PM MST by NWS Albuquerque NM",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-22T22:37:00-07:00",
+        "expires": "2026-12-23T07:00:00-07:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b56b319e2b5f190c020b0582e9045b49fca4c501.002.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b56b319e2b5f190c020b0582e9045b49fca4c501.002.1"
         ],
         "count": 1
       }
@@ -56,42 +71,41 @@
     ],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.1,
-      "precip_probability_pct": 65,
-      "snow_in_24h": 1.0,
+      "precip_in_24h": 0.15,
+      "precip_probability_pct": 58,
+      "snow_in_24h": 2.6,
       "ice_in_24h": 0.0,
-      "high_temp_f": 59.0,
-      "low_temp_f": 30.0,
-      "high_apparent_temp_f": 59.0,
-      "low_apparent_temp_f": 17.0,
-      "max_wind_mph": 24.2,
-      "max_wind_gust_mph": 33.4,
-      "thunder_probability_pct": 3,
+      "high_temp_f": 31.0,
+      "low_temp_f": 13.0,
+      "high_apparent_temp_f": 24.0,
+      "low_apparent_temp_f": 3.0,
+      "max_wind_mph": 17.3,
+      "max_wind_gust_mph": 24.2,
+      "thunder_probability_pct": 5,
       "lightning_activity_level": null,
       "weather": [
         "light snow showers",
-        "light rain showers",
-        "blowing snow"
+        "very_light snow showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 32,
+      "us_aqi": 37,
       "category": "Good",
       "aqi_24h_max": 40,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.2,
-      "pm10": 1.4,
-      "ozone": 70.0,
-      "nitrogen_dioxide": 1.5,
-      "observed_at": "2026-12-22T09:00",
+      "pm2_5": 3.0,
+      "pm10": 5.0,
+      "ozone": 83.0,
+      "nitrogen_dioxide": 0.7,
+      "observed_at": "2026-12-23T10:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T09:52:28.558201+00:00"
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T10:48:32.182826+00:00"
 }

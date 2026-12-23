@@ -8,50 +8,39 @@
     "lon": -101.819944
   },
   "alerts": {
-    "weather": [
-      {
-        "event": "High Wind Warning",
-        "headline": "High Wind Warning issued December 21 at 9:34PM CST until December 22 at 8:00PM CST by NWS Lubbock TX",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-21T21:34:00-06:00",
-        "expires": "2026-12-22T15:15:00-06:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b25e44545a3b9f58961730d82c912bfaa7c7b21e.001.2",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b25e44545a3b9f58961730d82c912bfaa7c7b21e.001.2"
-        ],
-        "count": 1
-      }
-    ],
+    "weather": [],
     "protest": [],
-    "utility_outage": [],
-    "transit_disruption": [],
-    "service_provider_outage": [],
-    "hazmat_incident": [
+    "utility_outage": [
       {
-        "title": "2 sustain life-threatening injuries in Canutillo industrial accident",
-        "url": "https://kvia.com/news/abc-7-alert-center/2026/12/21/2-sustain-life-threatening-injuries-in-canutillo-industrial-accident/",
-        "domain": "kvia.com",
-        "seendate": "20261221200000",
-        "is_new": false,
+        "title": "Wind storm causes power outages across Lubbock, South Plains",
+        "url": "https://www.kcbd.com/2026/12/22/wind-storm-causes-power-outages-across-lubbock-south-plains/",
+        "domain": "kcbd.com",
+        "seendate": "20261223003000",
+        "is_new": true,
         "sources": [
           {
-            "url": "https://kvia.com/news/abc-7-alert-center/2026/12/21/2-sustain-life-threatening-injuries-in-canutillo-industrial-accident/",
-            "domain": "kvia.com"
+            "url": "https://www.kcbd.com/2026/12/22/wind-storm-causes-power-outages-across-lubbock-south-plains/",
+            "domain": "kcbd.com"
+          },
+          {
+            "url": "https://www.fox34.com/2026/12/22/wind-storm-causes-power-outages-across-lubbock-south-plains/",
+            "domain": "fox34.com"
           }
         ],
         "llm_verified": true,
-        "subtype": "other",
-        "target_type": "industrial",
+        "subtype": "power_outage",
+        "target_type": "other",
         "financial_institution": false,
         "violent": false,
         "fatalities": null,
-        "injuries": 2,
+        "injuries": null,
         "arrest": null,
-        "event_date": "2026-12-21"
+        "event_date": "2026-12-22"
       }
     ],
+    "transit_disruption": [],
+    "service_provider_outage": [],
+    "hazmat_incident": [],
     "road_closure": [],
     "bank_incident": [],
     "workplace_violence": [],
@@ -64,42 +53,38 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.02,
-      "precip_probability_pct": 47,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 10,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 63.0,
-      "low_temp_f": 45.0,
-      "high_apparent_temp_f": 63.0,
-      "low_apparent_temp_f": 36.0,
-      "max_wind_mph": 35.7,
-      "max_wind_gust_mph": 61.0,
-      "thunder_probability_pct": 47,
+      "high_temp_f": 39.0,
+      "low_temp_f": 27.0,
+      "high_apparent_temp_f": 32.0,
+      "low_apparent_temp_f": 14.0,
+      "max_wind_mph": 21.9,
+      "max_wind_gust_mph": 32.2,
+      "thunder_probability_pct": 1,
       "lightning_activity_level": null,
-      "weather": [
-        "thunderstorms",
-        "light rain showers",
-        "blowing dust"
-      ],
+      "weather": [],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 33,
+      "us_aqi": 32,
       "category": "Good",
-      "aqi_24h_max": 39,
+      "aqi_24h_max": 40,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 5.5,
-      "pm10": 8.9,
-      "ozone": 60.0,
-      "nitrogen_dioxide": 3.8,
-      "observed_at": "2026-12-22T09:00",
+      "pm2_5": 2.5,
+      "pm10": 3.6,
+      "ozone": 77.0,
+      "nitrogen_dioxide": 1.1,
+      "observed_at": "2026-12-23T10:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T09:52:28.558201+00:00"
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T10:48:32.182826+00:00"
 }

@@ -10,11 +10,18 @@
   "alerts": {
     "weather": [
       {
-        "event": "Extreme Cold Forecast",
-        "headline": "Apparent temperature expected to drop to -8.0°F in next 24h",
+        "event": "Extreme Cold Warning",
+        "headline": "Extreme Cold Warning issued December 22 at 6:28PM PST until December 23 at 9:00AM PST by NWS Elko NV",
         "severity": "Severe",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=38.9628&lon=-114.9006"
+        "urgency": "Expected",
+        "effective": "2026-12-22T18:28:00-08:00",
+        "expires": "2026-12-23T04:30:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fd4d956240247354406e165d280f2e012efa90b5.002.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fd4d956240247354406e165d280f2e012efa90b5.002.1"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -37,17 +44,17 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.02,
-      "precip_probability_pct": 30,
-      "snow_in_24h": 0.4,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 46,
+      "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 24.0,
-      "low_temp_f": 7.0,
-      "high_apparent_temp_f": 18.0,
-      "low_apparent_temp_f": -8.0,
-      "max_wind_mph": 20.7,
+      "high_temp_f": 23.0,
+      "low_temp_f": 1.0,
+      "high_apparent_temp_f": 23.0,
+      "low_apparent_temp_f": -24.0,
+      "max_wind_mph": 28.8,
       "max_wind_gust_mph": 34.5,
-      "thunder_probability_pct": 4,
+      "thunder_probability_pct": 2,
       "lightning_activity_level": null,
       "weather": [
         "light snow showers",
@@ -57,18 +64,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 35,
+      "us_aqi": 40,
       "category": "Good",
-      "aqi_24h_max": 40,
+      "aqi_24h_max": 43,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.7,
-      "pm10": 2.4,
-      "ozone": 76.0,
-      "nitrogen_dioxide": 3.3,
-      "observed_at": "2026-12-22T09:00",
+      "pm2_5": 1.1,
+      "pm10": 1.5,
+      "ozone": 82.0,
+      "nitrogen_dioxide": 2.9,
+      "observed_at": "2026-12-23T10:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T09:52:28.558201+00:00"
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T10:48:32.182826+00:00"
 }

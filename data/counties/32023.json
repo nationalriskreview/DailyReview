@@ -10,11 +10,18 @@
   "alerts": {
     "weather": [
       {
-        "event": "Extreme Cold Forecast",
-        "headline": "Apparent temperature expected to drop to -5.0°F in next 24h",
+        "event": "Freeze Warning",
+        "headline": "Freeze Warning issued December 22 at 6:50PM PST until December 24 at 10:00AM PST by NWS Las Vegas NV",
         "severity": "Severe",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=37.9659&lon=-116.4590"
+        "urgency": "Expected",
+        "effective": "2026-12-22T18:50:00-08:00",
+        "expires": "2026-12-23T07:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cd76cf4dbe664a6830c8348174e3e09569bfe3e9.001.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cd76cf4dbe664a6830c8348174e3e09569bfe3e9.001.2"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -37,37 +44,38 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.01,
-      "precip_probability_pct": 15,
-      "snow_in_24h": 0.1,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 25,
+      "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 33.0,
-      "low_temp_f": 11.0,
-      "high_apparent_temp_f": 22.0,
-      "low_apparent_temp_f": -5.0,
-      "max_wind_mph": 28.8,
-      "max_wind_gust_mph": 41.4,
-      "thunder_probability_pct": 1,
+      "high_temp_f": 36.0,
+      "low_temp_f": 7.0,
+      "high_apparent_temp_f": 31.0,
+      "low_apparent_temp_f": -4.0,
+      "max_wind_mph": 25.3,
+      "max_wind_gust_mph": 39.1,
+      "thunder_probability_pct": 2,
       "lightning_activity_level": null,
       "weather": [
-        "light snow showers"
+        "light snow showers",
+        "light rain showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 35,
+      "us_aqi": 39,
       "category": "Good",
-      "aqi_24h_max": 41,
+      "aqi_24h_max": 44,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.9,
-      "pm10": 1.5,
-      "ozone": 67.0,
-      "nitrogen_dioxide": 0.6,
-      "observed_at": "2026-12-22T09:00",
+      "pm2_5": 1.0,
+      "pm10": 1.6,
+      "ozone": 79.0,
+      "nitrogen_dioxide": 0.4,
+      "observed_at": "2026-12-23T10:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T09:52:28.558201+00:00"
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T10:48:32.182826+00:00"
 }
