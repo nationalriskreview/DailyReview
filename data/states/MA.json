@@ -1,10 +1,10 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00",
-  "date": "2026-12-23",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00",
+  "date": "2026-12-24",
   "state": "MA",
   "counties_total": 14,
-  "counties_with_alerts": 7,
+  "counties_with_alerts": 14,
   "counties": {
     "25001": {
       "fips": "25001",
@@ -14,15 +14,15 @@
         "weather": [
           {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 23 at 12:11AM EST until December 25 at 1:00AM EST by NWS Boston/Norton MA",
+            "headline": "High Wind Warning issued December 24 at 12:49AM EST until December 25 at 1:00AM EST by NWS Boston/Norton MA",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-23T00:11:00-05:00",
-            "expires": "2026-12-23T15:00:00-05:00",
+            "effective": "2026-12-24T00:49:00-05:00",
+            "expires": "2026-12-24T15:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2eee3296a2de9f72ffd2eaaac9e9dcdd54c2cd28.001.2",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cd7888bae3ac7cc5821ca25412bb8fdc2d9fd7a.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2eee3296a2de9f72ffd2eaaac9e9dcdd54c2cd28.001.2"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cd7888bae3ac7cc5821ca25412bb8fdc2d9fd7a.001.1"
             ],
             "count": 1
           }
@@ -47,36 +47,36 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 2,
+          "precip_in_24h": 0.82,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 52.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 52.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 10.4,
-          "max_wind_gust_mph": 19.6,
-          "thunder_probability_pct": 11,
+          "high_temp_f": 59.0,
+          "low_temp_f": 50.0,
+          "high_apparent_temp_f": 59.0,
+          "low_apparent_temp_f": 47.0,
+          "max_wind_mph": 26.5,
+          "max_wind_gust_mph": 57.5,
+          "thunder_probability_pct": 18,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "fog",
-            "moderate rain"
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 33,
+          "us_aqi": 42,
           "category": "Good",
-          "aqi_24h_max": 34,
+          "aqi_24h_max": 50,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.9,
-          "pm10": 8.4,
-          "ozone": 74.0,
-          "nitrogen_dioxide": 0.6,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 10.9,
+          "pm10": 18.6,
+          "ozone": 82.0,
+          "nitrogen_dioxide": 1.2,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -86,7 +86,15 @@
       "name": "Berkshire County",
       "state": "MA",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~1.6\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=42.3715&lon=-73.2179"
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -104,39 +112,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 10,
+          "precip_in_24h": 1.63,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 50.0,
-          "low_temp_f": 27.0,
-          "high_apparent_temp_f": 45.0,
-          "low_apparent_temp_f": 20.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 21.9,
-          "thunder_probability_pct": 16,
+          "high_temp_f": 58.0,
+          "low_temp_f": 48.0,
+          "high_apparent_temp_f": 58.0,
+          "low_apparent_temp_f": 42.0,
+          "max_wind_mph": 26.5,
+          "max_wind_gust_mph": 42.6,
+          "thunder_probability_pct": 20,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain",
-            "thunderstorms"
+            "thunderstorms",
+            "moderate rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 23,
+          "us_aqi": 41,
           "category": "Good",
-          "aqi_24h_max": 34,
+          "aqi_24h_max": 42,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.0,
-          "pm10": 6.6,
-          "ozone": 59.0,
-          "nitrogen_dioxide": 8.8,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 4.8,
+          "pm10": 7.9,
+          "ozone": 88.0,
+          "nitrogen_dioxide": 1.3,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -148,16 +156,30 @@
       "alerts": {
         "weather": [
           {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 12:53AM EST by NWS Boston/Norton MA",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-24T00:53:00-05:00",
+            "expires": "2026-12-24T15:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26abd0a4b536c6e0df396b6170e20b7792a413a9.005.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26abd0a4b536c6e0df396b6170e20b7792a413a9.005.1"
+            ],
+            "count": 1
+          },
+          {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 23 at 12:11AM EST until December 25 at 1:00AM EST by NWS Boston/Norton MA",
+            "headline": "High Wind Warning issued December 24 at 12:49AM EST until December 25 at 1:00AM EST by NWS Boston/Norton MA",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-23T00:11:00-05:00",
-            "expires": "2026-12-23T15:00:00-05:00",
+            "effective": "2026-12-24T00:49:00-05:00",
+            "expires": "2026-12-24T15:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2eee3296a2de9f72ffd2eaaac9e9dcdd54c2cd28.001.2",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cd7888bae3ac7cc5821ca25412bb8fdc2d9fd7a.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2eee3296a2de9f72ffd2eaaac9e9dcdd54c2cd28.001.2"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cd7888bae3ac7cc5821ca25412bb8fdc2d9fd7a.001.1"
             ],
             "count": 1
           }
@@ -179,24 +201,23 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 5,
+          "precip_in_24h": 1.83,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 55.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 55.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 9.2,
-          "max_wind_gust_mph": 17.3,
-          "thunder_probability_pct": 15,
+          "high_temp_f": 63.0,
+          "low_temp_f": 51.0,
+          "high_apparent_temp_f": 63.0,
+          "low_apparent_temp_f": 51.0,
+          "max_wind_mph": 28.8,
+          "max_wind_gust_mph": 52.9,
+          "thunder_probability_pct": 23,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "fog",
             "moderate rain",
             "thunderstorms"
           ],
@@ -204,15 +225,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 20,
+          "us_aqi": 38,
           "category": "Good",
-          "aqi_24h_max": 33,
+          "aqi_24h_max": 42,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 3.3,
-          "pm10": 4.9,
-          "ozone": 53.0,
-          "nitrogen_dioxide": 7.4,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 8.1,
+          "pm10": 13.1,
+          "ozone": 82.0,
+          "nitrogen_dioxide": 2.4,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -224,18 +245,100 @@
       "alerts": {
         "weather": [
           {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 23 at 12:11AM EST until December 25 at 1:00AM EST by NWS Boston/Norton MA",
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 12:53AM EST until December 26 at 8:00PM EST by NWS Boston/Norton MA",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-23T00:11:00-05:00",
-            "expires": "2026-12-23T15:00:00-05:00",
+            "effective": "2026-12-24T00:53:00-05:00",
+            "expires": "2026-12-24T15:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2eee3296a2de9f72ffd2eaaac9e9dcdd54c2cd28.001.2",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ebbedc71d0aef46d1c1aad2f0ebafea80f09b68c.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2eee3296a2de9f72ffd2eaaac9e9dcdd54c2cd28.001.2"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ebbedc71d0aef46d1c1aad2f0ebafea80f09b68c.001.1"
             ],
             "count": 1
+          },
+          {
+            "event": "High Wind Warning",
+            "headline": "High Wind Warning issued December 24 at 12:49AM EST until December 25 at 1:00AM EST by NWS Boston/Norton MA",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T00:49:00-05:00",
+            "expires": "2026-12-24T15:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cd7888bae3ac7cc5821ca25412bb8fdc2d9fd7a.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cd7888bae3ac7cc5821ca25412bb8fdc2d9fd7a.001.1"
+            ],
+            "count": 1
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 2,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 0.94,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 59.0,
+          "low_temp_f": 52.0,
+          "high_apparent_temp_f": 59.0,
+          "low_apparent_temp_f": 52.0,
+          "max_wind_mph": 35.7,
+          "max_wind_gust_mph": 58.7,
+          "thunder_probability_pct": 21,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 53,
+          "category": "Moderate",
+          "aqi_24h_max": 56,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 14.8,
+          "pm10": 25.8,
+          "ozone": 87.0,
+          "nitrogen_dioxide": 0.3,
+          "observed_at": "2026-12-24T11:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "25009": {
+      "fips": "25009",
+      "name": "Essex County",
+      "state": "MA",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~1.2\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=42.6427&lon=-70.8649"
           }
         ],
         "protest": [],
@@ -258,96 +361,35 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 2,
+          "precip_in_24h": 1.19,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 54.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 54.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 12.7,
-          "max_wind_gust_mph": 20.7,
+          "high_temp_f": 60.0,
+          "low_temp_f": 47.0,
+          "high_apparent_temp_f": 60.0,
+          "low_apparent_temp_f": 44.0,
+          "max_wind_mph": 24.2,
+          "max_wind_gust_mph": 50.6,
           "thunder_probability_pct": 14,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "fog",
             "moderate rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 33,
+          "us_aqi": 39,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 45,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.2,
-          "pm10": 11.0,
-          "ozone": 74.0,
-          "nitrogen_dioxide": 0.4,
-          "observed_at": "2026-12-23T10:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "25009": {
-      "fips": "25009",
-      "name": "Essex County",
-      "state": "MA",
-      "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 0,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 5,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 52.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 52.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 9.2,
-          "max_wind_gust_mph": 16.1,
-          "thunder_probability_pct": 12,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "fog",
-            "moderate rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 25,
-          "category": "Good",
-          "aqi_24h_max": 33,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 4.1,
-          "pm10": 5.4,
-          "ozone": 55.0,
-          "nitrogen_dioxide": 11.8,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 8.6,
+          "pm10": 14.4,
+          "ozone": 80.0,
+          "nitrogen_dioxide": 1.9,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -357,7 +399,23 @@
       "name": "Franklin County",
       "state": "MA",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 12:53AM EST until December 25 at 7:00PM EST by NWS Boston/Norton MA",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-24T00:53:00-05:00",
+            "expires": "2026-12-24T15:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ebbedc71d0aef46d1c1aad2f0ebafea80f09b68c.003.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ebbedc71d0aef46d1c1aad2f0ebafea80f09b68c.003.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26abd0a4b536c6e0df396b6170e20b7792a413a9.006.1"
+            ],
+            "count": 2
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -375,38 +433,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 19,
+          "precip_in_24h": 2.49,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 50.0,
-          "low_temp_f": 27.0,
-          "high_apparent_temp_f": 50.0,
-          "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 2.3,
-          "max_wind_gust_mph": 8.1,
-          "thunder_probability_pct": 15,
+          "high_temp_f": 61.0,
+          "low_temp_f": 39.0,
+          "high_apparent_temp_f": 61.0,
+          "low_apparent_temp_f": 38.0,
+          "max_wind_mph": 13.8,
+          "max_wind_gust_mph": 33.4,
+          "thunder_probability_pct": 17,
           "lightning_activity_level": null,
           "weather": [
-            "fog",
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 25,
+          "us_aqi": 42,
           "category": "Good",
           "aqi_24h_max": 43,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.9,
-          "pm10": 6.9,
-          "ozone": 40.0,
-          "nitrogen_dioxide": 20.6,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 6.7,
+          "pm10": 10.5,
+          "ozone": 86.0,
+          "nitrogen_dioxide": 2.6,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -416,7 +475,23 @@
       "name": "Hampden County",
       "state": "MA",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 12:53AM EST by NWS Boston/Norton MA",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-24T00:53:00-05:00",
+            "expires": "2026-12-24T15:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26abd0a4b536c6e0df396b6170e20b7792a413a9.007.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26abd0a4b536c6e0df396b6170e20b7792a413a9.007.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26abd0a4b536c6e0df396b6170e20b7792a413a9.008.1"
+            ],
+            "count": 2
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -434,38 +509,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 18,
+          "precip_in_24h": 2.75,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 53.0,
-          "low_temp_f": 26.0,
-          "high_apparent_temp_f": 53.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 8.1,
-          "max_wind_gust_mph": 18.4,
+          "high_temp_f": 62.0,
+          "low_temp_f": 42.0,
+          "high_apparent_temp_f": 62.0,
+          "low_apparent_temp_f": 37.0,
+          "max_wind_mph": 19.6,
+          "max_wind_gust_mph": 43.7,
           "thunder_probability_pct": 19,
           "lightning_activity_level": null,
           "weather": [
-            "fog",
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 30,
+          "us_aqi": 47,
           "category": "Good",
-          "aqi_24h_max": 51,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 7.2,
-          "pm10": 9.0,
-          "ozone": 42.0,
-          "nitrogen_dioxide": 20.4,
-          "observed_at": "2026-12-23T10:00",
+          "aqi_24h_max": 50,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 6.7,
+          "pm10": 10.4,
+          "ozone": 86.0,
+          "nitrogen_dioxide": 2.6,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -475,8 +551,69 @@
       "name": "Hampshire County",
       "state": "MA",
       "alerts": {
-        "weather": [],
-        "protest": [],
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 12:53AM EST by NWS Boston/Norton MA",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-24T00:53:00-05:00",
+            "expires": "2026-12-24T15:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26abd0a4b536c6e0df396b6170e20b7792a413a9.007.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26abd0a4b536c6e0df396b6170e20b7792a413a9.007.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26abd0a4b536c6e0df396b6170e20b7792a413a9.006.1"
+            ],
+            "count": 2
+          }
+        ],
+        "protest": [
+          {
+            "title": "Santa puts UPMC bosses on 'naughty list' in Pittsburgh protest over trans youth care",
+            "url": "https://www.thepinknews.com/2026/12/24/upmc-trans-care-protest-2026/",
+            "domain": "thepinknews.com",
+            "seendate": "20261224020000",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://www.thepinknews.com/2026/12/24/upmc-trans-care-protest-2026/",
+                "domain": "thepinknews.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "healthcare",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-24"
+          },
+          {
+            "title": "Pittsburgh protesters slam hospital for cutting trans care",
+            "url": "https://www.advocate.com/news/upmc-trans-youth-care-protest",
+            "domain": "advocate.com",
+            "seendate": "20261223203000",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.advocate.com/news/upmc-trans-youth-care-protest",
+                "domain": "advocate.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "healthcare",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-23"
+          }
+        ],
         "utility_outage": [],
         "transit_disruption": [],
         "service_provider_outage": [],
@@ -493,38 +630,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 3,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 19,
+          "precip_in_24h": 2.7,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 52.0,
-          "low_temp_f": 27.0,
-          "high_apparent_temp_f": 52.0,
-          "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 13.8,
-          "thunder_probability_pct": 17,
+          "high_temp_f": 62.0,
+          "low_temp_f": 39.0,
+          "high_apparent_temp_f": 62.0,
+          "low_apparent_temp_f": 36.0,
+          "max_wind_mph": 17.3,
+          "max_wind_gust_mph": 39.1,
+          "thunder_probability_pct": 18,
           "lightning_activity_level": null,
           "weather": [
-            "fog",
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 20,
+          "us_aqi": 45,
           "category": "Good",
-          "aqi_24h_max": 42,
+          "aqi_24h_max": 47,
           "aqi_24h_max_category": "Good",
           "pm2_5": 6.9,
-          "pm10": 8.2,
-          "ozone": 40.0,
-          "nitrogen_dioxide": 19.1,
-          "observed_at": "2026-12-23T10:00",
+          "pm10": 11.2,
+          "ozone": 87.0,
+          "nitrogen_dioxide": 1.8,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -534,10 +672,41 @@
       "name": "Middlesex County",
       "state": "MA",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~1.5\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=42.4817&lon=-71.3949"
+          }
+        ],
         "protest": [],
         "utility_outage": [],
-        "transit_disruption": [],
+        "transit_disruption": [
+          {
+            "title": "Freight train cars derail at Framingham, Massachusetts, rail yard",
+            "url": "https://www.wcvb.com/article/freight-train-cars-derail-at-framingham-massachusetts-rail-yard/74782572",
+            "domain": "wcvb.com",
+            "seendate": "20261223203000",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.wcvb.com/article/freight-train-cars-derail-at-framingham-massachusetts-rail-yard/74782572",
+                "domain": "wcvb.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "derailment",
+            "target_type": "transportation",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-23"
+          }
+        ],
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
@@ -552,40 +721,38 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 7,
+          "precip_in_24h": 1.52,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 52.0,
-          "low_temp_f": 28.0,
-          "high_apparent_temp_f": 52.0,
-          "low_apparent_temp_f": 28.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 10.4,
-          "thunder_probability_pct": 15,
+          "high_temp_f": 62.0,
+          "low_temp_f": 39.0,
+          "high_apparent_temp_f": 62.0,
+          "low_apparent_temp_f": 36.0,
+          "max_wind_mph": 19.6,
+          "max_wind_gust_mph": 46.0,
+          "thunder_probability_pct": 13,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "fog",
-            "moderate rain",
-            "thunderstorms"
+            "moderate rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 53,
-          "category": "Moderate",
-          "aqi_24h_max": 57,
+          "us_aqi": 50,
+          "category": "Good",
+          "aqi_24h_max": 54,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 4.8,
-          "pm10": 5.4,
-          "ozone": 25.0,
-          "nitrogen_dioxide": 32.8,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 6.0,
+          "pm10": 8.8,
+          "ozone": 69.0,
+          "nitrogen_dioxide": 12.7,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -598,15 +765,15 @@
         "weather": [
           {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 23 at 12:11AM EST until December 25 at 1:00AM EST by NWS Boston/Norton MA",
+            "headline": "High Wind Warning issued December 24 at 12:49AM EST until December 25 at 1:00AM EST by NWS Boston/Norton MA",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-23T00:11:00-05:00",
-            "expires": "2026-12-23T15:00:00-05:00",
+            "effective": "2026-12-24T00:49:00-05:00",
+            "expires": "2026-12-24T15:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2eee3296a2de9f72ffd2eaaac9e9dcdd54c2cd28.001.2",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cd7888bae3ac7cc5821ca25412bb8fdc2d9fd7a.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2eee3296a2de9f72ffd2eaaac9e9dcdd54c2cd28.001.2"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cd7888bae3ac7cc5821ca25412bb8fdc2d9fd7a.001.1"
             ],
             "count": 1
           }
@@ -631,36 +798,35 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 2,
+          "precip_in_24h": 0.63,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 52.0,
-          "low_temp_f": 39.0,
-          "high_apparent_temp_f": 52.0,
-          "low_apparent_temp_f": 36.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 19.6,
-          "thunder_probability_pct": 13,
+          "high_temp_f": 58.0,
+          "low_temp_f": 51.0,
+          "high_apparent_temp_f": 58.0,
+          "low_apparent_temp_f": 51.0,
+          "max_wind_mph": 39.1,
+          "max_wind_gust_mph": 59.8,
+          "thunder_probability_pct": 14,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "fog",
-            "moderate rain"
+            "fog"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 34,
-          "category": "Good",
-          "aqi_24h_max": 35,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 6.2,
-          "pm10": 10.9,
-          "ozone": 74.0,
-          "nitrogen_dioxide": 0.3,
-          "observed_at": "2026-12-23T10:00",
+          "us_aqi": 52,
+          "category": "Moderate",
+          "aqi_24h_max": 57,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 14.7,
+          "pm10": 25.6,
+          "ozone": 85.0,
+          "nitrogen_dioxide": 0.2,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -673,15 +839,15 @@
         "weather": [
           {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 23 at 12:11AM EST until December 25 at 1:00AM EST by NWS Boston/Norton MA",
+            "headline": "High Wind Warning issued December 24 at 12:49AM EST until December 25 at 1:00AM EST by NWS Boston/Norton MA",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-23T00:11:00-05:00",
-            "expires": "2026-12-23T15:00:00-05:00",
+            "effective": "2026-12-24T00:49:00-05:00",
+            "expires": "2026-12-24T15:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2eee3296a2de9f72ffd2eaaac9e9dcdd54c2cd28.001.2",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cd7888bae3ac7cc5821ca25412bb8fdc2d9fd7a.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2eee3296a2de9f72ffd2eaaac9e9dcdd54c2cd28.001.2"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cd7888bae3ac7cc5821ca25412bb8fdc2d9fd7a.001.1"
             ],
             "count": 1
           }
@@ -706,21 +872,20 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 6,
+          "precip_in_24h": 1.82,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 54.0,
-          "low_temp_f": 28.0,
-          "high_apparent_temp_f": 54.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 8.1,
-          "max_wind_gust_mph": 16.1,
-          "thunder_probability_pct": 15,
+          "high_temp_f": 63.0,
+          "low_temp_f": 47.0,
+          "high_apparent_temp_f": 63.0,
+          "low_apparent_temp_f": 44.0,
+          "max_wind_mph": 21.9,
+          "max_wind_gust_mph": 50.6,
+          "thunder_probability_pct": 17,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "fog",
             "moderate rain",
             "thunderstorms"
           ],
@@ -728,15 +893,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 40,
+          "us_aqi": 42,
           "category": "Good",
-          "aqi_24h_max": 50,
+          "aqi_24h_max": 45,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 3.9,
-          "pm10": 4.9,
-          "ozone": 47.0,
-          "nitrogen_dioxide": 13.1,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 6.3,
+          "pm10": 9.6,
+          "ozone": 80.0,
+          "nitrogen_dioxide": 4.9,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -748,18 +913,215 @@
       "alerts": {
         "weather": [
           {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 12:53AM EST until December 24 at 5:00PM EST by NWS Boston/Norton MA",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-24T00:53:00-05:00",
+            "expires": "2026-12-24T15:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ebbedc71d0aef46d1c1aad2f0ebafea80f09b68c.002.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ebbedc71d0aef46d1c1aad2f0ebafea80f09b68c.002.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26abd0a4b536c6e0df396b6170e20b7792a413a9.005.1"
+            ],
+            "count": 2
+          },
+          {
             "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 23 at 12:11AM EST until December 25 at 1:00AM EST by NWS Boston/Norton MA",
+            "headline": "High Wind Warning issued December 24 at 12:49AM EST until December 25 at 1:00AM EST by NWS Boston/Norton MA",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-23T00:11:00-05:00",
-            "expires": "2026-12-23T15:00:00-05:00",
+            "effective": "2026-12-24T00:49:00-05:00",
+            "expires": "2026-12-24T15:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2eee3296a2de9f72ffd2eaaac9e9dcdd54c2cd28.001.2",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cd7888bae3ac7cc5821ca25412bb8fdc2d9fd7a.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2eee3296a2de9f72ffd2eaaac9e9dcdd54c2cd28.001.2"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8cd7888bae3ac7cc5821ca25412bb8fdc2d9fd7a.001.1"
             ],
             "count": 1
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 2,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.38,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 62.0,
+          "low_temp_f": 49.0,
+          "high_apparent_temp_f": 62.0,
+          "low_apparent_temp_f": 46.0,
+          "max_wind_mph": 26.5,
+          "max_wind_gust_mph": 52.9,
+          "thunder_probability_pct": 21,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 34,
+          "category": "Good",
+          "aqi_24h_max": 40,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 5.2,
+          "pm10": 8.0,
+          "ozone": 80.0,
+          "nitrogen_dioxide": 3.2,
+          "observed_at": "2026-12-24T11:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "25025": {
+      "fips": "25025",
+      "name": "Suffolk County",
+      "state": "MA",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~1.3\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=42.3386&lon=-71.0183"
+          }
+        ],
+        "protest": [],
+        "utility_outage": [
+          {
+            "title": "Severe storms threaten to snarl holiday travel as Seattle faces power outages",
+            "url": "https://www.turnto23.com/weather/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages",
+            "domain": "turnto23.com",
+            "seendate": "20261223141500",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.turnto23.com/weather/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages",
+                "domain": "turnto23.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-23"
+          }
+        ],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [
+          {
+            "title": "Man arrested in fatal stabbing of South End security guard",
+            "url": "https://www.boston.com/news/local-news/2026/12/23/man-arrested-in-fatal-stabbing-of-south-end-security-guard/",
+            "domain": "boston.com",
+            "seendate": "20261224010000",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://www.boston.com/news/local-news/2026/12/23/man-arrested-in-fatal-stabbing-of-south-end-security-guard/",
+                "domain": "boston.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "stabbing",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": true,
+            "fatalities": 1,
+            "injuries": null,
+            "arrest": true,
+            "event_date": "2026-12-23"
+          }
+        ],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 3,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.33,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 63.0,
+          "low_temp_f": 48.0,
+          "high_apparent_temp_f": 63.0,
+          "low_apparent_temp_f": 44.0,
+          "max_wind_mph": 28.8,
+          "max_wind_gust_mph": 49.5,
+          "thunder_probability_pct": 17,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 50,
+          "category": "Good",
+          "aqi_24h_max": 54,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 6.0,
+          "pm10": 8.8,
+          "ozone": 69.0,
+          "nitrogen_dioxide": 12.7,
+          "observed_at": "2026-12-24T11:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "25027": {
+      "fips": "25027",
+      "name": "Worcester County",
+      "state": "MA",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~2.8\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=42.3117&lon=-71.9403"
           }
         ],
         "protest": [],
@@ -782,552 +1144,37 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 4,
+          "precip_in_24h": 2.77,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 53.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 53.0,
-          "low_apparent_temp_f": 29.0,
-          "max_wind_mph": 9.2,
-          "max_wind_gust_mph": 19.6,
-          "thunder_probability_pct": 14,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "fog",
-            "moderate rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 28,
-          "category": "Good",
-          "aqi_24h_max": 37,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 3.0,
-          "pm10": 4.1,
-          "ozone": 54.0,
-          "nitrogen_dioxide": 8.1,
-          "observed_at": "2026-12-23T10:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "25025": {
-      "fips": "25025",
-      "name": "Suffolk County",
-      "state": "MA",
-      "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [
-          {
-            "title": "Severe storms threaten to disrupt holiday travel; Seattle faces lingering power outages",
-            "url": "https://www.kvue.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-            "domain": "kvue.com",
-            "seendate": "20261222230000",
-            "is_new": true,
-            "sources": [
-              {
-                "url": "https://www.kvue.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "kvue.com"
-              },
-              {
-                "url": "https://www.wgrz.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wgrz.com"
-              },
-              {
-                "url": "https://www.krem.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "krem.com"
-              },
-              {
-                "url": "https://www.wfaa.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wfaa.com"
-              },
-              {
-                "url": "https://www.13newsnow.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "13newsnow.com"
-              },
-              {
-                "url": "https://www.abc10.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "abc10.com"
-              },
-              {
-                "url": "https://www.wwltv.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wwltv.com"
-              },
-              {
-                "url": "https://www.wtsp.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wtsp.com"
-              },
-              {
-                "url": "https://www.kcentv.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "kcentv.com"
-              },
-              {
-                "url": "https://www.12newsnow.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "12newsnow.com"
-              },
-              {
-                "url": "https://www.wfmynews2.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wfmynews2.com"
-              },
-              {
-                "url": "https://www.wtol.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wtol.com"
-              },
-              {
-                "url": "https://www.firstcoastnews.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "firstcoastnews.com"
-              },
-              {
-                "url": "https://www.wqad.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wqad.com"
-              },
-              {
-                "url": "https://www.wcnc.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wcnc.com"
-              },
-              {
-                "url": "https://www.kiiitv.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "kiiitv.com"
-              },
-              {
-                "url": "https://www.ksdk.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "ksdk.com"
-              },
-              {
-                "url": "https://www.10tv.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "10tv.com"
-              },
-              {
-                "url": "https://www.wkyc.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wkyc.com"
-              },
-              {
-                "url": "https://www.newswest9.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "newswest9.com"
-              },
-              {
-                "url": "https://www.ktvb.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "ktvb.com"
-              },
-              {
-                "url": "https://www.wzzm13.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wzzm13.com"
-              },
-              {
-                "url": "https://www.kgw.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "kgw.com"
-              },
-              {
-                "url": "https://www.thv11.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "thv11.com"
-              },
-              {
-                "url": "https://www.cbs8.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "cbs8.com"
-              },
-              {
-                "url": "https://www.localmemphis.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "localmemphis.com"
-              },
-              {
-                "url": "https://www.kagstv.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "kagstv.com"
-              },
-              {
-                "url": "https://www.11alive.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "11alive.com"
-              },
-              {
-                "url": "https://www.5newsonline.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "5newsonline.com"
-              },
-              {
-                "url": "https://www.fox43.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "fox43.com"
-              },
-              {
-                "url": "https://www.wnep.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wnep.com"
-              },
-              {
-                "url": "https://www.wltx.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wltx.com"
-              },
-              {
-                "url": "https://www.wusa9.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wusa9.com"
-              },
-              {
-                "url": "https://www.whas11.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "whas11.com"
-              },
-              {
-                "url": "https://www.9news.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "9news.com"
-              },
-              {
-                "url": "https://www.wthr.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wthr.com"
-              },
-              {
-                "url": "https://www.13wmaz.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "13wmaz.com"
-              },
-              {
-                "url": "https://www.12news.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "12news.com"
-              },
-              {
-                "url": "https://www.fox61.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "fox61.com"
-              },
-              {
-                "url": "https://www.king5.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "king5.com"
-              },
-              {
-                "url": "https://www.kare11.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "kare11.com"
-              },
-              {
-                "url": "https://www.khou.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "khou.com"
-              },
-              {
-                "url": "https://www.wbir.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "wbir.com"
-              },
-              {
-                "url": "https://www.kens5.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "kens5.com"
-              },
-              {
-                "url": "https://www.cbs19.tv/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
-                "domain": "cbs19.tv"
-              }
-            ],
-            "llm_verified": true,
-            "subtype": "power_outage",
-            "target_type": "residential",
-            "financial_institution": false,
-            "violent": false,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": "2026-12-22"
-          },
-          {
-            "title": "Severe storms threaten to snarl holiday travel as Seattle faces lingering power outages",
-            "url": "https://www.santafenewmexican.com/news/national_and_world_news/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_78f404cc-f21b-51fd-b370-ee34fc2f4915.html",
-            "domain": "santafenewmexican.com",
-            "seendate": "20261223083000",
-            "is_new": true,
-            "sources": [
-              {
-                "url": "https://www.santafenewmexican.com/news/national_and_world_news/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_78f404cc-f21b-51fd-b370-ee34fc2f4915.html",
-                "domain": "santafenewmexican.com"
-              },
-              {
-                "url": "https://www.kimt.com/news/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_2bede961-51ea-4b7a-b960-0740b4ecd5a5.html",
-                "domain": "kimt.com"
-              },
-              {
-                "url": "https://newschannel9.com/news/nation-world/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages",
-                "domain": "newschannel9.com"
-              },
-              {
-                "url": "https://www.durangoherald.com/articles/associated-press/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/",
-                "domain": "durangoherald.com"
-              },
-              {
-                "url": "http://www.sitkasentinel.com/stories/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages,195006",
-                "domain": "sitkasentinel.com"
-              },
-              {
-                "url": "http://www.dailyadvance.com/news/national/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_4843a2d8-778b-5d93-bd94-6f020cda2168.html",
-                "domain": "dailyadvance.com"
-              },
-              {
-                "url": "https://www.click2houston.com/news/national/2026/12/22/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/",
-                "domain": "click2houston.com"
-              },
-              {
-                "url": "https://www.news4jax.com/news/national/2026/12/22/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/",
-                "domain": "news4jax.com"
-              },
-              {
-                "url": "https://www.erienewsnow.com/news/national/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_5c24b7e3-0901-550c-8f25-5fd30958ef0f.html",
-                "domain": "erienewsnow.com"
-              },
-              {
-                "url": "https://www.therecord.com/life/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_719a8365-4c3f-5153-92b4-25999bdcf7c5.html",
-                "domain": "therecord.com"
-              },
-              {
-                "url": "https://www.dailygazette.com/ap/national/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_ec8b0715-04ea-59f9-93fe-a9ec9736c391.html",
-                "domain": "dailygazette.com"
-              },
-              {
-                "url": "https://www.capitalgazette.com/2026/12/22/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/",
-                "domain": "capitalgazette.com"
-              },
-              {
-                "url": "https://isp.netscape.com:443/news/story/0001/20261222/7e24e5f5c2de77f16d7f3a91ca08c9a8",
-                "domain": "netscape.com"
-              },
-              {
-                "url": "https://www.applevalleynewsnow.com/news/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_b48447d0-1d72-5771-92e9-e525a81da3fd.html",
-                "domain": "applevalleynewsnow.com"
-              },
-              {
-                "url": "https://www.adn.com/nation-world/2026/12/22/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/",
-                "domain": "adn.com"
-              },
-              {
-                "url": "https://www.nvdaily.com/associated_press_national/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_2348b2e7-a153-5acc-9fda-c1fccf8da0ee.html",
-                "domain": "nvdaily.com"
-              },
-              {
-                "url": "https://www.ksat.com/news/national/2026/12/22/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/",
-                "domain": "ksat.com"
-              },
-              {
-                "url": "https://www.wfmz.com/news/ap/ap-national/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_e5bd7b8d-58d9-5044-ae46-f83f0e3b975f.html",
-                "domain": "wfmz.com"
-              },
-              {
-                "url": "https://www.kinston.com/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_6d409a03-2e64-51ee-9996-a2afcbfdb0ce.html",
-                "domain": "kinston.com"
-              },
-              {
-                "url": "https://www.wvgazettemail.com/ap/national/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_51f4d4b0-82d9-52d5-b9cb-5d1b5af5b8a2.html",
-                "domain": "wvgazettemail.com"
-              },
-              {
-                "url": "https://kdhnews.com/news/nation/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_d0f2cafa-524d-5e1d-8687-c3ecac84aff5.html",
-                "domain": "kdhnews.com"
-              },
-              {
-                "url": "https://www.wsls.com/news/national/2026/12/22/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/",
-                "domain": "wsls.com"
-              },
-              {
-                "url": "https://www.clickondetroit.com/news/national/2026/12/22/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/",
-                "domain": "clickondetroit.com"
-              },
-              {
-                "url": "https://santamariatimes.com/ap/national/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_9b21046a-acc6-51b0-b8ab-d2f05e7fc9e7.html",
-                "domain": "santamariatimes.com"
-              },
-              {
-                "url": "https://www.thepeterboroughexaminer.com/life/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/article_f56fa435-2edc-5642-9fd1-e1dcbe86597e.html",
-                "domain": "thepeterboroughexaminer.com"
-              }
-            ],
-            "llm_verified": true,
-            "subtype": "power_outage",
-            "target_type": "residential",
-            "financial_institution": false,
-            "violent": false,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": "2026-12-23"
-          },
-          {
-            "title": "Severe storms threaten to snarl holiday travel as Seattle faces lingering power outages - Boston News, Weather, Sports",
-            "url": "https://whdh.com/news/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/",
-            "domain": "whdh.com",
-            "seendate": "20261222220000",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://whdh.com/news/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages/",
-                "domain": "whdh.com"
-              }
-            ],
-            "llm_verified": true,
-            "subtype": "power_outage",
-            "target_type": "other",
-            "financial_institution": false,
-            "violent": false,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": "2026-12-22"
-          },
-          {
-            "title": "Severe storms threaten to snarl holiday travel in U.S. as Seattle faces lingering power outages",
-            "url": "https://www.thehindu.com/news/international/severe-storms-threaten-to-snarl-holiday-travel-in-us-as-seattle-faces-lingering-power-outages/article71847531.ece",
-            "domain": "thehindu.com",
-            "seendate": "20261223024500",
-            "is_new": true,
-            "sources": [
-              {
-                "url": "https://www.thehindu.com/news/international/severe-storms-threaten-to-snarl-holiday-travel-in-us-as-seattle-faces-lingering-power-outages/article71847531.ece",
-                "domain": "thehindu.com"
-              }
-            ],
-            "llm_verified": true,
-            "subtype": "power_outage",
-            "target_type": "other",
-            "financial_institution": false,
-            "violent": false,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": "2026-12-23"
-          },
-          {
-            "title": "Severe storms threaten to snarl holiday travel as Seattle faces power outages",
-            "url": "https://www.kztv10.com/weather/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages",
-            "domain": "kztv10.com",
-            "seendate": "20261223014500",
-            "is_new": true,
-            "sources": [
-              {
-                "url": "https://www.kztv10.com/weather/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages",
-                "domain": "kztv10.com"
-              },
-              {
-                "url": "https://www.kktv.com/weather/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages",
-                "domain": "kktv.com"
-              },
-              {
-                "url": "https://www.wtxl.com/weather/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages",
-                "domain": "wtxl.com"
-              },
-              {
-                "url": "https://www.10news.com/weather/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages",
-                "domain": "10news.com"
-              }
-            ],
-            "llm_verified": true,
-            "subtype": "power_outage",
-            "target_type": "other",
-            "financial_institution": false,
-            "violent": false,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": "2026-12-23"
-          }
-        ],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 5,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 6,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 54.0,
-          "low_temp_f": 35.0,
-          "high_apparent_temp_f": 54.0,
-          "low_apparent_temp_f": 31.0,
-          "max_wind_mph": 8.1,
-          "max_wind_gust_mph": 17.3,
-          "thunder_probability_pct": 13,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "fog",
-            "moderate rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 53,
-          "category": "Moderate",
-          "aqi_24h_max": 57,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 4.8,
-          "pm10": 5.4,
-          "ozone": 25.0,
-          "nitrogen_dioxide": 32.8,
-          "observed_at": "2026-12-23T10:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "25027": {
-      "fips": "25027",
-      "name": "Worcester County",
-      "state": "MA",
-      "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 0,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 12,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 49.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 46.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 9.2,
-          "max_wind_gust_mph": 18.4,
+          "high_temp_f": 60.0,
+          "low_temp_f": 42.0,
+          "high_apparent_temp_f": 60.0,
+          "low_apparent_temp_f": 36.0,
+          "max_wind_mph": 21.9,
+          "max_wind_gust_mph": 44.9,
           "thunder_probability_pct": 17,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
             "moderate rain",
-            "fog",
-            "thunderstorms"
+            "thunderstorms",
+            "heavy rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 29,
+          "us_aqi": 44,
           "category": "Good",
-          "aqi_24h_max": 48,
+          "aqi_24h_max": 47,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.2,
-          "pm10": 6.3,
-          "ozone": 42.0,
-          "nitrogen_dioxide": 17.2,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 6.3,
+          "pm10": 9.8,
+          "ozone": 85.0,
+          "nitrogen_dioxide": 2.9,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }

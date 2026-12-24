@@ -10,11 +10,18 @@
   "alerts": {
     "weather": [
       {
-        "event": "Heavy Precipitation Forecast",
-        "headline": "~3.5\" rain expected in next 24h",
-        "severity": "Moderate",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=31.7627&lon=-84.7523"
+        "event": "Freeze Warning",
+        "headline": "Freeze Warning issued December 24 at 1:39AM EST until December 25 at 8:00AM EST by NWS Tallahassee FL",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-24T01:39:00-05:00",
+        "expires": "2026-12-25T03:00:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.001.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.001.2"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -37,40 +44,38 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 3.49,
-      "precip_probability_pct": 99,
+      "precip_in_24h": 0.36,
+      "precip_probability_pct": 76,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 68.0,
-      "low_temp_f": 58.0,
-      "high_apparent_temp_f": 68.0,
-      "low_apparent_temp_f": 58.0,
+      "high_temp_f": 65.0,
+      "low_temp_f": 32.0,
+      "high_apparent_temp_f": 65.0,
+      "low_apparent_temp_f": 25.0,
       "max_wind_mph": 12.7,
-      "max_wind_gust_mph": 25.3,
-      "thunder_probability_pct": 46,
+      "max_wind_gust_mph": 24.2,
+      "thunder_probability_pct": 8,
       "lightning_activity_level": null,
       "weather": [
         "moderate rain showers",
-        "thunderstorms",
-        "heavy rain showers",
-        "heavy thunderstorms"
+        "light rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 37,
+      "us_aqi": 31,
       "category": "Good",
-      "aqi_24h_max": 50,
+      "aqi_24h_max": 32,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.0,
-      "pm10": 1.2,
-      "ozone": 70.0,
-      "nitrogen_dioxide": 1.7,
-      "observed_at": "2026-12-23T10:00",
+      "pm2_5": 4.9,
+      "pm10": 5.2,
+      "ozone": 69.0,
+      "nitrogen_dioxide": 1.8,
+      "observed_at": "2026-12-24T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00"
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00"
 }

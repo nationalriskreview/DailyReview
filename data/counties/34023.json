@@ -8,7 +8,22 @@
     "lon": -74.40743
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 24 at 5:51AM EST until December 24 at 2:45PM EST by NWS Mount Holly NJ",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-24T05:51:00-05:00",
+        "expires": "2026-12-24T14:45:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -26,40 +41,42 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.03,
-      "precip_probability_pct": 33,
+      "precip_in_24h": 1.78,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 64.0,
-      "low_temp_f": 34.0,
-      "high_apparent_temp_f": 64.0,
-      "low_apparent_temp_f": 34.0,
-      "max_wind_mph": 11.5,
-      "max_wind_gust_mph": 24.2,
-      "thunder_probability_pct": 2,
+      "high_temp_f": 68.0,
+      "low_temp_f": 58.0,
+      "high_apparent_temp_f": 68.0,
+      "low_apparent_temp_f": 58.0,
+      "max_wind_mph": 17.3,
+      "max_wind_gust_mph": 46.0,
+      "thunder_probability_pct": 28,
       "lightning_activity_level": null,
       "weather": [
-        "light rain"
+        "light rain",
+        "moderate rain",
+        "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 51,
+      "us_aqi": 54,
       "category": "Moderate",
-      "aqi_24h_max": 53,
+      "aqi_24h_max": 55,
       "aqi_24h_max_category": "Moderate",
-      "pm2_5": 6.9,
-      "pm10": 9.3,
-      "ozone": 42.0,
-      "nitrogen_dioxide": 23.4,
-      "observed_at": "2026-12-23T10:00",
+      "pm2_5": 3.6,
+      "pm10": 5.3,
+      "ozone": 86.0,
+      "nitrogen_dioxide": 6.7,
+      "observed_at": "2026-12-24T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00"
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00"
 }

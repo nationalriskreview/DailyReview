@@ -1,17 +1,25 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00",
-  "date": "2026-12-23",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00",
+  "date": "2026-12-24",
   "state": "NJ",
   "counties_total": 21,
-  "counties_with_alerts": 3,
+  "counties_with_alerts": 21,
   "counties": {
     "34001": {
       "fips": "34001",
       "name": "Atlantic County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~2.4\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=39.4694&lon=-74.6338"
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -44,37 +52,39 @@
         ],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.06,
-          "precip_probability_pct": 28,
+          "precip_in_24h": 2.37,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 63.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 63.0,
-          "low_apparent_temp_f": 33.0,
-          "max_wind_mph": 16.1,
-          "max_wind_gust_mph": 25.3,
-          "thunder_probability_pct": 3,
+          "high_temp_f": 65.0,
+          "low_temp_f": 58.0,
+          "high_apparent_temp_f": 65.0,
+          "low_apparent_temp_f": 58.0,
+          "max_wind_mph": 20.7,
+          "max_wind_gust_mph": 47.2,
+          "thunder_probability_pct": 27,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 33,
-          "category": "Good",
-          "aqi_24h_max": 49,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 5.6,
-          "pm10": 8.6,
-          "ozone": 73.0,
-          "nitrogen_dioxide": 3.2,
-          "observed_at": "2026-12-23T10:00",
+          "us_aqi": 56,
+          "category": "Moderate",
+          "aqi_24h_max": 56,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 4.0,
+          "pm10": 6.3,
+          "ozone": 89.0,
+          "nitrogen_dioxide": 1.1,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -84,7 +94,23 @@
       "name": "Bergen County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 5:23AM EST until December 26 at 7:00AM EST by NWS Upton NY",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T04:57:00-05:00",
+            "expires": "2026-12-24T17:30:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dab8132e378b4ffe62f5c776246df313b7dbb7d2.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dab8132e378b4ffe62f5c776246df313b7dbb7d2.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d12c0877e9ac2ed50a1578369ba60fff851d13b0.001.1"
+            ],
+            "count": 2
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -96,43 +122,59 @@
         "executive_threat": [],
         "online_threat": [],
         "wildfires": [],
-        "transit": [],
+        "transit": [
+          {
+            "agency": "NJ Transit Rail",
+            "agency_id": "njtransit-rail-rss",
+            "route": "ALL",
+            "system_outage": true,
+            "effect": "NO_SERVICE",
+            "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC ",
+            "description": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC for available alternate service information.",
+            "start": "2026-12-24T06:26:26-04:00",
+            "end": "",
+            "source": "https://www.njtransit.com/node/2219546",
+            "url": "https://www.njtransit.com/node/2219546"
+          }
+        ],
         "amtrak": [],
         "aviation": [],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 23,
+          "precip_in_24h": 2.3,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 61.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 61.0,
-          "low_apparent_temp_f": 33.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 20,
+          "high_temp_f": 65.0,
+          "low_temp_f": 58.0,
+          "high_apparent_temp_f": 65.0,
+          "low_apparent_temp_f": 58.0,
+          "max_wind_mph": 21.9,
+          "max_wind_gust_mph": 48.3,
+          "thunder_probability_pct": 40,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 59,
+          "us_aqi": 54,
           "category": "Moderate",
-          "aqi_24h_max": 62,
+          "aqi_24h_max": 60,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.9,
-          "pm10": 12.0,
-          "ozone": 9.0,
-          "nitrogen_dioxide": 55.5,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 4.2,
+          "pm10": 5.8,
+          "ozone": 76.0,
+          "nitrogen_dioxide": 16.3,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -142,7 +184,22 @@
       "name": "Burlington County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 24 at 5:28AM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T05:28:00-05:00",
+            "expires": "2026-12-24T17:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6415e01d3c4cfc02ccd4b3985df701b46586e89f.004.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6415e01d3c4cfc02ccd4b3985df701b46586e89f.004.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -160,37 +217,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.05,
-          "precip_probability_pct": 30,
+          "precip_in_24h": 2.13,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 64.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 64.0,
-          "low_apparent_temp_f": 33.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 23.0,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 66.0,
+          "low_temp_f": 58.0,
+          "high_apparent_temp_f": 66.0,
+          "low_apparent_temp_f": 58.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 44.9,
+          "thunder_probability_pct": 26,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 50,
-          "category": "Good",
-          "aqi_24h_max": 54,
+          "us_aqi": 56,
+          "category": "Moderate",
+          "aqi_24h_max": 56,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 6.2,
-          "pm10": 8.8,
-          "ozone": 55.0,
-          "nitrogen_dioxide": 12.8,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 3.3,
+          "pm10": 4.9,
+          "ozone": 84.0,
+          "nitrogen_dioxide": 4.2,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -200,7 +259,22 @@
       "name": "Camden County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 24 at 5:28AM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T05:28:00-05:00",
+            "expires": "2026-12-24T17:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6415e01d3c4cfc02ccd4b3985df701b46586e89f.003.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6415e01d3c4cfc02ccd4b3985df701b46586e89f.003.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -218,37 +292,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.08,
-          "precip_probability_pct": 35,
+          "precip_in_24h": 2.02,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 65.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 65.0,
-          "low_apparent_temp_f": 29.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 25.3,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 66.0,
+          "low_temp_f": 55.0,
+          "high_apparent_temp_f": 66.0,
+          "low_apparent_temp_f": 55.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 47.2,
+          "thunder_probability_pct": 27,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 50,
-          "category": "Good",
-          "aqi_24h_max": 54,
+          "us_aqi": 56,
+          "category": "Moderate",
+          "aqi_24h_max": 56,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 6.2,
-          "pm10": 8.8,
-          "ozone": 55.0,
-          "nitrogen_dioxide": 12.8,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 3.3,
+          "pm10": 4.9,
+          "ozone": 84.0,
+          "nitrogen_dioxide": 4.2,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -258,7 +334,15 @@
       "name": "Cape May County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~2.2\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=39.0858&lon=-74.8464"
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -291,37 +375,39 @@
         ],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.04,
-          "precip_probability_pct": 30,
+          "precip_in_24h": 2.17,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 63.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 63.0,
-          "low_apparent_temp_f": 37.0,
-          "max_wind_mph": 17.3,
-          "max_wind_gust_mph": 31.1,
-          "thunder_probability_pct": 3,
+          "high_temp_f": 64.0,
+          "low_temp_f": 56.0,
+          "high_apparent_temp_f": 64.0,
+          "low_apparent_temp_f": 56.0,
+          "max_wind_mph": 23.0,
+          "max_wind_gust_mph": 42.6,
+          "thunder_probability_pct": 27,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 36,
-          "category": "Good",
-          "aqi_24h_max": 52,
+          "us_aqi": 57,
+          "category": "Moderate",
+          "aqi_24h_max": 58,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.7,
-          "pm10": 16.5,
-          "ozone": 81.0,
-          "nitrogen_dioxide": 2.0,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 6.8,
+          "pm10": 11.5,
+          "ozone": 88.0,
+          "nitrogen_dioxide": 0.7,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -331,7 +417,22 @@
       "name": "Cumberland County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 24 at 5:28AM EST until December 24 at 1:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T05:28:00-05:00",
+            "expires": "2026-12-24T13:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6415e01d3c4cfc02ccd4b3985df701b46586e89f.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6415e01d3c4cfc02ccd4b3985df701b46586e89f.001.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -349,37 +450,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.07,
-          "precip_probability_pct": 39,
+          "precip_in_24h": 1.84,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 64.0,
-          "low_temp_f": 37.0,
-          "high_apparent_temp_f": 64.0,
-          "low_apparent_temp_f": 36.0,
-          "max_wind_mph": 16.1,
-          "max_wind_gust_mph": 31.1,
-          "thunder_probability_pct": 4,
+          "high_temp_f": 65.0,
+          "low_temp_f": 54.0,
+          "high_apparent_temp_f": 65.0,
+          "low_apparent_temp_f": 54.0,
+          "max_wind_mph": 20.7,
+          "max_wind_gust_mph": 47.2,
+          "thunder_probability_pct": 26,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 33,
-          "category": "Good",
-          "aqi_24h_max": 49,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 7.5,
-          "pm10": 12.0,
-          "ozone": 75.0,
-          "nitrogen_dioxide": 3.1,
-          "observed_at": "2026-12-23T10:00",
+          "us_aqi": 54,
+          "category": "Moderate",
+          "aqi_24h_max": 54,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 4.1,
+          "pm10": 6.9,
+          "ozone": 84.0,
+          "nitrogen_dioxide": 1.1,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -389,7 +492,23 @@
       "name": "Essex County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 4:31AM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T04:31:00-05:00",
+            "expires": "2026-12-24T16:15:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99f6eaa954eb37275340478d12c0dab1e0b6f4bd.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99f6eaa954eb37275340478d12c0dab1e0b6f4bd.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99f6eaa954eb37275340478d12c0dab1e0b6f4bd.002.1"
+            ],
+            "count": 2
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -401,43 +520,59 @@
         "executive_threat": [],
         "online_threat": [],
         "wildfires": [],
-        "transit": [],
+        "transit": [
+          {
+            "agency": "NJ Transit Rail",
+            "agency_id": "njtransit-rail-rss",
+            "route": "ALL",
+            "system_outage": true,
+            "effect": "NO_SERVICE",
+            "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC ",
+            "description": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC for available alternate service information.",
+            "start": "2026-12-24T06:26:26-04:00",
+            "end": "",
+            "source": "https://www.njtransit.com/node/2219546",
+            "url": "https://www.njtransit.com/node/2219546"
+          }
+        ],
         "amtrak": [],
         "aviation": [],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 23,
+          "precip_in_24h": 2.17,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 61.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 61.0,
-          "low_apparent_temp_f": 34.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 20,
+          "high_temp_f": 66.0,
+          "low_temp_f": 59.0,
+          "high_apparent_temp_f": 66.0,
+          "low_apparent_temp_f": 59.0,
+          "max_wind_mph": 26.5,
+          "max_wind_gust_mph": 47.2,
+          "thunder_probability_pct": 40,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 52,
+          "us_aqi": 54,
           "category": "Moderate",
           "aqi_24h_max": 57,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 11.6,
-          "pm10": 13.8,
-          "ozone": 10.0,
-          "nitrogen_dioxide": 56.9,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 3.5,
+          "pm10": 4.9,
+          "ozone": 83.0,
+          "nitrogen_dioxide": 9.8,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -447,7 +582,22 @@
       "name": "Gloucester County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 24 at 5:28AM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T05:28:00-05:00",
+            "expires": "2026-12-24T17:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6415e01d3c4cfc02ccd4b3985df701b46586e89f.003.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6415e01d3c4cfc02ccd4b3985df701b46586e89f.003.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -465,37 +615,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.09,
-          "precip_probability_pct": 40,
+          "precip_in_24h": 1.83,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 65.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 65.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 16.1,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 66.0,
+          "low_temp_f": 54.0,
+          "high_apparent_temp_f": 66.0,
+          "low_apparent_temp_f": 54.0,
+          "max_wind_mph": 21.9,
+          "max_wind_gust_mph": 46.0,
+          "thunder_probability_pct": 27,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 45,
-          "category": "Good",
-          "aqi_24h_max": 51,
+          "us_aqi": 55,
+          "category": "Moderate",
+          "aqi_24h_max": 55,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 6.3,
-          "pm10": 9.2,
-          "ozone": 62.0,
-          "nitrogen_dioxide": 9.0,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 3.5,
+          "pm10": 5.5,
+          "ozone": 82.0,
+          "nitrogen_dioxide": 3.1,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -505,7 +657,15 @@
       "name": "Hudson County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~1.9\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=40.7314&lon=-74.0786"
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -517,43 +677,59 @@
         "executive_threat": [],
         "online_threat": [],
         "wildfires": [],
-        "transit": [],
+        "transit": [
+          {
+            "agency": "NJ Transit Rail",
+            "agency_id": "njtransit-rail-rss",
+            "route": "ALL",
+            "system_outage": true,
+            "effect": "NO_SERVICE",
+            "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC ",
+            "description": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC for available alternate service information.",
+            "start": "2026-12-24T06:26:26-04:00",
+            "end": "",
+            "source": "https://www.njtransit.com/node/2219546",
+            "url": "https://www.njtransit.com/node/2219546"
+          }
+        ],
         "amtrak": [],
         "aviation": [],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 15,
+          "precip_in_24h": 1.9,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 62.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 62.0,
-          "low_apparent_temp_f": 40.0,
-          "max_wind_mph": 16.1,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 20,
+          "high_temp_f": 65.0,
+          "low_temp_f": 59.0,
+          "high_apparent_temp_f": 65.0,
+          "low_apparent_temp_f": 59.0,
+          "max_wind_mph": 27.6,
+          "max_wind_gust_mph": 47.2,
+          "thunder_probability_pct": 40,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 59,
+          "us_aqi": 54,
           "category": "Moderate",
-          "aqi_24h_max": 62,
+          "aqi_24h_max": 60,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.9,
-          "pm10": 12.0,
-          "ozone": 9.0,
-          "nitrogen_dioxide": 55.5,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 4.2,
+          "pm10": 5.8,
+          "ozone": 76.0,
+          "nitrogen_dioxide": 16.3,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -563,7 +739,22 @@
       "name": "Hunterdon County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 5:51AM EST until December 24 at 2:45PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T05:51:00-05:00",
+            "expires": "2026-12-24T14:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -581,37 +772,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.1,
-          "precip_probability_pct": 41,
+          "precip_in_24h": 2.34,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 61.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 61.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 12.7,
-          "max_wind_gust_mph": 23.0,
-          "thunder_probability_pct": 3,
+          "high_temp_f": 65.0,
+          "low_temp_f": 53.0,
+          "high_apparent_temp_f": 65.0,
+          "low_apparent_temp_f": 53.0,
+          "max_wind_mph": 16.1,
+          "max_wind_gust_mph": 39.1,
+          "thunder_probability_pct": 29,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "thunderstorms",
+            "moderate rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 51,
+          "us_aqi": 54,
           "category": "Moderate",
-          "aqi_24h_max": 52,
+          "aqi_24h_max": 55,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 7.2,
-          "pm10": 9.2,
-          "ozone": 38.0,
-          "nitrogen_dioxide": 23.0,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 2.7,
+          "pm10": 3.7,
+          "ozone": 83.0,
+          "nitrogen_dioxide": 5.7,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -621,7 +814,36 @@
       "name": "Mercer County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 5:51AM EST until December 24 at 2:45PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T05:51:00-05:00",
+            "expires": "2026-12-24T14:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1"
+            ],
+            "count": 1
+          },
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 24 at 5:28AM EST until December 24 at 5:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T05:28:00-05:00",
+            "expires": "2026-12-24T17:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6415e01d3c4cfc02ccd4b3985df701b46586e89f.004.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6415e01d3c4cfc02ccd4b3985df701b46586e89f.004.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -639,37 +861,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.05,
-          "precip_probability_pct": 36,
+          "precip_in_24h": 1.91,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 64.0,
-          "low_temp_f": 35.0,
-          "high_apparent_temp_f": 64.0,
-          "low_apparent_temp_f": 35.0,
-          "max_wind_mph": 12.7,
-          "max_wind_gust_mph": 23.0,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 67.0,
+          "low_temp_f": 56.0,
+          "high_apparent_temp_f": 67.0,
+          "low_apparent_temp_f": 56.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 42.6,
+          "thunder_probability_pct": 28,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "thunderstorms",
+            "moderate rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 51,
+          "us_aqi": 54,
           "category": "Moderate",
-          "aqi_24h_max": 52,
+          "aqi_24h_max": 55,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 7.2,
-          "pm10": 9.2,
-          "ozone": 38.0,
-          "nitrogen_dioxide": 23.0,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 2.7,
+          "pm10": 3.7,
+          "ozone": 83.0,
+          "nitrogen_dioxide": 5.7,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -679,7 +903,22 @@
       "name": "Middlesex County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 5:51AM EST until December 24 at 2:45PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T05:51:00-05:00",
+            "expires": "2026-12-24T14:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -697,37 +936,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.03,
-          "precip_probability_pct": 33,
+          "precip_in_24h": 1.78,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 64.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 64.0,
-          "low_apparent_temp_f": 34.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 24.2,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 68.0,
+          "low_temp_f": 58.0,
+          "high_apparent_temp_f": 68.0,
+          "low_apparent_temp_f": 58.0,
+          "max_wind_mph": 17.3,
+          "max_wind_gust_mph": 46.0,
+          "thunder_probability_pct": 28,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 51,
+          "us_aqi": 54,
           "category": "Moderate",
-          "aqi_24h_max": 53,
+          "aqi_24h_max": 55,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 6.9,
-          "pm10": 9.3,
-          "ozone": 42.0,
-          "nitrogen_dioxide": 23.4,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 3.6,
+          "pm10": 5.3,
+          "ozone": 86.0,
+          "nitrogen_dioxide": 6.7,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -737,7 +978,15 @@
       "name": "Monmouth County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~2.0\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=40.2870&lon=-74.1524"
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -749,7 +998,21 @@
         "executive_threat": [],
         "online_threat": [],
         "wildfires": [],
-        "transit": [],
+        "transit": [
+          {
+            "agency": "NJ Transit Rail",
+            "agency_id": "njtransit-rail-rss",
+            "route": "ALL",
+            "system_outage": true,
+            "effect": "NO_SERVICE",
+            "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC ",
+            "description": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC for available alternate service information.",
+            "start": "2026-12-24T06:26:26-04:00",
+            "end": "",
+            "source": "https://www.njtransit.com/node/2219546",
+            "url": "https://www.njtransit.com/node/2219546"
+          }
+        ],
         "amtrak": [],
         "aviation": [],
         "fema": [
@@ -770,37 +1033,39 @@
         ],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 3,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.02,
-          "precip_probability_pct": 25,
+          "precip_in_24h": 1.97,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 62.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 62.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 1,
+          "high_temp_f": 65.0,
+          "low_temp_f": 59.0,
+          "high_apparent_temp_f": 65.0,
+          "low_apparent_temp_f": 59.0,
+          "max_wind_mph": 20.7,
+          "max_wind_gust_mph": 47.2,
+          "thunder_probability_pct": 26,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 44,
-          "category": "Good",
-          "aqi_24h_max": 51,
+          "us_aqi": 56,
+          "category": "Moderate",
+          "aqi_24h_max": 56,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.3,
-          "pm10": 13.4,
-          "ozone": 65.0,
-          "nitrogen_dioxide": 10.0,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 6.9,
+          "pm10": 11.2,
+          "ozone": 87.0,
+          "nitrogen_dioxide": 9.4,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -810,7 +1075,25 @@
       "name": "Morris County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 5:51AM EST until December 24 at 2:45PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T04:31:00-05:00",
+            "expires": "2026-12-24T17:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1ac03e2926d1e95fb3c378ff0a125c73bd972df9.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99f6eaa954eb37275340478d12c0dab1e0b6f4bd.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99f6eaa954eb37275340478d12c0dab1e0b6f4bd.002.1"
+            ],
+            "count": 4
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -822,43 +1105,59 @@
         "executive_threat": [],
         "online_threat": [],
         "wildfires": [],
-        "transit": [],
+        "transit": [
+          {
+            "agency": "NJ Transit Rail",
+            "agency_id": "njtransit-rail-rss",
+            "route": "ALL",
+            "system_outage": true,
+            "effect": "NO_SERVICE",
+            "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC ",
+            "description": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC for available alternate service information.",
+            "start": "2026-12-24T06:26:26-04:00",
+            "end": "",
+            "source": "https://www.njtransit.com/node/2219546",
+            "url": "https://www.njtransit.com/node/2219546"
+          }
+        ],
         "amtrak": [],
         "aviation": [],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.1,
-          "precip_probability_pct": 46,
+          "precip_in_24h": 2.98,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 59.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 59.0,
-          "low_apparent_temp_f": 33.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 25.3,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 65.0,
+          "low_temp_f": 56.0,
+          "high_apparent_temp_f": 65.0,
+          "low_apparent_temp_f": 56.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 40.3,
+          "thunder_probability_pct": 29,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 52,
+          "us_aqi": 54,
           "category": "Moderate",
           "aqi_24h_max": 57,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 11.6,
-          "pm10": 13.8,
-          "ozone": 10.0,
-          "nitrogen_dioxide": 56.9,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 3.5,
+          "pm10": 4.9,
+          "ozone": 83.0,
+          "nitrogen_dioxide": 9.8,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -868,7 +1167,15 @@
       "name": "Ocean County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~2.2\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=39.8657&lon=-74.2589"
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -880,43 +1187,59 @@
         "executive_threat": [],
         "online_threat": [],
         "wildfires": [],
-        "transit": [],
+        "transit": [
+          {
+            "agency": "NJ Transit Rail",
+            "agency_id": "njtransit-rail-rss",
+            "route": "ALL",
+            "system_outage": true,
+            "effect": "NO_SERVICE",
+            "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC ",
+            "description": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC for available alternate service information.",
+            "start": "2026-12-24T06:26:26-04:00",
+            "end": "",
+            "source": "https://www.njtransit.com/node/2219546",
+            "url": "https://www.njtransit.com/node/2219546"
+          }
+        ],
         "amtrak": [],
         "aviation": [],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.02,
-          "precip_probability_pct": 23,
+          "precip_in_24h": 2.23,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 62.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 62.0,
-          "low_apparent_temp_f": 31.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 25.3,
-          "thunder_probability_pct": 1,
+          "high_temp_f": 65.0,
+          "low_temp_f": 59.0,
+          "high_apparent_temp_f": 65.0,
+          "low_apparent_temp_f": 59.0,
+          "max_wind_mph": 20.7,
+          "max_wind_gust_mph": 46.0,
+          "thunder_probability_pct": 25,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 34,
-          "category": "Good",
-          "aqi_24h_max": 45,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 5.0,
-          "pm10": 7.3,
-          "ozone": 64.0,
-          "nitrogen_dioxide": 5.7,
-          "observed_at": "2026-12-23T10:00",
+          "us_aqi": 54,
+          "category": "Moderate",
+          "aqi_24h_max": 55,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 3.4,
+          "pm10": 5.2,
+          "ozone": 91.0,
+          "nitrogen_dioxide": 2.0,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -926,7 +1249,24 @@
       "name": "Passaic County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 5:23AM EST until December 26 at 7:00AM EST by NWS Upton NY",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T04:31:00-05:00",
+            "expires": "2026-12-24T17:30:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dab8132e378b4ffe62f5c776246df313b7dbb7d2.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dab8132e378b4ffe62f5c776246df313b7dbb7d2.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99f6eaa954eb37275340478d12c0dab1e0b6f4bd.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99f6eaa954eb37275340478d12c0dab1e0b6f4bd.002.1"
+            ],
+            "count": 3
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -938,43 +1278,59 @@
         "executive_threat": [],
         "online_threat": [],
         "wildfires": [],
-        "transit": [],
+        "transit": [
+          {
+            "agency": "NJ Transit Rail",
+            "agency_id": "njtransit-rail-rss",
+            "route": "ALL",
+            "system_outage": true,
+            "effect": "NO_SERVICE",
+            "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC ",
+            "description": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC for available alternate service information.",
+            "start": "2026-12-24T06:26:26-04:00",
+            "end": "",
+            "source": "https://www.njtransit.com/node/2219546",
+            "url": "https://www.njtransit.com/node/2219546"
+          }
+        ],
         "amtrak": [],
         "aviation": [],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 41,
+          "precip_in_24h": 2.71,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 60.0,
-          "low_temp_f": 28.0,
-          "high_apparent_temp_f": 60.0,
-          "low_apparent_temp_f": 28.0,
-          "max_wind_mph": 6.9,
-          "max_wind_gust_mph": 24.2,
-          "thunder_probability_pct": 20,
+          "high_temp_f": 66.0,
+          "low_temp_f": 56.0,
+          "high_apparent_temp_f": 66.0,
+          "low_apparent_temp_f": 56.0,
+          "max_wind_mph": 17.3,
+          "max_wind_gust_mph": 43.7,
+          "thunder_probability_pct": 40,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 45,
-          "category": "Good",
+          "us_aqi": 53,
+          "category": "Moderate",
           "aqi_24h_max": 57,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 15.0,
-          "pm10": 16.8,
-          "ozone": 1.0,
-          "nitrogen_dioxide": 66.6,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 3.0,
+          "pm10": 4.0,
+          "ozone": 87.0,
+          "nitrogen_dioxide": 6.7,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -984,7 +1340,22 @@
       "name": "Salem County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 24 at 5:28AM EST until December 24 at 2:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T05:28:00-05:00",
+            "expires": "2026-12-24T14:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6415e01d3c4cfc02ccd4b3985df701b46586e89f.002.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6415e01d3c4cfc02ccd4b3985df701b46586e89f.002.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1002,37 +1373,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.13,
-          "precip_probability_pct": 45,
+          "precip_in_24h": 1.7,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 65.0,
-          "low_temp_f": 38.0,
-          "high_apparent_temp_f": 65.0,
-          "low_apparent_temp_f": 36.0,
-          "max_wind_mph": 17.3,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 3,
+          "high_temp_f": 67.0,
+          "low_temp_f": 53.0,
+          "high_apparent_temp_f": 67.0,
+          "low_apparent_temp_f": 53.0,
+          "max_wind_mph": 20.7,
+          "max_wind_gust_mph": 48.3,
+          "thunder_probability_pct": 26,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 45,
-          "category": "Good",
-          "aqi_24h_max": 51,
+          "us_aqi": 55,
+          "category": "Moderate",
+          "aqi_24h_max": 55,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 6.3,
-          "pm10": 9.2,
-          "ozone": 62.0,
-          "nitrogen_dioxide": 9.0,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 3.5,
+          "pm10": 5.5,
+          "ozone": 82.0,
+          "nitrogen_dioxide": 3.1,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1042,7 +1415,24 @@
       "name": "Somerset County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 24 at 5:51AM EST until December 24 at 2:45PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-24T04:35:00-05:00",
+            "expires": "2026-12-24T17:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d506cb152291324b9f186bfb6d38bbcc7694eead.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.727856f10b6a15f9397b239112d78e1ddb2e26ad.001.1"
+            ],
+            "count": 3
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1054,43 +1444,59 @@
         "executive_threat": [],
         "online_threat": [],
         "wildfires": [],
-        "transit": [],
+        "transit": [
+          {
+            "agency": "NJ Transit Rail",
+            "agency_id": "njtransit-rail-rss",
+            "route": "ALL",
+            "system_outage": true,
+            "effect": "NO_SERVICE",
+            "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC ",
+            "description": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC for available alternate service information.",
+            "start": "2026-12-24T06:26:26-04:00",
+            "end": "",
+            "source": "https://www.njtransit.com/node/2219546",
+            "url": "https://www.njtransit.com/node/2219546"
+          }
+        ],
         "amtrak": [],
         "aviation": [],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.06,
-          "precip_probability_pct": 40,
+          "precip_in_24h": 2.12,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 64.0,
-          "low_temp_f": 28.0,
-          "high_apparent_temp_f": 64.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 24.2,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 68.0,
+          "low_temp_f": 57.0,
+          "high_apparent_temp_f": 68.0,
+          "low_apparent_temp_f": 57.0,
+          "max_wind_mph": 15.0,
+          "max_wind_gust_mph": 40.3,
+          "thunder_probability_pct": 29,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "thunderstorms",
+            "moderate rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 51,
+          "us_aqi": 54,
           "category": "Moderate",
-          "aqi_24h_max": 52,
+          "aqi_24h_max": 55,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 7.2,
-          "pm10": 9.2,
-          "ozone": 38.0,
-          "nitrogen_dioxide": 23.0,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 2.7,
+          "pm10": 3.7,
+          "ozone": 83.0,
+          "nitrogen_dioxide": 5.7,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1100,7 +1506,15 @@
       "name": "Sussex County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~2.3\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=41.1375&lon=-74.6919"
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1112,43 +1526,59 @@
         "executive_threat": [],
         "online_threat": [],
         "wildfires": [],
-        "transit": [],
+        "transit": [
+          {
+            "agency": "NJ Transit Rail",
+            "agency_id": "njtransit-rail-rss",
+            "route": "ALL",
+            "system_outage": true,
+            "effect": "NO_SERVICE",
+            "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC ",
+            "description": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC for available alternate service information.",
+            "start": "2026-12-24T06:26:26-04:00",
+            "end": "",
+            "source": "https://www.njtransit.com/node/2219546",
+            "url": "https://www.njtransit.com/node/2219546"
+          }
+        ],
         "amtrak": [],
         "aviation": [],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.09,
-          "precip_probability_pct": 54,
+          "precip_in_24h": 2.33,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 59.0,
-          "low_temp_f": 27.0,
-          "high_apparent_temp_f": 59.0,
-          "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 23.0,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 66.0,
+          "low_temp_f": 55.0,
+          "high_apparent_temp_f": 66.0,
+          "low_apparent_temp_f": 55.0,
+          "max_wind_mph": 16.1,
+          "max_wind_gust_mph": 40.3,
+          "thunder_probability_pct": 26,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 27,
-          "category": "Good",
-          "aqi_24h_max": 50,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 10.7,
-          "pm10": 13.0,
-          "ozone": 13.0,
-          "nitrogen_dioxide": 52.9,
-          "observed_at": "2026-12-23T10:00",
+          "us_aqi": 51,
+          "category": "Moderate",
+          "aqi_24h_max": 52,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 1.5,
+          "pm10": 1.9,
+          "ozone": 91.0,
+          "nitrogen_dioxide": 3.8,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1158,7 +1588,15 @@
       "name": "Union County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~2.0\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=40.6599&lon=-74.3087"
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1170,43 +1608,59 @@
         "executive_threat": [],
         "online_threat": [],
         "wildfires": [],
-        "transit": [],
+        "transit": [
+          {
+            "agency": "NJ Transit Rail",
+            "agency_id": "njtransit-rail-rss",
+            "route": "ALL",
+            "system_outage": true,
+            "effect": "NO_SERVICE",
+            "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC ",
+            "description": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC for available alternate service information.",
+            "start": "2026-12-24T06:26:26-04:00",
+            "end": "",
+            "source": "https://www.njtransit.com/node/2219546",
+            "url": "https://www.njtransit.com/node/2219546"
+          }
+        ],
         "amtrak": [],
         "aviation": [],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 22,
+          "precip_in_24h": 1.97,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 62.0,
-          "low_temp_f": 35.0,
-          "high_apparent_temp_f": 62.0,
-          "low_apparent_temp_f": 35.0,
-          "max_wind_mph": 12.7,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 20,
+          "high_temp_f": 67.0,
+          "low_temp_f": 60.0,
+          "high_apparent_temp_f": 67.0,
+          "low_apparent_temp_f": 60.0,
+          "max_wind_mph": 23.0,
+          "max_wind_gust_mph": 47.2,
+          "thunder_probability_pct": 40,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 52,
+          "us_aqi": 54,
           "category": "Moderate",
           "aqi_24h_max": 57,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 11.6,
-          "pm10": 13.8,
-          "ozone": 10.0,
-          "nitrogen_dioxide": 56.9,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 3.5,
+          "pm10": 4.9,
+          "ozone": 83.0,
+          "nitrogen_dioxide": 9.8,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1216,7 +1670,15 @@
       "name": "Warren County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~2.6\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=40.8535&lon=-75.0095"
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1234,37 +1696,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.14,
-          "precip_probability_pct": 58,
+          "precip_in_24h": 2.56,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 60.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 60.0,
-          "low_apparent_temp_f": 24.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 23.0,
-          "thunder_probability_pct": 3,
+          "high_temp_f": 65.0,
+          "low_temp_f": 52.0,
+          "high_apparent_temp_f": 65.0,
+          "low_apparent_temp_f": 52.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 39.1,
+          "thunder_probability_pct": 27,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "thunderstorms",
+            "moderate rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 37,
+          "us_aqi": 50,
           "category": "Good",
-          "aqi_24h_max": 46,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 8.9,
-          "pm10": 10.8,
-          "ozone": 29.0,
-          "nitrogen_dioxide": 30.2,
-          "observed_at": "2026-12-23T10:00",
+          "aqi_24h_max": 51,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 1.0,
+          "pm10": 1.1,
+          "ozone": 84.0,
+          "nitrogen_dioxide": 3.7,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }

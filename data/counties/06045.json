@@ -8,7 +8,22 @@
     "lon": -123.442881
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Coastal Flood Warning",
+        "headline": "Coastal Flood Warning issued December 23 at 9:00PM PST until December 24 at 1:00PM PST by NWS Eureka CA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-23T21:00:00-08:00",
+        "expires": "2026-12-24T05:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b28c55a1ecfa7e89539620fb951c81c6c71d302f.003.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b28c55a1ecfa7e89539620fb951c81c6c71d302f.003.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -26,40 +41,43 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 1,
+      "precip_in_24h": 0.96,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
       "high_temp_f": 48.0,
-      "low_temp_f": 31.0,
-      "high_apparent_temp_f": 48.0,
-      "low_apparent_temp_f": 28.0,
-      "max_wind_mph": 3.5,
-      "max_wind_gust_mph": 6.9,
-      "thunder_probability_pct": 15,
+      "low_temp_f": 39.0,
+      "high_apparent_temp_f": 43.0,
+      "low_apparent_temp_f": 31.0,
+      "max_wind_mph": 13.8,
+      "max_wind_gust_mph": 24.2,
+      "thunder_probability_pct": 18,
       "lightning_activity_level": null,
       "weather": [
-        "frost"
+        "light rain",
+        "moderate rain",
+        "moderate rain showers",
+        "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 23,
+      "us_aqi": 29,
       "category": "Good",
-      "aqi_24h_max": 36,
+      "aqi_24h_max": 34,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 3.6,
-      "pm10": 3.9,
-      "ozone": 22.0,
-      "nitrogen_dioxide": 13.5,
-      "observed_at": "2026-12-23T10:00",
+      "pm2_5": 1.2,
+      "pm10": 1.5,
+      "ozone": 74.0,
+      "nitrogen_dioxide": 2.5,
+      "observed_at": "2026-12-24T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00"
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00"
 }

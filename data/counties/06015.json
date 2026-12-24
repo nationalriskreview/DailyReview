@@ -8,36 +8,38 @@
     "lon": -123.980998
   },
   "alerts": {
-    "weather": [],
-    "protest": [],
-    "utility_outage": [
+    "weather": [
       {
-        "title": "Hundreds of Thousands Still Without Power in Washington & Oregon",
-        "url": "https://1027kord.com/ixp/134/p/pacific-northwest-storm-outages/",
-        "domain": "1027kord.com",
-        "seendate": "20261223041500",
-        "is_new": true,
-        "sources": [
-          {
-            "url": "https://1027kord.com/ixp/134/p/pacific-northwest-storm-outages/",
-            "domain": "1027kord.com"
-          },
-          {
-            "url": "https://newstalk870.am/ixp/134/p/pacific-northwest-storm-outages/",
-            "domain": "newstalk870.am"
-          }
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 24 at 3:23AM PST until December 24 at 4:00PM PST by NWS Eureka CA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-24T03:23:00-08:00",
+        "expires": "2026-12-24T16:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6f57b4b842ecc56596a3d93685980f1f4ee6d64a.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6f57b4b842ecc56596a3d93685980f1f4ee6d64a.001.1"
         ],
-        "llm_verified": true,
-        "subtype": "power_outage",
-        "target_type": "other",
-        "financial_institution": false,
-        "violent": false,
-        "fatalities": null,
-        "injuries": null,
-        "arrest": null,
-        "event_date": "2026-12-23"
+        "count": 1
+      },
+      {
+        "event": "Coastal Flood Warning",
+        "headline": "Coastal Flood Warning issued December 23 at 9:00PM PST until December 24 at 1:00PM PST by NWS Eureka CA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-23T21:00:00-08:00",
+        "expires": "2026-12-24T05:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b28c55a1ecfa7e89539620fb951c81c6c71d302f.002.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b28c55a1ecfa7e89539620fb951c81c6c71d302f.002.1"
+        ],
+        "count": 1
       }
     ],
+    "protest": [],
+    "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
@@ -53,41 +55,41 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.02,
-      "precip_probability_pct": 29,
+      "precip_in_24h": 1.5,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 48.0,
-      "low_temp_f": 30.0,
-      "high_apparent_temp_f": 44.0,
-      "low_apparent_temp_f": 26.0,
-      "max_wind_mph": 9.2,
-      "max_wind_gust_mph": 13.8,
-      "thunder_probability_pct": 9,
+      "high_temp_f": 47.0,
+      "low_temp_f": 43.0,
+      "high_apparent_temp_f": 42.0,
+      "low_apparent_temp_f": 34.0,
+      "max_wind_mph": 20.7,
+      "max_wind_gust_mph": 35.7,
+      "thunder_probability_pct": 10,
       "lightning_activity_level": null,
       "weather": [
-        "frost",
-        "light rain"
+        "light rain",
+        "moderate rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 38,
+      "us_aqi": 39,
       "category": "Good",
-      "aqi_24h_max": 43,
+      "aqi_24h_max": 41,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.2,
-      "pm10": 1.7,
-      "ozone": 76.0,
-      "nitrogen_dioxide": 2.6,
-      "observed_at": "2026-12-23T10:00",
+      "pm2_5": 2.2,
+      "pm10": 3.3,
+      "ozone": 83.0,
+      "nitrogen_dioxide": 1.0,
+      "observed_at": "2026-12-24T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00"
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00"
 }

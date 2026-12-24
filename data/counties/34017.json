@@ -8,7 +8,15 @@
     "lon": -74.078601
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Heavy Precipitation Forecast",
+        "headline": "~1.9\" rain expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=40.7314&lon=-74.0786"
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -20,46 +28,62 @@
     "executive_threat": [],
     "online_threat": [],
     "wildfires": [],
-    "transit": [],
+    "transit": [
+      {
+        "agency": "NJ Transit Rail",
+        "agency_id": "njtransit-rail-rss",
+        "route": "ALL",
+        "system_outage": true,
+        "effect": "NO_SERVICE",
+        "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC ",
+        "description": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC for available alternate service information.",
+        "start": "2026-12-24T06:26:26-04:00",
+        "end": "",
+        "source": "https://www.njtransit.com/node/2219546",
+        "url": "https://www.njtransit.com/node/2219546"
+      }
+    ],
     "amtrak": [],
     "aviation": [],
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 15,
+      "precip_in_24h": 1.9,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 62.0,
-      "low_temp_f": 40.0,
-      "high_apparent_temp_f": 62.0,
-      "low_apparent_temp_f": 40.0,
-      "max_wind_mph": 16.1,
-      "max_wind_gust_mph": 26.5,
-      "thunder_probability_pct": 20,
+      "high_temp_f": 65.0,
+      "low_temp_f": 59.0,
+      "high_apparent_temp_f": 65.0,
+      "low_apparent_temp_f": 59.0,
+      "max_wind_mph": 27.6,
+      "max_wind_gust_mph": 47.2,
+      "thunder_probability_pct": 40,
       "lightning_activity_level": null,
       "weather": [
-        "light rain"
+        "light rain",
+        "moderate rain",
+        "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 59,
+      "us_aqi": 54,
       "category": "Moderate",
-      "aqi_24h_max": 62,
+      "aqi_24h_max": 60,
       "aqi_24h_max_category": "Moderate",
-      "pm2_5": 9.9,
-      "pm10": 12.0,
-      "ozone": 9.0,
-      "nitrogen_dioxide": 55.5,
-      "observed_at": "2026-12-23T10:00",
+      "pm2_5": 4.2,
+      "pm10": 5.8,
+      "ozone": 76.0,
+      "nitrogen_dioxide": 16.3,
+      "observed_at": "2026-12-24T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00"
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00"
 }

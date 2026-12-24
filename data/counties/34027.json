@@ -8,7 +8,25 @@
     "lon": -74.547292
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 24 at 5:51AM EST until December 24 at 2:45PM EST by NWS Mount Holly NJ",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-24T04:31:00-05:00",
+        "expires": "2026-12-24T17:00:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.92f6d607b945708e10b8d28ed51793ba857a1fa4.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1ac03e2926d1e95fb3c378ff0a125c73bd972df9.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99f6eaa954eb37275340478d12c0dab1e0b6f4bd.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99f6eaa954eb37275340478d12c0dab1e0b6f4bd.002.1"
+        ],
+        "count": 4
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -20,46 +38,62 @@
     "executive_threat": [],
     "online_threat": [],
     "wildfires": [],
-    "transit": [],
+    "transit": [
+      {
+        "agency": "NJ Transit Rail",
+        "agency_id": "njtransit-rail-rss",
+        "route": "ALL",
+        "system_outage": true,
+        "effect": "NO_SERVICE",
+        "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC ",
+        "description": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills. Customers should visit njtransit.com/ABC for available alternate service information.",
+        "start": "2026-12-24T06:26:26-04:00",
+        "end": "",
+        "source": "https://www.njtransit.com/node/2219546",
+        "url": "https://www.njtransit.com/node/2219546"
+      }
+    ],
     "amtrak": [],
     "aviation": [],
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.1,
-      "precip_probability_pct": 46,
+      "precip_in_24h": 2.98,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 59.0,
-      "low_temp_f": 33.0,
-      "high_apparent_temp_f": 59.0,
-      "low_apparent_temp_f": 33.0,
-      "max_wind_mph": 15.0,
-      "max_wind_gust_mph": 25.3,
-      "thunder_probability_pct": 2,
+      "high_temp_f": 65.0,
+      "low_temp_f": 56.0,
+      "high_apparent_temp_f": 65.0,
+      "low_apparent_temp_f": 56.0,
+      "max_wind_mph": 18.4,
+      "max_wind_gust_mph": 40.3,
+      "thunder_probability_pct": 29,
       "lightning_activity_level": null,
       "weather": [
-        "light rain"
+        "light rain",
+        "moderate rain",
+        "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 52,
+      "us_aqi": 54,
       "category": "Moderate",
       "aqi_24h_max": 57,
       "aqi_24h_max_category": "Moderate",
-      "pm2_5": 11.6,
-      "pm10": 13.8,
-      "ozone": 10.0,
-      "nitrogen_dioxide": 56.9,
-      "observed_at": "2026-12-23T10:00",
+      "pm2_5": 3.5,
+      "pm10": 4.9,
+      "ozone": 83.0,
+      "nitrogen_dioxide": 9.8,
+      "observed_at": "2026-12-24T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00"
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00"
 }

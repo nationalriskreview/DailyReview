@@ -10,18 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "Blizzard Warning",
-        "headline": "Blizzard Warning issued December 22 at 8:58PM CST until December 24 at 6:00AM CST by NWS Des Moines IA",
-        "severity": "Extreme",
-        "urgency": "Expected",
-        "effective": "2026-12-22T20:58:00-06:00",
-        "expires": "2026-12-23T07:00:00-06:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.850ddd194e3167c5868873df6fca45b52ec48200.004.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.850ddd194e3167c5868873df6fca45b52ec48200.004.1"
-        ],
-        "count": 1
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -6.0°F in next 24h",
+        "severity": "Severe",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=43.2124&lon=-94.2140"
       }
     ],
     "protest": [],
@@ -44,38 +37,39 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.21,
-      "precip_probability_pct": 92,
-      "snow_in_24h": 3.5,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 22,
+      "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 34.0,
-      "low_temp_f": 20.0,
-      "high_apparent_temp_f": 26.0,
-      "low_apparent_temp_f": 2.0,
-      "max_wind_mph": 28.8,
-      "max_wind_gust_mph": 41.4,
-      "thunder_probability_pct": 2,
+      "high_temp_f": 19.0,
+      "low_temp_f": 11.0,
+      "high_apparent_temp_f": 6.0,
+      "low_apparent_temp_f": -6.0,
+      "max_wind_mph": 19.6,
+      "max_wind_gust_mph": 33.4,
+      "thunder_probability_pct": 1,
       "lightning_activity_level": null,
       "weather": [
+        "light snow",
         "blowing snow",
-        "light snow"
+        "very_light snow showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 56,
-      "category": "Moderate",
-      "aqi_24h_max": 73,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 2.0,
-      "pm10": 2.5,
-      "ozone": 64.0,
-      "nitrogen_dioxide": 1.5,
-      "observed_at": "2026-12-23T10:00",
+      "us_aqi": 31,
+      "category": "Good",
+      "aqi_24h_max": 33,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 4.4,
+      "pm10": 5.2,
+      "ozone": 68.0,
+      "nitrogen_dioxide": 1.2,
+      "observed_at": "2026-12-24T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00"
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00"
 }

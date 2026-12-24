@@ -10,26 +10,22 @@
   "alerts": {
     "weather": [],
     "protest": [],
-    "utility_outage": [],
-    "transit_disruption": [],
-    "service_provider_outage": [],
-    "hazmat_incident": [],
-    "road_closure": [
+    "utility_outage": [
       {
-        "title": "2-car crash shuts down Highway 290 in Cypress",
-        "url": "https://www.fox26houston.com/news/cypress-290-closed-crash-tuesday-december-2026",
-        "domain": "fox26houston.com",
-        "seendate": "20261223051500",
-        "is_new": true,
+        "title": "Overnight storms leave Cypress neighborhoods damaged and thousands without power ahead of Christmas",
+        "url": "https://www.click2houston.com/news/local/2026/12/23/overnight-storms-leave-cypress-neighborhoods-damaged-and-thousands-without-power-ahead-of-christmas/",
+        "domain": "click2houston.com",
+        "seendate": "20261223230000",
+        "is_new": false,
         "sources": [
           {
-            "url": "https://www.fox26houston.com/news/cypress-290-closed-crash-tuesday-december-2026",
-            "domain": "fox26houston.com"
+            "url": "https://www.click2houston.com/news/local/2026/12/23/overnight-storms-leave-cypress-neighborhoods-damaged-and-thousands-without-power-ahead-of-christmas/",
+            "domain": "click2houston.com"
           }
         ],
         "llm_verified": true,
-        "subtype": "crash",
-        "target_type": "transportation",
+        "subtype": "power_outage",
+        "target_type": "residential",
         "financial_institution": false,
         "violent": false,
         "fatalities": null,
@@ -38,52 +34,81 @@
         "event_date": "2026-12-23"
       },
       {
-        "title": "Deadly crash shuts down I-610 East Loop northbound lanes past Highway 225, Harris County Sheriff Gonzalez says",
-        "url": "https://abc13.com/story/deadly-crash-investigation-610-east-loop-northbound-past-highway-225-harris-county-sheriff-gonzalez-says/20187611/",
-        "domain": "abc13.com",
-        "seendate": "20261222164500",
+        "title": "Thousands Without Power Across Houston After Deadly Southeast Texas Storms",
+        "url": "https://sunny99.iheart.com/content/2026-12-23-thousands-without-power-across-houston-after-deadly-southeast-texas-storms/",
+        "domain": "iheart.com",
+        "seendate": "20261223181500",
         "is_new": false,
         "sources": [
           {
-            "url": "https://abc13.com/story/deadly-crash-investigation-610-east-loop-northbound-past-highway-225-harris-county-sheriff-gonzalez-says/20187611/",
-            "domain": "abc13.com"
+            "url": "https://sunny99.iheart.com/content/2026-12-23-thousands-without-power-across-houston-after-deadly-southeast-texas-storms/",
+            "domain": "iheart.com"
+          },
+          {
+            "url": "https://kprcradio.iheart.com/content/2026-12-23-thousands-without-power-across-houston-after-deadly-southeast-texas-storms/",
+            "domain": "iheart.com"
           }
         ],
         "llm_verified": true,
-        "subtype": "crash",
-        "target_type": "transportation",
+        "subtype": "power_outage",
+        "target_type": "other",
         "financial_institution": false,
         "violent": false,
-        "fatalities": 1,
+        "fatalities": null,
         "injuries": null,
         "arrest": null,
-        "event_date": "2026-12-22"
-      }
-    ],
-    "bank_incident": [
+        "event_date": "2026-12-23"
+      },
       {
-        "title": "3 arrested in connection to robbery at Omaha ATM",
-        "url": "https://www.wowt.com/2026/12/22/3-arrested-connection-robbery-omaha-atm/",
-        "domain": "wowt.com",
-        "seendate": "20261222234500",
-        "is_new": true,
+        "title": "Houston weather: Cold front moves in Wednesday, power outages after strong storms",
+        "url": "https://www.fox26houston.com/weather/houston-weather-wednesday-dec-23-2026",
+        "domain": "fox26houston.com",
+        "seendate": "20261223150000",
+        "is_new": false,
         "sources": [
           {
-            "url": "https://www.wowt.com/2026/12/22/3-arrested-connection-robbery-omaha-atm/",
-            "domain": "wowt.com"
+            "url": "https://www.fox26houston.com/weather/houston-weather-wednesday-dec-23-2026",
+            "domain": "fox26houston.com"
           }
         ],
         "llm_verified": true,
-        "subtype": "atm_attack",
-        "target_type": "financial_institution",
-        "financial_institution": true,
-        "violent": null,
+        "subtype": "power_outage",
+        "target_type": "other",
+        "financial_institution": false,
+        "violent": false,
         "fatalities": null,
         "injuries": null,
-        "arrest": true,
-        "event_date": "2026-12-22"
+        "arrest": null,
+        "event_date": "2026-12-23"
+      },
+      {
+        "title": "Thousands Without Power Across Houston After Deadly Southeast Texas Storms | NewsRadio 740 KTRH",
+        "url": "https://ktrh.iheart.com/featured/operation-stormwatch-houston-texas/content/2026-12-23-thousands-without-power-across-houston-after-deadly-southeast-texas-storms/",
+        "domain": "iheart.com",
+        "seendate": "20261223191500",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://ktrh.iheart.com/featured/operation-stormwatch-houston-texas/content/2026-12-23-thousands-without-power-across-houston-after-deadly-southeast-texas-storms/",
+            "domain": "iheart.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "power_outage",
+        "target_type": "other",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-23"
       }
     ],
+    "transit_disruption": [],
+    "service_provider_outage": [],
+    "hazmat_incident": [],
+    "road_closure": [],
+    "bank_incident": [],
     "workplace_violence": [],
     "executive_threat": [],
     "online_threat": [],
@@ -94,42 +119,40 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 3,
+  "alert_count": 4,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.42,
-      "precip_probability_pct": 91,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 20,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 70.0,
-      "low_temp_f": 53.0,
-      "high_apparent_temp_f": 70.0,
-      "low_apparent_temp_f": 53.0,
-      "max_wind_mph": 18.4,
-      "max_wind_gust_mph": 27.6,
-      "thunder_probability_pct": 32,
-      "lightning_activity_level": 3,
+      "high_temp_f": 52.0,
+      "low_temp_f": 36.0,
+      "high_apparent_temp_f": 52.0,
+      "low_apparent_temp_f": 31.0,
+      "max_wind_mph": 11.5,
+      "max_wind_gust_mph": 18.4,
+      "thunder_probability_pct": 2,
+      "lightning_activity_level": null,
       "weather": [
-        "light rain showers",
-        "thunderstorms",
-        "moderate rain showers"
+        "light rain showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 43,
+      "us_aqi": 33,
       "category": "Good",
-      "aqi_24h_max": 43,
+      "aqi_24h_max": 41,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 5.2,
-      "pm10": 6.7,
-      "ozone": 64.0,
-      "nitrogen_dioxide": 6.2,
-      "observed_at": "2026-12-23T10:00",
+      "pm2_5": 8.6,
+      "pm10": 11.4,
+      "ozone": 60.0,
+      "nitrogen_dioxide": 5.0,
+      "observed_at": "2026-12-24T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00"
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00"
 }

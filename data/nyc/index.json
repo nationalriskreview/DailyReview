@@ -1,18 +1,26 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00",
-  "date": "2026-12-23",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00",
+  "date": "2026-12-24",
   "boroughs": [
     {
       "schema_version": "2.0",
-      "generated_at": "2026-12-23T10:48:32.182826+00:00",
-      "date": "2026-12-23",
+      "generated_at": "2026-12-24T12:11:01.527475+00:00",
+      "date": "2026-12-24",
       "borough": "Manhattan",
       "slug": "manhattan",
       "fips": "36061",
       "county_name": "New York County",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~2.0\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=40.7766&lon=-73.9702"
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -24,45 +32,59 @@
         "executive_threat": [],
         "online_threat": [],
         "wildfires": [],
-        "transit": [],
+        "transit": [
+          {
+            "agency": "MTA Metro-North Railroad",
+            "agency_id": "mta-mnr",
+            "route": "51",
+            "system_outage": false,
+            "effect": "NO_SERVICE",
+            "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills.",
+            "description": "Customers should visit njtransit.com/ABC for available alternate service information.\n\nMain and Bergen County Line rail service is subject to up to 20-minute delays in both directions between Waldwick and Ridgewood Station due to a downed tree near Ridgewood.",
+            "start": "2026-12-24T11:30:42+00:00",
+            "end": "",
+            "source": "https://www.mta.info/alerts",
+            "url": "https://www.mta.info/alerts"
+          }
+        ],
         "amtrak": [],
         "aviation": [],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 13,
+          "precip_in_24h": 1.96,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 61.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 61.0,
-          "low_apparent_temp_f": 40.0,
-          "max_wind_mph": 12.7,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 20,
+          "high_temp_f": 64.0,
+          "low_temp_f": 59.0,
+          "high_apparent_temp_f": 64.0,
+          "low_apparent_temp_f": 59.0,
+          "max_wind_mph": 23.0,
+          "max_wind_gust_mph": 48.3,
+          "thunder_probability_pct": 40,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "thunderstorms",
-            "moderate rain"
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 59,
+          "us_aqi": 54,
           "category": "Moderate",
-          "aqi_24h_max": 62,
+          "aqi_24h_max": 60,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.9,
-          "pm10": 12.0,
-          "ozone": 9.0,
-          "nitrogen_dioxide": 55.5,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 4.2,
+          "pm10": 5.8,
+          "ozone": 76.0,
+          "nitrogen_dioxide": 16.3,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       },
@@ -70,14 +92,29 @@
     },
     {
       "schema_version": "2.0",
-      "generated_at": "2026-12-23T10:48:32.182826+00:00",
-      "date": "2026-12-23",
+      "generated_at": "2026-12-24T12:11:01.527475+00:00",
+      "date": "2026-12-24",
       "borough": "Brooklyn",
       "slug": "brooklyn",
       "fips": "36047",
       "county_name": "Kings County",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 23 at 3:06PM EST until December 24 at 10:00AM EST by NWS Upton NY",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-23T15:06:00-05:00",
+            "expires": "2026-12-24T11:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.77a7a41945dd8af241b2cabdb0ce175fe627e184.002.2",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.77a7a41945dd8af241b2cabdb0ce175fe627e184.002.2"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -95,39 +132,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 11,
+          "precip_in_24h": 1.94,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 60.0,
-          "low_temp_f": 42.0,
-          "high_apparent_temp_f": 60.0,
-          "low_apparent_temp_f": 39.0,
-          "max_wind_mph": 17.3,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 20,
+          "high_temp_f": 64.0,
+          "low_temp_f": 58.0,
+          "high_apparent_temp_f": 64.0,
+          "low_apparent_temp_f": 58.0,
+          "max_wind_mph": 29.9,
+          "max_wind_gust_mph": 51.8,
+          "thunder_probability_pct": 40,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "thunderstorms",
-            "moderate rain"
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 59,
+          "us_aqi": 54,
           "category": "Moderate",
-          "aqi_24h_max": 62,
+          "aqi_24h_max": 60,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.9,
-          "pm10": 12.0,
-          "ozone": 9.0,
-          "nitrogen_dioxide": 55.5,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 4.2,
+          "pm10": 5.8,
+          "ozone": 76.0,
+          "nitrogen_dioxide": 16.3,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       },
@@ -135,14 +172,29 @@
     },
     {
       "schema_version": "2.0",
-      "generated_at": "2026-12-23T10:48:32.182826+00:00",
-      "date": "2026-12-23",
+      "generated_at": "2026-12-24T12:11:01.527475+00:00",
+      "date": "2026-12-24",
       "borough": "Queens",
       "slug": "queens",
       "fips": "36081",
       "county_name": "Queens County",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 23 at 3:06PM EST until December 24 at 10:00AM EST by NWS Upton NY",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-23T15:06:00-05:00",
+            "expires": "2026-12-24T11:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.77a7a41945dd8af241b2cabdb0ce175fe627e184.002.2",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.77a7a41945dd8af241b2cabdb0ce175fe627e184.002.2"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -160,39 +212,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 10,
+          "precip_in_24h": 2.08,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 60.0,
-          "low_temp_f": 42.0,
-          "high_apparent_temp_f": 60.0,
-          "low_apparent_temp_f": 38.0,
-          "max_wind_mph": 18.4,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 20,
+          "high_temp_f": 62.0,
+          "low_temp_f": 58.0,
+          "high_apparent_temp_f": 62.0,
+          "low_apparent_temp_f": 58.0,
+          "max_wind_mph": 33.4,
+          "max_wind_gust_mph": 54.1,
+          "thunder_probability_pct": 40,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "thunderstorms",
-            "moderate rain"
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 59,
+          "us_aqi": 54,
           "category": "Moderate",
-          "aqi_24h_max": 62,
+          "aqi_24h_max": 60,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.9,
-          "pm10": 12.0,
-          "ozone": 9.0,
-          "nitrogen_dioxide": 55.5,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 4.2,
+          "pm10": 5.8,
+          "ozone": 76.0,
+          "nitrogen_dioxide": 16.3,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       },
@@ -200,14 +252,29 @@
     },
     {
       "schema_version": "2.0",
-      "generated_at": "2026-12-23T10:48:32.182826+00:00",
-      "date": "2026-12-23",
+      "generated_at": "2026-12-24T12:11:01.527475+00:00",
+      "date": "2026-12-24",
       "borough": "Bronx",
       "slug": "bronx",
       "fips": "36005",
       "county_name": "Bronx County",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 23 at 3:06PM EST until December 24 at 1:00PM EST by NWS Upton NY",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-23T15:06:00-05:00",
+            "expires": "2026-12-24T13:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.77a7a41945dd8af241b2cabdb0ce175fe627e184.004.2",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.77a7a41945dd8af241b2cabdb0ce175fe627e184.004.2"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -219,45 +286,59 @@
         "executive_threat": [],
         "online_threat": [],
         "wildfires": [],
-        "transit": [],
+        "transit": [
+          {
+            "agency": "MTA Metro-North Railroad",
+            "agency_id": "mta-mnr",
+            "route": "51",
+            "system_outage": false,
+            "effect": "NO_SERVICE",
+            "header": "Port Jervis Line rail service is suspended in both directions between Port Jervis and Suffern Station due to a downed tree on the tracks near Salisbury Mills.",
+            "description": "Customers should visit njtransit.com/ABC for available alternate service information.\n\nMain and Bergen County Line rail service is subject to up to 20-minute delays in both directions between Waldwick and Ridgewood Station due to a downed tree near Ridgewood.",
+            "start": "2026-12-24T11:30:42+00:00",
+            "end": "",
+            "source": "https://www.mta.info/alerts",
+            "url": "https://www.mta.info/alerts"
+          }
+        ],
         "amtrak": [],
         "aviation": [],
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 12,
+          "precip_in_24h": 2.16,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 61.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 61.0,
-          "low_apparent_temp_f": 38.0,
-          "max_wind_mph": 16.1,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 20,
+          "high_temp_f": 64.0,
+          "low_temp_f": 59.0,
+          "high_apparent_temp_f": 64.0,
+          "low_apparent_temp_f": 59.0,
+          "max_wind_mph": 27.6,
+          "max_wind_gust_mph": 48.3,
+          "thunder_probability_pct": 40,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "thunderstorms",
-            "moderate rain"
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 59,
+          "us_aqi": 54,
           "category": "Moderate",
-          "aqi_24h_max": 62,
+          "aqi_24h_max": 60,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.9,
-          "pm10": 12.0,
-          "ozone": 9.0,
-          "nitrogen_dioxide": 55.5,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 4.2,
+          "pm10": 5.8,
+          "ozone": 76.0,
+          "nitrogen_dioxide": 16.3,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       },
@@ -265,14 +346,22 @@
     },
     {
       "schema_version": "2.0",
-      "generated_at": "2026-12-23T10:48:32.182826+00:00",
-      "date": "2026-12-23",
+      "generated_at": "2026-12-24T12:11:01.527475+00:00",
+      "date": "2026-12-24",
       "borough": "Staten Island",
       "slug": "staten-island",
       "fips": "36085",
       "county_name": "Richmond County",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~1.8\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=40.5613&lon=-74.1399"
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -290,39 +379,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 13,
+          "precip_in_24h": 1.84,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 60.0,
-          "low_temp_f": 41.0,
-          "high_apparent_temp_f": 60.0,
-          "low_apparent_temp_f": 37.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 20,
+          "high_temp_f": 65.0,
+          "low_temp_f": 58.0,
+          "high_apparent_temp_f": 65.0,
+          "low_apparent_temp_f": 58.0,
+          "max_wind_mph": 26.5,
+          "max_wind_gust_mph": 46.0,
+          "thunder_probability_pct": 40,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "thunderstorms",
-            "moderate rain"
+            "moderate rain",
+            "thunderstorms"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 44,
-          "category": "Good",
-          "aqi_24h_max": 51,
+          "us_aqi": 56,
+          "category": "Moderate",
+          "aqi_24h_max": 56,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.3,
-          "pm10": 13.4,
-          "ozone": 65.0,
-          "nitrogen_dioxide": 10.0,
-          "observed_at": "2026-12-23T10:00",
+          "pm2_5": 6.9,
+          "pm10": 11.2,
+          "ozone": 87.0,
+          "nitrogen_dioxide": 9.4,
+          "observed_at": "2026-12-24T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       },

@@ -8,9 +8,44 @@
     "lon": -78.650624
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Heavy Precipitation Forecast",
+        "headline": "~1.5\" rain expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=35.7898&lon=-78.6506"
+      }
+    ],
     "protest": [],
-    "utility_outage": [],
+    "utility_outage": [
+      {
+        "title": "Power outage reported at Raleigh-Durham airport amid wet weather, busy holiday travel",
+        "url": "https://www.wbtv.com/2026/12/24/power-outage-reported-raleigh-durham-airport-amid-wet-weather-busy-holiday-travel/",
+        "domain": "wbtv.com",
+        "seendate": "20261224044500",
+        "is_new": true,
+        "sources": [
+          {
+            "url": "https://www.wbtv.com/2026/12/24/power-outage-reported-raleigh-durham-airport-amid-wet-weather-busy-holiday-travel/",
+            "domain": "wbtv.com"
+          },
+          {
+            "url": "https://www.witn.com/2026/12/24/power-outage-reported-raleigh-durham-airport-amid-wet-weather-busy-holiday-travel/",
+            "domain": "witn.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "power_outage",
+        "target_type": "transportation",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-24"
+      }
+    ],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
@@ -26,41 +61,42 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.34,
-      "precip_probability_pct": 97,
+      "precip_in_24h": 1.46,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 66.0,
-      "low_temp_f": 45.0,
-      "high_apparent_temp_f": 66.0,
-      "low_apparent_temp_f": 44.0,
-      "max_wind_mph": 13.8,
+      "high_temp_f": 67.0,
+      "low_temp_f": 55.0,
+      "high_apparent_temp_f": 67.0,
+      "low_apparent_temp_f": 55.0,
+      "max_wind_mph": 12.7,
       "max_wind_gust_mph": 26.5,
       "thunder_probability_pct": 19,
       "lightning_activity_level": null,
       "weather": [
-        "light rain",
-        "moderate rain showers"
+        "light rain showers",
+        "thunderstorms",
+        "light rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 58,
-      "category": "Moderate",
-      "aqi_24h_max": 60,
+      "us_aqi": 33,
+      "category": "Good",
+      "aqi_24h_max": 53,
       "aqi_24h_max_category": "Moderate",
-      "pm2_5": 7.6,
-      "pm10": 9.3,
-      "ozone": 54.0,
-      "nitrogen_dioxide": 8.7,
-      "observed_at": "2026-12-23T10:00",
+      "pm2_5": 0.9,
+      "pm10": 1.0,
+      "ozone": 65.0,
+      "nitrogen_dioxide": 2.9,
+      "observed_at": "2026-12-24T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00"
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00"
 }

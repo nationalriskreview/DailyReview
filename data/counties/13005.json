@@ -10,11 +10,32 @@
   "alerts": {
     "weather": [
       {
-        "event": "Heavy Precipitation Forecast",
-        "headline": "~1.2\" rain expected in next 24h",
-        "severity": "Moderate",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=31.5502&lon=-82.4514"
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 24 at 3:46AM EST until December 24 at 12:45PM EST by NWS Jacksonville FL",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-24T03:46:00-05:00",
+        "expires": "2026-12-24T12:45:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c52790f02e666f38808c9badf81400fee54ff360.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c52790f02e666f38808c9badf81400fee54ff360.001.1"
+        ],
+        "count": 1
+      },
+      {
+        "event": "Freeze Warning",
+        "headline": "Freeze Warning issued December 23 at 11:14PM EST until December 25 at 8:00AM EST by NWS Jacksonville FL",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-23T23:14:00-05:00",
+        "expires": "2026-12-25T08:00:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fbcede2dae21f041fb13011397299f5385dbc2e6.001.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fbcede2dae21f041fb13011397299f5385dbc2e6.001.2"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -34,42 +55,42 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 1.15,
-      "precip_probability_pct": 98,
+      "precip_in_24h": 2.24,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 73.0,
-      "low_temp_f": 61.0,
-      "high_apparent_temp_f": 73.0,
-      "low_apparent_temp_f": 61.0,
-      "max_wind_mph": 10.4,
-      "max_wind_gust_mph": 24.2,
-      "thunder_probability_pct": 22,
+      "high_temp_f": 70.0,
+      "low_temp_f": 45.0,
+      "high_apparent_temp_f": 70.0,
+      "low_apparent_temp_f": 41.0,
+      "max_wind_mph": 12.7,
+      "max_wind_gust_mph": 26.5,
+      "thunder_probability_pct": 26,
       "lightning_activity_level": null,
       "weather": [
-        "moderate rain showers",
+        "heavy rain showers",
         "thunderstorms",
-        "heavy thunderstorms"
+        "moderate rain showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 48,
+      "us_aqi": 34,
       "category": "Good",
-      "aqi_24h_max": 57,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 2.4,
-      "pm10": 3.1,
-      "ozone": 86.0,
-      "nitrogen_dioxide": 1.6,
-      "observed_at": "2026-12-23T10:00",
+      "aqi_24h_max": 36,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 0.5,
+      "pm10": 0.5,
+      "ozone": 67.0,
+      "nitrogen_dioxide": 1.2,
+      "observed_at": "2026-12-24T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00"
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00"
 }

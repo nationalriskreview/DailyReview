@@ -10,11 +10,19 @@
   "alerts": {
     "weather": [
       {
-        "event": "Heavy Precipitation Forecast",
-        "headline": "~1.7\" rain expected in next 24h",
-        "severity": "Moderate",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=30.4165&lon=-89.0834"
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 24 at 12:08AM CST until December 24 at 12:00PM CST by NWS New Orleans LA",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "effective": "2026-12-24T00:05:00-06:00",
+        "expires": "2026-12-24T18:15:00-06:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a414fe541e3159c88d731a935ec95bed9b2f4db4.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a414fe541e3159c88d731a935ec95bed9b2f4db4.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cbc4a38b295fb0eb1c2f0332f3b147a294e73c61.001.1"
+        ],
+        "count": 2
       }
     ],
     "protest": [],
@@ -37,40 +45,37 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 1.65,
-      "precip_probability_pct": 99,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 54,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 70.0,
-      "low_temp_f": 61.0,
-      "high_apparent_temp_f": 70.0,
-      "low_apparent_temp_f": 61.0,
-      "max_wind_mph": 19.6,
-      "max_wind_gust_mph": 34.5,
-      "thunder_probability_pct": 48,
+      "high_temp_f": 53.0,
+      "low_temp_f": 33.0,
+      "high_apparent_temp_f": 53.0,
+      "low_apparent_temp_f": 24.0,
+      "max_wind_mph": 13.8,
+      "max_wind_gust_mph": 25.3,
+      "thunder_probability_pct": 11,
       "lightning_activity_level": null,
       "weather": [
-        "light rain showers",
-        "moderate rain showers",
-        "thunderstorms",
-        "heavy thunderstorms"
+        "frost"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 35,
+      "us_aqi": 28,
       "category": "Good",
-      "aqi_24h_max": 36,
+      "aqi_24h_max": 34,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 3.1,
-      "pm10": 4.1,
-      "ozone": 79.0,
-      "nitrogen_dioxide": 0.9,
-      "observed_at": "2026-12-23T10:00",
+      "pm2_5": 7.0,
+      "pm10": 7.7,
+      "ozone": 60.0,
+      "nitrogen_dioxide": 1.6,
+      "observed_at": "2026-12-24T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00"
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00"
 }

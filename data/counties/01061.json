@@ -10,18 +10,33 @@
   "alerts": {
     "weather": [
       {
-        "event": "Flash Flood Warning",
-        "headline": "Flash Flood Warning issued December 23 at 4:28AM EST until December 23 at 10:30AM EST by NWS Tallahassee FL",
+        "event": "Freeze Warning",
+        "headline": "Freeze Warning issued December 24 at 1:39AM EST until December 25 at 8:00AM EST by NWS Tallahassee FL",
         "severity": "Severe",
-        "urgency": "Immediate",
-        "effective": "2026-12-23T04:28:00-05:00",
-        "expires": "2026-12-23T10:30:00-05:00",
+        "urgency": "Expected",
+        "effective": "2026-12-24T01:39:00-05:00",
+        "expires": "2026-12-25T03:00:00-05:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a3f0166cde91f99f2579a8b1bd9f8da737eb4d66.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.002.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a3f0166cde91f99f2579a8b1bd9f8da737eb4d66.001.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.070658055334bea784055302e9bb6bc235f54c31.002.1"
         ],
         "count": 1
+      },
+      {
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 23 at 9:31PM EST until December 24 at 8:00AM EST by NWS Tallahassee FL",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-23T20:43:00-05:00",
+        "expires": "2026-12-24T08:45:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4d1b7ee93ff4faa2869d0e2c9f0d854a2fe7d81b.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4d1b7ee93ff4faa2869d0e2c9f0d854a2fe7d81b.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7eddd3e21e0406e16c0d8b6b6d7f8c45166d1ab0.001.1"
+        ],
+        "count": 2
       }
     ],
     "protest": [],
@@ -56,42 +71,41 @@
     ],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 3.63,
-      "precip_probability_pct": 99,
+      "precip_in_24h": 0.21,
+      "precip_probability_pct": 80,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 72.0,
-      "low_temp_f": 63.0,
-      "high_apparent_temp_f": 72.0,
-      "low_apparent_temp_f": 63.0,
-      "max_wind_mph": 16.1,
-      "max_wind_gust_mph": 27.6,
-      "thunder_probability_pct": 56,
+      "high_temp_f": 66.0,
+      "low_temp_f": 32.0,
+      "high_apparent_temp_f": 66.0,
+      "low_apparent_temp_f": 26.0,
+      "max_wind_mph": 12.7,
+      "max_wind_gust_mph": 25.3,
+      "thunder_probability_pct": 8,
       "lightning_activity_level": null,
       "weather": [
         "moderate rain showers",
-        "thunderstorms",
-        "heavy thunderstorms"
+        "light rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 45,
+      "us_aqi": 33,
       "category": "Good",
-      "aqi_24h_max": 66,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 0.3,
-      "pm10": 0.3,
-      "ozone": 78.0,
-      "nitrogen_dioxide": 1.0,
-      "observed_at": "2026-12-23T10:00",
+      "aqi_24h_max": 34,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 6.2,
+      "pm10": 6.4,
+      "ozone": 60.0,
+      "nitrogen_dioxide": 1.9,
+      "observed_at": "2026-12-24T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T10:48:32.182826+00:00"
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T12:11:01.527475+00:00"
 }
