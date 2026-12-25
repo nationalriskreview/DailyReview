@@ -10,11 +10,18 @@
   "alerts": {
     "weather": [
       {
-        "event": "Heavy Precipitation Forecast",
-        "headline": "~1.9\" rain expected in next 24h",
-        "severity": "Moderate",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=35.5134&lon=-78.3673"
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 24 at 10:18PM EST until December 26 at 1:45PM EST by NWS Raleigh NC",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "effective": "2026-12-24T22:18:00-05:00",
+        "expires": "2026-12-25T11:00:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3068a1e1ef3428ee70344d0c691fe33af6f76282.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3068a1e1ef3428ee70344d0c691fe33af6f76282.001.1"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -37,39 +44,38 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 1.92,
-      "precip_probability_pct": 97,
+      "precip_in_24h": 0.08,
+      "precip_probability_pct": 86,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 69.0,
-      "low_temp_f": 56.0,
-      "high_apparent_temp_f": 69.0,
-      "low_apparent_temp_f": 56.0,
+      "high_temp_f": 50.0,
+      "low_temp_f": 32.0,
+      "high_apparent_temp_f": 46.0,
+      "low_apparent_temp_f": 29.0,
       "max_wind_mph": 12.7,
-      "max_wind_gust_mph": 27.6,
-      "thunder_probability_pct": 22,
+      "max_wind_gust_mph": 21.9,
+      "thunder_probability_pct": 9,
       "lightning_activity_level": null,
       "weather": [
-        "light rain showers",
-        "thunderstorms",
-        "light rain"
+        "light rain",
+        "light rain showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 34,
+      "us_aqi": 26,
       "category": "Good",
-      "aqi_24h_max": 47,
+      "aqi_24h_max": 35,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.8,
-      "pm10": 0.9,
-      "ozone": 67.0,
-      "nitrogen_dioxide": 1.6,
-      "observed_at": "2026-12-24T11:00",
+      "pm2_5": 3.1,
+      "pm10": 3.7,
+      "ozone": 59.0,
+      "nitrogen_dioxide": 2.5,
+      "observed_at": "2026-12-25T14:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-24",
-  "generated_at": "2026-12-24T12:11:01.527475+00:00"
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T15:29:29.595800+00:00"
 }

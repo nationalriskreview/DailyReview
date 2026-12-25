@@ -10,108 +10,119 @@
   "alerts": {
     "weather": [],
     "protest": [],
-    "utility_outage": [
-      {
-        "title": "Power outage reported at Raleigh-Durham airport amid wet weather, busy holiday travel",
-        "url": "https://www.wbtv.com/2026/12/24/power-outage-reported-raleigh-durham-airport-amid-wet-weather-busy-holiday-travel/",
-        "domain": "wbtv.com",
-        "seendate": "20261224044500",
-        "is_new": true,
-        "sources": [
-          {
-            "url": "https://www.wbtv.com/2026/12/24/power-outage-reported-raleigh-durham-airport-amid-wet-weather-busy-holiday-travel/",
-            "domain": "wbtv.com"
-          },
-          {
-            "url": "https://www.witn.com/2026/12/24/power-outage-reported-raleigh-durham-airport-amid-wet-weather-busy-holiday-travel/",
-            "domain": "witn.com"
-          }
-        ],
-        "llm_verified": true,
-        "subtype": "power_outage",
-        "target_type": "transportation",
-        "financial_institution": false,
-        "violent": false,
-        "fatalities": null,
-        "injuries": null,
-        "arrest": null,
-        "event_date": "2026-12-24"
-      },
-      {
-        "title": "Severe storms threaten to snarl holiday travel as Seattle faces power outages",
-        "url": "https://www.turnto23.com/weather/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages",
-        "domain": "turnto23.com",
-        "seendate": "20261223141500",
-        "is_new": false,
-        "sources": [
-          {
-            "url": "https://www.turnto23.com/weather/severe-storms-threaten-to-snarl-holiday-travel-as-seattle-faces-lingering-power-outages",
-            "domain": "turnto23.com"
-          }
-        ],
-        "llm_verified": true,
-        "subtype": "power_outage",
-        "target_type": "other",
-        "financial_institution": false,
-        "violent": false,
-        "fatalities": null,
-        "injuries": null,
-        "arrest": null,
-        "event_date": "2026-12-23"
-      }
-    ],
+    "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
     "road_closure": [],
-    "bank_incident": [],
+    "bank_incident": [
+      {
+        "title": "Chicago police investigating after excavator found near attempted Chase bank break-in on Western in Chicago Lawn",
+        "url": "https://abc7chicago.com/post/chicago-police-investigating-excavator-found-attempted-chase-bank-break-western-lawn/20193536/",
+        "domain": "abc7chicago.com",
+        "seendate": "20261224190000",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://abc7chicago.com/post/chicago-police-investigating-excavator-found-attempted-chase-bank-break-western-lawn/20193536/",
+            "domain": "abc7chicago.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "attempted_robbery",
+        "target_type": "financial_institution",
+        "financial_institution": true,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": false,
+        "event_date": "2026-12-24"
+      },
+      {
+        "title": "Gunman robs two men at Chicago bank vestibule, police say",
+        "url": "https://www.fox32chicago.com/news/chicago-bank-vestibule-robbery-western-avenue",
+        "domain": "fox32chicago.com",
+        "seendate": "20261224193000",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://www.fox32chicago.com/news/chicago-bank-vestibule-robbery-western-avenue",
+            "domain": "fox32chicago.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "robbery",
+        "target_type": "financial_institution",
+        "financial_institution": true,
+        "violent": true,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": false,
+        "event_date": "2026-12-24"
+      }
+    ],
     "workplace_violence": [],
     "executive_threat": [],
     "online_threat": [],
     "wildfires": [],
-    "transit": [],
+    "transit": [
+      {
+        "agency": "CTA 'L'",
+        "agency_id": "cta-rail",
+        "route": "Montrose/Blue Line",
+        "system_outage": false,
+        "effect": "NO_SERVICE",
+        "header": "Blue Line Delays",
+        "description": "Forest Park- bound Blue Line trains are running w/residual delays following an earlier mechanical problem at Montrose. Service is resuming, allow extra time.",
+        "start": "2026-12-25T08:27:00",
+        "end": "",
+        "source": "http://www.transitchicago.com/travel_information/alert_detail.aspx?AlertId=119244",
+        "url": "http://www.transitchicago.com/travel_information/alert_detail.aspx?AlertId=119244",
+        "alert_id": "119244",
+        "severity_score": "80"
+      }
+    ],
     "amtrak": [],
     "aviation": [],
     "fema": [],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.1,
-      "precip_probability_pct": 45,
-      "snow_in_24h": 0.6,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 47,
+      "snow_in_24h": 0.1,
       "ice_in_24h": 0.0,
-      "high_temp_f": 35.0,
-      "low_temp_f": 24.0,
-      "high_apparent_temp_f": 24.0,
-      "low_apparent_temp_f": 8.0,
-      "max_wind_mph": 28.8,
-      "max_wind_gust_mph": 39.1,
-      "thunder_probability_pct": 2,
+      "high_temp_f": 36.0,
+      "low_temp_f": 20.0,
+      "high_apparent_temp_f": 27.0,
+      "low_apparent_temp_f": 5.0,
+      "max_wind_mph": 21.9,
+      "max_wind_gust_mph": 31.1,
+      "thunder_probability_pct": 1,
       "lightning_activity_level": null,
       "weather": [
-        "moderate rain",
         "moderate snow",
         "very_light snow showers",
-        "moderate snow showers"
+        "moderate rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 23,
+      "us_aqi": 35,
       "category": "Good",
-      "aqi_24h_max": 33,
+      "aqi_24h_max": 50,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 2.4,
-      "pm10": 2.4,
-      "ozone": 55.0,
-      "nitrogen_dioxide": 6.2,
-      "observed_at": "2026-12-24T11:00",
+      "pm2_5": 11.6,
+      "pm10": 14.6,
+      "ozone": 54.0,
+      "nitrogen_dioxide": 17.6,
+      "observed_at": "2026-12-25T14:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-24",
-  "generated_at": "2026-12-24T12:11:01.527475+00:00"
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T15:29:29.595800+00:00"
 }

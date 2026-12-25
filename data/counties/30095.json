@@ -10,11 +10,18 @@
   "alerts": {
     "weather": [
       {
-        "event": "Extreme Cold Forecast",
-        "headline": "Apparent temperature expected to drop to -6.0°F in next 24h",
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 25 at 5:42AM MST until December 25 at 8:00AM MST by NWS Billings MT",
         "severity": "Severe",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=45.6585&lon=-109.3816"
+        "urgency": "Expected",
+        "effective": "2026-12-25T05:42:00-07:00",
+        "expires": "2026-12-25T08:00:00-07:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.45118659cc177d30879c53096a8629c23ae73200.002.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.45118659cc177d30879c53096a8629c23ae73200.002.1"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -38,34 +45,36 @@
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 2,
+      "precip_probability_pct": 22,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 36.0,
-      "low_temp_f": 12.0,
-      "high_apparent_temp_f": 28.0,
-      "low_apparent_temp_f": -6.0,
-      "max_wind_mph": 18.4,
-      "max_wind_gust_mph": 26.5,
+      "high_temp_f": 39.0,
+      "low_temp_f": 23.0,
+      "high_apparent_temp_f": 32.0,
+      "low_apparent_temp_f": 9.0,
+      "max_wind_mph": 24.2,
+      "max_wind_gust_mph": 33.4,
       "thunder_probability_pct": 1,
       "lightning_activity_level": null,
-      "weather": [],
+      "weather": [
+        "light snow showers"
+      ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 33,
+      "us_aqi": 35,
       "category": "Good",
-      "aqi_24h_max": 36,
+      "aqi_24h_max": 35,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 2.6,
-      "pm10": 3.2,
-      "ozone": 73.0,
-      "nitrogen_dioxide": 2.4,
-      "observed_at": "2026-12-24T11:00",
+      "pm2_5": 3.1,
+      "pm10": 4.0,
+      "ozone": 74.0,
+      "nitrogen_dioxide": 2.8,
+      "observed_at": "2026-12-25T14:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-24",
-  "generated_at": "2026-12-24T12:11:01.527475+00:00"
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T15:29:29.595800+00:00"
 }

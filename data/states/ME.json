@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-24T12:11:01.527475+00:00",
-  "date": "2026-12-24",
+  "generated_at": "2026-12-25T15:29:29.595800+00:00",
+  "date": "2026-12-25",
   "state": "ME",
   "counties_total": 16,
   "counties_with_alerts": 15,
@@ -13,18 +13,20 @@
       "alerts": {
         "weather": [
           {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 24 at 6:16AM EST until December 25 at 7:00AM EST by NWS Gray ME",
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 25 at 8:14AM EST until December 26 at 11:00AM EST by NWS Gray ME",
             "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-24T06:16:00-05:00",
-            "expires": "2026-12-24T18:30:00-05:00",
+            "urgency": "Immediate",
+            "effective": "2026-12-24T22:23:00-05:00",
+            "expires": "2026-12-25T20:15:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8bcbbff69c6e21b611bfcf22dda42102de995686.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8bcbbff69c6e21b611bfcf22dda42102de995686.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3119f43ca5b0f464f08a73fe0ea98b8995375e0.001.1"
             ],
-            "count": 1
+            "count": 3
           }
         ],
         "protest": [],
@@ -47,36 +49,37 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 2.52,
+          "precip_in_24h": 1.17,
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 55.0,
-          "low_temp_f": 35.0,
-          "high_apparent_temp_f": 55.0,
-          "low_apparent_temp_f": 35.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 56.4,
-          "thunder_probability_pct": 10,
+          "high_temp_f": 57.0,
+          "low_temp_f": 29.0,
+          "high_apparent_temp_f": 56.0,
+          "low_apparent_temp_f": 19.0,
+          "max_wind_mph": 19.6,
+          "max_wind_gust_mph": 33.4,
+          "thunder_probability_pct": 9,
           "lightning_activity_level": null,
           "weather": [
+            "heavy rain",
             "fog",
             "light rain",
-            "heavy rain"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 54,
-          "category": "Moderate",
-          "aqi_24h_max": 56,
+          "us_aqi": 36,
+          "category": "Good",
+          "aqi_24h_max": 55,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 10.4,
-          "pm10": 18.0,
-          "ozone": 78.0,
-          "nitrogen_dioxide": 1.9,
-          "observed_at": "2026-12-24T11:00",
+          "pm2_5": 1.3,
+          "pm10": 1.4,
+          "ozone": 66.0,
+          "nitrogen_dioxide": 5.1,
+          "observed_at": "2026-12-25T14:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -107,40 +110,38 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.89,
+          "precip_in_24h": 0.75,
           "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.02,
-          "high_temp_f": 52.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 52.0,
-          "low_apparent_temp_f": 22.0,
-          "max_wind_mph": 26.5,
-          "max_wind_gust_mph": 48.3,
-          "thunder_probability_pct": 3,
+          "snow_in_24h": 0.9,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 56.0,
+          "low_temp_f": 22.0,
+          "high_apparent_temp_f": 56.0,
+          "low_apparent_temp_f": 9.0,
+          "max_wind_mph": 20.7,
+          "max_wind_gust_mph": 38.0,
+          "thunder_probability_pct": 9,
           "lightning_activity_level": null,
           "weather": [
-            "light freezing rain",
-            "light drizzle",
-            "light freezing drizzle",
-            "light rain",
+            "moderate rain",
             "fog",
-            "heavy fog",
-            "heavy rain"
+            "light rain",
+            "light sleet",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 32,
+          "us_aqi": 40,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 42,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 7.0,
-          "pm10": 11.8,
-          "ozone": 71.0,
-          "nitrogen_dioxide": 0.4,
-          "observed_at": "2026-12-24T11:00",
+          "pm2_5": 0.2,
+          "pm10": 0.2,
+          "ozone": 72.0,
+          "nitrogen_dioxide": 1.8,
+          "observed_at": "2026-12-25T14:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -152,32 +153,20 @@
       "alerts": {
         "weather": [
           {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 24 at 6:16AM EST until December 25 at 7:00AM EST by NWS Gray ME",
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 25 at 8:14AM EST until December 26 at 11:00AM EST by NWS Gray ME",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-24T06:16:00-05:00",
-            "expires": "2026-12-24T18:30:00-05:00",
+            "effective": "2026-12-24T21:54:00-05:00",
+            "expires": "2026-12-25T20:15:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8bcbbff69c6e21b611bfcf22dda42102de995686.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8bcbbff69c6e21b611bfcf22dda42102de995686.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.044562df8a26565183237b089d8e75b37126ae21.001.1"
             ],
-            "count": 1
-          },
-          {
-            "event": "Flood Warning",
-            "headline": "Flood Warning issued December 23 at 10:50PM EST until December 26 at 12:04PM EST by NWS Gray ME",
-            "severity": "Severe",
-            "urgency": "Immediate",
-            "effective": "2026-12-23T22:50:00-05:00",
-            "expires": "2026-12-24T11:00:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b4e8cf6a9b812ad0e79099586b3e28870b038494.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b4e8cf6a9b812ad0e79099586b3e28870b038494.001.1"
-            ],
-            "count": 1
+            "count": 3
           }
         ],
         "protest": [],
@@ -197,40 +186,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 2,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 2.52,
+          "precip_in_24h": 1.2,
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 56.0,
-          "low_temp_f": 39.0,
+          "high_temp_f": 59.0,
+          "low_temp_f": 28.0,
           "high_apparent_temp_f": 56.0,
-          "low_apparent_temp_f": 39.0,
-          "max_wind_mph": 27.6,
-          "max_wind_gust_mph": 56.4,
-          "thunder_probability_pct": 11,
+          "low_apparent_temp_f": 17.0,
+          "max_wind_mph": 17.3,
+          "max_wind_gust_mph": 29.9,
+          "thunder_probability_pct": 5,
           "lightning_activity_level": null,
           "weather": [
-            "fog",
-            "light rain",
             "heavy rain",
-            "heavy fog"
+            "fog",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 54,
-          "category": "Moderate",
-          "aqi_24h_max": 56,
+          "us_aqi": 36,
+          "category": "Good",
+          "aqi_24h_max": 55,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 10.4,
-          "pm10": 18.0,
-          "ozone": 78.0,
-          "nitrogen_dioxide": 1.9,
-          "observed_at": "2026-12-24T11:00",
+          "pm2_5": 1.3,
+          "pm10": 1.4,
+          "ozone": 66.0,
+          "nitrogen_dioxide": 5.1,
+          "observed_at": "2026-12-25T14:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -242,11 +230,21 @@
       "alerts": {
         "weather": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~3.0\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=44.9767&lon=-70.4149"
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 25 at 3:34AM EST until December 25 at 12:45PM EST by NWS Gray ME",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-24T22:05:00-05:00",
+            "expires": "2026-12-25T12:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3119f43ca5b0f464f08a73fe0ea98b8995375e0.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.09d3497f219a56dac8fda53ec2adc41f3648a4b9.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.868977ea39111249c76a1c2e4e5447b83e5d828c.001.1"
+            ],
+            "count": 4
           }
         ],
         "protest": [],
@@ -254,7 +252,34 @@
         "transit_disruption": [],
         "service_provider_outage": [],
         "hazmat_incident": [],
-        "road_closure": [],
+        "road_closure": [
+          {
+            "title": "Nearly all Greenwood roads closed as storm swamps one-way bridge, officials say",
+            "url": "https://wgme.com/news/local/nearly-all-greenwood-roads-closed-as-storm-swamps-one-way-bridge-officials-say",
+            "domain": "wgme.com",
+            "seendate": "20261225034500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://wgme.com/news/local/nearly-all-greenwood-roads-closed-as-storm-swamps-one-way-bridge-officials-say",
+                "domain": "wgme.com"
+              },
+              {
+                "url": "https://fox23maine.com/newsletter-daily/nearly-all-greenwood-roads-closed-as-storm-swamps-one-way-bridge-officials-say",
+                "domain": "fox23maine.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "flooding",
+            "target_type": "transportation",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-25"
+          }
+        ],
         "bank_incident": [],
         "workplace_violence": [],
         "executive_threat": [],
@@ -266,40 +291,41 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 3.02,
+          "precip_in_24h": 1.18,
           "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 49.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 42.0,
-          "low_apparent_temp_f": 28.0,
-          "max_wind_mph": 27.6,
-          "max_wind_gust_mph": 42.6,
-          "thunder_probability_pct": 7,
+          "snow_in_24h": 1.0,
+          "ice_in_24h": 0.03,
+          "high_temp_f": 50.0,
+          "low_temp_f": 24.0,
+          "high_apparent_temp_f": 43.0,
+          "low_apparent_temp_f": 10.0,
+          "max_wind_mph": 19.6,
+          "max_wind_gust_mph": 33.4,
+          "thunder_probability_pct": 9,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "fog",
             "heavy rain",
-            "heavy fog"
+            "heavy fog",
+            "fog",
+            "light freezing rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 40,
+          "us_aqi": 36,
           "category": "Good",
-          "aqi_24h_max": 42,
+          "aqi_24h_max": 41,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.6,
-          "pm10": 7.8,
-          "ozone": 76.0,
-          "nitrogen_dioxide": 1.1,
-          "observed_at": "2026-12-24T11:00",
+          "pm2_5": 0.2,
+          "pm10": 0.3,
+          "ozone": 73.0,
+          "nitrogen_dioxide": 1.5,
+          "observed_at": "2026-12-25T14:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -311,337 +337,32 @@
       "alerts": {
         "weather": [
           {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 24 at 3:59AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 25 at 8:33AM EST until December 25 at 1:00PM EST by NWS Caribou ME",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-24T03:59:00-05:00",
-            "expires": "2026-12-24T15:00:00-05:00",
+            "effective": "2026-12-25T08:33:00-05:00",
+            "expires": "2026-12-25T13:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c2aea129231e45dc853a778272829c2da2bf08f.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7e3d4341cb08838c4c1a29dae710d8dd77642d81.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c2aea129231e45dc853a778272829c2da2bf08f.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c2aea129231e45dc853a778272829c2da2bf08f.002.1"
-            ],
-            "count": 2
-          }
-        ],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 1,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 1.85,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 54.0,
-          "low_temp_f": 43.0,
-          "high_apparent_temp_f": 54.0,
-          "low_apparent_temp_f": 37.0,
-          "max_wind_mph": 27.6,
-          "max_wind_gust_mph": 52.9,
-          "thunder_probability_pct": 10,
-          "lightning_activity_level": null,
-          "weather": [
-            "very_light drizzle",
-            "fog",
-            "light rain",
-            "moderate rain",
-            "heavy rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 43,
-          "category": "Good",
-          "aqi_24h_max": 51,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.9,
-          "pm10": 15.4,
-          "ozone": 76.0,
-          "nitrogen_dioxide": 0.4,
-          "observed_at": "2026-12-24T11:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "23011": {
-      "fips": "23011",
-      "name": "Kennebec County",
-      "state": "ME",
-      "alerts": {
-        "weather": [
-          {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 24 at 6:16AM EST until December 25 at 7:00AM EST by NWS Gray ME",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-24T06:16:00-05:00",
-            "expires": "2026-12-24T18:30:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7e3d4341cb08838c4c1a29dae710d8dd77642d81.001.1"
             ],
             "count": 1
-          }
-        ],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 1,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 2.3,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 55.0,
-          "low_temp_f": 41.0,
-          "high_apparent_temp_f": 55.0,
-          "low_apparent_temp_f": 37.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 55.2,
-          "thunder_probability_pct": 10,
-          "lightning_activity_level": null,
-          "weather": [
-            "fog",
-            "light rain",
-            "heavy rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 47,
-          "category": "Good",
-          "aqi_24h_max": 52,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.5,
-          "pm10": 16.3,
-          "ozone": 77.0,
-          "nitrogen_dioxide": 0.9,
-          "observed_at": "2026-12-24T11:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "23013": {
-      "fips": "23013",
-      "name": "Knox County",
-      "state": "ME",
-      "alerts": {
-        "weather": [
-          {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 24 at 6:16AM EST until December 25 at 7:00AM EST by NWS Gray ME",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-24T06:16:00-05:00",
-            "expires": "2026-12-24T18:30:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1"
-            ],
-            "count": 1
-          }
-        ],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 1,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 1.69,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 55.0,
-          "low_temp_f": 49.0,
-          "high_apparent_temp_f": 55.0,
-          "low_apparent_temp_f": 42.0,
-          "max_wind_mph": 40.3,
-          "max_wind_gust_mph": 58.7,
-          "thunder_probability_pct": 14,
-          "lightning_activity_level": null,
-          "weather": [
-            "fog",
-            "light rain",
-            "heavy rain",
-            "heavy fog"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 44,
-          "category": "Good",
-          "aqi_24h_max": 50,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 8.3,
-          "pm10": 14.3,
-          "ozone": 79.0,
-          "nitrogen_dioxide": 0.4,
-          "observed_at": "2026-12-24T11:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "23015": {
-      "fips": "23015",
-      "name": "Lincoln County",
-      "state": "ME",
-      "alerts": {
-        "weather": [
-          {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 24 at 6:16AM EST until December 25 at 7:00AM EST by NWS Gray ME",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-24T06:16:00-05:00",
-            "expires": "2026-12-24T18:30:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1"
-            ],
-            "count": 1
-          }
-        ],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 1,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 2.09,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 56.0,
-          "low_temp_f": 47.0,
-          "high_apparent_temp_f": 56.0,
-          "low_apparent_temp_f": 42.0,
-          "max_wind_mph": 26.5,
-          "max_wind_gust_mph": 59.8,
-          "thunder_probability_pct": 14,
-          "lightning_activity_level": null,
-          "weather": [
-            "fog",
-            "light rain",
-            "heavy rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 49,
-          "category": "Good",
-          "aqi_24h_max": 53,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.5,
-          "pm10": 16.5,
-          "ozone": 79.0,
-          "nitrogen_dioxide": 0.6,
-          "observed_at": "2026-12-24T11:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "23017": {
-      "fips": "23017",
-      "name": "Oxford County",
-      "state": "ME",
-      "alerts": {
-        "weather": [
-          {
-            "event": "Flood Warning",
-            "headline": "Flood Warning issued December 23 at 10:52PM EST until December 25 at 3:21PM EST by NWS Gray ME",
-            "severity": "Severe",
-            "urgency": "Immediate",
-            "effective": "2026-12-23T22:50:00-05:00",
-            "expires": "2026-12-24T11:00:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f352ea8397bdaa848996360854b19513f8f98c98.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f352ea8397bdaa848996360854b19513f8f98c98.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b4e8cf6a9b812ad0e79099586b3e28870b038494.001.1"
-            ],
-            "count": 2
           }
         ],
         "protest": [],
         "utility_outage": [
           {
-            "title": "Hundreds without power as crash closes road in Peru, Maine",
-            "url": "https://www.wmtw.com/article/hundreds-without-power-crash-power-lines-closes-road-peru-maine/74783596",
-            "domain": "wmtw.com",
-            "seendate": "20261223190000",
-            "is_new": false,
+            "title": "Versant Power outages: 32,944 out in Maine, restoration by 5 p.m.",
+            "url": "https://el-balad.com/17079174",
+            "domain": "el-balad.com",
+            "seendate": "20261225104500",
+            "is_new": true,
             "sources": [
               {
-                "url": "https://www.wmtw.com/article/hundreds-without-power-crash-power-lines-closes-road-peru-maine/74783596",
-                "domain": "wmtw.com"
+                "url": "https://el-balad.com/17079174",
+                "domain": "el-balad.com"
               }
             ],
             "llm_verified": true,
@@ -652,7 +373,7 @@
             "fatalities": null,
             "injuries": null,
             "arrest": null,
-            "event_date": "2026-12-23"
+            "event_date": "2026-12-25"
           }
         ],
         "transit_disruption": [],
@@ -673,59 +394,138 @@
       "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 2.95,
+          "precip_in_24h": 1.58,
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 53.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 53.0,
-          "low_apparent_temp_f": 28.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 28.8,
-          "thunder_probability_pct": 9,
+          "high_temp_f": 60.0,
+          "low_temp_f": 29.0,
+          "high_apparent_temp_f": 60.0,
+          "low_apparent_temp_f": 20.0,
+          "max_wind_mph": 20.7,
+          "max_wind_gust_mph": 34.5,
+          "thunder_probability_pct": 21,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "fog",
             "moderate rain",
-            "heavy rain",
-            "heavy fog"
+            "thunderstorms",
+            "fog",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 41,
+          "us_aqi": 42,
           "category": "Good",
-          "aqi_24h_max": 43,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 1.9,
-          "pm10": 3.1,
-          "ozone": 78.0,
-          "nitrogen_dioxide": 1.1,
-          "observed_at": "2026-12-24T11:00",
+          "aqi_24h_max": 51,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 0.9,
+          "pm10": 1.2,
+          "ozone": 77.0,
+          "nitrogen_dioxide": 1.7,
+          "observed_at": "2026-12-25T14:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
     },
-    "23019": {
-      "fips": "23019",
-      "name": "Penobscot County",
+    "23011": {
+      "fips": "23011",
+      "name": "Kennebec County",
       "state": "ME",
       "alerts": {
         "weather": [
           {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 24 at 3:59AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 25 at 3:34AM EST until December 25 at 12:45PM EST by NWS Gray ME",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-24T22:10:00-05:00",
+            "expires": "2026-12-25T13:15:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5e9ecc5574ebc3a206c33978e4ca9ce179eb019f.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5e9ecc5574ebc3a206c33978e4ca9ce179eb019f.002.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bdd1f0cc6104217c135826f6bc181dbb833c6425.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.acaa30e67c39c68a5304b59da928b30b45774aa9.001.1"
+            ],
+            "count": 5
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.4,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 59.0,
+          "low_temp_f": 30.0,
+          "high_apparent_temp_f": 56.0,
+          "low_apparent_temp_f": 20.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 49.5,
+          "thunder_probability_pct": 10,
+          "lightning_activity_level": null,
+          "weather": [
+            "heavy rain",
+            "fog",
+            "light rain",
+            "light snow"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 38,
+          "category": "Good",
+          "aqi_24h_max": 51,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 1.0,
+          "pm10": 1.0,
+          "ozone": 69.0,
+          "nitrogen_dioxide": 4.2,
+          "observed_at": "2026-12-25T14:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "23013": {
+      "fips": "23013",
+      "name": "Knox County",
+      "state": "ME",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 25 at 3:34AM EST until December 25 at 12:45PM EST by NWS Gray ME",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-24T03:59:00-05:00",
-            "expires": "2026-12-24T15:00:00-05:00",
+            "effective": "2026-12-25T03:34:00-05:00",
+            "expires": "2026-12-25T12:45:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c2aea129231e45dc853a778272829c2da2bf08f.002.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c2aea129231e45dc853a778272829c2da2bf08f.002.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1"
             ],
             "count": 1
           }
@@ -754,20 +554,20 @@
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 55.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 55.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 46.0,
-          "thunder_probability_pct": 5,
+          "high_temp_f": 56.0,
+          "low_temp_f": 35.0,
+          "high_apparent_temp_f": 56.0,
+          "low_apparent_temp_f": 23.0,
+          "max_wind_mph": 46.0,
+          "max_wind_gust_mph": 50.6,
+          "thunder_probability_pct": 7,
           "lightning_activity_level": null,
           "weather": [
-            "light drizzle",
-            "very_light drizzle",
+            "heavy rain",
             "fog",
+            "heavy fog",
             "light rain",
-            "heavy rain"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
@@ -775,351 +575,35 @@
         "air_quality": {
           "us_aqi": 39,
           "category": "Good",
-          "aqi_24h_max": 44,
+          "aqi_24h_max": 45,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 9.2,
-          "pm10": 15.7,
-          "ozone": 71.0,
-          "nitrogen_dioxide": 0.7,
-          "observed_at": "2026-12-24T11:00",
+          "pm2_5": 1.0,
+          "pm10": 1.2,
+          "ozone": 72.0,
+          "nitrogen_dioxide": 3.4,
+          "observed_at": "2026-12-25T14:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
     },
-    "23021": {
-      "fips": "23021",
-      "name": "Piscataquis County",
+    "23015": {
+      "fips": "23015",
+      "name": "Lincoln County",
       "state": "ME",
       "alerts": {
         "weather": [
           {
             "event": "Flood Warning",
-            "headline": "Flood Warning issued December 24 at 5:19AM EST until December 26 at 1:00PM EST by NWS Caribou ME",
+            "headline": "Flood Warning issued December 25 at 3:34AM EST until December 25 at 12:45PM EST by NWS Gray ME",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-24T05:19:00-05:00",
-            "expires": "2026-12-24T23:30:00-05:00",
+            "effective": "2026-12-25T00:45:00-05:00",
+            "expires": "2026-12-25T12:45:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4333bacefbc9d7a98eaf44cb7ba790ee2e136d1.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4333bacefbc9d7a98eaf44cb7ba790ee2e136d1.001.1"
-            ],
-            "count": 1
-          }
-        ],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 1,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 1.2,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 50.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 43.0,
-          "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 26.5,
-          "max_wind_gust_mph": 51.8,
-          "thunder_probability_pct": 4,
-          "lightning_activity_level": null,
-          "weather": [
-            "light drizzle",
-            "very_light drizzle",
-            "light rain",
-            "heavy rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 33,
-          "category": "Good",
-          "aqi_24h_max": 37,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 8.6,
-          "pm10": 14.6,
-          "ozone": 72.0,
-          "nitrogen_dioxide": 0.4,
-          "observed_at": "2026-12-24T11:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "23023": {
-      "fips": "23023",
-      "name": "Sagadahoc County",
-      "state": "ME",
-      "alerts": {
-        "weather": [
-          {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 24 at 6:16AM EST until December 25 at 7:00AM EST by NWS Gray ME",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-24T06:16:00-05:00",
-            "expires": "2026-12-24T18:30:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1"
-            ],
-            "count": 1
-          }
-        ],
-        "protest": [],
-        "utility_outage": [
-          {
-            "title": "Hundreds without power as crash closes road in Peru, Maine",
-            "url": "https://www.wmtw.com/article/hundreds-without-power-crash-power-lines-closes-road-peru-maine/74783596",
-            "domain": "wmtw.com",
-            "seendate": "20261223190000",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://www.wmtw.com/article/hundreds-without-power-crash-power-lines-closes-road-peru-maine/74783596",
-                "domain": "wmtw.com"
-              }
-            ],
-            "llm_verified": true,
-            "subtype": "power_outage",
-            "target_type": "other",
-            "financial_institution": false,
-            "violent": false,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": "2026-12-23"
-          }
-        ],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 2,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 2.19,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 55.0,
-          "low_temp_f": 43.0,
-          "high_apparent_temp_f": 55.0,
-          "low_apparent_temp_f": 40.0,
-          "max_wind_mph": 27.6,
-          "max_wind_gust_mph": 57.5,
-          "thunder_probability_pct": 13,
-          "lightning_activity_level": null,
-          "weather": [
-            "fog",
-            "light rain",
-            "heavy rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 52,
-          "category": "Moderate",
-          "aqi_24h_max": 55,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 10.8,
-          "pm10": 18.7,
-          "ozone": 77.0,
-          "nitrogen_dioxide": 1.5,
-          "observed_at": "2026-12-24T11:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "23025": {
-      "fips": "23025",
-      "name": "Somerset County",
-      "state": "ME",
-      "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.4\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=45.5036&lon=-69.9561"
-          }
-        ],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 1,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 1.37,
-          "precip_probability_pct": 99,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 50.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 44.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 20.7,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 6,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "fog"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 32,
-          "category": "Good",
-          "aqi_24h_max": 38,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 4.8,
-          "pm10": 8.2,
-          "ozone": 75.0,
-          "nitrogen_dioxide": 0.4,
-          "observed_at": "2026-12-24T11:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "23027": {
-      "fips": "23027",
-      "name": "Waldo County",
-      "state": "ME",
-      "alerts": {
-        "weather": [
-          {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 24 at 6:16AM EST until December 25 at 7:00AM EST by NWS Gray ME",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-24T06:16:00-05:00",
-            "expires": "2026-12-24T18:30:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1"
-            ],
-            "count": 1
-          }
-        ],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 1,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 2.3,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 55.0,
-          "low_temp_f": 44.0,
-          "high_apparent_temp_f": 55.0,
-          "low_apparent_temp_f": 38.0,
-          "max_wind_mph": 24.2,
-          "max_wind_gust_mph": 51.8,
-          "thunder_probability_pct": 12,
-          "lightning_activity_level": null,
-          "weather": [
-            "fog",
-            "light rain",
-            "heavy rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 44,
-          "category": "Good",
-          "aqi_24h_max": 51,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.7,
-          "pm10": 15.0,
-          "ozone": 78.0,
-          "nitrogen_dioxide": 0.5,
-          "observed_at": "2026-12-24T11:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "23029": {
-      "fips": "23029",
-      "name": "Washington County",
-      "state": "ME",
-      "alerts": {
-        "weather": [
-          {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 24 at 3:59AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-24T03:59:00-05:00",
-            "expires": "2026-12-24T15:00:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c2aea129231e45dc853a778272829c2da2bf08f.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c2aea129231e45dc853a778272829c2da2bf08f.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c2aea129231e45dc853a778272829c2da2bf08f.002.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81c9c7f411163d05a7895c2b1da14fbcb86e4f75.001.1"
             ],
             "count": 2
           }
@@ -1144,24 +628,228 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.2,
+          "precip_in_24h": 1.47,
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 53.0,
-          "low_temp_f": 41.0,
-          "high_apparent_temp_f": 53.0,
-          "low_apparent_temp_f": 36.0,
-          "max_wind_mph": 21.9,
-          "max_wind_gust_mph": 46.0,
-          "thunder_probability_pct": 8,
+          "high_temp_f": 59.0,
+          "low_temp_f": 28.0,
+          "high_apparent_temp_f": 58.0,
+          "low_apparent_temp_f": 18.0,
+          "max_wind_mph": 24.2,
+          "max_wind_gust_mph": 43.7,
+          "thunder_probability_pct": 4,
           "lightning_activity_level": null,
           "weather": [
-            "light drizzle",
+            "heavy rain",
             "fog",
-            "very_light drizzle",
             "light rain",
-            "heavy rain"
+            "light snow"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 38,
+          "category": "Good",
+          "aqi_24h_max": 50,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 1.1,
+          "pm10": 1.2,
+          "ozone": 69.0,
+          "nitrogen_dioxide": 4.5,
+          "observed_at": "2026-12-25T14:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "23017": {
+      "fips": "23017",
+      "name": "Oxford County",
+      "state": "ME",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 25 at 8:50AM EST until December 25 at 11:00AM EST by NWS Gray ME",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-24T21:54:00-05:00",
+            "expires": "2026-12-25T12:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3d1c832bd35e5194084afa6fce7dec6f52edad7.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3d1c832bd35e5194084afa6fce7dec6f52edad7.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3119f43ca5b0f464f08a73fe0ea98b8995375e0.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3119f43ca5b0f464f08a73fe0ea98b8995375e0.002.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.044562df8a26565183237b089d8e75b37126ae21.001.1"
+            ],
+            "count": 5
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [
+          {
+            "title": "Oxford County bridge feared washed out as flooding cuts off homes",
+            "url": "https://www.wmtw.com/article/oxford-county-bridge-feared-washed-out-as-flooding-cuts-off-homes/74792252",
+            "domain": "wmtw.com",
+            "seendate": "20261225044500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://www.wmtw.com/article/oxford-county-bridge-feared-washed-out-as-flooding-cuts-off-homes/74792252",
+                "domain": "wmtw.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "flooding",
+            "target_type": "transportation",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-25"
+          }
+        ],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 2,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.03,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.4,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 57.0,
+          "low_temp_f": 29.0,
+          "high_apparent_temp_f": 54.0,
+          "low_apparent_temp_f": 22.0,
+          "max_wind_mph": 11.5,
+          "max_wind_gust_mph": 21.9,
+          "thunder_probability_pct": 9,
+          "lightning_activity_level": null,
+          "weather": [
+            "heavy rain",
+            "heavy fog",
+            "fog",
+            "light rain",
+            "light snow"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 35,
+          "category": "Good",
+          "aqi_24h_max": 41,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 0.2,
+          "pm10": 0.2,
+          "ozone": 70.0,
+          "nitrogen_dioxide": 1.4,
+          "observed_at": "2026-12-25T14:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "23019": {
+      "fips": "23019",
+      "name": "Penobscot County",
+      "state": "ME",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 25 at 8:29AM EST until December 26 at 7:00AM EST by NWS Caribou ME",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-25T02:15:00-05:00",
+            "expires": "2026-12-25T20:30:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d9370315e143ee2bb698e541976cbd7a18ebb9cc.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d9370315e143ee2bb698e541976cbd7a18ebb9cc.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6979a47f8cd19f6895e119711eb3ff8be7c196fa.001.1"
+            ],
+            "count": 2
+          }
+        ],
+        "protest": [],
+        "utility_outage": [
+          {
+            "title": "Versant Power outages: 32,944 out in Maine, restoration by 5 p.m.",
+            "url": "https://el-balad.com/17079174",
+            "domain": "el-balad.com",
+            "seendate": "20261225104500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://el-balad.com/17079174",
+                "domain": "el-balad.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-25"
+          }
+        ],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 2,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.31,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.2,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 59.0,
+          "low_temp_f": 28.0,
+          "high_apparent_temp_f": 59.0,
+          "low_apparent_temp_f": 19.0,
+          "max_wind_mph": 12.7,
+          "max_wind_gust_mph": 25.3,
+          "thunder_probability_pct": 14,
+          "lightning_activity_level": null,
+          "weather": [
+            "moderate rain",
+            "fog",
+            "light rain",
+            "light snow",
+            "light sleet"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
@@ -1169,34 +857,294 @@
         "air_quality": {
           "us_aqi": 40,
           "category": "Good",
-          "aqi_24h_max": 49,
+          "aqi_24h_max": 45,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 9.1,
-          "pm10": 15.8,
-          "ozone": 70.0,
-          "nitrogen_dioxide": 0.4,
-          "observed_at": "2026-12-24T11:00",
+          "pm2_5": 0.3,
+          "pm10": 0.3,
+          "ozone": 75.0,
+          "nitrogen_dioxide": 1.9,
+          "observed_at": "2026-12-25T14:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
     },
-    "23031": {
-      "fips": "23031",
-      "name": "York County",
+    "23021": {
+      "fips": "23021",
+      "name": "Piscataquis County",
       "state": "ME",
       "alerts": {
         "weather": [
           {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 24 at 6:16AM EST until December 25 at 7:00AM EST by NWS Gray ME",
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 25 at 8:29AM EST until December 26 at 7:00AM EST by NWS Caribou ME",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-25T02:15:00-05:00",
+            "expires": "2026-12-25T20:30:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d9370315e143ee2bb698e541976cbd7a18ebb9cc.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d9370315e143ee2bb698e541976cbd7a18ebb9cc.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2814dea7a1bc6077c51c00e80f19009cc588106a.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5d5c09297c79c456b347be15cbf055f99387de62.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6979a47f8cd19f6895e119711eb3ff8be7c196fa.001.1"
+            ],
+            "count": 4
+          }
+        ],
+        "protest": [],
+        "utility_outage": [
+          {
+            "title": "Versant Power outages: 32,944 out in Maine, restoration by 5 p.m.",
+            "url": "https://el-balad.com/17079174",
+            "domain": "el-balad.com",
+            "seendate": "20261225104500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://el-balad.com/17079174",
+                "domain": "el-balad.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-25"
+          }
+        ],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 2,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 0.89,
+          "precip_probability_pct": 99,
+          "snow_in_24h": 0.9,
+          "ice_in_24h": 0.01,
+          "high_temp_f": 51.0,
+          "low_temp_f": 24.0,
+          "high_apparent_temp_f": 51.0,
+          "low_apparent_temp_f": 11.0,
+          "max_wind_mph": 17.3,
+          "max_wind_gust_mph": 29.9,
+          "thunder_probability_pct": 7,
+          "lightning_activity_level": null,
+          "weather": [
+            "moderate rain",
+            "fog",
+            "light rain",
+            "light freezing rain",
+            "light snow"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 39,
+          "category": "Good",
+          "aqi_24h_max": 41,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 0.3,
+          "pm10": 0.4,
+          "ozone": 71.0,
+          "nitrogen_dioxide": 2.0,
+          "observed_at": "2026-12-25T14:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "23023": {
+      "fips": "23023",
+      "name": "Sagadahoc County",
+      "state": "ME",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 25 at 8:14AM EST until December 26 at 11:00AM EST by NWS Gray ME",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-24T06:16:00-05:00",
-            "expires": "2026-12-24T18:30:00-05:00",
+            "effective": "2026-12-25T03:34:00-05:00",
+            "expires": "2026-12-25T20:15:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8bcbbff69c6e21b611bfcf22dda42102de995686.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f2f590f47c760594cf427e7a2800abe38899ebd4.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8bcbbff69c6e21b611bfcf22dda42102de995686.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1"
+            ],
+            "count": 2
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.26,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 59.0,
+          "low_temp_f": 29.0,
+          "high_apparent_temp_f": 57.0,
+          "low_apparent_temp_f": 19.0,
+          "max_wind_mph": 29.9,
+          "max_wind_gust_mph": 50.6,
+          "thunder_probability_pct": 4,
+          "lightning_activity_level": null,
+          "weather": [
+            "heavy rain",
+            "fog",
+            "light rain",
+            "light snow"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 36,
+          "category": "Good",
+          "aqi_24h_max": 54,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 1.2,
+          "pm10": 1.3,
+          "ozone": 67.0,
+          "nitrogen_dioxide": 6.0,
+          "observed_at": "2026-12-25T14:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "23025": {
+      "fips": "23025",
+      "name": "Somerset County",
+      "state": "ME",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 25 at 3:34AM EST until December 25 at 12:45PM EST by NWS Gray ME",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-24T22:05:00-05:00",
+            "expires": "2026-12-25T12:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.acaa30e67c39c68a5304b59da928b30b45774aa9.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.09d3497f219a56dac8fda53ec2adc41f3648a4b9.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.868977ea39111249c76a1c2e4e5447b83e5d828c.001.1"
+            ],
+            "count": 4
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.07,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.9,
+          "ice_in_24h": 0.01,
+          "high_temp_f": 53.0,
+          "low_temp_f": 25.0,
+          "high_apparent_temp_f": 43.0,
+          "low_apparent_temp_f": 14.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 29.9,
+          "thunder_probability_pct": 6,
+          "lightning_activity_level": null,
+          "weather": [
+            "heavy rain",
+            "fog",
+            "light rain",
+            "light freezing rain",
+            "light sleet"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 36,
+          "category": "Good",
+          "aqi_24h_max": 41,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 0.4,
+          "pm10": 0.5,
+          "ozone": 69.0,
+          "nitrogen_dioxide": 2.6,
+          "observed_at": "2026-12-25T14:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "23027": {
+      "fips": "23027",
+      "name": "Waldo County",
+      "state": "ME",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 25 at 3:34AM EST until December 25 at 12:45PM EST by NWS Gray ME",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-25T03:34:00-05:00",
+            "expires": "2026-12-25T12:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1"
             ],
             "count": 1
           }
@@ -1221,37 +1169,212 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 2.32,
+          "precip_in_24h": 1.94,
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 58.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 58.0,
-          "low_apparent_temp_f": 36.0,
-          "max_wind_mph": 24.2,
-          "max_wind_gust_mph": 51.8,
-          "thunder_probability_pct": 10,
+          "high_temp_f": 59.0,
+          "low_temp_f": 30.0,
+          "high_apparent_temp_f": 59.0,
+          "low_apparent_temp_f": 20.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 36.8,
+          "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
+            "heavy rain",
             "fog",
             "light rain",
-            "heavy rain",
-            "heavy fog"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 51,
-          "category": "Moderate",
-          "aqi_24h_max": 54,
+          "us_aqi": 39,
+          "category": "Good",
+          "aqi_24h_max": 50,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 0.6,
+          "pm10": 0.6,
+          "ozone": 74.0,
+          "nitrogen_dioxide": 2.9,
+          "observed_at": "2026-12-25T14:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "23029": {
+      "fips": "23029",
+      "name": "Washington County",
+      "state": "ME",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 25 at 8:33AM EST until December 25 at 1:00PM EST by NWS Caribou ME",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-25T08:33:00-05:00",
+            "expires": "2026-12-25T13:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7e3d4341cb08838c4c1a29dae710d8dd77642d81.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7e3d4341cb08838c4c1a29dae710d8dd77642d81.001.1"
+            ],
+            "count": 1
+          }
+        ],
+        "protest": [],
+        "utility_outage": [
+          {
+            "title": "Versant Power outages: 32,944 out in Maine, restoration by 5 p.m.",
+            "url": "https://el-balad.com/17079174",
+            "domain": "el-balad.com",
+            "seendate": "20261225104500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://el-balad.com/17079174",
+                "domain": "el-balad.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-25"
+          }
+        ],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 2,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.86,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 58.0,
+          "low_temp_f": 29.0,
+          "high_apparent_temp_f": 58.0,
+          "low_apparent_temp_f": 22.0,
+          "max_wind_mph": 20.7,
+          "max_wind_gust_mph": 40.3,
+          "thunder_probability_pct": 25,
+          "lightning_activity_level": null,
+          "weather": [
+            "heavy rain",
+            "thunderstorms",
+            "fog",
+            "moderate rain",
+            "light rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 42,
+          "category": "Good",
+          "aqi_24h_max": 48,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 1.0,
+          "pm10": 1.2,
+          "ozone": 82.0,
+          "nitrogen_dioxide": 0.5,
+          "observed_at": "2026-12-25T14:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "23031": {
+      "fips": "23031",
+      "name": "York County",
+      "state": "ME",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 25 at 3:34AM EST until December 25 at 12:45PM EST by NWS Gray ME",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-25T03:34:00-05:00",
+            "expires": "2026-12-25T12:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.de18488452784be57f6eb6b6439d29c599da9279.001.1"
+            ],
+            "count": 1
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.04,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 60.0,
+          "low_temp_f": 30.0,
+          "high_apparent_temp_f": 57.0,
+          "low_apparent_temp_f": 22.0,
+          "max_wind_mph": 12.7,
+          "max_wind_gust_mph": 23.0,
+          "thunder_probability_pct": 8,
+          "lightning_activity_level": null,
+          "weather": [
+            "heavy rain",
+            "fog",
+            "light rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 34,
+          "category": "Good",
+          "aqi_24h_max": 52,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 11.2,
-          "pm10": 19.3,
-          "ozone": 80.0,
-          "nitrogen_dioxide": 1.1,
-          "observed_at": "2026-12-24T11:00",
+          "pm2_5": 0.6,
+          "pm10": 0.6,
+          "ozone": 67.0,
+          "nitrogen_dioxide": 2.5,
+          "observed_at": "2026-12-25T14:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }

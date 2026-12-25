@@ -10,16 +10,30 @@
   "alerts": {
     "weather": [
       {
-        "event": "Freeze Warning",
-        "headline": "Freeze Warning issued December 23 at 11:14PM EST until December 25 at 8:00AM EST by NWS Jacksonville FL",
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 25 at 8:22AM EST by NWS Tallahassee FL",
         "severity": "Severe",
         "urgency": "Expected",
-        "effective": "2026-12-23T23:14:00-05:00",
-        "expires": "2026-12-25T08:00:00-05:00",
+        "effective": "2026-12-25T08:22:00-05:00",
+        "expires": "2026-12-26T01:00:00-05:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fbcede2dae21f041fb13011397299f5385dbc2e6.001.2",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7e693a224e0afe62506bb9e1c13b997ebdc2d03e.001.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fbcede2dae21f041fb13011397299f5385dbc2e6.001.2"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7e693a224e0afe62506bb9e1c13b997ebdc2d03e.001.1"
+        ],
+        "count": 1
+      },
+      {
+        "event": "Freeze Warning",
+        "headline": "Freeze Warning issued December 25 at 7:56AM EST until December 26 at 9:00AM EST by NWS Jacksonville FL",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-25T07:56:00-05:00",
+        "expires": "2026-12-26T09:00:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5919b1e38f14f705c6c02dd5392017bc845ca43a.001.3",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5919b1e38f14f705c6c02dd5392017bc845ca43a.001.3"
         ],
         "count": 1
       }
@@ -61,42 +75,40 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 1.97,
-      "precip_probability_pct": 100,
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 17,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 72.0,
-      "low_temp_f": 44.0,
-      "high_apparent_temp_f": 72.0,
-      "low_apparent_temp_f": 39.0,
-      "max_wind_mph": 13.8,
-      "max_wind_gust_mph": 25.3,
-      "thunder_probability_pct": 32,
+      "high_temp_f": 46.0,
+      "low_temp_f": 28.0,
+      "high_apparent_temp_f": 42.0,
+      "low_apparent_temp_f": 24.0,
+      "max_wind_mph": 10.4,
+      "max_wind_gust_mph": 21.9,
+      "thunder_probability_pct": 2,
       "lightning_activity_level": null,
       "weather": [
-        "heavy rain showers",
-        "thunderstorms",
-        "moderate rain showers"
+        "frost"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 35,
+      "us_aqi": 29,
       "category": "Good",
-      "aqi_24h_max": 36,
+      "aqi_24h_max": 35,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.3,
-      "pm10": 0.3,
-      "ozone": 68.0,
-      "nitrogen_dioxide": 1.3,
-      "observed_at": "2026-12-24T11:00",
+      "pm2_5": 1.4,
+      "pm10": 1.6,
+      "ozone": 61.0,
+      "nitrogen_dioxide": 2.3,
+      "observed_at": "2026-12-25T14:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-24",
-  "generated_at": "2026-12-24T12:11:01.527475+00:00"
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T15:29:29.595800+00:00"
 }

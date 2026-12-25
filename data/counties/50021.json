@@ -8,7 +8,23 @@
     "lon": -73.060304
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 25 at 6:35AM EST until December 25 at 1:00PM EST by NWS Burlington VT",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-25T05:11:00-05:00",
+        "expires": "2026-12-25T17:00:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a180bf51797d06d4d8aab8966f2fb36b98d64585.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a180bf51797d06d4d8aab8966f2fb36b98d64585.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c0d71195174178e821553dc1a02240ae06ec294b.001.1"
+        ],
+        "count": 2
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -26,41 +42,44 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.96,
-      "precip_probability_pct": 91,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 0.92,
+      "precip_probability_pct": 100,
+      "snow_in_24h": 1.6,
       "ice_in_24h": 0.0,
       "high_temp_f": 60.0,
-      "low_temp_f": 43.0,
+      "low_temp_f": 30.0,
       "high_apparent_temp_f": 60.0,
-      "low_apparent_temp_f": 38.0,
-      "max_wind_mph": 19.6,
-      "max_wind_gust_mph": 43.7,
-      "thunder_probability_pct": 15,
+      "low_apparent_temp_f": 19.0,
+      "max_wind_mph": 15.0,
+      "max_wind_gust_mph": 32.2,
+      "thunder_probability_pct": 5,
       "lightning_activity_level": null,
       "weather": [
+        "moderate rain",
         "light rain",
-        "moderate rain"
+        "heavy rain",
+        "light snow",
+        "light sleet"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 39,
+      "us_aqi": 29,
       "category": "Good",
-      "aqi_24h_max": 41,
+      "aqi_24h_max": 40,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.2,
-      "pm10": 1.9,
-      "ozone": 85.0,
-      "nitrogen_dioxide": 1.3,
-      "observed_at": "2026-12-24T11:00",
+      "pm2_5": 1.4,
+      "pm10": 1.4,
+      "ozone": 58.0,
+      "nitrogen_dioxide": 3.0,
+      "observed_at": "2026-12-25T14:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-24",
-  "generated_at": "2026-12-24T12:11:01.527475+00:00"
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T15:29:29.595800+00:00"
 }

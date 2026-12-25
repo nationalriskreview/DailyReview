@@ -10,18 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "The Winter Storm Warning has been replaced. Please see the latest information from NWS Des Moines IA on this developing situation.",
+        "event": "Extreme Cold Forecast",
+        "headline": "Apparent temperature expected to drop to -4.0°F in next 24h",
         "severity": "Severe",
-        "urgency": "Past",
-        "effective": "2026-12-22T14:25:00-06:00",
-        "expires": "2026-12-22T14:41:06-06:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ea6a6935c7a38508ccf27c8fc06cf9500a5219e2.001.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ea6a6935c7a38508ccf27c8fc06cf9500a5219e2.001.1"
-        ],
-        "count": 1
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=42.3908&lon=-93.7091"
       }
     ],
     "protest": [],
@@ -45,38 +38,34 @@
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 36,
+      "precip_probability_pct": 2,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 19.0,
-      "low_temp_f": 11.0,
-      "high_apparent_temp_f": 5.0,
-      "low_apparent_temp_f": -7.0,
-      "max_wind_mph": 29.9,
-      "max_wind_gust_mph": 44.9,
+      "high_temp_f": 32.0,
+      "low_temp_f": 6.0,
+      "high_apparent_temp_f": 24.0,
+      "low_apparent_temp_f": -4.0,
+      "max_wind_mph": 13.8,
+      "max_wind_gust_mph": 18.4,
       "thunder_probability_pct": 1,
       "lightning_activity_level": null,
-      "weather": [
-        "light snow",
-        "blowing snow",
-        "very_light snow showers"
-      ],
+      "weather": [],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 31,
+      "us_aqi": 41,
       "category": "Good",
-      "aqi_24h_max": 32,
-      "aqi_24h_max_category": "Good",
-      "pm2_5": 4.1,
-      "pm10": 4.9,
-      "ozone": 69.0,
-      "nitrogen_dioxide": 1.7,
-      "observed_at": "2026-12-24T11:00",
+      "aqi_24h_max": 52,
+      "aqi_24h_max_category": "Moderate",
+      "pm2_5": 11.8,
+      "pm10": 15.0,
+      "ozone": 59.0,
+      "nitrogen_dioxide": 8.6,
+      "observed_at": "2026-12-25T14:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-24",
-  "generated_at": "2026-12-24T12:11:01.527475+00:00"
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T15:29:29.595800+00:00"
 }

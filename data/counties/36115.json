@@ -10,11 +10,19 @@
   "alerts": {
     "weather": [
       {
-        "event": "Heavy Precipitation Forecast",
-        "headline": "~1.1\" rain expected in next 24h",
-        "severity": "Moderate",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=43.3124&lon=-73.4394"
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 25 at 6:29AM EST until December 25 at 7:00PM EST by NWS Albany NY",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-25T05:13:00-05:00",
+        "expires": "2026-12-25T19:00:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9b3551029dae83f5ce42947532ba077e6b11b68c.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9b3551029dae83f5ce42947532ba077e6b11b68c.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.98ea328e99f3f4d128cf7282488237c7bff1295c.001.1"
+        ],
+        "count": 2
       }
     ],
     "protest": [],
@@ -37,39 +45,40 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 1.13,
+      "precip_in_24h": 0.44,
       "precip_probability_pct": 100,
-      "snow_in_24h": 0.0,
+      "snow_in_24h": 0.4,
       "ice_in_24h": 0.0,
-      "high_temp_f": 62.0,
-      "low_temp_f": 47.0,
-      "high_apparent_temp_f": 62.0,
-      "low_apparent_temp_f": 43.0,
-      "max_wind_mph": 19.6,
-      "max_wind_gust_mph": 36.8,
-      "thunder_probability_pct": 18,
+      "high_temp_f": 43.0,
+      "low_temp_f": 28.0,
+      "high_apparent_temp_f": 40.0,
+      "low_apparent_temp_f": 17.0,
+      "max_wind_mph": 15.0,
+      "max_wind_gust_mph": 27.6,
+      "thunder_probability_pct": 6,
       "lightning_activity_level": null,
       "weather": [
+        "light rain showers",
+        "light snow showers",
         "light rain",
-        "thunderstorms",
-        "moderate rain"
+        "light snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 39,
+      "us_aqi": 27,
       "category": "Good",
-      "aqi_24h_max": 41,
+      "aqi_24h_max": 38,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.2,
-      "pm10": 1.8,
-      "ozone": 86.0,
-      "nitrogen_dioxide": 1.4,
-      "observed_at": "2026-12-24T11:00",
+      "pm2_5": 2.4,
+      "pm10": 2.4,
+      "ozone": 53.0,
+      "nitrogen_dioxide": 4.7,
+      "observed_at": "2026-12-25T14:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-24",
-  "generated_at": "2026-12-24T12:11:01.527475+00:00"
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T15:29:29.595800+00:00"
 }
