@@ -8,27 +8,35 @@
     "lon": -85.792174
   },
   "alerts": {
-    "weather": [
-      {
-        "event": "Flood Warning",
-        "headline": "Flood Warning issued December 24 at 10:02PM EST until December 26 at 9:24PM EST by NWS Indianapolis IN",
-        "severity": "Severe",
-        "urgency": "Immediate",
-        "effective": "2026-12-24T22:02:00-05:00",
-        "expires": "2026-12-25T13:00:00-05:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a14a25d077a0c64db6f9d7c5761d796e546ba3c4.002.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a14a25d077a0c64db6f9d7c5761d796e546ba3c4.002.1"
-        ],
-        "count": 1
-      }
-    ],
+    "weather": [],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
-    "hazmat_incident": [],
+    "hazmat_incident": [
+      {
+        "title": "Hazmat team stops liquid oxygen leak from truck in Shelbyville, Indiana",
+        "url": "https://cedarnews.net/newstasks/1342793/hazmat-incident-team-stops-liquid-oxygen-leak/",
+        "domain": "cedarnews.net",
+        "seendate": "20261225221500",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://cedarnews.net/newstasks/1342793/hazmat-incident-team-stops-liquid-oxygen-leak/",
+            "domain": "cedarnews.net"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "gas_leak",
+        "target_type": "transportation",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-25"
+      }
+    ],
     "road_closure": [],
     "bank_incident": [],
     "workplace_violence": [],
@@ -44,38 +52,37 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 7,
+      "precip_in_24h": 0.01,
+      "precip_probability_pct": 25,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 37.0,
-      "low_temp_f": 23.0,
-      "high_apparent_temp_f": 29.0,
-      "low_apparent_temp_f": 12.0,
-      "max_wind_mph": 16.1,
-      "max_wind_gust_mph": 26.5,
-      "thunder_probability_pct": 1,
+      "high_temp_f": 48.0,
+      "low_temp_f": 32.0,
+      "high_apparent_temp_f": 44.0,
+      "low_apparent_temp_f": 24.0,
+      "max_wind_mph": 10.4,
+      "max_wind_gust_mph": 20.7,
+      "thunder_probability_pct": 2,
       "lightning_activity_level": null,
       "weather": [
-        "light rain showers",
-        "light snow showers"
+        "light rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 30,
+      "us_aqi": 34,
       "category": "Good",
-      "aqi_24h_max": 38,
+      "aqi_24h_max": 36,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 8.2,
-      "pm10": 10.7,
-      "ozone": 61.0,
-      "nitrogen_dioxide": 5.1,
-      "observed_at": "2026-12-25T14:00",
+      "pm2_5": 5.7,
+      "pm10": 7.0,
+      "ozone": 50.0,
+      "nitrogen_dioxide": 6.1,
+      "observed_at": "2026-12-26T15:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-25",
-  "generated_at": "2026-12-25T15:29:29.595800+00:00"
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T15:18:50.657915+00:00"
 }

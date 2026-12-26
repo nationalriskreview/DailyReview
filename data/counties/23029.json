@@ -8,39 +8,76 @@
     "lon": -67.609354
   },
   "alerts": {
-    "weather": [
-      {
-        "event": "Coastal Flood Warning",
-        "headline": "Coastal Flood Warning issued December 25 at 8:33AM EST until December 25 at 1:00PM EST by NWS Caribou ME",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-25T08:33:00-05:00",
-        "expires": "2026-12-25T13:00:00-05:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7e3d4341cb08838c4c1a29dae710d8dd77642d81.001.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7e3d4341cb08838c4c1a29dae710d8dd77642d81.001.1"
-        ],
-        "count": 1
-      }
-    ],
+    "weather": [],
     "protest": [],
     "utility_outage": [
       {
-        "title": "Versant Power outages: 32,944 out in Maine, restoration by 5 p.m.",
-        "url": "https://el-balad.com/17079174",
-        "domain": "el-balad.com",
-        "seendate": "20261225104500",
-        "is_new": true,
+        "title": "Christmas Storm Slams Maine With Flooding, Road Closures And Widespread Power Outages As Rivers Rise",
+        "url": "https://www.themainewire.com/2026/12/christmas-storm-slams-maine-with-flooding-road-closures-and-widespread-power-outages-as-rivers-rise/",
+        "domain": "themainewire.com",
+        "seendate": "20261225193000",
+        "is_new": false,
         "sources": [
           {
-            "url": "https://el-balad.com/17079174",
-            "domain": "el-balad.com"
+            "url": "https://www.themainewire.com/2026/12/christmas-storm-slams-maine-with-flooding-road-closures-and-widespread-power-outages-as-rivers-rise/",
+            "domain": "themainewire.com"
           }
         ],
         "llm_verified": true,
         "subtype": "power_outage",
         "target_type": "other",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-25"
+      },
+      {
+        "title": "Why the 'Grinch Storm' Left Over 200,000 US Customers Without Power on Christmas Day",
+        "url": "https://openthemagazine.com/world/explained-over-200000-us-customers-without-power-on-christmas-day-why-did-the-grinch-storm-hit-maine-so-hard",
+        "domain": "openthemagazine.com",
+        "seendate": "20261225200000",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://openthemagazine.com/world/explained-over-200000-us-customers-without-power-on-christmas-day-why-did-the-grinch-storm-hit-maine-so-hard",
+            "domain": "openthemagazine.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "power_outage",
+        "target_type": "residential",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-25"
+      },
+      {
+        "title": "87,000 CMP Customers Without Power at Storm Peak in Maine",
+        "url": "https://coast931.com/news/074470-87000-cmp-customers-without-power-at-storm-peak-in-maine/",
+        "domain": "coast931.com",
+        "seendate": "20261225160000",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://coast931.com/news/074470-87000-cmp-customers-without-power-at-storm-peak-in-maine/",
+            "domain": "coast931.com"
+          },
+          {
+            "url": "https://wgan.com/news/074470-87000-cmp-customers-without-power-at-storm-peak-in-maine/",
+            "domain": "wgan.com"
+          },
+          {
+            "url": "https://989wclz.com/news/074470-87000-cmp-customers-without-power-at-storm-peak-in-maine/",
+            "domain": "989wclz.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "power_outage",
+        "target_type": "residential",
         "financial_institution": false,
         "violent": false,
         "fatalities": null,
@@ -64,44 +101,42 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 1.86,
-      "precip_probability_pct": 100,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 0.01,
+      "precip_probability_pct": 10,
+      "snow_in_24h": 0.1,
       "ice_in_24h": 0.0,
-      "high_temp_f": 58.0,
-      "low_temp_f": 29.0,
-      "high_apparent_temp_f": 58.0,
-      "low_apparent_temp_f": 22.0,
-      "max_wind_mph": 20.7,
-      "max_wind_gust_mph": 40.3,
-      "thunder_probability_pct": 25,
+      "high_temp_f": 38.0,
+      "low_temp_f": 26.0,
+      "high_apparent_temp_f": 34.0,
+      "low_apparent_temp_f": 18.0,
+      "max_wind_mph": 8.1,
+      "max_wind_gust_mph": 16.1,
+      "thunder_probability_pct": 20,
       "lightning_activity_level": null,
       "weather": [
-        "heavy rain",
-        "thunderstorms",
-        "fog",
+        "light rain",
         "moderate rain",
-        "light rain"
+        "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 42,
+      "us_aqi": 28,
       "category": "Good",
-      "aqi_24h_max": 48,
+      "aqi_24h_max": 34,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.0,
-      "pm10": 1.2,
-      "ozone": 82.0,
-      "nitrogen_dioxide": 0.5,
-      "observed_at": "2026-12-25T14:00",
+      "pm2_5": 1.3,
+      "pm10": 1.4,
+      "ozone": 63.0,
+      "nitrogen_dioxide": 1.7,
+      "observed_at": "2026-12-26T15:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-25",
-  "generated_at": "2026-12-25T15:29:29.595800+00:00"
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T15:18:50.657915+00:00"
 }

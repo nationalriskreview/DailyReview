@@ -8,9 +8,47 @@
     "lon": -122.670649
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Coastal Flood Warning",
+        "headline": "Coastal Flood Warning issued December 26 at 4:56AM PST until December 26 at 10:00AM PST by NWS Seattle WA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-26T04:56:00-08:00",
+        "expires": "2026-12-26T10:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc260344ade2e59f041ff64f38f1eda8ad9a9d2d.006.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc260344ade2e59f041ff64f38f1eda8ad9a9d2d.006.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
-    "utility_outage": [],
+    "utility_outage": [
+      {
+        "title": "PSE warns of more multi-day power outages as another storm approaches western Washington",
+        "url": "https://komonews.com/news/local/pse-warns-of-more-multi-day-power-outages-as-another-storm-approaches-western-washington-winter-snow-wind-christmas-holiday-king-pierce-county-national-weather-service-nws",
+        "domain": "komonews.com",
+        "seendate": "20261226000000",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://komonews.com/news/local/pse-warns-of-more-multi-day-power-outages-as-another-storm-approaches-western-washington-winter-snow-wind-christmas-holiday-king-pierce-county-national-weather-service-nws",
+            "domain": "komonews.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "power_outage",
+        "target_type": "residential",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-26"
+      }
+    ],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
@@ -26,40 +64,41 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.04,
-      "precip_probability_pct": 51,
+      "precip_in_24h": 0.37,
+      "precip_probability_pct": 92,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 49.0,
+      "high_temp_f": 47.0,
       "low_temp_f": 43.0,
-      "high_apparent_temp_f": 42.0,
+      "high_apparent_temp_f": 38.0,
       "low_apparent_temp_f": 34.0,
-      "max_wind_mph": 21.9,
-      "max_wind_gust_mph": 27.6,
+      "max_wind_mph": 31.1,
+      "max_wind_gust_mph": 38.0,
       "thunder_probability_pct": 5,
       "lightning_activity_level": null,
       "weather": [
-        "light rain"
+        "light rain",
+        "moderate rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 33,
+      "us_aqi": 30,
       "category": "Good",
       "aqi_24h_max": 33,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.7,
-      "pm10": 2.2,
-      "ozone": 70.0,
-      "nitrogen_dioxide": 4.1,
-      "observed_at": "2026-12-25T14:00",
+      "pm2_5": 2.5,
+      "pm10": 3.1,
+      "ozone": 73.0,
+      "nitrogen_dioxide": 4.3,
+      "observed_at": "2026-12-26T15:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-25",
-  "generated_at": "2026-12-25T15:29:29.595800+00:00"
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T15:18:50.657915+00:00"
 }
