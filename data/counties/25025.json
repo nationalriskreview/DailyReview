@@ -8,84 +8,24 @@
     "lon": -71.018253
   },
   "alerts": {
-    "weather": [],
-    "protest": [],
-    "utility_outage": [
+    "weather": [
       {
-        "title": "US storms leave thousands without power and travel disrupted on Christmas Day – Ghanamma.com",
-        "url": "https://www.ghanamma.com/2026/12/26/us-storms-leave-thousands-without-power-and-travel-disrupted-on-christmas-day/",
-        "domain": "ghanamma.com",
-        "seendate": "20261226051500",
-        "is_new": true,
-        "sources": [
-          {
-            "url": "https://www.ghanamma.com/2026/12/26/us-storms-leave-thousands-without-power-and-travel-disrupted-on-christmas-day/",
-            "domain": "ghanamma.com"
-          },
-          {
-            "url": "https://www.ghanamma.com/2026/12/26/us-storms-leave-thousands-without-power-and-travel-disrupted-on-christmas-day-2/",
-            "domain": "ghanamma.com"
-          },
-          {
-            "url": "https://www.ghanamma.com/2026/12/26/us-storms-leave-thousands-without-power-and-travel-disrupted-on-christmas-day-3/",
-            "domain": "ghanamma.com"
-          }
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 27 at 12:01AM EST until December 28 at 10:00PM EST by NWS Boston/Norton MA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-27T00:01:00-05:00",
+        "expires": "2026-12-27T14:15:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eb2c16fcf6337d7dfb035c233fe0bb92150b1383.001.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eb2c16fcf6337d7dfb035c233fe0bb92150b1383.001.2"
         ],
-        "llm_verified": true,
-        "subtype": "power_outage",
-        "target_type": "other",
-        "financial_institution": false,
-        "violent": false,
-        "fatalities": null,
-        "injuries": null,
-        "arrest": null,
-        "event_date": "2026-12-25"
-      },
-      {
-        "title": "US storms leave thousands without power and travel disrupted on Christmas Day",
-        "url": "https://www.myjoyonline.com/us-storms-leave-thousands-without-power-and-travel-disrupted-on-christmas-day/",
-        "domain": "myjoyonline.com",
-        "seendate": "20261226050000",
-        "is_new": true,
-        "sources": [
-          {
-            "url": "https://www.myjoyonline.com/us-storms-leave-thousands-without-power-and-travel-disrupted-on-christmas-day/",
-            "domain": "myjoyonline.com"
-          }
-        ],
-        "llm_verified": true,
-        "subtype": "power_outage",
-        "target_type": "residential",
-        "financial_institution": false,
-        "violent": false,
-        "fatalities": null,
-        "injuries": null,
-        "arrest": null,
-        "event_date": "2026-12-25"
-      },
-      {
-        "title": "Christmas storm disrupts more than 1,000 US flights and leaves 230,000 homes without power",
-        "url": "https://www.irishtimes.com/world/us/2026/12/25/christmas-storm-disrupts-thousands-of-us-flights/",
-        "domain": "irishtimes.com",
-        "seendate": "20261225160000",
-        "is_new": false,
-        "sources": [
-          {
-            "url": "https://www.irishtimes.com/world/us/2026/12/25/christmas-storm-disrupts-thousands-of-us-flights/",
-            "domain": "irishtimes.com"
-          }
-        ],
-        "llm_verified": true,
-        "subtype": "power_outage",
-        "target_type": "residential",
-        "financial_institution": false,
-        "violent": false,
-        "fatalities": null,
-        "injuries": null,
-        "arrest": null,
-        "event_date": "2026-12-25"
+        "count": 1
       }
     ],
+    "protest": [],
+    "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
@@ -101,41 +41,43 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 3,
+  "alert_count": 1,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 4,
+      "precip_probability_pct": 5,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 45.0,
-      "low_temp_f": 33.0,
-      "high_apparent_temp_f": 40.0,
-      "low_apparent_temp_f": 25.0,
-      "max_wind_mph": 11.5,
-      "max_wind_gust_mph": 32.2,
-      "thunder_probability_pct": 14,
+      "high_temp_f": 49.0,
+      "low_temp_f": 37.0,
+      "high_apparent_temp_f": 49.0,
+      "low_apparent_temp_f": 33.0,
+      "max_wind_mph": 8.1,
+      "max_wind_gust_mph": 15.0,
+      "thunder_probability_pct": 11,
       "lightning_activity_level": null,
       "weather": [
         "light rain",
-        "moderate rain"
+        "fog",
+        "moderate rain",
+        "heavy rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 28,
+      "us_aqi": 43,
       "category": "Good",
-      "aqi_24h_max": 33,
-      "aqi_24h_max_category": "Good",
-      "pm2_5": 6.4,
-      "pm10": 7.1,
-      "ozone": 45.0,
-      "nitrogen_dioxide": 17.9,
-      "observed_at": "2026-12-26T15:00",
+      "aqi_24h_max": 61,
+      "aqi_24h_max_category": "Moderate",
+      "pm2_5": 21.9,
+      "pm10": 22.8,
+      "ozone": 1.0,
+      "nitrogen_dioxide": 48.8,
+      "observed_at": "2026-12-27T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-26",
-  "generated_at": "2026-12-26T15:18:50.657915+00:00"
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T13:51:45.757352+00:00"
 }

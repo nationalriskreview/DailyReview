@@ -10,11 +10,18 @@
   "alerts": {
     "weather": [
       {
-        "event": "Extreme Cold Forecast",
-        "headline": "Apparent temperature expected to drop to -6.0°F in next 24h",
+        "event": "Winter Storm Watch",
+        "headline": "Winter Storm Watch issued December 26 at 8:51PM AKST until December 29 at 3:00AM AKST by NWS Juneau AK",
         "severity": "Severe",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=59.0984&lon=-135.5758"
+        "urgency": "Future",
+        "effective": "2026-12-26T20:51:00-09:00",
+        "expires": "2026-12-27T05:00:00-09:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.09c0443278da497b6b92476554cbca95c86894a1.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.09c0443278da497b6b92476554cbca95c86894a1.001.1"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -37,37 +44,39 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 29,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 0.15,
+      "precip_probability_pct": 79,
+      "snow_in_24h": 1.07,
       "ice_in_24h": 0.0,
-      "high_temp_f": 16.0,
-      "low_temp_f": 10.0,
-      "high_apparent_temp_f": 12.0,
-      "low_apparent_temp_f": -6.0,
-      "max_wind_mph": 19.6,
-      "max_wind_gust_mph": 29.9,
+      "high_temp_f": 17.0,
+      "low_temp_f": 9.0,
+      "high_apparent_temp_f": 13.0,
+      "low_apparent_temp_f": -11.0,
+      "max_wind_mph": 20.7,
+      "max_wind_gust_mph": 28.8,
       "thunder_probability_pct": null,
       "lightning_activity_level": null,
       "weather": [
-        "light snow"
+        "light snow showers",
+        "light snow",
+        "heavy snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 34,
+      "us_aqi": 33,
       "category": "Good",
       "aqi_24h_max": 34,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.0,
-      "pm10": 1.2,
-      "ozone": 73.0,
-      "nitrogen_dioxide": 0.8,
-      "observed_at": "2026-12-26T15:00",
+      "pm2_5": 0.9,
+      "pm10": 1.0,
+      "ozone": 71.0,
+      "nitrogen_dioxide": 0.9,
+      "observed_at": "2026-12-27T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-26",
-  "generated_at": "2026-12-26T15:18:50.657915+00:00"
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T13:51:45.757352+00:00"
 }
