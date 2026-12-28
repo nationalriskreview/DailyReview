@@ -10,16 +10,30 @@
   "alerts": {
     "weather": [
       {
+        "event": "Coastal Flood Warning",
+        "headline": "Coastal Flood Warning issued December 28 at 4:10AM EST until December 28 at 5:00PM EST by NWS Mount Holly NJ",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-28T04:10:00-05:00",
+        "expires": "2026-12-28T17:00:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.003.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.003.1"
+        ],
+        "count": 1
+      },
+      {
         "event": "Flood Warning",
-        "headline": "Flood Warning issued December 26 at 9:54PM EST by NWS Mount Holly NJ",
+        "headline": "Flood Warning issued December 27 at 11:42PM EST by NWS Mount Holly NJ",
         "severity": "Severe",
         "urgency": "Immediate",
-        "effective": "2026-12-26T21:54:00-05:00",
-        "expires": "2026-12-27T10:00:00-05:00",
+        "effective": "2026-12-27T23:42:00-05:00",
+        "expires": "2026-12-28T12:00:00-05:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.13973459079e5a7ea34acdea5a5072eeb93a3e7e.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3fe16d0c5920b63a47b408d65f0cc2924ed94b0.001.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.13973459079e5a7ea34acdea5a5072eeb93a3e7e.001.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3fe16d0c5920b63a47b408d65f0cc2924ed94b0.001.1"
         ],
         "count": 1
       }
@@ -41,40 +55,42 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.01,
-      "precip_probability_pct": 18,
+      "precip_in_24h": 1.88,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 51.0,
-      "low_temp_f": 30.0,
-      "high_apparent_temp_f": 51.0,
-      "low_apparent_temp_f": 30.0,
-      "max_wind_mph": 4.6,
-      "max_wind_gust_mph": 5.8,
-      "thunder_probability_pct": 5,
+      "high_temp_f": 50.0,
+      "low_temp_f": 43.0,
+      "high_apparent_temp_f": 44.0,
+      "low_apparent_temp_f": 37.0,
+      "max_wind_mph": 24.2,
+      "max_wind_gust_mph": 48.3,
+      "thunder_probability_pct": 4,
       "lightning_activity_level": null,
       "weather": [
-        "light rain"
+        "light rain",
+        "moderate rain",
+        "heavy rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 61,
+      "us_aqi": 63,
       "category": "Moderate",
-      "aqi_24h_max": 73,
+      "aqi_24h_max": 67,
       "aqi_24h_max_category": "Moderate",
-      "pm2_5": 39.3,
-      "pm10": 41.4,
-      "ozone": 4.0,
-      "nitrogen_dioxide": 41.2,
-      "observed_at": "2026-12-27T13:00",
+      "pm2_5": 4.8,
+      "pm10": 5.4,
+      "ozone": 46.0,
+      "nitrogen_dioxide": 17.2,
+      "observed_at": "2026-12-28T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-27",
-  "generated_at": "2026-12-27T13:51:45.757352+00:00"
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T12:13:03.826290+00:00"
 }

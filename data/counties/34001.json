@@ -10,16 +10,44 @@
   "alerts": {
     "weather": [
       {
-        "event": "Flood Warning",
-        "headline": "Flood Warning issued December 27 at 7:45AM EST until December 27 at 2:00PM EST by NWS Mount Holly NJ",
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 28 at 6:03AM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ",
         "severity": "Severe",
         "urgency": "Expected",
-        "effective": "2026-12-27T07:45:00-05:00",
-        "expires": "2026-12-27T14:00:00-05:00",
+        "effective": "2026-12-28T06:03:00-05:00",
+        "expires": "2026-12-28T19:00:00-05:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c9f0fd0d072c31d277832f188c36e81ad24190f.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82be612fc2516dd811edc7595dcaf8ec88142438.002.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c9f0fd0d072c31d277832f188c36e81ad24190f.001.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82be612fc2516dd811edc7595dcaf8ec88142438.002.1"
+        ],
+        "count": 1
+      },
+      {
+        "event": "Coastal Flood Warning",
+        "headline": "Coastal Flood Warning issued December 28 at 4:10AM EST until December 28 at 5:00PM EST by NWS Mount Holly NJ",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-28T04:10:00-05:00",
+        "expires": "2026-12-28T17:00:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.003.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.003.1"
+        ],
+        "count": 1
+      },
+      {
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 27 at 11:56PM EST until December 28 at 2:00PM EST by NWS Mount Holly NJ",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-27T23:56:00-05:00",
+        "expires": "2026-12-28T14:00:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b399a8bec7d497e56b19d21ff1bec1b1cb32a799.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b399a8bec7d497e56b19d21ff1bec1b1cb32a799.001.1"
         ],
         "count": 1
       }
@@ -56,40 +84,42 @@
     ],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 4,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.01,
-      "precip_probability_pct": 24,
+      "precip_in_24h": 2.29,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
       "high_temp_f": 52.0,
-      "low_temp_f": 30.0,
+      "low_temp_f": 43.0,
       "high_apparent_temp_f": 52.0,
-      "low_apparent_temp_f": 30.0,
-      "max_wind_mph": 3.5,
-      "max_wind_gust_mph": 8.1,
-      "thunder_probability_pct": 8,
+      "low_apparent_temp_f": 36.0,
+      "max_wind_mph": 25.3,
+      "max_wind_gust_mph": 51.8,
+      "thunder_probability_pct": 6,
       "lightning_activity_level": null,
       "weather": [
-        "light rain"
+        "light rain",
+        "moderate rain",
+        "heavy rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 51,
-      "category": "Moderate",
-      "aqi_24h_max": 57,
+      "us_aqi": 50,
+      "category": "Good",
+      "aqi_24h_max": 54,
       "aqi_24h_max_category": "Moderate",
-      "pm2_5": 20.1,
-      "pm10": 22.3,
-      "ozone": 12.0,
-      "nitrogen_dioxide": 32.6,
-      "observed_at": "2026-12-27T13:00",
+      "pm2_5": 3.6,
+      "pm10": 4.7,
+      "ozone": 70.0,
+      "nitrogen_dioxide": 6.3,
+      "observed_at": "2026-12-28T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-27",
-  "generated_at": "2026-12-27T13:51:45.757352+00:00"
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T12:13:03.826290+00:00"
 }

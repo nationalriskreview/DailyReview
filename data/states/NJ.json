@@ -1,10 +1,10 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-27T13:51:45.757352+00:00",
-  "date": "2026-12-27",
+  "generated_at": "2026-12-28T12:13:03.826290+00:00",
+  "date": "2026-12-28",
   "state": "NJ",
   "counties_total": 21,
-  "counties_with_alerts": 12,
+  "counties_with_alerts": 21,
   "counties": {
     "34001": {
       "fips": "34001",
@@ -13,16 +13,44 @@
       "alerts": {
         "weather": [
           {
-            "event": "Flood Warning",
-            "headline": "Flood Warning issued December 27 at 7:45AM EST until December 27 at 2:00PM EST by NWS Mount Holly NJ",
+            "event": "High Wind Warning",
+            "headline": "High Wind Warning issued December 28 at 6:03AM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-27T07:45:00-05:00",
-            "expires": "2026-12-27T14:00:00-05:00",
+            "effective": "2026-12-28T06:03:00-05:00",
+            "expires": "2026-12-28T19:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c9f0fd0d072c31d277832f188c36e81ad24190f.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82be612fc2516dd811edc7595dcaf8ec88142438.002.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c9f0fd0d072c31d277832f188c36e81ad24190f.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82be612fc2516dd811edc7595dcaf8ec88142438.002.1"
+            ],
+            "count": 1
+          },
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 28 at 4:10AM EST until December 28 at 5:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-28T04:10:00-05:00",
+            "expires": "2026-12-28T17:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.003.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.003.1"
+            ],
+            "count": 1
+          },
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 27 at 11:56PM EST until December 28 at 2:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-27T23:56:00-05:00",
+            "expires": "2026-12-28T14:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b399a8bec7d497e56b19d21ff1bec1b1cb32a799.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b399a8bec7d497e56b19d21ff1bec1b1cb32a799.001.1"
             ],
             "count": 1
           }
@@ -59,37 +87,39 @@
         ],
         "disease": []
       },
-      "alert_count": 2,
+      "alert_count": 4,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 24,
+          "precip_in_24h": 2.29,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 52.0,
-          "low_temp_f": 30.0,
+          "low_temp_f": 43.0,
           "high_apparent_temp_f": 52.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 8.1,
-          "thunder_probability_pct": 8,
+          "low_apparent_temp_f": 36.0,
+          "max_wind_mph": 25.3,
+          "max_wind_gust_mph": 51.8,
+          "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "heavy rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 51,
-          "category": "Moderate",
-          "aqi_24h_max": 57,
+          "us_aqi": 50,
+          "category": "Good",
+          "aqi_24h_max": 54,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 20.1,
-          "pm10": 22.3,
-          "ozone": 12.0,
-          "nitrogen_dioxide": 32.6,
-          "observed_at": "2026-12-27T13:00",
+          "pm2_5": 3.6,
+          "pm10": 4.7,
+          "ozone": 70.0,
+          "nitrogen_dioxide": 6.3,
+          "observed_at": "2026-12-28T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -99,77 +129,32 @@
       "name": "Bergen County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 0,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 2,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 48.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 48.0,
-          "low_apparent_temp_f": 33.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 10.4,
-          "thunder_probability_pct": 4,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "moderate rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 67,
-          "category": "Moderate",
-          "aqi_24h_max": 98,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 61.9,
-          "pm10": 63.6,
-          "ozone": 0.0,
-          "nitrogen_dioxide": 51.5,
-          "observed_at": "2026-12-27T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "34005": {
-      "fips": "34005",
-      "name": "Burlington County",
-      "state": "NJ",
-      "alerts": {
         "weather": [
           {
-            "event": "Flood Warning",
-            "headline": "Flood Warning issued December 26 at 9:54PM EST by NWS Mount Holly NJ",
+            "event": "High Wind Warning",
+            "headline": "High Wind Warning issued December 28 at 2:34AM EST until December 28 at 7:00PM EST by NWS Upton NY",
             "severity": "Severe",
-            "urgency": "Immediate",
-            "effective": "2026-12-26T21:54:00-05:00",
-            "expires": "2026-12-27T10:00:00-05:00",
+            "urgency": "Expected",
+            "effective": "2026-12-28T02:34:00-05:00",
+            "expires": "2026-12-28T15:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.13973459079e5a7ea34acdea5a5072eeb93a3e7e.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79a4db51361275d34fc6e7deef1afb07ce2e1f20.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.13973459079e5a7ea34acdea5a5072eeb93a3e7e.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79a4db51361275d34fc6e7deef1afb07ce2e1f20.001.1"
+            ],
+            "count": 1
+          },
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 27 at 2:19PM EST until December 28 at 2:00PM EST by NWS Upton NY",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-27T14:19:00-05:00",
+            "expires": "2026-12-29T02:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b217c5e5587fa3e1f208b4ac71b0e35d52f661c.003.2",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b217c5e5587fa3e1f208b4ac71b0e35d52f661c.003.2"
             ],
             "count": 1
           }
@@ -191,37 +176,127 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 18,
+          "precip_in_24h": 1.58,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 51.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 51.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 5.8,
-          "thunder_probability_pct": 5,
+          "high_temp_f": 48.0,
+          "low_temp_f": 40.0,
+          "high_apparent_temp_f": 45.0,
+          "low_apparent_temp_f": 33.0,
+          "max_wind_mph": 25.3,
+          "max_wind_gust_mph": 51.8,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 61,
+          "us_aqi": 89,
           "category": "Moderate",
-          "aqi_24h_max": 73,
+          "aqi_24h_max": 95,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 39.3,
-          "pm10": 41.4,
-          "ozone": 4.0,
-          "nitrogen_dioxide": 41.2,
-          "observed_at": "2026-12-27T13:00",
+          "pm2_5": 8.5,
+          "pm10": 9.3,
+          "ozone": 24.0,
+          "nitrogen_dioxide": 34.4,
+          "observed_at": "2026-12-28T11:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "34005": {
+      "fips": "34005",
+      "name": "Burlington County",
+      "state": "NJ",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 28 at 4:10AM EST until December 28 at 5:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-28T04:10:00-05:00",
+            "expires": "2026-12-28T17:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.003.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.003.1"
+            ],
+            "count": 1
+          },
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 27 at 11:42PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-27T23:42:00-05:00",
+            "expires": "2026-12-28T12:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3fe16d0c5920b63a47b408d65f0cc2924ed94b0.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3fe16d0c5920b63a47b408d65f0cc2924ed94b0.001.1"
+            ],
+            "count": 1
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 2,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.88,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 50.0,
+          "low_temp_f": 43.0,
+          "high_apparent_temp_f": 44.0,
+          "low_apparent_temp_f": 37.0,
+          "max_wind_mph": 24.2,
+          "max_wind_gust_mph": 48.3,
+          "thunder_probability_pct": 4,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain",
+            "moderate rain",
+            "heavy rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 63,
+          "category": "Moderate",
+          "aqi_24h_max": 67,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 4.8,
+          "pm10": 5.4,
+          "ozone": 46.0,
+          "nitrogen_dioxide": 17.2,
+          "observed_at": "2026-12-28T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -234,15 +309,15 @@
         "weather": [
           {
             "event": "Flood Warning",
-            "headline": "Flood Warning issued December 27 at 7:45AM EST until December 27 at 2:00PM EST by NWS Mount Holly NJ",
+            "headline": "Flood Warning issued December 27 at 11:56PM EST until December 28 at 2:00PM EST by NWS Mount Holly NJ",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-27T07:45:00-05:00",
-            "expires": "2026-12-27T14:00:00-05:00",
+            "effective": "2026-12-27T23:56:00-05:00",
+            "expires": "2026-12-28T14:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c9f0fd0d072c31d277832f188c36e81ad24190f.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b399a8bec7d497e56b19d21ff1bec1b1cb32a799.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c9f0fd0d072c31d277832f188c36e81ad24190f.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b399a8bec7d497e56b19d21ff1bec1b1cb32a799.001.1"
             ],
             "count": 1
           }
@@ -267,34 +342,36 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 19,
+          "precip_in_24h": 1.8,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 51.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 51.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 6.9,
-          "thunder_probability_pct": 5,
+          "high_temp_f": 49.0,
+          "low_temp_f": 43.0,
+          "high_apparent_temp_f": 44.0,
+          "low_apparent_temp_f": 38.0,
+          "max_wind_mph": 24.2,
+          "max_wind_gust_mph": 49.5,
+          "thunder_probability_pct": 4,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "heavy rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 61,
+          "us_aqi": 63,
           "category": "Moderate",
-          "aqi_24h_max": 73,
+          "aqi_24h_max": 67,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 39.3,
-          "pm10": 41.4,
-          "ozone": 4.0,
-          "nitrogen_dioxide": 41.2,
-          "observed_at": "2026-12-27T13:00",
+          "pm2_5": 4.8,
+          "pm10": 5.4,
+          "ozone": 46.0,
+          "nitrogen_dioxide": 17.2,
+          "observed_at": "2026-12-28T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -304,7 +381,36 @@
       "name": "Cape May County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "High Wind Warning",
+            "headline": "High Wind Warning issued December 28 at 6:03AM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-28T06:03:00-05:00",
+            "expires": "2026-12-28T19:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82be612fc2516dd811edc7595dcaf8ec88142438.002.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82be612fc2516dd811edc7595dcaf8ec88142438.002.1"
+            ],
+            "count": 1
+          },
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 28 at 4:10AM EST until December 28 at 5:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-28T04:10:00-05:00",
+            "expires": "2026-12-28T17:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.003.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.003.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -337,37 +443,39 @@
         ],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 3,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 31,
+          "precip_in_24h": 2.78,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 52.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 52.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 12.7,
-          "thunder_probability_pct": 9,
+          "high_temp_f": 53.0,
+          "low_temp_f": 43.0,
+          "high_apparent_temp_f": 53.0,
+          "low_apparent_temp_f": 35.0,
+          "max_wind_mph": 27.6,
+          "max_wind_gust_mph": 54.1,
+          "thunder_probability_pct": 8,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "heavy rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 42,
+          "us_aqi": 45,
           "category": "Good",
-          "aqi_24h_max": 52,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.5,
-          "pm10": 11.5,
-          "ozone": 49.0,
-          "nitrogen_dioxide": 9.1,
-          "observed_at": "2026-12-27T13:00",
+          "aqi_24h_max": 48,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 4.4,
+          "pm10": 6.7,
+          "ozone": 84.0,
+          "nitrogen_dioxide": 1.9,
+          "observed_at": "2026-12-28T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -380,15 +488,15 @@
         "weather": [
           {
             "event": "Flood Warning",
-            "headline": "Flood Warning issued December 26 at 10:12PM EST until December 27 at 10:45AM EST by NWS Mount Holly NJ",
+            "headline": "Flood Warning issued December 27 at 11:52PM EST until December 28 at 10:45AM EST by NWS Mount Holly NJ",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-26T22:12:00-05:00",
-            "expires": "2026-12-27T10:45:00-05:00",
+            "effective": "2026-12-27T23:52:00-05:00",
+            "expires": "2026-12-28T10:45:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9ce32c062c47f8f065a7cb79ea3eaed031db6839.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c17cc18898e84e0947b46e76405c34e9aeeefd38.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9ce32c062c47f8f065a7cb79ea3eaed031db6839.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c17cc18898e84e0947b46e76405c34e9aeeefd38.001.1"
             ],
             "count": 1
           }
@@ -413,34 +521,36 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 33,
+          "precip_in_24h": 2.28,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 51.0,
-          "low_temp_f": 30.0,
+          "low_temp_f": 42.0,
           "high_apparent_temp_f": 51.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 10.4,
+          "low_apparent_temp_f": 34.0,
+          "max_wind_mph": 24.2,
+          "max_wind_gust_mph": 50.6,
           "thunder_probability_pct": 6,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "heavy rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 45,
+          "us_aqi": 42,
           "category": "Good",
-          "aqi_24h_max": 52,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 11.4,
-          "pm10": 12.8,
-          "ozone": 27.0,
-          "nitrogen_dioxide": 16.7,
-          "observed_at": "2026-12-27T13:00",
+          "aqi_24h_max": 50,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 3.8,
+          "pm10": 5.4,
+          "ozone": 73.0,
+          "nitrogen_dioxide": 5.3,
+          "observed_at": "2026-12-28T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -452,20 +562,48 @@
       "alerts": {
         "weather": [
           {
+            "event": "High Wind Warning",
+            "headline": "High Wind Warning issued December 28 at 2:34AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-28T02:34:00-05:00",
+            "expires": "2026-12-28T15:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79a4db51361275d34fc6e7deef1afb07ce2e1f20.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79a4db51361275d34fc6e7deef1afb07ce2e1f20.001.1"
+            ],
+            "count": 1
+          },
+          {
             "event": "Flood Warning",
-            "headline": "Flood Warning issued December 26 at 9:36PM EST by NWS Mount Holly NJ",
+            "headline": "Flood Warning issued December 27 at 11:50PM EST by NWS Mount Holly NJ",
             "severity": "Severe",
             "urgency": "Immediate",
-            "effective": "2026-12-26T21:36:00-05:00",
-            "expires": "2026-12-27T09:45:00-05:00",
+            "effective": "2026-12-27T23:50:00-05:00",
+            "expires": "2026-12-28T12:15:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.004.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c665ca111b9f8cda3713bdc6a857028e581302f.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.004.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.005.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.002.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c665ca111b9f8cda3713bdc6a857028e581302f.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c665ca111b9f8cda3713bdc6a857028e581302f.003.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c665ca111b9f8cda3713bdc6a857028e581302f.004.1"
             ],
             "count": 3
+          },
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 27 at 2:19PM EST until December 28 at 2:00PM EST by NWS Upton NY",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-27T14:19:00-05:00",
+            "expires": "2026-12-29T02:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b217c5e5587fa3e1f208b4ac71b0e35d52f661c.003.2",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b217c5e5587fa3e1f208b4ac71b0e35d52f661c.003.2"
+            ],
+            "count": 1
           }
         ],
         "protest": [],
@@ -485,20 +623,20 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 3,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 2,
+          "precip_in_24h": 1.58,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 47.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 47.0,
-          "low_apparent_temp_f": 34.0,
-          "max_wind_mph": 6.9,
-          "max_wind_gust_mph": 13.8,
-          "thunder_probability_pct": 4,
+          "high_temp_f": 48.0,
+          "low_temp_f": 41.0,
+          "high_apparent_temp_f": 43.0,
+          "low_apparent_temp_f": 33.0,
+          "max_wind_mph": 28.8,
+          "max_wind_gust_mph": 55.2,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
@@ -508,15 +646,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 58,
+          "us_aqi": 74,
           "category": "Moderate",
-          "aqi_24h_max": 78,
+          "aqi_24h_max": 77,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 43.3,
-          "pm10": 45.1,
-          "ozone": 1.0,
-          "nitrogen_dioxide": 48.0,
-          "observed_at": "2026-12-27T13:00",
+          "pm2_5": 8.8,
+          "pm10": 9.9,
+          "ozone": 29.0,
+          "nitrogen_dioxide": 26.7,
+          "observed_at": "2026-12-28T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -529,15 +667,15 @@
         "weather": [
           {
             "event": "Flood Warning",
-            "headline": "Flood Warning issued December 27 at 7:45AM EST until December 27 at 2:00PM EST by NWS Mount Holly NJ",
+            "headline": "Flood Warning issued December 27 at 11:56PM EST until December 28 at 2:00PM EST by NWS Mount Holly NJ",
             "severity": "Severe",
             "urgency": "Expected",
-            "effective": "2026-12-27T07:45:00-05:00",
-            "expires": "2026-12-27T14:00:00-05:00",
+            "effective": "2026-12-27T23:56:00-05:00",
+            "expires": "2026-12-28T14:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c9f0fd0d072c31d277832f188c36e81ad24190f.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b399a8bec7d497e56b19d21ff1bec1b1cb32a799.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c9f0fd0d072c31d277832f188c36e81ad24190f.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b399a8bec7d497e56b19d21ff1bec1b1cb32a799.001.1"
             ],
             "count": 1
           }
@@ -562,253 +700,16 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 22,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 50.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 50.0,
-          "low_apparent_temp_f": 31.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 8.1,
-          "thunder_probability_pct": 5,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 53,
-          "category": "Moderate",
-          "aqi_24h_max": 61,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 25.1,
-          "pm10": 26.8,
-          "ozone": 10.0,
-          "nitrogen_dioxide": 29.9,
-          "observed_at": "2026-12-27T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "34017": {
-      "fips": "34017",
-      "name": "Hudson County",
-      "state": "NJ",
-      "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 0,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 3,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 48.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 47.0,
-          "low_apparent_temp_f": 36.0,
-          "max_wind_mph": 6.9,
-          "max_wind_gust_mph": 15.0,
-          "thunder_probability_pct": 5,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "moderate rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 67,
-          "category": "Moderate",
-          "aqi_24h_max": 98,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 61.9,
-          "pm10": 63.6,
-          "ozone": 0.0,
-          "nitrogen_dioxide": 51.5,
-          "observed_at": "2026-12-27T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "34019": {
-      "fips": "34019",
-      "name": "Hunterdon County",
-      "state": "NJ",
-      "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 0,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 10,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 45.0,
-          "low_apparent_temp_f": 28.0,
-          "max_wind_mph": 5.8,
-          "max_wind_gust_mph": 6.9,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "moderate rain",
-            "heavy rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 62,
-          "category": "Moderate",
-          "aqi_24h_max": 79,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 44.8,
-          "pm10": 46.8,
-          "ozone": 0.0,
-          "nitrogen_dioxide": 46.2,
-          "observed_at": "2026-12-27T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "34021": {
-      "fips": "34021",
-      "name": "Mercer County",
-      "state": "NJ",
-      "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 0,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 10,
+          "precip_in_24h": 1.74,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 49.0,
-          "low_temp_f": 29.0,
-          "high_apparent_temp_f": 49.0,
-          "low_apparent_temp_f": 29.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 6.9,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "moderate rain",
-            "heavy rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 62,
-          "category": "Moderate",
-          "aqi_24h_max": 79,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 44.8,
-          "pm10": 46.8,
-          "ozone": 0.0,
-          "nitrogen_dioxide": 46.2,
-          "observed_at": "2026-12-27T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "34023": {
-      "fips": "34023",
-      "name": "Middlesex County",
-      "state": "NJ",
-      "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 0,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 10,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 49.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 49.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 8.1,
+          "low_temp_f": 44.0,
+          "high_apparent_temp_f": 43.0,
+          "low_apparent_temp_f": 37.0,
+          "max_wind_mph": 24.2,
+          "max_wind_gust_mph": 48.3,
           "thunder_probability_pct": 4,
           "lightning_activity_level": null,
           "weather": [
@@ -820,15 +721,337 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 63,
+          "us_aqi": 55,
           "category": "Moderate",
-          "aqi_24h_max": 82,
+          "aqi_24h_max": 58,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 48.4,
-          "pm10": 50.3,
-          "ozone": 0.0,
-          "nitrogen_dioxide": 46.8,
-          "observed_at": "2026-12-27T13:00",
+          "pm2_5": 4.4,
+          "pm10": 5.2,
+          "ozone": 52.0,
+          "nitrogen_dioxide": 14.8,
+          "observed_at": "2026-12-28T11:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "34017": {
+      "fips": "34017",
+      "name": "Hudson County",
+      "state": "NJ",
+      "alerts": {
+        "weather": [
+          {
+            "event": "High Wind Warning",
+            "headline": "High Wind Warning issued December 28 at 2:34AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-28T02:34:00-05:00",
+            "expires": "2026-12-28T15:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79a4db51361275d34fc6e7deef1afb07ce2e1f20.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79a4db51361275d34fc6e7deef1afb07ce2e1f20.001.1"
+            ],
+            "count": 1
+          },
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 27 at 2:19PM EST until December 28 at 2:00PM EST by NWS Upton NY",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-27T14:19:00-05:00",
+            "expires": "2026-12-29T02:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b217c5e5587fa3e1f208b4ac71b0e35d52f661c.003.2",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b217c5e5587fa3e1f208b4ac71b0e35d52f661c.003.2"
+            ],
+            "count": 1
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 2,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.62,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 49.0,
+          "low_temp_f": 43.0,
+          "high_apparent_temp_f": 44.0,
+          "low_apparent_temp_f": 36.0,
+          "max_wind_mph": 28.8,
+          "max_wind_gust_mph": 54.1,
+          "thunder_probability_pct": 4,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain",
+            "moderate rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 89,
+          "category": "Moderate",
+          "aqi_24h_max": 95,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 8.5,
+          "pm10": 9.3,
+          "ozone": 24.0,
+          "nitrogen_dioxide": 34.4,
+          "observed_at": "2026-12-28T11:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "34019": {
+      "fips": "34019",
+      "name": "Hunterdon County",
+      "state": "NJ",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~1.5\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=40.5653&lon=-74.9120"
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.49,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 44.0,
+          "low_temp_f": 39.0,
+          "high_apparent_temp_f": 38.0,
+          "low_apparent_temp_f": 31.0,
+          "max_wind_mph": 23.0,
+          "max_wind_gust_mph": 49.5,
+          "thunder_probability_pct": 3,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain",
+            "moderate rain",
+            "heavy rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 72,
+          "category": "Moderate",
+          "aqi_24h_max": 75,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 6.6,
+          "pm10": 7.4,
+          "ozone": 35.0,
+          "nitrogen_dioxide": 21.4,
+          "observed_at": "2026-12-28T11:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "34021": {
+      "fips": "34021",
+      "name": "Mercer County",
+      "state": "NJ",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~1.7\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=40.2825&lon=-74.7037"
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.67,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 48.0,
+          "low_temp_f": 43.0,
+          "high_apparent_temp_f": 41.0,
+          "low_apparent_temp_f": 37.0,
+          "max_wind_mph": 24.2,
+          "max_wind_gust_mph": 49.5,
+          "thunder_probability_pct": 3,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain",
+            "moderate rain",
+            "heavy rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 72,
+          "category": "Moderate",
+          "aqi_24h_max": 75,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 6.6,
+          "pm10": 7.4,
+          "ozone": 35.0,
+          "nitrogen_dioxide": 21.4,
+          "observed_at": "2026-12-28T11:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "34023": {
+      "fips": "34023",
+      "name": "Middlesex County",
+      "state": "NJ",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 28 at 4:10AM EST until December 28 at 5:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-28T04:10:00-05:00",
+            "expires": "2026-12-28T17:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.001.1"
+            ],
+            "count": 1
+          }
+        ],
+        "protest": [],
+        "utility_outage": [
+          {
+            "title": "US storm threat grows, 93,000 without power",
+            "url": "https://www.prokerala.com/news/articles/a1854325.html",
+            "domain": "prokerala.com",
+            "seendate": "20261228061500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://www.prokerala.com/news/articles/a1854325.html",
+                "domain": "prokerala.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "residential",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-28"
+          }
+        ],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 2,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.93,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 49.0,
+          "low_temp_f": 43.0,
+          "high_apparent_temp_f": 42.0,
+          "low_apparent_temp_f": 37.0,
+          "max_wind_mph": 23.0,
+          "max_wind_gust_mph": 49.5,
+          "thunder_probability_pct": 4,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain",
+            "moderate rain",
+            "heavy rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 75,
+          "category": "Moderate",
+          "aqi_24h_max": 79,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 6.1,
+          "pm10": 6.7,
+          "ozone": 34.0,
+          "nitrogen_dioxide": 25.1,
+          "observed_at": "2026-12-28T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -838,7 +1061,36 @@
       "name": "Monmouth County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "High Wind Warning",
+            "headline": "High Wind Warning issued December 28 at 6:03AM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-28T06:03:00-05:00",
+            "expires": "2026-12-28T19:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82be612fc2516dd811edc7595dcaf8ec88142438.002.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82be612fc2516dd811edc7595dcaf8ec88142438.002.1"
+            ],
+            "count": 1
+          },
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 28 at 4:10AM EST until December 28 at 5:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-28T04:10:00-05:00",
+            "expires": "2026-12-28T17:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.001.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -871,37 +1123,39 @@
         ],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 3,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 16,
+          "precip_in_24h": 2.28,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 50.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 49.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 10.4,
-          "thunder_probability_pct": 6,
+          "low_temp_f": 45.0,
+          "high_apparent_temp_f": 44.0,
+          "low_apparent_temp_f": 39.0,
+          "max_wind_mph": 25.3,
+          "max_wind_gust_mph": 50.6,
+          "thunder_probability_pct": 5,
           "lightning_activity_level": null,
           "weather": [
-            "light rain"
+            "light rain",
+            "moderate rain",
+            "heavy rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 58,
+          "us_aqi": 62,
           "category": "Moderate",
-          "aqi_24h_max": 73,
+          "aqi_24h_max": 66,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 29.5,
-          "pm10": 31.8,
-          "ozone": 1.0,
-          "nitrogen_dioxide": 51.4,
-          "observed_at": "2026-12-27T13:00",
+          "pm2_5": 5.4,
+          "pm10": 6.2,
+          "ozone": 43.0,
+          "nitrogen_dioxide": 24.1,
+          "observed_at": "2026-12-28T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -914,304 +1168,18 @@
         "weather": [
           {
             "event": "Flood Warning",
-            "headline": "Flood Warning issued December 26 at 9:40PM EST by NWS Mount Holly NJ",
+            "headline": "Flood Warning issued December 27 at 11:50PM EST by NWS Mount Holly NJ",
             "severity": "Severe",
             "urgency": "Immediate",
-            "effective": "2026-12-26T21:36:00-05:00",
-            "expires": "2026-12-27T09:45:00-05:00",
+            "effective": "2026-12-27T23:39:00-05:00",
+            "expires": "2026-12-28T12:15:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b07175bc7f98fadfc4906402da093ec1172c6806.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c665ca111b9f8cda3713bdc6a857028e581302f.002.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b07175bc7f98fadfc4906402da093ec1172c6806.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.004.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.005.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.003.1"
-            ],
-            "count": 5
-          }
-        ],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 1,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 10,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 45.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 2.3,
-          "max_wind_gust_mph": 11.5,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "moderate rain",
-            "heavy rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 58,
-          "category": "Moderate",
-          "aqi_24h_max": 78,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 43.3,
-          "pm10": 45.1,
-          "ozone": 1.0,
-          "nitrogen_dioxide": 48.0,
-          "observed_at": "2026-12-27T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "34029": {
-      "fips": "34029",
-      "name": "Ocean County",
-      "state": "NJ",
-      "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 0,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 23,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 52.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 52.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 6.9,
-          "thunder_probability_pct": 7,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 54,
-          "category": "Moderate",
-          "aqi_24h_max": 65,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 29.0,
-          "pm10": 31.4,
-          "ozone": 5.0,
-          "nitrogen_dioxide": 42.3,
-          "observed_at": "2026-12-27T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "34031": {
-      "fips": "34031",
-      "name": "Passaic County",
-      "state": "NJ",
-      "alerts": {
-        "weather": [
-          {
-            "event": "Flood Warning",
-            "headline": "Flood Warning issued December 26 at 9:36PM EST by NWS Mount Holly NJ",
-            "severity": "Severe",
-            "urgency": "Immediate",
-            "effective": "2026-12-26T21:36:00-05:00",
-            "expires": "2026-12-27T09:45:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.004.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.004.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.005.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.002.1"
-            ],
-            "count": 3
-          }
-        ],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 1,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 2,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 47.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 47.0,
-          "low_apparent_temp_f": 31.0,
-          "max_wind_mph": 2.3,
-          "max_wind_gust_mph": 10.4,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "moderate rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 50,
-          "category": "Good",
-          "aqi_24h_max": 61,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 27.4,
-          "pm10": 29.0,
-          "ozone": 5.0,
-          "nitrogen_dioxide": 42.2,
-          "observed_at": "2026-12-27T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "34033": {
-      "fips": "34033",
-      "name": "Salem County",
-      "state": "NJ",
-      "alerts": {
-        "weather": [
-          {
-            "event": "Flood Warning",
-            "headline": "Flood Warning issued December 26 at 10:12PM EST until December 27 at 10:45AM EST by NWS Mount Holly NJ",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-26T22:12:00-05:00",
-            "expires": "2026-12-27T10:45:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9ce32c062c47f8f065a7cb79ea3eaed031db6839.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9ce32c062c47f8f065a7cb79ea3eaed031db6839.001.1"
-            ],
-            "count": 1
-          }
-        ],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 1,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 28,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 50.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 50.0,
-          "low_apparent_temp_f": 31.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 9.2,
-          "thunder_probability_pct": 4,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 53,
-          "category": "Moderate",
-          "aqi_24h_max": 61,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 25.1,
-          "pm10": 26.8,
-          "ozone": 10.0,
-          "nitrogen_dioxide": 29.9,
-          "observed_at": "2026-12-27T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "34035": {
-      "fips": "34035",
-      "name": "Somerset County",
-      "state": "NJ",
-      "alerts": {
-        "weather": [
-          {
-            "event": "Flood Warning",
-            "headline": "Flood Warning issued December 26 at 10:15PM EST until December 27 at 11:00AM EST by NWS Mount Holly NJ",
-            "severity": "Severe",
-            "urgency": "Immediate",
-            "effective": "2026-12-26T21:36:00-05:00",
-            "expires": "2026-12-27T11:00:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b345ef30dc3a7c6cbc1bb652f42763f0e4c9ba45.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b345ef30dc3a7c6cbc1bb652f42763f0e4c9ba45.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7f01daf4480472a3346ee44634a5f8b2e3617e11.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dee826648fd5e78e2ff12939922741a434b5630d.003.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c665ca111b9f8cda3713bdc6a857028e581302f.002.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c665ca111b9f8cda3713bdc6a857028e581302f.003.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c665ca111b9f8cda3713bdc6a857028e581302f.004.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c1749e9dfacad8d46ec35fce134e110a521e0e6c.001.1"
             ],
             "count": 4
           }
@@ -1236,76 +1204,16 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 10,
+          "precip_in_24h": 1.64,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 48.0,
-          "low_temp_f": 28.0,
-          "high_apparent_temp_f": 48.0,
-          "low_apparent_temp_f": 28.0,
-          "max_wind_mph": 2.3,
-          "max_wind_gust_mph": 6.9,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "moderate rain",
-            "heavy rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 62,
-          "category": "Moderate",
-          "aqi_24h_max": 79,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 44.8,
-          "pm10": 46.8,
-          "ozone": 0.0,
-          "nitrogen_dioxide": 46.2,
-          "observed_at": "2026-12-27T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "34037": {
-      "fips": "34037",
-      "name": "Sussex County",
-      "state": "NJ",
-      "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 0,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 10,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 46.0,
-          "low_temp_f": 25.0,
-          "high_apparent_temp_f": 46.0,
-          "low_apparent_temp_f": 25.0,
-          "max_wind_mph": 1.2,
-          "max_wind_gust_mph": 6.9,
+          "high_temp_f": 44.0,
+          "low_temp_f": 39.0,
+          "high_apparent_temp_f": 39.0,
+          "low_apparent_temp_f": 32.0,
+          "max_wind_mph": 24.2,
+          "max_wind_gust_mph": 51.8,
           "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
@@ -1317,25 +1225,54 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 45,
-          "category": "Good",
-          "aqi_24h_max": 55,
+          "us_aqi": 74,
+          "category": "Moderate",
+          "aqi_24h_max": 77,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 19.7,
-          "pm10": 21.2,
-          "ozone": 21.0,
-          "nitrogen_dioxide": 29.6,
-          "observed_at": "2026-12-27T13:00",
+          "pm2_5": 8.8,
+          "pm10": 9.9,
+          "ozone": 29.0,
+          "nitrogen_dioxide": 26.7,
+          "observed_at": "2026-12-28T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
     },
-    "34039": {
-      "fips": "34039",
-      "name": "Union County",
+    "34029": {
+      "fips": "34029",
+      "name": "Ocean County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "High Wind Warning",
+            "headline": "High Wind Warning issued December 28 at 6:03AM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-28T06:03:00-05:00",
+            "expires": "2026-12-28T19:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82be612fc2516dd811edc7595dcaf8ec88142438.002.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82be612fc2516dd811edc7595dcaf8ec88142438.002.1"
+            ],
+            "count": 1
+          },
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 28 at 4:10AM EST until December 29 at 5:00AM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-28T04:10:00-05:00",
+            "expires": "2026-12-28T18:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.002.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.002.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1353,20 +1290,97 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.0,
-          "precip_probability_pct": 3,
+          "precip_in_24h": 2.23,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 48.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 48.0,
-          "low_apparent_temp_f": 33.0,
-          "max_wind_mph": 4.6,
-          "max_wind_gust_mph": 11.5,
-          "thunder_probability_pct": 4,
+          "high_temp_f": 51.0,
+          "low_temp_f": 44.0,
+          "high_apparent_temp_f": 51.0,
+          "low_apparent_temp_f": 38.0,
+          "max_wind_mph": 26.5,
+          "max_wind_gust_mph": 51.8,
+          "thunder_probability_pct": 6,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain",
+            "moderate rain",
+            "heavy rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 56,
+          "category": "Moderate",
+          "aqi_24h_max": 60,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 4.2,
+          "pm10": 5.2,
+          "ozone": 62.0,
+          "nitrogen_dioxide": 9.7,
+          "observed_at": "2026-12-28T11:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "34031": {
+      "fips": "34031",
+      "name": "Passaic County",
+      "state": "NJ",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 27 at 11:50PM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-27T23:50:00-05:00",
+            "expires": "2026-12-28T12:15:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c665ca111b9f8cda3713bdc6a857028e581302f.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c665ca111b9f8cda3713bdc6a857028e581302f.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c665ca111b9f8cda3713bdc6a857028e581302f.003.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c665ca111b9f8cda3713bdc6a857028e581302f.004.1"
+            ],
+            "count": 3
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.51,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 46.0,
+          "low_temp_f": 37.0,
+          "high_apparent_temp_f": 43.0,
+          "low_apparent_temp_f": 30.0,
+          "max_wind_mph": 20.7,
+          "max_wind_gust_mph": 47.2,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
@@ -1378,23 +1392,38 @@
         "air_quality": {
           "us_aqi": 58,
           "category": "Moderate",
-          "aqi_24h_max": 78,
+          "aqi_24h_max": 59,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 43.3,
-          "pm10": 45.1,
-          "ozone": 1.0,
-          "nitrogen_dioxide": 48.0,
-          "observed_at": "2026-12-27T13:00",
+          "pm2_5": 10.9,
+          "pm10": 12.3,
+          "ozone": 33.0,
+          "nitrogen_dioxide": 20.3,
+          "observed_at": "2026-12-28T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
     },
-    "34041": {
-      "fips": "34041",
-      "name": "Warren County",
+    "34033": {
+      "fips": "34033",
+      "name": "Salem County",
       "state": "NJ",
       "alerts": {
-        "weather": [],
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 27 at 11:52PM EST until December 28 at 10:45AM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-27T23:52:00-05:00",
+            "expires": "2026-12-28T10:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c17cc18898e84e0947b46e76405c34e9aeeefd38.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c17cc18898e84e0947b46e76405c34e9aeeefd38.001.1"
+            ],
+            "count": 1
+          }
+        ],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1412,20 +1441,20 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 10,
+          "precip_in_24h": 1.74,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 46.0,
-          "low_temp_f": 28.0,
-          "high_apparent_temp_f": 46.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 3.5,
-          "max_wind_gust_mph": 5.8,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 49.0,
+          "low_temp_f": 44.0,
+          "high_apparent_temp_f": 43.0,
+          "low_apparent_temp_f": 37.0,
+          "max_wind_mph": 25.3,
+          "max_wind_gust_mph": 49.5,
+          "thunder_probability_pct": 4,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
@@ -1436,15 +1465,318 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 53,
+          "us_aqi": 55,
           "category": "Moderate",
-          "aqi_24h_max": 61,
+          "aqi_24h_max": 58,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 24.0,
-          "pm10": 25.6,
-          "ozone": 10.0,
-          "nitrogen_dioxide": 36.7,
-          "observed_at": "2026-12-27T13:00",
+          "pm2_5": 4.4,
+          "pm10": 5.2,
+          "ozone": 52.0,
+          "nitrogen_dioxide": 14.8,
+          "observed_at": "2026-12-28T11:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "34035": {
+      "fips": "34035",
+      "name": "Somerset County",
+      "state": "NJ",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 27 at 11:55PM EST until December 28 at 11:00AM EST by NWS Mount Holly NJ",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-27T23:41:00-05:00",
+            "expires": "2026-12-28T12:15:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.93add3ab3d0ae5c8c945c89b1730e1e6f0317973.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.93add3ab3d0ae5c8c945c89b1730e1e6f0317973.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c665ca111b9f8cda3713bdc6a857028e581302f.002.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0d75ad26d146edfc8dd23e3ab3f0fe114706e75d.001.1"
+            ],
+            "count": 3
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.64,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 47.0,
+          "low_temp_f": 42.0,
+          "high_apparent_temp_f": 43.0,
+          "low_apparent_temp_f": 35.0,
+          "max_wind_mph": 23.0,
+          "max_wind_gust_mph": 50.6,
+          "thunder_probability_pct": 3,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain",
+            "moderate rain",
+            "heavy rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 72,
+          "category": "Moderate",
+          "aqi_24h_max": 75,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 6.6,
+          "pm10": 7.4,
+          "ozone": 35.0,
+          "nitrogen_dioxide": 21.4,
+          "observed_at": "2026-12-28T11:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "34037": {
+      "fips": "34037",
+      "name": "Sussex County",
+      "state": "NJ",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~1.6\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=41.1375&lon=-74.6919"
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.58,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 44.0,
+          "low_temp_f": 34.0,
+          "high_apparent_temp_f": 37.0,
+          "low_apparent_temp_f": 27.0,
+          "max_wind_mph": 20.7,
+          "max_wind_gust_mph": 43.7,
+          "thunder_probability_pct": 1,
+          "lightning_activity_level": null,
+          "weather": [
+            "light snow",
+            "light rain",
+            "moderate rain",
+            "heavy rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 51,
+          "category": "Moderate",
+          "aqi_24h_max": 52,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 9.3,
+          "pm10": 10.9,
+          "ozone": 41.0,
+          "nitrogen_dioxide": 14.5,
+          "observed_at": "2026-12-28T11:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "34039": {
+      "fips": "34039",
+      "name": "Union County",
+      "state": "NJ",
+      "alerts": {
+        "weather": [
+          {
+            "event": "High Wind Warning",
+            "headline": "High Wind Warning issued December 28 at 2:34AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-28T02:34:00-05:00",
+            "expires": "2026-12-28T15:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79a4db51361275d34fc6e7deef1afb07ce2e1f20.001.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.79a4db51361275d34fc6e7deef1afb07ce2e1f20.001.1"
+            ],
+            "count": 1
+          },
+          {
+            "event": "Coastal Flood Warning",
+            "headline": "Coastal Flood Warning issued December 27 at 2:19PM EST until December 28 at 2:00PM EST by NWS Upton NY",
+            "severity": "Severe",
+            "urgency": "Expected",
+            "effective": "2026-12-27T14:19:00-05:00",
+            "expires": "2026-12-29T02:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b217c5e5587fa3e1f208b4ac71b0e35d52f661c.003.2",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7b217c5e5587fa3e1f208b4ac71b0e35d52f661c.003.2"
+            ],
+            "count": 1
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 2,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.6,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 48.0,
+          "low_temp_f": 41.0,
+          "high_apparent_temp_f": 45.0,
+          "low_apparent_temp_f": 34.0,
+          "max_wind_mph": 26.5,
+          "max_wind_gust_mph": 52.9,
+          "thunder_probability_pct": 3,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain",
+            "moderate rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 74,
+          "category": "Moderate",
+          "aqi_24h_max": 77,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 8.8,
+          "pm10": 9.9,
+          "ozone": 29.0,
+          "nitrogen_dioxide": 26.7,
+          "observed_at": "2026-12-28T11:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "34041": {
+      "fips": "34041",
+      "name": "Warren County",
+      "state": "NJ",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Heavy Precipitation Forecast",
+            "headline": "~1.4\" rain expected in next 24h",
+            "severity": "Moderate",
+            "source": "nws_forecast",
+            "url": "https://forecast.weather.gov/MapClick.php?lat=40.8535&lon=-75.0095"
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 1.41,
+          "precip_probability_pct": 100,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 44.0,
+          "low_temp_f": 36.0,
+          "high_apparent_temp_f": 37.0,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 20.7,
+          "max_wind_gust_mph": 46.0,
+          "thunder_probability_pct": 2,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain",
+            "light snow",
+            "moderate rain",
+            "heavy rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 56,
+          "category": "Moderate",
+          "aqi_24h_max": 58,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 7.5,
+          "pm10": 8.9,
+          "ozone": 46.0,
+          "nitrogen_dioxide": 11.3,
+          "observed_at": "2026-12-28T11:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
