@@ -10,22 +10,67 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Watch",
-        "headline": "Winter Storm Watch issued December 28 at 3:34AM PST until January 2 at 4:00AM PST by NWS Hanford CA",
-        "severity": "Severe",
-        "urgency": "Future",
-        "effective": "2026-12-28T03:34:00-08:00",
-        "expires": "2026-12-28T13:00:00-08:00",
+        "event": "Blizzard Warning",
+        "headline": "Blizzard Warning issued December 29 at 3:54AM PST until January 2 at 4:00AM PST by NWS Hanford CA",
+        "severity": "Extreme",
+        "urgency": "Expected",
+        "effective": "2026-12-29T03:54:00-08:00",
+        "expires": "2026-12-29T12:00:00-08:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26dc4992044ada00226b2930f1cbe1a8aca812e5.001.2",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c0882492ee5dbe05245098bccc26baa35253050f.001.2",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26dc4992044ada00226b2930f1cbe1a8aca812e5.001.2"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c0882492ee5dbe05245098bccc26baa35253050f.001.2"
         ],
         "count": 1
       }
     ],
     "protest": [],
-    "utility_outage": [],
+    "utility_outage": [
+      {
+        "title": "Nor'easter Slams US East Coast: 60 Million at Risk, Flights Canceled, Power Outages Reported",
+        "url": "https://dailypioneer.com/world/noreaster-us-east-coast-snowfall-flight-cancellations-power-outages",
+        "domain": "dailypioneer.com",
+        "seendate": "20261228183000",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://dailypioneer.com/world/noreaster-us-east-coast-snowfall-flight-cancellations-power-outages",
+            "domain": "dailypioneer.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "power_outage",
+        "target_type": "other",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-28"
+      },
+      {
+        "title": "Bomb cyclone slams East Coast, leaving at least 3 dead and 700,000 without power",
+        "url": "https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-leaving-at-least-3-dead-and-700000-without-power-104220702.html",
+        "domain": "yahoo.com",
+        "seendate": "20261229133000",
+        "is_new": true,
+        "sources": [
+          {
+            "url": "https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-leaving-at-least-3-dead-and-700000-without-power-104220702.html",
+            "domain": "yahoo.com"
+          }
+        ],
+        "llm_verified": false,
+        "subtype": null,
+        "target_type": "unknown",
+        "financial_institution": false,
+        "violent": null,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": null
+      }
+    ],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
@@ -41,43 +86,41 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.33,
-      "precip_probability_pct": 100,
+      "precip_in_24h": 0.71,
+      "precip_probability_pct": 99,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 55.0,
-      "low_temp_f": 37.0,
-      "high_apparent_temp_f": 55.0,
-      "low_apparent_temp_f": 32.0,
-      "max_wind_mph": 10.4,
-      "max_wind_gust_mph": 24.2,
-      "thunder_probability_pct": 10,
+      "high_temp_f": 45.0,
+      "low_temp_f": 38.0,
+      "high_apparent_temp_f": 41.0,
+      "low_apparent_temp_f": 33.0,
+      "max_wind_mph": 15.0,
+      "max_wind_gust_mph": 34.5,
+      "thunder_probability_pct": 4,
       "lightning_activity_level": null,
       "weather": [
         "light rain",
-        "moderate rain showers",
-        "thunderstorms",
         "moderate rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 28,
+      "us_aqi": 34,
       "category": "Good",
-      "aqi_24h_max": 37,
+      "aqi_24h_max": 38,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.7,
-      "pm10": 1.0,
-      "ozone": 77.0,
-      "nitrogen_dioxide": 1.1,
-      "observed_at": "2026-12-28T11:00",
+      "pm2_5": 0.6,
+      "pm10": 0.9,
+      "ozone": 73.0,
+      "nitrogen_dioxide": 0.8,
+      "observed_at": "2026-12-29T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-28",
-  "generated_at": "2026-12-28T12:13:03.826290+00:00"
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T14:40:27.165514+00:00"
 }

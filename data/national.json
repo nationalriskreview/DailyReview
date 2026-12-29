@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-28T12:13:03.826290+00:00",
-  "date": "2026-12-28",
+  "generated_at": "2026-12-29T14:40:27.165514+00:00",
+  "date": "2026-12-29",
   "data_windows": {
     "national.cdc_han": "7d",
     "national.cdc_outbreaks": "active (CDC US-based outbreaks, workplace-relevant)",
@@ -13,13 +13,13 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 452
+      "counties_with_alerts": 331
     },
     "weather_nws_forecast": {
       "status": "ok",
       "counties_queried": 3222,
       "counties_with_conditions": 3222,
-      "counties_over_threshold": 226,
+      "counties_over_threshold": 51,
       "retries_used": 0,
       "retry_budget_exhausted": false,
       "first_pass_errors": {
@@ -35,69 +35,69 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 49,
+      "counties_with_matches": 207,
       "items_pre_llm": {
-        "protest": 35,
-        "utility_outage": 25,
-        "transit_disruption": 0,
-        "service_provider_outage": 0,
-        "hazmat_incident": 6,
-        "road_closure": 12,
-        "bank_incident": 8,
-        "workplace_violence": 24,
-        "executive_threat": 3,
-        "online_threat": 1
+        "protest": 335,
+        "utility_outage": 219,
+        "transit_disruption": 17,
+        "service_provider_outage": 1,
+        "hazmat_incident": 14,
+        "road_closure": 27,
+        "bank_incident": 15,
+        "workplace_violence": 86,
+        "executive_threat": 0,
+        "online_threat": 7
       },
-      "window_start": "2026-12-27T11:54:00+00:00",
-      "window_end": "2026-12-28T11:54:00+00:00",
-      "rows": 1162,
+      "window_start": "2026-12-28T11:54:00+00:00",
+      "window_end": "2026-12-29T13:48:00+00:00",
+      "rows": 5804,
       "row_limit_hit": false,
-      "bytes_processed": 582477317,
+      "bytes_processed": 900028437,
       "titles_passed": {
-        "protest": 92,
-        "utility_outage": 30,
-        "transit_disruption": 0,
-        "service_provider_outage": 0,
-        "hazmat_incident": 5,
-        "road_closure": 11,
-        "bank_incident": 4,
-        "workplace_violence": 42,
-        "executive_threat": 2,
-        "online_threat": 2
+        "protest": 909,
+        "utility_outage": 131,
+        "transit_disruption": 11,
+        "service_provider_outage": 1,
+        "hazmat_incident": 30,
+        "road_closure": 20,
+        "bank_incident": 13,
+        "workplace_violence": 148,
+        "executive_threat": 1,
+        "online_threat": 8
       },
       "counties_by_category": {
-        "protest": 10,
-        "utility_outage": 14,
-        "transit_disruption": 0,
+        "protest": 75,
+        "utility_outage": 103,
+        "transit_disruption": 8,
         "service_provider_outage": 0,
         "hazmat_incident": 4,
-        "road_closure": 6,
-        "bank_incident": 7,
-        "workplace_violence": 15,
-        "executive_threat": 2,
-        "online_threat": 1
+        "road_closure": 20,
+        "bank_incident": 12,
+        "workplace_violence": 33,
+        "executive_threat": 0,
+        "online_threat": 5
       },
       "state_only_by_category": {
-        "protest": 5,
-        "utility_outage": 6,
-        "transit_disruption": 0,
-        "service_provider_outage": 0,
-        "hazmat_incident": 1,
+        "protest": 15,
+        "utility_outage": 13,
+        "transit_disruption": 3,
+        "service_provider_outage": 1,
+        "hazmat_incident": 2,
         "road_closure": 2,
-        "bank_incident": 1,
-        "workplace_violence": 2,
+        "bank_incident": 0,
+        "workplace_violence": 1,
         "executive_threat": 0,
         "online_threat": 0
       },
       "no_us_location": {
-        "protest": 41,
+        "protest": 445,
         "utility_outage": 1,
-        "transit_disruption": 0,
+        "transit_disruption": 1,
         "service_provider_outage": 0,
         "hazmat_incident": 1,
-        "road_closure": 1,
-        "bank_incident": 0,
-        "workplace_violence": 3,
+        "road_closure": 0,
+        "bank_incident": 1,
+        "workplace_violence": 4,
         "executive_threat": 0,
         "online_threat": 0
       },
@@ -105,88 +105,97 @@
       "gap_before_window": null
     },
     "llm_filter_gemini": {
-      "status": "ok",
-      "counties_with_matches": 25,
+      "status": "partial",
+      "counties_with_matches": 180,
       "items_post_llm": {
-        "protest": 2,
-        "utility_outage": 18,
-        "transit_disruption": 0,
-        "service_provider_outage": 0,
-        "hazmat_incident": 3,
-        "road_closure": 10,
+        "protest": 153,
+        "utility_outage": 213,
+        "transit_disruption": 17,
+        "service_provider_outage": 1,
+        "hazmat_incident": 14,
+        "road_closure": 27,
         "bank_incident": 0,
-        "workplace_violence": 11,
+        "workplace_violence": 62,
         "executive_threat": 0,
-        "online_threat": 1
+        "online_threat": 6
       },
       "precedence_removed": 0,
-      "unique_articles": 88,
-      "calls_used": 88,
+      "unique_articles": 398,
+      "calls_used": 300,
       "cap": 300,
-      "cap_hit": false,
-      "errors": 0,
-      "error_kinds": {},
+      "cap_hit": true,
+      "errors": 1,
+      "error_kinds": {
+        "http_503": 1
+      },
       "aborted_after_consecutive_errors": false,
-      "unverified_articles": 0,
-      "verified_articles": 88,
-      "rejected_articles": 56,
+      "unverified_articles": 99,
+      "verified_articles": 299,
+      "rejected_articles": 175,
       "rejected_stale": 0,
       "by_category": {
         "protest": {
-          "unique": 32,
-          "verified_kept": 2,
-          "rejected": 30,
+          "unique": 228,
+          "verified_kept": 83,
+          "rejected": 144,
           "rejected_stale": 0,
-          "unverified": 0
+          "unverified": 1
         },
         "utility_outage": {
-          "unique": 19,
+          "unique": 77,
           "verified_kept": 12,
+          "rejected": 6,
+          "rejected_stale": 0,
+          "unverified": 59
+        },
+        "hazmat_incident": {
+          "unique": 11,
+          "verified_kept": 0,
+          "rejected": 0,
+          "rejected_stale": 0,
+          "unverified": 11
+        },
+        "bank_incident": {
+          "unique": 7,
+          "verified_kept": 0,
           "rejected": 7,
           "rejected_stale": 0,
           "unverified": 0
         },
-        "bank_incident": {
-          "unique": 4,
-          "verified_kept": 0,
-          "rejected": 4,
-          "rejected_stale": 0,
-          "unverified": 0
-        },
-        "executive_threat": {
-          "unique": 2,
-          "verified_kept": 0,
-          "rejected": 2,
-          "rejected_stale": 0,
-          "unverified": 0
-        },
-        "road_closure": {
-          "unique": 9,
-          "verified_kept": 7,
-          "rejected": 2,
-          "rejected_stale": 0,
-          "unverified": 0
-        },
         "workplace_violence": {
-          "unique": 17,
-          "verified_kept": 7,
-          "rejected": 10,
-          "rejected_stale": 0,
-          "unverified": 0
-        },
-        "hazmat_incident": {
-          "unique": 4,
-          "verified_kept": 3,
-          "rejected": 1,
+          "unique": 41,
+          "verified_kept": 24,
+          "rejected": 17,
           "rejected_stale": 0,
           "unverified": 0
         },
         "online_threat": {
-          "unique": 1,
-          "verified_kept": 1,
-          "rejected": 0,
+          "unique": 6,
+          "verified_kept": 5,
+          "rejected": 1,
           "rejected_stale": 0,
           "unverified": 0
+        },
+        "transit_disruption": {
+          "unique": 9,
+          "verified_kept": 0,
+          "rejected": 0,
+          "rejected_stale": 0,
+          "unverified": 9
+        },
+        "road_closure": {
+          "unique": 18,
+          "verified_kept": 0,
+          "rejected": 0,
+          "rejected_stale": 0,
+          "unverified": 18
+        },
+        "service_provider_outage": {
+          "unique": 1,
+          "verified_kept": 0,
+          "rejected": 0,
+          "rejected_stale": 0,
+          "unverified": 1
         }
       },
       "model": "gemini-3.1-flash-lite",
@@ -195,39 +204,41 @@
     },
     "event_log": {
       "status": "ok",
-      "incidents_in": 32,
-      "new": 23,
+      "incidents_in": 223,
+      "new": 151,
       "new_by_category": {
-        "utility_outage": 8,
-        "road_closure": 6,
-        "hazmat_incident": 2,
-        "online_threat": 1,
-        "protest": 2,
-        "workplace_violence": 4
+        "workplace_violence": 5,
+        "utility_outage": 49,
+        "protest": 66,
+        "hazmat_incident": 7,
+        "road_closure": 15,
+        "online_threat": 3,
+        "transit_disruption": 5,
+        "service_provider_outage": 1
       },
-      "merged_url": 2,
-      "merged_similar": 7,
+      "merged_url": 0,
+      "merged_similar": 72,
       "months_written": [
         "2026-12"
       ]
     },
     "wildfires_nifc": {
       "status": "ok",
-      "counties_with_alerts": 25
+      "counties_with_alerts": 21
     },
     "transit": {
       "status": "ok",
       "agencies_total": 11,
       "agencies_ok": 11,
       "agencies_skipped": 0,
-      "items_total": 2,
-      "counties_with_alerts": 5,
+      "items_total": 1,
+      "counties_with_alerts": 1,
       "agencies": [
         {
           "id": "mbta",
           "name": "MBTA",
           "status": "ok",
-          "items": 2
+          "items": 0
         },
         {
           "id": "mta-subway",
@@ -269,7 +280,7 @@
           "id": "cta-rail",
           "name": "CTA 'L'",
           "status": "ok",
-          "items": 0
+          "items": 1
         },
         {
           "id": "metra",
@@ -304,12 +315,13 @@
       "items": 0
     },
     "disease_wastewater": {
-      "status": "ok",
+      "status": "partial",
       "positive_samples": 17,
       "counties_with_detections": 13,
       "data_through": "2026-12-14",
       "window_start": "2026-11-30",
-      "lag_days": 14
+      "lag_days": 15,
+      "error": "CDC NWSS data is 15 days old (limit 14)"
     },
     "nndss_notifiable": {
       "status": "ok",
@@ -326,7 +338,7 @@
     },
     "service_status": {
       "status": "ok",
-      "active_incidents": 2,
+      "active_incidents": 5,
       "providers_ok": 27,
       "providers_total": 27,
       "providers": [
@@ -334,7 +346,7 @@
           "key": "aws",
           "name": "Amazon Web Services",
           "status": "ok",
-          "items": 0
+          "items": 3
         },
         {
           "key": "azure",
@@ -496,16 +508,19 @@
     }
   },
   "run_health": {
-    "overall": "ok",
+    "overall": "degraded",
     "counts": {
-      "ok": 14,
-      "partial": 0,
+      "ok": 12,
+      "partial": 2,
       "failed": 0,
       "skipped": 0,
       "disabled": 2
     },
     "failed": [],
-    "partial": [],
+    "partial": [
+      "disease_wastewater",
+      "llm_filter_gemini"
+    ],
     "skipped": [],
     "disabled": [
       "amtrak",
@@ -819,6 +834,39 @@
   "amtrak_advisories": [],
   "faa_advisories": [],
   "service_outages": [
+    {
+      "provider": "Amazon Web Services",
+      "key": "aws",
+      "title": "Service is operating normally: [Resolved] Amazon Connect Real-Time Metrics Issue in EU-CENTRAL-1 Region",
+      "impact": "",
+      "status": "",
+      "started": "Mon, 28 Dec 2026 09:07:11 PST",
+      "updated": "",
+      "url": "https://status.aws.amazon.com/",
+      "source": "provider status page"
+    },
+    {
+      "provider": "Amazon Web Services",
+      "key": "aws",
+      "title": "Service is operating normally: Amazon Connect Real-Time Metrics Issue in EU-CENTRAL-1 Region",
+      "impact": "",
+      "status": "",
+      "started": "Mon, 28 Dec 2026 07:46:36 PST",
+      "updated": "",
+      "url": "https://status.aws.amazon.com/",
+      "source": "provider status page"
+    },
+    {
+      "provider": "Amazon Web Services",
+      "key": "aws",
+      "title": "Service impact: Amazon Connect Real-Time Metrics Issue in EU-CENTRAL-1 Region",
+      "impact": "",
+      "status": "",
+      "started": "Mon, 28 Dec 2026 07:19:19 PST",
+      "updated": "",
+      "url": "https://status.aws.amazon.com/",
+      "source": "provider status page"
+    },
     {
       "provider": "Cloudflare",
       "key": "cloudflare",

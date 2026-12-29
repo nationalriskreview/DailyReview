@@ -8,7 +8,36 @@
     "lon": -121.912488
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Coastal Flood Warning",
+        "headline": "Coastal Flood Warning issued December 29 at 4:12AM PST until December 30 at 9:00AM PST by NWS San Francisco CA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-29T04:12:00-08:00",
+        "expires": "2026-12-29T18:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c00c316dc779a7704ba82e5286a017e48fea4fb4.003.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c00c316dc779a7704ba82e5286a017e48fea4fb4.003.2"
+        ],
+        "count": 1
+      },
+      {
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 29 at 2:35AM PST until December 30 at 1:00AM PST by NWS San Francisco CA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-29T02:35:00-08:00",
+        "expires": "2026-12-30T01:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6aab1ac7145e9a328067c60c92442e2b9d341a6d.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6aab1ac7145e9a328067c60c92442e2b9d341a6d.001.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -16,7 +45,52 @@
     "hazmat_incident": [],
     "road_closure": [],
     "bank_incident": [],
-    "workplace_violence": [],
+    "workplace_violence": [
+      {
+        "title": "Shooting at California Sikh temple sends 6 to hospital, authorities say",
+        "url": "https://www.wxow.com/news/top-stories/shooting-at-california-sikh-temple-sends-6-to-hospital-authorities-say/article_a7930e6c-b5dd-53b4-a332-04b02bd1e939.html",
+        "domain": "wxow.com",
+        "seendate": "20261228230000",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://www.wxow.com/news/top-stories/shooting-at-california-sikh-temple-sends-6-to-hospital-authorities-say/article_a7930e6c-b5dd-53b4-a332-04b02bd1e939.html",
+            "domain": "wxow.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "mass_shooting",
+        "target_type": "religious",
+        "financial_institution": false,
+        "violent": true,
+        "fatalities": null,
+        "injuries": 6,
+        "arrest": null,
+        "event_date": "2026-12-28"
+      },
+      {
+        "title": "'Targeted' shooting at California Sikh temple sends 6 to hospital, authorities say | National",
+        "url": "https://www.kitv.com/news/national/targeted-shooting-at-california-sikh-temple-sends-6-to-hospital-authorities-say/article_cf71dcc2-7706-53ac-b8b9-076fd4508a61.html",
+        "domain": "kitv.com",
+        "seendate": "20261228200000",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://www.kitv.com/news/national/targeted-shooting-at-california-sikh-temple-sends-6-to-hospital-authorities-say/article_cf71dcc2-7706-53ac-b8b9-076fd4508a61.html",
+            "domain": "kitv.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "shooting",
+        "target_type": "religious",
+        "financial_institution": false,
+        "violent": true,
+        "fatalities": null,
+        "injuries": 6,
+        "arrest": null,
+        "event_date": "2026-12-28"
+      }
+    ],
     "executive_threat": [],
     "online_threat": [],
     "wildfires": [],
@@ -26,41 +100,43 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 4,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.33,
-      "precip_probability_pct": 96,
+      "precip_in_24h": 1.31,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 51.0,
-      "low_temp_f": 46.0,
-      "high_apparent_temp_f": 50.0,
-      "low_apparent_temp_f": 40.0,
-      "max_wind_mph": 18.4,
-      "max_wind_gust_mph": 32.2,
-      "thunder_probability_pct": 11,
+      "high_temp_f": 55.0,
+      "low_temp_f": 45.0,
+      "high_apparent_temp_f": 55.0,
+      "low_apparent_temp_f": 39.0,
+      "max_wind_mph": 31.1,
+      "max_wind_gust_mph": 55.2,
+      "thunder_probability_pct": 19,
       "lightning_activity_level": null,
       "weather": [
         "light rain",
-        "moderate rain"
+        "moderate rain",
+        "moderate rain showers",
+        "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 56,
-      "category": "Moderate",
-      "aqi_24h_max": 57,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 9.4,
-      "pm10": 10.1,
-      "ozone": 20.0,
-      "nitrogen_dioxide": 22.4,
-      "observed_at": "2026-12-28T11:00",
+      "us_aqi": 24,
+      "category": "Good",
+      "aqi_24h_max": 50,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 3.3,
+      "pm10": 3.7,
+      "ozone": 27.0,
+      "nitrogen_dioxide": 21.1,
+      "observed_at": "2026-12-29T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-28",
-  "generated_at": "2026-12-28T12:13:03.826290+00:00"
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T14:40:27.165514+00:00"
 }

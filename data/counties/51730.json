@@ -10,11 +10,18 @@
   "alerts": {
     "weather": [
       {
-        "event": "Heavy Precipitation Forecast",
-        "headline": "~3.2\" rain expected in next 24h",
-        "severity": "Moderate",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=37.2047&lon=-77.3924"
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 29 at 8:30AM EST until December 30 at 1:00AM EST by NWS Wakefield VA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-29T08:30:00-05:00",
+        "expires": "2026-12-29T20:30:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2ca7e1a806c52e5cf70c9114c892a87facde1fe0.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2ca7e1a806c52e5cf70c9114c892a87facde1fe0.001.1"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -37,38 +44,37 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 3.2,
-      "precip_probability_pct": 99,
+      "precip_in_24h": 0.03,
+      "precip_probability_pct": 44,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 46.0,
-      "low_temp_f": 39.0,
-      "high_apparent_temp_f": 39.0,
-      "low_apparent_temp_f": 28.0,
-      "max_wind_mph": 27.6,
-      "max_wind_gust_mph": 46.0,
+      "high_temp_f": 51.0,
+      "low_temp_f": 34.0,
+      "high_apparent_temp_f": 49.0,
+      "low_apparent_temp_f": 33.0,
+      "max_wind_mph": 5.8,
+      "max_wind_gust_mph": 9.2,
       "thunder_probability_pct": null,
       "lightning_activity_level": null,
       "weather": [
-        "moderate rain showers",
-        "light rain showers"
+        "light rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 47,
+      "us_aqi": 23,
       "category": "Good",
-      "aqi_24h_max": 53,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 1.5,
-      "pm10": 1.5,
-      "ozone": 47.0,
-      "nitrogen_dioxide": 19.7,
-      "observed_at": "2026-12-28T11:00",
+      "aqi_24h_max": 35,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 5.8,
+      "pm10": 6.0,
+      "ozone": 38.0,
+      "nitrogen_dioxide": 9.8,
+      "observed_at": "2026-12-29T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-28",
-  "generated_at": "2026-12-28T12:13:03.826290+00:00"
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T14:40:27.165514+00:00"
 }

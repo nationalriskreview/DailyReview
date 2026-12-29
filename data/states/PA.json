@@ -1,25 +1,17 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-28T12:13:03.826290+00:00",
-  "date": "2026-12-28",
+  "generated_at": "2026-12-29T14:40:27.165514+00:00",
+  "date": "2026-12-29",
   "state": "PA",
   "counties_total": 67,
-  "counties_with_alerts": 29,
+  "counties_with_alerts": 15,
   "counties": {
     "42001": {
       "fips": "42001",
       "name": "Adams County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.7\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=39.8695&lon=-77.2177"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -29,7 +21,30 @@
         "bank_incident": [],
         "workplace_violence": [],
         "executive_threat": [],
-        "online_threat": [],
+        "online_threat": [
+          {
+            "title": "Investigation underway after mosque in Philadelphia's Germantown section receives threatening voicemail",
+            "url": "https://6abc.com/post/investigation-underway-mosque-philadelphias-germantown-section-receives-threatening-voicemail/20202804/",
+            "domain": "6abc.com",
+            "seendate": "20261229041500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://6abc.com/post/investigation-underway-mosque-philadelphias-germantown-section-receives-threatening-voicemail/20202804/",
+                "domain": "6abc.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "threat_message",
+            "target_type": "religious",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": false,
+            "event_date": "2026-12-29"
+          }
+        ],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -40,35 +55,35 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.71,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.07,
+          "precip_probability_pct": 90,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 42.0,
+          "high_temp_f": 45.0,
           "low_temp_f": 36.0,
-          "high_apparent_temp_f": 33.0,
-          "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 46.0,
-          "thunder_probability_pct": 2,
+          "high_apparent_temp_f": 43.0,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 11.5,
+          "max_wind_gust_mph": 23.0,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "moderate rain showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 61,
-          "category": "Moderate",
-          "aqi_24h_max": 61,
+          "us_aqi": 27,
+          "category": "Good",
+          "aqi_24h_max": 52,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.3,
-          "pm10": 11.4,
-          "ozone": 41.0,
-          "nitrogen_dioxide": 12.8,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 1.5,
+          "pm10": 1.7,
+          "ozone": 60.0,
+          "nitrogen_dioxide": 3.3,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -99,35 +114,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.04,
-          "precip_probability_pct": 66,
-          "snow_in_24h": 0.01,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 30,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 41.0,
-          "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 26.5,
+          "high_temp_f": 40.0,
+          "low_temp_f": 32.0,
+          "high_apparent_temp_f": 35.0,
+          "low_apparent_temp_f": 29.0,
+          "max_wind_mph": 6.9,
+          "max_wind_gust_mph": 13.8,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light snow"
+            "light rain showers",
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 54,
-          "category": "Moderate",
-          "aqi_24h_max": 63,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 1.9,
-          "pm10": 2.0,
-          "ozone": 35.0,
-          "nitrogen_dioxide": 13.1,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 40,
+          "category": "Good",
+          "aqi_24h_max": 43,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 10.4,
+          "pm10": 11.2,
+          "ozone": 30.0,
+          "nitrogen_dioxide": 24.0,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -158,35 +173,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.08,
-          "precip_probability_pct": 67,
-          "snow_in_24h": 0.01,
+          "precip_in_24h": 0.01,
+          "precip_probability_pct": 38,
+          "snow_in_24h": 0.2,
           "ice_in_24h": 0.0,
-          "high_temp_f": 43.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 38.0,
-          "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 27.6,
+          "high_temp_f": 40.0,
+          "low_temp_f": 32.0,
+          "high_apparent_temp_f": 36.0,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 6.9,
+          "max_wind_gust_mph": 15.0,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light snow"
+            "light snow showers",
+            "light rain showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 43,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 56,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 6.1,
-          "pm10": 6.8,
-          "ozone": 49.0,
-          "nitrogen_dioxide": 6.1,
-          "observed_at": "2026-12-28T11:00",
+          "aqi_24h_max": 30,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 6.8,
+          "pm10": 8.1,
+          "ozone": 48.0,
+          "nitrogen_dioxide": 9.5,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -218,18 +233,19 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 52,
+          "precip_probability_pct": 16,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 38.0,
-          "low_apparent_temp_f": 28.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 27.6,
+          "high_temp_f": 40.0,
+          "low_temp_f": 30.0,
+          "high_apparent_temp_f": 35.0,
+          "low_apparent_temp_f": 30.0,
+          "max_wind_mph": 6.9,
+          "max_wind_gust_mph": 15.0,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
+            "light snow showers",
             "light rain",
             "light snow"
           ],
@@ -237,15 +253,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 52,
-          "category": "Moderate",
-          "aqi_24h_max": 56,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 2.0,
-          "pm10": 2.2,
-          "ozone": 40.0,
-          "nitrogen_dioxide": 6.7,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 32,
+          "category": "Good",
+          "aqi_24h_max": 33,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 5.9,
+          "pm10": 6.6,
+          "ozone": 47.0,
+          "nitrogen_dioxide": 10.2,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -276,36 +292,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.6,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 2.4,
+          "precip_in_24h": 0.06,
+          "precip_probability_pct": 71,
+          "snow_in_24h": 0.2,
           "ice_in_24h": 0.0,
           "high_temp_f": 38.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 29.0,
-          "low_apparent_temp_f": 21.0,
+          "low_temp_f": 32.0,
+          "high_apparent_temp_f": 34.0,
+          "low_apparent_temp_f": 22.0,
           "max_wind_mph": 19.6,
-          "max_wind_gust_mph": 34.5,
+          "max_wind_gust_mph": 25.3,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light snow showers",
-            "moderate snow",
-            "light rain showers"
+            "light snow",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 43,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 48,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 9.9,
-          "pm10": 12.3,
-          "ozone": 58.0,
-          "nitrogen_dioxide": 5.7,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 5.8,
+          "pm10": 7.4,
+          "ozone": 61.0,
+          "nitrogen_dioxide": 3.8,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -315,17 +330,32 @@
       "name": "Berks County",
       "state": "PA",
       "alerts": {
-        "weather": [
+        "weather": [],
+        "protest": [],
+        "utility_outage": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.8\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.4140&lon=-75.9269"
+            "title": "Nor'easter storm causes power outages, downed trees across Pa., New Jersey | Pennsylvania News",
+            "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+            "domain": "wfmz.com",
+            "seendate": "20261228214500",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+                "domain": "wfmz.com"
+              }
+            ],
+            "llm_verified": false,
+            "subtype": null,
+            "target_type": "unknown",
+            "financial_institution": false,
+            "violent": null,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": null
           }
         ],
-        "protest": [],
-        "utility_outage": [],
         "transit_disruption": [],
         "service_provider_outage": [],
         "hazmat_incident": [],
@@ -344,36 +374,34 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.85,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.07,
+          "precip_probability_pct": 33,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 38.0,
-          "high_apparent_temp_f": 36.0,
-          "low_apparent_temp_f": 31.0,
-          "max_wind_mph": 26.5,
-          "max_wind_gust_mph": 48.3,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 44.0,
+          "low_temp_f": 37.0,
+          "high_apparent_temp_f": 38.0,
+          "low_apparent_temp_f": 29.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 36.8,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "moderate rain",
-            "heavy rain"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 70,
-          "category": "Moderate",
-          "aqi_24h_max": 74,
+          "us_aqi": 25,
+          "category": "Good",
+          "aqi_24h_max": 51,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 7.0,
-          "pm10": 8.4,
-          "ozone": 52.0,
-          "nitrogen_dioxide": 8.7,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 1.7,
+          "pm10": 1.8,
+          "ozone": 58.0,
+          "nitrogen_dioxide": 4.4,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -404,36 +432,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.46,
-          "precip_probability_pct": 83,
-          "snow_in_24h": 2.2,
+          "precip_in_24h": 0.05,
+          "precip_probability_pct": 73,
+          "snow_in_24h": 0.1,
           "ice_in_24h": 0.0,
           "high_temp_f": 36.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 28.0,
-          "low_apparent_temp_f": 22.0,
-          "max_wind_mph": 20.7,
-          "max_wind_gust_mph": 40.3,
+          "low_temp_f": 32.0,
+          "high_apparent_temp_f": 30.0,
+          "low_apparent_temp_f": 20.0,
+          "max_wind_mph": 21.9,
+          "max_wind_gust_mph": 32.2,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light snow showers",
-            "moderate snow",
-            "light rain showers"
+            "light snow",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 49,
+          "us_aqi": 30,
           "category": "Good",
-          "aqi_24h_max": 52,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.7,
-          "pm10": 11.6,
-          "ozone": 60.0,
-          "nitrogen_dioxide": 5.3,
-          "observed_at": "2026-12-28T11:00",
+          "aqi_24h_max": 35,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 4.9,
+          "pm10": 6.3,
+          "ozone": 62.0,
+          "nitrogen_dioxide": 4.0,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -443,22 +470,7 @@
       "name": "Bradford County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Winter Storm Watch",
-            "headline": "The Winter Storm Watch has been replaced. Please see the latest information from NWS Binghamton NY on this developing situation.",
-            "severity": "Severe",
-            "urgency": "Past",
-            "effective": "2026-12-27T13:53:00-05:00",
-            "expires": "2026-12-27T14:08:37-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.af7f52b9a9d23e532d64003978651eb7e38db534.003.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.af7f52b9a9d23e532d64003978651eb7e38db534.003.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -476,40 +488,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.95,
-          "precip_probability_pct": 98,
-          "snow_in_24h": 0.5,
+          "precip_in_24h": 0.38,
+          "precip_probability_pct": 99,
+          "snow_in_24h": 0.9,
           "ice_in_24h": 0.0,
           "high_temp_f": 36.0,
           "low_temp_f": 33.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 25.0,
+          "high_apparent_temp_f": 31.0,
+          "low_apparent_temp_f": 24.0,
           "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 33.4,
+          "max_wind_gust_mph": 31.1,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "light rain",
             "light snow",
-            "moderate rain"
+            "light snow showers",
+            "light rain showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 25,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 32,
+          "aqi_24h_max": 34,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.1,
-          "pm10": 5.0,
-          "ozone": 55.0,
-          "nitrogen_dioxide": 4.4,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.2,
+          "pm10": 0.3,
+          "ozone": 70.0,
+          "nitrogen_dioxide": 1.4,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -519,17 +530,32 @@
       "name": "Bucks County",
       "state": "PA",
       "alerts": {
-        "weather": [
+        "weather": [],
+        "protest": [],
+        "utility_outage": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.6\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.3369&lon=-75.1071"
+            "title": "Nor'easter storm causes power outages, downed trees across Pa., New Jersey | Pennsylvania News",
+            "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+            "domain": "wfmz.com",
+            "seendate": "20261228214500",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+                "domain": "wfmz.com"
+              }
+            ],
+            "llm_verified": false,
+            "subtype": null,
+            "target_type": "unknown",
+            "financial_institution": false,
+            "violent": null,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": null
           }
         ],
-        "protest": [],
-        "utility_outage": [],
         "transit_disruption": [],
         "service_provider_outage": [],
         "hazmat_incident": [],
@@ -548,36 +574,35 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.6,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
+          "precip_in_24h": 0.02,
+          "precip_probability_pct": 78,
+          "snow_in_24h": 0.03,
           "ice_in_24h": 0.0,
-          "high_temp_f": 46.0,
-          "low_temp_f": 39.0,
-          "high_apparent_temp_f": 38.0,
-          "low_apparent_temp_f": 31.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 49.5,
-          "thunder_probability_pct": 3,
+          "high_temp_f": 45.0,
+          "low_temp_f": 35.0,
+          "high_apparent_temp_f": 40.0,
+          "low_apparent_temp_f": 27.0,
+          "max_wind_mph": 15.0,
+          "max_wind_gust_mph": 32.2,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain",
-            "heavy rain"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 70,
-          "category": "Moderate",
-          "aqi_24h_max": 72,
+          "us_aqi": 26,
+          "category": "Good",
+          "aqi_24h_max": 51,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 6.5,
-          "pm10": 7.4,
-          "ozone": 39.0,
-          "nitrogen_dioxide": 16.8,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 2.2,
+          "pm10": 2.3,
+          "ozone": 53.0,
+          "nitrogen_dioxide": 8.1,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -608,35 +633,34 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 66,
-          "snow_in_24h": 0.01,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 22,
+          "snow_in_24h": 0.05,
           "ice_in_24h": 0.0,
-          "high_temp_f": 43.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 37.0,
-          "low_apparent_temp_f": 25.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 26.5,
+          "high_temp_f": 39.0,
+          "low_temp_f": 31.0,
+          "high_apparent_temp_f": 34.0,
+          "low_apparent_temp_f": 27.0,
+          "max_wind_mph": 6.9,
+          "max_wind_gust_mph": 15.0,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light snow"
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 51,
-          "category": "Moderate",
-          "aqi_24h_max": 59,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 3.3,
-          "pm10": 3.6,
-          "ozone": 44.0,
-          "nitrogen_dioxide": 6.3,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 33,
+          "category": "Good",
+          "aqi_24h_max": 33,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 6.8,
+          "pm10": 7.6,
+          "ozone": 46.0,
+          "nitrogen_dioxide": 11.8,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -667,36 +691,34 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.44,
-          "precip_probability_pct": 81,
-          "snow_in_24h": 1.57,
+          "precip_in_24h": 0.06,
+          "precip_probability_pct": 63,
+          "snow_in_24h": 0.4,
           "ice_in_24h": 0.0,
-          "high_temp_f": 36.0,
+          "high_temp_f": 35.0,
           "low_temp_f": 30.0,
-          "high_apparent_temp_f": 30.0,
-          "low_apparent_temp_f": 23.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 31.1,
+          "high_apparent_temp_f": 29.0,
+          "low_apparent_temp_f": 20.0,
+          "max_wind_mph": 12.7,
+          "max_wind_gust_mph": 23.0,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light snow showers",
-            "moderate snow",
-            "light rain showers"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 50,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 51,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.6,
-          "pm10": 10.9,
-          "ozone": 60.0,
-          "nitrogen_dioxide": 5.1,
-          "observed_at": "2026-12-28T11:00",
+          "aqi_24h_max": 35,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 7.2,
+          "pm10": 9.1,
+          "ozone": 56.0,
+          "nitrogen_dioxide": 5.8,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -727,35 +749,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.16,
-          "precip_probability_pct": 80,
-          "snow_in_24h": 0.4,
+          "precip_in_24h": 0.02,
+          "precip_probability_pct": 39,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 39.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 33.0,
+          "low_temp_f": 30.0,
+          "high_apparent_temp_f": 36.0,
           "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 9.2,
-          "max_wind_gust_mph": 20.7,
-          "thunder_probability_pct": 1,
+          "max_wind_mph": 5.8,
+          "max_wind_gust_mph": 21.9,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light snow showers",
-            "light rain showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 36,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 37,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.8,
-          "pm10": 7.8,
-          "ozone": 62.0,
-          "nitrogen_dioxide": 2.5,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.7,
+          "pm10": 0.8,
+          "ozone": 67.0,
+          "nitrogen_dioxide": 1.9,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -765,17 +787,32 @@
       "name": "Carbon County",
       "state": "PA",
       "alerts": {
-        "weather": [
+        "weather": [],
+        "protest": [],
+        "utility_outage": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.6\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.9184&lon=-75.7050"
+            "title": "Nor'easter storm causes power outages, downed trees across Pa., New Jersey | Pennsylvania News",
+            "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+            "domain": "wfmz.com",
+            "seendate": "20261228214500",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+                "domain": "wfmz.com"
+              }
+            ],
+            "llm_verified": false,
+            "subtype": null,
+            "target_type": "unknown",
+            "financial_institution": false,
+            "violent": null,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": null
           }
         ],
-        "protest": [],
-        "utility_outage": [],
         "transit_disruption": [],
         "service_provider_outage": [],
         "hazmat_incident": [],
@@ -794,37 +831,34 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.61,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
+          "precip_in_24h": 0.01,
+          "precip_probability_pct": 72,
+          "snow_in_24h": 0.12,
           "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 21.9,
-          "max_wind_gust_mph": 50.6,
-          "thunder_probability_pct": 1,
+          "high_temp_f": 37.0,
+          "low_temp_f": 30.0,
+          "high_apparent_temp_f": 30.0,
+          "low_apparent_temp_f": 20.0,
+          "max_wind_mph": 19.6,
+          "max_wind_gust_mph": 38.0,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light snow",
-            "moderate rain",
-            "heavy rain"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 53,
-          "category": "Moderate",
-          "aqi_24h_max": 54,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 7.3,
-          "pm10": 9.1,
-          "ozone": 56.0,
-          "nitrogen_dioxide": 6.5,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 27,
+          "category": "Good",
+          "aqi_24h_max": 44,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 0.9,
+          "pm10": 0.9,
+          "ozone": 63.0,
+          "nitrogen_dioxide": 3.5,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -855,35 +889,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.44,
-          "precip_probability_pct": 85,
-          "snow_in_24h": 0.8,
+          "precip_in_24h": 0.05,
+          "precip_probability_pct": 58,
+          "snow_in_24h": 0.1,
           "ice_in_24h": 0.0,
           "high_temp_f": 38.0,
           "low_temp_f": 32.0,
-          "high_apparent_temp_f": 30.0,
-          "low_apparent_temp_f": 23.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 32.2,
-          "thunder_probability_pct": 1,
+          "high_apparent_temp_f": 34.0,
+          "low_apparent_temp_f": 21.0,
+          "max_wind_mph": 19.6,
+          "max_wind_gust_mph": 24.2,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light snow showers",
-            "light rain showers"
+            "light snow",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 50,
+          "us_aqi": 30,
           "category": "Good",
-          "aqi_24h_max": 51,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.3,
-          "pm10": 10.2,
-          "ozone": 58.0,
-          "nitrogen_dioxide": 4.9,
-          "observed_at": "2026-12-28T11:00",
+          "aqi_24h_max": 40,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 1.9,
+          "pm10": 2.3,
+          "ozone": 64.0,
+          "nitrogen_dioxide": 2.6,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -893,17 +927,32 @@
       "name": "Chester County",
       "state": "PA",
       "alerts": {
-        "weather": [
+        "weather": [],
+        "protest": [],
+        "utility_outage": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~2.1\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=39.9740&lon=-75.7498"
+            "title": "Nor'easter storm causes power outages, downed trees across Pa., New Jersey | Pennsylvania News",
+            "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+            "domain": "wfmz.com",
+            "seendate": "20261228214500",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+                "domain": "wfmz.com"
+              }
+            ],
+            "llm_verified": false,
+            "subtype": null,
+            "target_type": "unknown",
+            "financial_institution": false,
+            "violent": null,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": null
           }
         ],
-        "protest": [],
-        "utility_outage": [],
         "transit_disruption": [],
         "service_provider_outage": [],
         "hazmat_incident": [],
@@ -922,36 +971,35 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 2.06,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
+          "precip_in_24h": 0.01,
+          "precip_probability_pct": 80,
+          "snow_in_24h": 0.02,
           "ice_in_24h": 0.0,
           "high_temp_f": 45.0,
-          "low_temp_f": 39.0,
-          "high_apparent_temp_f": 37.0,
-          "low_apparent_temp_f": 31.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 51.8,
-          "thunder_probability_pct": 2,
+          "low_temp_f": 35.0,
+          "high_apparent_temp_f": 40.0,
+          "low_apparent_temp_f": 25.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 33.4,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain",
-            "heavy rain"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 71,
-          "category": "Moderate",
-          "aqi_24h_max": 73,
+          "us_aqi": 24,
+          "category": "Good",
+          "aqi_24h_max": 51,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 5.9,
-          "pm10": 6.6,
-          "ozone": 38.0,
-          "nitrogen_dioxide": 18.5,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 2.9,
+          "pm10": 3.0,
+          "ozone": 50.0,
+          "nitrogen_dioxide": 8.5,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -982,35 +1030,34 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.05,
-          "precip_probability_pct": 65,
-          "snow_in_24h": 0.01,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 23,
+          "snow_in_24h": 0.15,
           "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
-          "low_temp_f": 32.0,
+          "high_temp_f": 39.0,
+          "low_temp_f": 31.0,
           "high_apparent_temp_f": 35.0,
           "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 10.4,
-          "max_wind_gust_mph": 28.8,
-          "thunder_probability_pct": 1,
+          "max_wind_mph": 5.8,
+          "max_wind_gust_mph": 16.1,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light snow",
-            "light rain"
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 48,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 52,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 7.6,
-          "pm10": 9.0,
-          "ozone": 57.0,
-          "nitrogen_dioxide": 3.8,
-          "observed_at": "2026-12-28T11:00",
+          "aqi_24h_max": 32,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 6.7,
+          "pm10": 8.6,
+          "ozone": 56.0,
+          "nitrogen_dioxide": 5.8,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1041,35 +1088,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.2,
-          "precip_probability_pct": 81,
-          "snow_in_24h": 0.5,
+          "precip_in_24h": 0.04,
+          "precip_probability_pct": 52,
+          "snow_in_24h": 0.1,
           "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
+          "high_temp_f": 40.0,
           "low_temp_f": 32.0,
-          "high_apparent_temp_f": 32.0,
+          "high_apparent_temp_f": 36.0,
           "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 26.5,
+          "max_wind_mph": 8.1,
+          "max_wind_gust_mph": 18.4,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light snow showers",
-            "light rain showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 48,
+          "us_aqi": 30,
           "category": "Good",
-          "aqi_24h_max": 50,
+          "aqi_24h_max": 32,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 7.3,
-          "pm10": 8.4,
-          "ozone": 62.0,
-          "nitrogen_dioxide": 3.1,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 2.6,
+          "pm10": 3.3,
+          "ozone": 64.0,
+          "nitrogen_dioxide": 2.7,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1100,35 +1147,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.34,
-          "precip_probability_pct": 83,
-          "snow_in_24h": 0.6,
+          "precip_in_24h": 0.04,
+          "precip_probability_pct": 48,
+          "snow_in_24h": 0.1,
           "ice_in_24h": 0.0,
           "high_temp_f": 38.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 33.0,
+          "low_temp_f": 31.0,
+          "high_apparent_temp_f": 36.0,
           "low_apparent_temp_f": 25.0,
           "max_wind_mph": 10.4,
-          "max_wind_gust_mph": 24.2,
+          "max_wind_gust_mph": 32.2,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light snow showers",
-            "light rain showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 42,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 42,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 7.5,
-          "pm10": 9.1,
-          "ozone": 58.0,
-          "nitrogen_dioxide": 4.0,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.3,
+          "pm10": 0.4,
+          "ozone": 68.0,
+          "nitrogen_dioxide": 1.3,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1159,35 +1206,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.94,
-          "precip_probability_pct": 99,
-          "snow_in_24h": 0.2,
+          "precip_in_24h": 0.03,
+          "precip_probability_pct": 66,
+          "snow_in_24h": 0.1,
           "ice_in_24h": 0.0,
           "high_temp_f": 41.0,
-          "low_temp_f": 35.0,
+          "low_temp_f": 33.0,
           "high_apparent_temp_f": 37.0,
-          "low_apparent_temp_f": 29.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 33.4,
+          "low_apparent_temp_f": 27.0,
+          "max_wind_mph": 11.5,
+          "max_wind_gust_mph": 25.3,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "light snow showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 41,
+          "us_aqi": 27,
           "category": "Good",
-          "aqi_24h_max": 42,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.6,
-          "pm10": 7.0,
-          "ozone": 56.0,
-          "nitrogen_dioxide": 5.3,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.4,
+          "pm10": 0.4,
+          "ozone": 68.0,
+          "nitrogen_dioxide": 1.7,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1219,35 +1266,33 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 30,
+          "precip_probability_pct": 5,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 36.0,
-          "low_apparent_temp_f": 24.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 1,
+          "high_temp_f": 37.0,
+          "low_temp_f": 30.0,
+          "high_apparent_temp_f": 31.0,
+          "low_apparent_temp_f": 23.0,
+          "max_wind_mph": 11.5,
+          "max_wind_gust_mph": 19.6,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "light rain",
             "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 43,
+          "us_aqi": 32,
           "category": "Good",
-          "aqi_24h_max": 46,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.2,
-          "pm10": 7.5,
-          "ozone": 51.0,
-          "nitrogen_dioxide": 4.4,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 4.9,
+          "pm10": 6.2,
+          "ozone": 59.0,
+          "nitrogen_dioxide": 5.5,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1259,11 +1304,18 @@
       "alerts": {
         "weather": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.4\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.1648&lon=-77.2634"
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 29 at 5:39AM EST until December 30 at 7:00AM EST by NWS State College PA",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-29T05:39:00-05:00",
+            "expires": "2026-12-29T17:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37077a7dad445a87dcbea896e5260e0077ea5949.003.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37077a7dad445a87dcbea896e5260e0077ea5949.003.1"
+            ],
+            "count": 1
           }
         ],
         "protest": [],
@@ -1286,36 +1338,35 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.37,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.07,
+          "precip_probability_pct": 87,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
+          "high_temp_f": 45.0,
           "low_temp_f": 35.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 17.3,
-          "max_wind_gust_mph": 39.1,
-          "thunder_probability_pct": 2,
+          "high_apparent_temp_f": 43.0,
+          "low_apparent_temp_f": 30.0,
+          "max_wind_mph": 10.4,
+          "max_wind_gust_mph": 24.2,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "light snow showers",
-            "moderate rain showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 61,
-          "category": "Moderate",
-          "aqi_24h_max": 61,
+          "us_aqi": 27,
+          "category": "Good",
+          "aqi_24h_max": 52,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.3,
-          "pm10": 11.4,
-          "ozone": 41.0,
-          "nitrogen_dioxide": 12.8,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 1.5,
+          "pm10": 1.7,
+          "ozone": 60.0,
+          "nitrogen_dioxide": 3.3,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1327,11 +1378,19 @@
       "alerts": {
         "weather": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.6\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.4126&lon=-76.7926"
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 29 at 5:39AM EST until December 30 at 1:00PM EST by NWS State College PA",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-29T05:39:00-05:00",
+            "expires": "2026-12-29T17:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37077a7dad445a87dcbea896e5260e0077ea5949.005.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37077a7dad445a87dcbea896e5260e0077ea5949.005.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37077a7dad445a87dcbea896e5260e0077ea5949.006.1"
+            ],
+            "count": 2
           }
         ],
         "protest": [],
@@ -1368,36 +1427,35 @@
       "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.58,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.1,
+          "precip_in_24h": 0.06,
+          "precip_probability_pct": 85,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 27.6,
-          "max_wind_gust_mph": 46.0,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 43.0,
+          "low_temp_f": 34.0,
+          "high_apparent_temp_f": 39.0,
+          "low_apparent_temp_f": 25.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 31.1,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "moderate rain showers",
-            "light snow showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 64,
-          "category": "Moderate",
-          "aqi_24h_max": 66,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.1,
-          "pm10": 9.8,
-          "ozone": 45.0,
-          "nitrogen_dioxide": 10.6,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 26,
+          "category": "Good",
+          "aqi_24h_max": 50,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 1.3,
+          "pm10": 1.3,
+          "ozone": 59.0,
+          "nitrogen_dioxide": 4.0,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1407,17 +1465,32 @@
       "name": "Delaware County",
       "state": "PA",
       "alerts": {
-        "weather": [
+        "weather": [],
+        "protest": [],
+        "utility_outage": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.6\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=39.9167&lon=-75.3988"
+            "title": "Nor'easter leaves damage, flooding and power outages across Philadelphia, Pa., NJ, Del.",
+            "url": "https://6abc.com/post/noreaster-leaves-damage-flooding-power-outages-philadelphia-pa-nj-del/20203382/",
+            "domain": "6abc.com",
+            "seendate": "20261229090000",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://6abc.com/post/noreaster-leaves-damage-flooding-power-outages-philadelphia-pa-nj-del/20203382/",
+                "domain": "6abc.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
           }
         ],
-        "protest": [],
-        "utility_outage": [],
         "transit_disruption": [],
         "service_provider_outage": [],
         "hazmat_incident": [],
@@ -1436,36 +1509,34 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.64,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.08,
+          "precip_probability_pct": 37,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 47.0,
-          "low_temp_f": 43.0,
-          "high_apparent_temp_f": 41.0,
-          "low_apparent_temp_f": 36.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 50.6,
-          "thunder_probability_pct": 3,
+          "low_temp_f": 38.0,
+          "high_apparent_temp_f": 42.0,
+          "low_apparent_temp_f": 31.0,
+          "max_wind_mph": 16.1,
+          "max_wind_gust_mph": 35.7,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "moderate rain",
-            "heavy rain"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 74,
-          "category": "Moderate",
-          "aqi_24h_max": 78,
+          "us_aqi": 22,
+          "category": "Good",
+          "aqi_24h_max": 51,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 5.7,
-          "pm10": 6.4,
-          "ozone": 37.0,
-          "nitrogen_dioxide": 21.5,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 4.7,
+          "pm10": 4.8,
+          "ozone": 40.0,
+          "nitrogen_dioxide": 18.3,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1496,35 +1567,34 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.12,
-          "precip_probability_pct": 71,
-          "snow_in_24h": 0.9,
+          "precip_in_24h": 0.02,
+          "precip_probability_pct": 34,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 38.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 31.0,
-          "low_apparent_temp_f": 25.0,
-          "max_wind_mph": 12.7,
-          "max_wind_gust_mph": 28.8,
-          "thunder_probability_pct": 1,
+          "high_temp_f": 37.0,
+          "low_temp_f": 29.0,
+          "high_apparent_temp_f": 32.0,
+          "low_apparent_temp_f": 21.0,
+          "max_wind_mph": 11.5,
+          "max_wind_gust_mph": 23.0,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light snow showers",
-            "light rain showers"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 43,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 44,
+          "aqi_24h_max": 32,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.6,
-          "pm10": 7.9,
-          "ozone": 60.0,
-          "nitrogen_dioxide": 2.8,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 4.2,
+          "pm10": 5.5,
+          "ozone": 61.0,
+          "nitrogen_dioxide": 4.2,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1556,19 +1626,18 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 21,
+          "precip_probability_pct": 1,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
-          "low_temp_f": 36.0,
-          "high_apparent_temp_f": 39.0,
-          "low_apparent_temp_f": 29.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 39.0,
+          "low_temp_f": 35.0,
+          "high_apparent_temp_f": 33.0,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 10.4,
+          "max_wind_gust_mph": 21.9,
+          "thunder_probability_pct": 4,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
             "light rain",
             "light snow"
           ],
@@ -1576,15 +1645,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 46,
+          "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 49,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.5,
-          "pm10": 6.3,
-          "ozone": 43.0,
-          "nitrogen_dioxide": 7.7,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 4.1,
+          "pm10": 5.1,
+          "ozone": 62.0,
+          "nitrogen_dioxide": 5.9,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1615,35 +1684,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.22,
-          "precip_probability_pct": 84,
-          "snow_in_24h": 0.65,
+          "precip_in_24h": 0.13,
+          "precip_probability_pct": 65,
+          "snow_in_24h": 1.03,
           "ice_in_24h": 0.0,
-          "high_temp_f": 42.0,
+          "high_temp_f": 37.0,
           "low_temp_f": 32.0,
-          "high_apparent_temp_f": 36.0,
+          "high_apparent_temp_f": 34.0,
           "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 10.4,
-          "max_wind_gust_mph": 24.2,
+          "max_wind_mph": 5.8,
+          "max_wind_gust_mph": 15.0,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light snow"
+            "light rain showers",
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 37,
+          "us_aqi": 41,
           "category": "Good",
-          "aqi_24h_max": 48,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 2.5,
-          "pm10": 2.7,
-          "ozone": 46.0,
-          "nitrogen_dioxide": 9.2,
-          "observed_at": "2026-12-28T11:00",
+          "aqi_24h_max": 51,
+          "aqi_24h_max_category": "Moderate",
+          "pm2_5": 14.2,
+          "pm10": 16.1,
+          "ozone": 36.0,
+          "nitrogen_dioxide": 15.9,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1674,35 +1743,34 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.04,
-          "precip_probability_pct": 69,
-          "snow_in_24h": 0.08,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 19,
+          "snow_in_24h": 0.1,
           "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
-          "low_temp_f": 32.0,
+          "high_temp_f": 36.0,
+          "low_temp_f": 29.0,
           "high_apparent_temp_f": 33.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 9.2,
-          "max_wind_gust_mph": 27.6,
-          "thunder_probability_pct": 1,
+          "low_apparent_temp_f": 25.0,
+          "max_wind_mph": 5.8,
+          "max_wind_gust_mph": 16.1,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light snow",
-            "light rain"
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 41,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 42,
+          "aqi_24h_max": 32,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.9,
-          "pm10": 8.4,
-          "ozone": 58.0,
-          "nitrogen_dioxide": 2.9,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 4.7,
+          "pm10": 6.1,
+          "ozone": 60.0,
+          "nitrogen_dioxide": 4.7,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1712,15 +1780,7 @@
       "name": "Franklin County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.2\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=39.9268&lon=-77.7245"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -1738,39 +1798,38 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.17,
-          "precip_probability_pct": 99,
-          "snow_in_24h": 0.5,
+          "precip_in_24h": 0.07,
+          "precip_probability_pct": 86,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 33.0,
-          "low_apparent_temp_f": 25.0,
-          "max_wind_mph": 19.6,
-          "max_wind_gust_mph": 39.1,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 43.0,
+          "low_temp_f": 35.0,
+          "high_apparent_temp_f": 41.0,
+          "low_apparent_temp_f": 29.0,
+          "max_wind_mph": 10.4,
+          "max_wind_gust_mph": 21.9,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "light snow showers",
-            "moderate rain showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 57,
-          "category": "Moderate",
-          "aqi_24h_max": 58,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.1,
-          "pm10": 10.1,
-          "ozone": 48.0,
-          "nitrogen_dioxide": 9.0,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 28,
+          "category": "Good",
+          "aqi_24h_max": 50,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 1.9,
+          "pm10": 2.2,
+          "ozone": 62.0,
+          "nitrogen_dioxide": 2.7,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1801,36 +1860,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.84,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 1.7,
+          "precip_in_24h": 0.07,
+          "precip_probability_pct": 77,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 33.0,
-          "low_apparent_temp_f": 24.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 33.4,
+          "high_temp_f": 42.0,
+          "low_temp_f": 35.0,
+          "high_apparent_temp_f": 40.0,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 8.1,
+          "max_wind_gust_mph": 27.6,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "light snow showers",
-            "moderate snow"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 51,
-          "category": "Moderate",
-          "aqi_24h_max": 52,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.8,
-          "pm10": 11.0,
-          "ozone": 53.0,
-          "nitrogen_dioxide": 7.4,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 30,
+          "category": "Good",
+          "aqi_24h_max": 39,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 3.3,
+          "pm10": 4.2,
+          "ozone": 63.0,
+          "nitrogen_dioxide": 2.9,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1861,35 +1919,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.05,
-          "precip_probability_pct": 72,
-          "snow_in_24h": 0.01,
+          "precip_in_24h": 0.06,
+          "precip_probability_pct": 43,
+          "snow_in_24h": 0.3,
           "ice_in_24h": 0.0,
-          "high_temp_f": 43.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 38.0,
-          "low_apparent_temp_f": 25.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 26.5,
+          "high_temp_f": 38.0,
+          "low_temp_f": 27.0,
+          "high_apparent_temp_f": 34.0,
+          "low_apparent_temp_f": 26.0,
+          "max_wind_mph": 5.8,
+          "max_wind_gust_mph": 13.8,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light snow"
+            "light rain showers",
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 56,
-          "category": "Moderate",
-          "aqi_24h_max": 61,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 1.3,
-          "pm10": 1.3,
-          "ozone": 34.0,
-          "nitrogen_dioxide": 12.3,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 41,
+          "category": "Good",
+          "aqi_24h_max": 48,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 12.0,
+          "pm10": 13.0,
+          "ozone": 38.0,
+          "nitrogen_dioxide": 13.2,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1920,36 +1978,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.69,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 2.3,
+          "precip_in_24h": 0.06,
+          "precip_probability_pct": 81,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 31.0,
+          "high_temp_f": 40.0,
+          "low_temp_f": 34.0,
+          "high_apparent_temp_f": 37.0,
           "low_apparent_temp_f": 24.0,
-          "max_wind_mph": 16.1,
-          "max_wind_gust_mph": 33.4,
-          "thunder_probability_pct": 1,
+          "max_wind_mph": 19.6,
+          "max_wind_gust_mph": 25.3,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light snow showers",
-            "light rain showers",
-            "moderate snow"
+            "light snow",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 44,
+          "us_aqi": 30,
           "category": "Good",
-          "aqi_24h_max": 47,
+          "aqi_24h_max": 36,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 9.5,
-          "pm10": 11.9,
-          "ozone": 57.0,
-          "nitrogen_dioxide": 5.8,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 2.8,
+          "pm10": 3.5,
+          "ozone": 64.0,
+          "nitrogen_dioxide": 2.5,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1980,35 +2037,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.15,
-          "precip_probability_pct": 80,
+          "precip_in_24h": 0.04,
+          "precip_probability_pct": 57,
           "snow_in_24h": 0.44,
           "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 33.0,
+          "high_temp_f": 37.0,
+          "low_temp_f": 31.0,
+          "high_apparent_temp_f": 32.0,
           "low_apparent_temp_f": 25.0,
-          "max_wind_mph": 12.7,
-          "max_wind_gust_mph": 26.5,
+          "max_wind_mph": 9.2,
+          "max_wind_gust_mph": 15.0,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light snow"
+            "light rain showers",
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 46,
+          "us_aqi": 26,
           "category": "Good",
-          "aqi_24h_max": 51,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.3,
-          "pm10": 10.5,
-          "ozone": 55.0,
-          "nitrogen_dioxide": 4.6,
-          "observed_at": "2026-12-28T11:00",
+          "aqi_24h_max": 32,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 7.4,
+          "pm10": 9.5,
+          "ozone": 53.0,
+          "nitrogen_dioxide": 5.8,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2039,35 +2096,34 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.1,
-          "precip_probability_pct": 83,
-          "snow_in_24h": 0.36,
+          "precip_in_24h": 0.01,
+          "precip_probability_pct": 37,
+          "snow_in_24h": 0.25,
           "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 34.0,
+          "high_temp_f": 38.0,
+          "low_temp_f": 31.0,
+          "high_apparent_temp_f": 33.0,
           "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 28.8,
-          "thunder_probability_pct": 1,
+          "max_wind_mph": 6.9,
+          "max_wind_gust_mph": 15.0,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light snow",
-            "light rain"
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 48,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 50,
+          "aqi_24h_max": 32,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 7.3,
-          "pm10": 8.5,
-          "ozone": 58.0,
-          "nitrogen_dioxide": 3.6,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 6.2,
+          "pm10": 8.1,
+          "ozone": 57.0,
+          "nitrogen_dioxide": 5.0,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2098,36 +2154,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.84,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 1.0,
+          "precip_in_24h": 0.06,
+          "precip_probability_pct": 74,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 35.0,
+          "high_temp_f": 44.0,
+          "low_temp_f": 35.0,
+          "high_apparent_temp_f": 44.0,
           "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 2,
+          "max_wind_mph": 6.9,
+          "max_wind_gust_mph": 23.0,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "light snow showers",
-            "moderate snow"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 50,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 50,
+          "aqi_24h_max": 41,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 8.6,
-          "pm10": 10.7,
-          "ozone": 51.0,
-          "nitrogen_dioxide": 6.7,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 1.4,
+          "pm10": 1.7,
+          "ozone": 64.0,
+          "nitrogen_dioxide": 2.1,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2137,15 +2192,7 @@
       "name": "Lackawanna County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.5\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=41.4366&lon=-75.6088"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -2163,38 +2210,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.53,
+          "precip_in_24h": 0.33,
           "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
-          "low_temp_f": 35.0,
-          "high_apparent_temp_f": 37.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 21.9,
-          "max_wind_gust_mph": 35.7,
+          "high_temp_f": 38.0,
+          "low_temp_f": 34.0,
+          "high_apparent_temp_f": 31.0,
+          "low_apparent_temp_f": 24.0,
+          "max_wind_mph": 16.1,
+          "max_wind_gust_mph": 26.5,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain"
+            "light rain showers",
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 31,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 32,
+          "aqi_24h_max": 35,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.3,
-          "pm10": 6.8,
-          "ozone": 58.0,
-          "nitrogen_dioxide": 5.7,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.6,
+          "pm10": 0.6,
+          "ozone": 69.0,
+          "nitrogen_dioxide": 2.6,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2206,11 +2254,18 @@
       "alerts": {
         "weather": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.8\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.0420&lon=-76.2502"
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 29 at 5:39AM EST until December 29 at 4:49PM EST by NWS State College PA",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-29T05:39:00-05:00",
+            "expires": "2026-12-29T17:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37077a7dad445a87dcbea896e5260e0077ea5949.002.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37077a7dad445a87dcbea896e5260e0077ea5949.002.1"
+            ],
+            "count": 1
           }
         ],
         "protest": [],
@@ -2248,35 +2303,35 @@
       "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.75,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.06,
+          "precip_probability_pct": 87,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 43.0,
-          "low_temp_f": 38.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 29.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 50.6,
+          "high_temp_f": 46.0,
+          "low_temp_f": 36.0,
+          "high_apparent_temp_f": 41.0,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 17.3,
+          "max_wind_gust_mph": 29.9,
           "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "moderate rain showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 66,
-          "category": "Moderate",
-          "aqi_24h_max": 68,
+          "us_aqi": 24,
+          "category": "Good",
+          "aqi_24h_max": 52,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.0,
-          "pm10": 9.5,
-          "ozone": 44.0,
-          "nitrogen_dioxide": 14.7,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 1.9,
+          "pm10": 2.0,
+          "ozone": 54.0,
+          "nitrogen_dioxide": 5.3,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2308,15 +2363,15 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 38,
+          "precip_probability_pct": 13,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 39.0,
-          "low_apparent_temp_f": 28.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 27.6,
+          "high_temp_f": 42.0,
+          "low_temp_f": 30.0,
+          "high_apparent_temp_f": 37.0,
+          "low_apparent_temp_f": 30.0,
+          "max_wind_mph": 6.9,
+          "max_wind_gust_mph": 15.0,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
@@ -2327,15 +2382,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 52,
-          "category": "Moderate",
-          "aqi_24h_max": 56,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 2.0,
-          "pm10": 2.2,
-          "ozone": 40.0,
-          "nitrogen_dioxide": 6.7,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 32,
+          "category": "Good",
+          "aqi_24h_max": 33,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 5.9,
+          "pm10": 6.6,
+          "ozone": 47.0,
+          "nitrogen_dioxide": 10.2,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2347,11 +2402,19 @@
       "alerts": {
         "weather": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.5\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.3714&lon=-76.4648"
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 29 at 5:39AM EST until December 29 at 9:34PM EST by NWS State College PA",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-29T05:39:00-05:00",
+            "expires": "2026-12-29T17:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37077a7dad445a87dcbea896e5260e0077ea5949.004.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37077a7dad445a87dcbea896e5260e0077ea5949.004.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37077a7dad445a87dcbea896e5260e0077ea5949.006.1"
+            ],
+            "count": 2
           }
         ],
         "protest": [],
@@ -2374,35 +2437,35 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.54,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.06,
+          "precip_probability_pct": 87,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 42.0,
-          "low_temp_f": 37.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 29.0,
-          "max_wind_mph": 26.5,
-          "max_wind_gust_mph": 46.0,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 45.0,
+          "low_temp_f": 36.0,
+          "high_apparent_temp_f": 40.0,
+          "low_apparent_temp_f": 27.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 29.9,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "moderate rain showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 69,
-          "category": "Moderate",
-          "aqi_24h_max": 72,
+          "us_aqi": 25,
+          "category": "Good",
+          "aqi_24h_max": 52,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.8,
-          "pm10": 10.9,
-          "ozone": 50.0,
-          "nitrogen_dioxide": 9.7,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 1.5,
+          "pm10": 1.6,
+          "ozone": 58.0,
+          "nitrogen_dioxide": 4.0,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2412,17 +2475,32 @@
       "name": "Lehigh County",
       "state": "PA",
       "alerts": {
-        "weather": [
+        "weather": [],
+        "protest": [],
+        "utility_outage": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.6\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.6142&lon=-75.5906"
+            "title": "Nor'easter storm causes power outages, downed trees across Pa., New Jersey | Pennsylvania News",
+            "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+            "domain": "wfmz.com",
+            "seendate": "20261228214500",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+                "domain": "wfmz.com"
+              }
+            ],
+            "llm_verified": false,
+            "subtype": null,
+            "target_type": "unknown",
+            "financial_institution": false,
+            "violent": null,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": null
           }
         ],
-        "protest": [],
-        "utility_outage": [],
         "transit_disruption": [],
         "service_provider_outage": [],
         "hazmat_incident": [],
@@ -2441,36 +2519,35 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.62,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
+          "precip_in_24h": 0.02,
+          "precip_probability_pct": 81,
+          "snow_in_24h": 0.03,
           "ice_in_24h": 0.0,
-          "high_temp_f": 46.0,
-          "low_temp_f": 38.0,
+          "high_temp_f": 44.0,
+          "low_temp_f": 36.0,
           "high_apparent_temp_f": 38.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 27.6,
-          "max_wind_gust_mph": 49.5,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 17.3,
+          "max_wind_gust_mph": 32.2,
           "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain",
-            "heavy rain"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 53,
-          "category": "Moderate",
-          "aqi_24h_max": 54,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 7.3,
-          "pm10": 9.1,
-          "ozone": 56.0,
-          "nitrogen_dioxide": 6.5,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 27,
+          "category": "Good",
+          "aqi_24h_max": 44,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 0.9,
+          "pm10": 0.9,
+          "ozone": 63.0,
+          "nitrogen_dioxide": 3.5,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2480,15 +2557,7 @@
       "name": "Luzerne County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.2\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=41.1731&lon=-75.9761"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -2506,40 +2575,40 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.22,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.25,
+          "precip_probability_pct": 97,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 38.0,
+          "high_temp_f": 39.0,
           "low_temp_f": 35.0,
-          "high_apparent_temp_f": 36.0,
+          "high_apparent_temp_f": 37.0,
           "low_apparent_temp_f": 27.0,
           "max_wind_mph": 17.3,
-          "max_wind_gust_mph": 38.0,
+          "max_wind_gust_mph": 28.8,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
             "light rain",
-            "moderate rain",
-            "light snow"
+            "light snow",
+            "light rain showers",
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 50,
+          "us_aqi": 27,
           "category": "Good",
-          "aqi_24h_max": 51,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 5.9,
-          "pm10": 7.5,
-          "ozone": 57.0,
-          "nitrogen_dioxide": 6.0,
-          "observed_at": "2026-12-28T11:00",
+          "aqi_24h_max": 40,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 0.6,
+          "pm10": 0.6,
+          "ozone": 68.0,
+          "nitrogen_dioxide": 2.5,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2570,35 +2639,36 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.56,
-          "precip_probability_pct": 92,
-          "snow_in_24h": 0.3,
+          "precip_in_24h": 0.03,
+          "precip_probability_pct": 41,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 39.0,
           "low_temp_f": 33.0,
-          "high_apparent_temp_f": 36.0,
-          "low_apparent_temp_f": 25.0,
+          "high_apparent_temp_f": 35.0,
+          "low_apparent_temp_f": 23.0,
           "max_wind_mph": 19.6,
-          "max_wind_gust_mph": 42.6,
+          "max_wind_gust_mph": 35.7,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
             "light rain showers",
-            "light snow showers"
+            "light snow",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 45,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 45,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.9,
-          "pm10": 8.5,
-          "ozone": 56.0,
-          "nitrogen_dioxide": 4.8,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.4,
+          "pm10": 0.4,
+          "ozone": 67.0,
+          "nitrogen_dioxide": 1.7,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2629,35 +2699,34 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.1,
-          "precip_probability_pct": 58,
-          "snow_in_24h": 0.2,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 22,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 34.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 31.0,
-          "low_apparent_temp_f": 20.0,
-          "max_wind_mph": 12.7,
-          "max_wind_gust_mph": 28.8,
-          "thunder_probability_pct": 1,
+          "high_temp_f": 33.0,
+          "low_temp_f": 26.0,
+          "high_apparent_temp_f": 28.0,
+          "low_apparent_temp_f": 17.0,
+          "max_wind_mph": 11.5,
+          "max_wind_gust_mph": 24.2,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light snow showers",
-            "light rain showers"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 36,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 36,
+          "aqi_24h_max": 32,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 5.6,
-          "pm10": 6.7,
-          "ozone": 61.0,
-          "nitrogen_dioxide": 3.0,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 1.7,
+          "pm10": 2.1,
+          "ozone": 63.0,
+          "nitrogen_dioxide": 3.7,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2689,16 +2758,16 @@
       "conditions": {
         "forecast": {
           "precip_in_24h": 0.0,
-          "precip_probability_pct": 35,
+          "precip_probability_pct": 10,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 42.0,
-          "low_temp_f": 32.0,
-          "high_apparent_temp_f": 37.0,
+          "high_temp_f": 38.0,
+          "low_temp_f": 30.0,
+          "high_apparent_temp_f": 32.0,
           "low_apparent_temp_f": 24.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 27.6,
-          "thunder_probability_pct": 1,
+          "max_wind_mph": 10.4,
+          "max_wind_gust_mph": 16.1,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
@@ -2708,15 +2777,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 52,
-          "category": "Moderate",
-          "aqi_24h_max": 55,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 6.1,
-          "pm10": 6.7,
-          "ozone": 41.0,
-          "nitrogen_dioxide": 7.0,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 31,
+          "category": "Good",
+          "aqi_24h_max": 32,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 5.2,
+          "pm10": 5.9,
+          "ozone": 53.0,
+          "nitrogen_dioxide": 8.1,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2747,36 +2816,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.75,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 1.5,
+          "precip_in_24h": 0.06,
+          "precip_probability_pct": 70,
+          "snow_in_24h": 0.1,
           "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
+          "high_temp_f": 42.0,
           "low_temp_f": 33.0,
-          "high_apparent_temp_f": 33.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 32.2,
-          "thunder_probability_pct": 2,
+          "high_apparent_temp_f": 40.0,
+          "low_apparent_temp_f": 25.0,
+          "max_wind_mph": 12.7,
+          "max_wind_gust_mph": 28.8,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "light snow showers",
-            "moderate snow"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 46,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 46,
+          "aqi_24h_max": 39,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 8.2,
-          "pm10": 10.3,
-          "ozone": 55.0,
-          "nitrogen_dioxide": 5.4,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.9,
+          "pm10": 1.1,
+          "ozone": 66.0,
+          "nitrogen_dioxide": 1.8,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2786,17 +2854,32 @@
       "name": "Monroe County",
       "state": "PA",
       "alerts": {
-        "weather": [
+        "weather": [],
+        "protest": [],
+        "utility_outage": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.6\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=41.0562&lon=-75.3291"
+            "title": "Nor'easter storm causes power outages, downed trees across Pa., New Jersey | Pennsylvania News",
+            "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+            "domain": "wfmz.com",
+            "seendate": "20261228214500",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+                "domain": "wfmz.com"
+              }
+            ],
+            "llm_verified": false,
+            "subtype": null,
+            "target_type": "unknown",
+            "financial_institution": false,
+            "violent": null,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": null
           }
         ],
-        "protest": [],
-        "utility_outage": [],
         "transit_disruption": [],
         "service_provider_outage": [],
         "hazmat_incident": [],
@@ -2815,37 +2898,34 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.57,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
+          "precip_in_24h": 0.02,
+          "precip_probability_pct": 65,
+          "snow_in_24h": 0.12,
           "ice_in_24h": 0.0,
-          "high_temp_f": 43.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 28.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 49.5,
+          "high_temp_f": 40.0,
+          "low_temp_f": 31.0,
+          "high_apparent_temp_f": 33.0,
+          "low_apparent_temp_f": 21.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 36.8,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light snow",
-            "moderate rain",
-            "heavy rain"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 40,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 44,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 8.5,
-          "pm10": 10.6,
-          "ozone": 52.0,
-          "nitrogen_dioxide": 7.9,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.5,
+          "pm10": 0.5,
+          "ozone": 67.0,
+          "nitrogen_dioxide": 2.3,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2855,31 +2935,64 @@
       "name": "Montgomery County",
       "state": "PA",
       "alerts": {
-        "weather": [
+        "weather": [],
+        "protest": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.6\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.2100&lon=-75.3702"
-          }
-        ],
-        "protest": [],
-        "utility_outage": [
-          {
-            "title": "Power outages ending in Washington as both coasts brace for storms",
-            "url": "https://www.sanfordherald.com/news/national/power-outages-ending-in-washington-as-both-coasts-brace-for-storms/article_cfd62499-eb94-5f19-b429-ba18ade38229.html",
-            "domain": "sanfordherald.com",
-            "seendate": "20261227183000",
+            "title": "DSA calls for protests within minutes of US strike on Port of Havana",
+            "url": "https://www.foxnews.com/politics/us-strikes-havana-dsa-singham-funded-network-activate-hands-off-cuba-protest",
+            "domain": "foxnews.com",
+            "seendate": "20261228164500",
             "is_new": false,
             "sources": [
               {
-                "url": "https://www.sanfordherald.com/news/national/power-outages-ending-in-washington-as-both-coasts-brace-for-storms/article_cfd62499-eb94-5f19-b429-ba18ade38229.html",
-                "domain": "sanfordherald.com"
-              },
+                "url": "https://www.foxnews.com/politics/us-strikes-havana-dsa-singham-funded-network-activate-hands-off-cuba-protest",
+                "domain": "foxnews.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "government",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-28"
+          }
+        ],
+        "utility_outage": [
+          {
+            "title": "Nor'easter storm causes power outages, downed trees across Pa., New Jersey | Pennsylvania News",
+            "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+            "domain": "wfmz.com",
+            "seendate": "20261228214500",
+            "is_new": false,
+            "sources": [
               {
-                "url": "https://www.wyomingnewsnow.tv/news/national/power-outages-ending-in-washington-as-both-coasts-brace-for-storms/article_f82691e4-34ff-5f6e-9027-022da3e217b0.html",
-                "domain": "wyomingnewsnow.tv"
+                "url": "https://www.wfmz.com/news/area/pennsylvania/nor-easter-storm-causes-power-outages-downed-trees-across-pa-new-jersey/article_f346ec21-8a2f-49aa-9c49-c5991cdfd63d.html",
+                "domain": "wfmz.com"
+              }
+            ],
+            "llm_verified": false,
+            "subtype": null,
+            "target_type": "unknown",
+            "financial_institution": false,
+            "violent": null,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": null
+          },
+          {
+            "title": "Nor'easter leaves damage, flooding and power outages across Philadelphia, Pa., NJ, Del.",
+            "url": "https://6abc.com/post/noreaster-leaves-damage-flooding-power-outages-philadelphia-pa-nj-del/20203382/",
+            "domain": "6abc.com",
+            "seendate": "20261229090000",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://6abc.com/post/noreaster-leaves-damage-flooding-power-outages-philadelphia-pa-nj-del/20203382/",
+                "domain": "6abc.com"
               }
             ],
             "llm_verified": true,
@@ -2890,7 +3003,7 @@
             "fatalities": null,
             "injuries": null,
             "arrest": null,
-            "event_date": "2026-12-27"
+            "event_date": "2026-12-29"
           }
         ],
         "transit_disruption": [],
@@ -2908,39 +3021,38 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 2,
+      "alert_count": 3,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.63,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
+          "precip_in_24h": 0.02,
+          "precip_probability_pct": 81,
+          "snow_in_24h": 0.03,
           "ice_in_24h": 0.0,
-          "high_temp_f": 47.0,
-          "low_temp_f": 41.0,
-          "high_apparent_temp_f": 42.0,
-          "low_apparent_temp_f": 33.0,
-          "max_wind_mph": 26.5,
-          "max_wind_gust_mph": 51.8,
+          "high_temp_f": 46.0,
+          "low_temp_f": 36.0,
+          "high_apparent_temp_f": 41.0,
+          "low_apparent_temp_f": 29.0,
+          "max_wind_mph": 17.3,
+          "max_wind_gust_mph": 32.2,
           "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain",
-            "heavy rain"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 70,
-          "category": "Moderate",
-          "aqi_24h_max": 72,
+          "us_aqi": 26,
+          "category": "Good",
+          "aqi_24h_max": 51,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 6.5,
-          "pm10": 7.4,
-          "ozone": 39.0,
-          "nitrogen_dioxide": 16.8,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 2.2,
+          "pm10": 2.3,
+          "ozone": 53.0,
+          "nitrogen_dioxide": 8.1,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -2971,35 +3083,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.76,
-          "precip_probability_pct": 98,
-          "snow_in_24h": 0.2,
+          "precip_in_24h": 0.03,
+          "precip_probability_pct": 65,
+          "snow_in_24h": 0.1,
           "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
+          "high_temp_f": 42.0,
           "low_temp_f": 34.0,
-          "high_apparent_temp_f": 36.0,
-          "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 18.4,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 1,
+          "high_apparent_temp_f": 38.0,
+          "low_apparent_temp_f": 26.0,
+          "max_wind_mph": 16.1,
+          "max_wind_gust_mph": 28.8,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "light snow showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 46,
+          "us_aqi": 27,
           "category": "Good",
-          "aqi_24h_max": 48,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.2,
-          "pm10": 7.6,
-          "ozone": 56.0,
-          "nitrogen_dioxide": 5.2,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.5,
+          "pm10": 0.5,
+          "ozone": 66.0,
+          "nitrogen_dioxide": 2.0,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3009,15 +3121,7 @@
       "name": "Northampton County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.5\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.7528&lon=-75.3074"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -3035,39 +3139,38 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.48,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
+          "precip_in_24h": 0.01,
+          "precip_probability_pct": 75,
+          "snow_in_24h": 0.02,
           "ice_in_24h": 0.0,
-          "high_temp_f": 45.0,
-          "low_temp_f": 39.0,
+          "high_temp_f": 43.0,
+          "low_temp_f": 35.0,
           "high_apparent_temp_f": 37.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 50.6,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 19.6,
+          "max_wind_gust_mph": 33.4,
           "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain",
-            "heavy rain"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 56,
-          "category": "Moderate",
-          "aqi_24h_max": 58,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 7.5,
-          "pm10": 8.9,
-          "ozone": 46.0,
-          "nitrogen_dioxide": 11.3,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 28,
+          "category": "Good",
+          "aqi_24h_max": 46,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 1.0,
+          "pm10": 1.0,
+          "ozone": 62.0,
+          "nitrogen_dioxide": 3.6,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3098,35 +3201,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.95,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.2,
+          "precip_in_24h": 0.05,
+          "precip_probability_pct": 75,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
-          "low_temp_f": 35.0,
-          "high_apparent_temp_f": 36.0,
+          "high_temp_f": 42.0,
+          "low_temp_f": 34.0,
+          "high_apparent_temp_f": 39.0,
           "low_apparent_temp_f": 28.0,
-          "max_wind_mph": 16.1,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 1,
+          "max_wind_mph": 11.5,
+          "max_wind_gust_mph": 26.5,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "light snow showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 55,
-          "category": "Moderate",
-          "aqi_24h_max": 56,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 7.7,
-          "pm10": 9.5,
-          "ozone": 50.0,
-          "nitrogen_dioxide": 6.7,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 26,
+          "category": "Good",
+          "aqi_24h_max": 44,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 0.7,
+          "pm10": 0.7,
+          "ozone": 63.0,
+          "nitrogen_dioxide": 2.2,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3136,15 +3239,7 @@
       "name": "Perry County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.1\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.3978&lon=-77.2663"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -3162,40 +3257,38 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.06,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.06,
+          "precip_probability_pct": 80,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
+          "high_temp_f": 43.0,
           "low_temp_f": 35.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 16.1,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 2,
+          "high_apparent_temp_f": 40.0,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 13.8,
+          "max_wind_gust_mph": 28.8,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "light snow showers",
-            "light sleet",
-            "moderate rain showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 58,
-          "category": "Moderate",
-          "aqi_24h_max": 58,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.9,
-          "pm10": 11.1,
-          "ozone": 46.0,
-          "nitrogen_dioxide": 8.2,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 27,
+          "category": "Good",
+          "aqi_24h_max": 50,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 0.9,
+          "pm10": 1.0,
+          "ozone": 61.0,
+          "nitrogen_dioxide": 2.2,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3205,17 +3298,215 @@
       "name": "Philadelphia County",
       "state": "PA",
       "alerts": {
-        "weather": [
+        "weather": [],
+        "protest": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.5\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.0094&lon=-75.1333"
+            "title": "\"Hands off Cuba\" rallies sweep over 80 US cities; protestors demand prosecution over strikes on Cuba",
+            "url": "http://www.newyorkstatesman.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
+            "domain": "newyorkstatesman.com",
+            "seendate": "20261229064500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "http://www.newyorkstatesman.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
+                "domain": "newyorkstatesman.com"
+              },
+              {
+                "url": "http://www.caribbeanherald.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
+                "domain": "caribbeanherald.com"
+              },
+              {
+                "url": "http://www.newyorktelegraph.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
+                "domain": "newyorktelegraph.com"
+              },
+              {
+                "url": "http://www.heraldglobe.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
+                "domain": "heraldglobe.com"
+              },
+              {
+                "url": "http://www.bignewsnetwork.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
+                "domain": "bignewsnetwork.com"
+              },
+              {
+                "url": "http://www.russiaherald.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
+                "domain": "russiaherald.com"
+              },
+              {
+                "url": "http://www.floridastatesman.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
+                "domain": "floridastatesman.com"
+              },
+              {
+                "url": "http://www.orlandoecho.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
+                "domain": "orlandoecho.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "rally",
+            "target_type": "government",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          },
+          {
+            "title": "Trump orders overnight strike on Cuba; Philadelphia protesters gather at City Hall",
+            "url": "https://www.fox29.com/news/trump-orders-overnight-strike-cuba-philadelphia-protesters-gather-city-hall",
+            "domain": "fox29.com",
+            "seendate": "20261229053000",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://www.fox29.com/news/trump-orders-overnight-strike-cuba-philadelphia-protesters-gather-city-hall",
+                "domain": "fox29.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "government",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          },
+          {
+            "title": "\"Hands Off Cuba\" Rallies Sweep Over 80 US Cities; Protestors Demand Prosecution Over Strikes On Cuba » IndiaPost NewsPaper",
+            "url": "https://indiapost.com/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba/",
+            "domain": "indiapost.com",
+            "seendate": "20261229061500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://indiapost.com/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba/",
+                "domain": "indiapost.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "rally",
+            "target_type": "government",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          },
+          {
+            "title": "Cuba attack spurs Philadelphia protest",
+            "url": "https://whyy.org/articles/cuba-attack-philadelphia-protest-activists/",
+            "domain": "whyy.org",
+            "seendate": "20261229021500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://whyy.org/articles/cuba-attack-philadelphia-protest-activists/",
+                "domain": "whyy.org"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "government",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          },
+          {
+            "title": "Protestos nos EUA condenam ataque a Cuba e exigem freio a Trump",
+            "url": "https://www.brasil247.com/mundo/protestos-nos-eua-condenam-ataque-a-cuba-e-exigem-freio-a-trump/",
+            "domain": "brasil247.com",
+            "seendate": "20261229083000",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://www.brasil247.com/mundo/protestos-nos-eua-condenam-ataque-a-cuba-e-exigem-freio-a-trump/",
+                "domain": "brasil247.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "government",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
           }
         ],
-        "protest": [],
-        "utility_outage": [],
+        "utility_outage": [
+          {
+            "title": "Northeast power outages: 750,827 out in nor'easter bomb cyclone",
+            "url": "https://www.el-balad.com/17080660",
+            "domain": "el-balad.com",
+            "seendate": "20261229010000",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.el-balad.com/17080660",
+                "domain": "el-balad.com"
+              }
+            ],
+            "llm_verified": false,
+            "subtype": null,
+            "target_type": "unknown",
+            "financial_institution": false,
+            "violent": null,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": null
+          },
+          {
+            "title": "Nor'easter leaves damage, flooding and power outages across Philadelphia, Pa., NJ, Del.",
+            "url": "https://6abc.com/post/noreaster-leaves-damage-flooding-power-outages-philadelphia-pa-nj-del/20203382/",
+            "domain": "6abc.com",
+            "seendate": "20261229090000",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://6abc.com/post/noreaster-leaves-damage-flooding-power-outages-philadelphia-pa-nj-del/20203382/",
+                "domain": "6abc.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          },
+          {
+            "title": "Bomb cyclone slams East Coast, leaving at least 3 dead and 700,000 without power",
+            "url": "https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-leaving-at-least-3-dead-and-700000-without-power-104220702.html",
+            "domain": "yahoo.com",
+            "seendate": "20261229133000",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-leaving-at-least-3-dead-and-700000-without-power-104220702.html",
+                "domain": "yahoo.com"
+              }
+            ],
+            "llm_verified": false,
+            "subtype": null,
+            "target_type": "unknown",
+            "financial_institution": false,
+            "violent": null,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": null
+          }
+        ],
         "transit_disruption": [],
         "service_provider_outage": [],
         "hazmat_incident": [],
@@ -3223,7 +3514,30 @@
         "bank_incident": [],
         "workplace_violence": [],
         "executive_threat": [],
-        "online_threat": [],
+        "online_threat": [
+          {
+            "title": "Investigation underway after mosque in Philadelphia's Germantown section receives threatening voicemail",
+            "url": "https://6abc.com/post/investigation-underway-mosque-philadelphias-germantown-section-receives-threatening-voicemail/20202804/",
+            "domain": "6abc.com",
+            "seendate": "20261229041500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://6abc.com/post/investigation-underway-mosque-philadelphias-germantown-section-receives-threatening-voicemail/20202804/",
+                "domain": "6abc.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "threat_message",
+            "target_type": "religious",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": false,
+            "event_date": "2026-12-29"
+          }
+        ],
         "wildfires": [],
         "transit": [],
         "amtrak": [],
@@ -3231,39 +3545,37 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 9,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.53,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.07,
+          "precip_probability_pct": 44,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 48.0,
-          "low_temp_f": 44.0,
+          "high_temp_f": 47.0,
+          "low_temp_f": 39.0,
           "high_apparent_temp_f": 42.0,
-          "low_apparent_temp_f": 37.0,
-          "max_wind_mph": 25.3,
-          "max_wind_gust_mph": 50.6,
-          "thunder_probability_pct": 3,
+          "low_apparent_temp_f": 31.0,
+          "max_wind_mph": 16.1,
+          "max_wind_gust_mph": 33.4,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "moderate rain",
-            "heavy rain"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 74,
-          "category": "Moderate",
-          "aqi_24h_max": 78,
+          "us_aqi": 22,
+          "category": "Good",
+          "aqi_24h_max": 51,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 5.7,
-          "pm10": 6.4,
-          "ozone": 37.0,
-          "nitrogen_dioxide": 21.5,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 4.7,
+          "pm10": 4.8,
+          "ozone": 40.0,
+          "nitrogen_dioxide": 18.3,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3273,15 +3585,7 @@
       "name": "Pike County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.8\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=41.3259&lon=-75.0315"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -3299,38 +3603,40 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.8,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.37,
+          "precip_probability_pct": 99,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
-          "low_temp_f": 32.0,
+          "high_temp_f": 37.0,
+          "low_temp_f": 33.0,
           "high_apparent_temp_f": 30.0,
-          "low_apparent_temp_f": 24.0,
-          "max_wind_mph": 19.6,
-          "max_wind_gust_mph": 41.4,
-          "thunder_probability_pct": 2,
+          "low_apparent_temp_f": 22.0,
+          "max_wind_mph": 21.9,
+          "max_wind_gust_mph": 36.8,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "moderate rain"
+            "light snow",
+            "light rain showers",
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 40,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 44,
+          "aqi_24h_max": 37,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 8.5,
-          "pm10": 10.6,
-          "ozone": 52.0,
-          "nitrogen_dioxide": 7.9,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.5,
+          "pm10": 0.5,
+          "ozone": 67.0,
+          "nitrogen_dioxide": 2.3,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3361,34 +3667,34 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.18,
-          "precip_probability_pct": 70,
-          "snow_in_24h": 2.65,
+          "precip_in_24h": 0.01,
+          "precip_probability_pct": 26,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 33.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 28.0,
-          "low_apparent_temp_f": 20.0,
+          "high_temp_f": 30.0,
+          "low_temp_f": 26.0,
+          "high_apparent_temp_f": 22.0,
+          "low_apparent_temp_f": 16.0,
           "max_wind_mph": 17.3,
-          "max_wind_gust_mph": 38.0,
+          "max_wind_gust_mph": 31.1,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light snow showers"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 36,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 37,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.8,
-          "pm10": 7.8,
-          "ozone": 62.0,
-          "nitrogen_dioxide": 2.5,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.7,
+          "pm10": 0.8,
+          "ozone": 67.0,
+          "nitrogen_dioxide": 1.9,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3400,11 +3706,18 @@
       "alerts": {
         "weather": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.5\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.7037&lon=-76.2178"
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 29 at 5:39AM EST until December 29 at 9:34PM EST by NWS State College PA",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-29T05:39:00-05:00",
+            "expires": "2026-12-29T17:45:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37077a7dad445a87dcbea896e5260e0077ea5949.004.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.37077a7dad445a87dcbea896e5260e0077ea5949.004.1"
+            ],
+            "count": 1
           }
         ],
         "protest": [],
@@ -3427,35 +3740,34 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.52,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.5,
+          "precip_in_24h": 0.05,
+          "precip_probability_pct": 81,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
-          "low_temp_f": 35.0,
-          "high_apparent_temp_f": 37.0,
-          "low_apparent_temp_f": 29.0,
-          "max_wind_mph": 18.4,
-          "max_wind_gust_mph": 41.4,
-          "thunder_probability_pct": 1,
+          "high_temp_f": 42.0,
+          "low_temp_f": 34.0,
+          "high_apparent_temp_f": 40.0,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 10.4,
+          "max_wind_gust_mph": 36.8,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "moderate rain showers"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 56,
-          "category": "Moderate",
-          "aqi_24h_max": 58,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 7.3,
-          "pm10": 9.1,
-          "ozone": 54.0,
-          "nitrogen_dioxide": 6.3,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 26,
+          "category": "Good",
+          "aqi_24h_max": 43,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 0.8,
+          "pm10": 0.9,
+          "ozone": 63.0,
+          "nitrogen_dioxide": 2.4,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3465,15 +3777,7 @@
       "name": "Snyder County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.0\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.7554&lon=-77.0730"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -3491,39 +3795,38 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.01,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 1.1,
+          "precip_in_24h": 0.05,
+          "precip_probability_pct": 71,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
-          "low_temp_f": 35.0,
-          "high_apparent_temp_f": 35.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 19.6,
-          "max_wind_gust_mph": 38.0,
-          "thunder_probability_pct": 2,
+          "high_temp_f": 43.0,
+          "low_temp_f": 36.0,
+          "high_apparent_temp_f": 40.0,
+          "low_apparent_temp_f": 30.0,
+          "max_wind_mph": 12.7,
+          "max_wind_gust_mph": 28.8,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "light snow showers",
-            "moderate snow"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 52,
-          "category": "Moderate",
-          "aqi_24h_max": 52,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.0,
-          "pm10": 10.0,
-          "ozone": 51.0,
-          "nitrogen_dioxide": 6.1,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 27,
+          "category": "Good",
+          "aqi_24h_max": 42,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 0.5,
+          "pm10": 0.5,
+          "ozone": 65.0,
+          "nitrogen_dioxide": 1.7,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3554,35 +3857,34 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.43,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 3.8,
+          "precip_in_24h": 0.07,
+          "precip_probability_pct": 72,
+          "snow_in_24h": 0.7,
           "ice_in_24h": 0.0,
-          "high_temp_f": 35.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 28.0,
-          "low_apparent_temp_f": 21.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 31.1,
+          "high_temp_f": 32.0,
+          "low_temp_f": 29.0,
+          "high_apparent_temp_f": 26.0,
+          "low_apparent_temp_f": 19.0,
+          "max_wind_mph": 12.7,
+          "max_wind_gust_mph": 23.0,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light snow showers",
-            "moderate snow"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 43,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 43,
+          "aqi_24h_max": 39,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 8.5,
-          "pm10": 9.7,
-          "ozone": 55.0,
-          "nitrogen_dioxide": 6.4,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 11.4,
+          "pm10": 13.6,
+          "ozone": 47.0,
+          "nitrogen_dioxide": 9.8,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3592,22 +3894,7 @@
       "name": "Sullivan County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 28 at 2:46AM EST until December 29 at 7:00AM EST by NWS State College PA",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-28T02:46:00-05:00",
-            "expires": "2026-12-28T18:15:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fa419b8ec6a67151f181427562672ad53414dfc7.001.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fa419b8ec6a67151f181427562672ad53414dfc7.001.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -3625,39 +3912,39 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.05,
-          "precip_probability_pct": 98,
-          "snow_in_24h": 7.23,
+          "precip_in_24h": 0.02,
+          "precip_probability_pct": 56,
+          "snow_in_24h": 0.1,
           "ice_in_24h": 0.0,
-          "high_temp_f": 35.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 33.0,
-          "low_apparent_temp_f": 22.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 46.0,
+          "high_temp_f": 33.0,
+          "low_temp_f": 28.0,
+          "high_apparent_temp_f": 27.0,
+          "low_apparent_temp_f": 18.0,
+          "max_wind_mph": 20.7,
+          "max_wind_gust_mph": 40.3,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
             "light snow showers",
-            "moderate rain showers"
+            "light freezing rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 25,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 32,
+          "aqi_24h_max": 34,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.1,
-          "pm10": 5.0,
-          "ozone": 55.0,
-          "nitrogen_dioxide": 4.4,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.2,
+          "pm10": 0.3,
+          "ozone": 70.0,
+          "nitrogen_dioxide": 1.4,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3667,15 +3954,7 @@
       "name": "Susquehanna County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.6\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=41.8197&lon=-75.8010"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -3693,39 +3972,40 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.58,
+          "precip_in_24h": 0.33,
           "precip_probability_pct": 100,
-          "snow_in_24h": 0.3,
+          "snow_in_24h": 0.4,
           "ice_in_24h": 0.0,
-          "high_temp_f": 36.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 34.0,
-          "low_apparent_temp_f": 23.0,
-          "max_wind_mph": 17.3,
-          "max_wind_gust_mph": 34.5,
+          "high_temp_f": 35.0,
+          "low_temp_f": 31.0,
+          "high_apparent_temp_f": 28.0,
+          "low_apparent_temp_f": 20.0,
+          "max_wind_mph": 21.9,
+          "max_wind_gust_mph": 36.8,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light snow",
             "light rain",
-            "moderate rain"
+            "light snow",
+            "light rain showers",
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 37,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 34,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.8,
-          "pm10": 5.8,
-          "ozone": 51.0,
-          "nitrogen_dioxide": 6.5,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.6,
+          "pm10": 0.6,
+          "ozone": 70.0,
+          "nitrogen_dioxide": 2.2,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3756,35 +4036,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.46,
-          "precip_probability_pct": 86,
-          "snow_in_24h": 1.47,
+          "precip_in_24h": 0.01,
+          "precip_probability_pct": 32,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 36.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 33.0,
-          "low_apparent_temp_f": 23.0,
-          "max_wind_mph": 17.3,
-          "max_wind_gust_mph": 39.1,
+          "high_temp_f": 35.0,
+          "low_temp_f": 30.0,
+          "high_apparent_temp_f": 28.0,
+          "low_apparent_temp_f": 20.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 32.2,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
             "light snow showers",
-            "light rain showers"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 31,
+          "us_aqi": 28,
           "category": "Good",
           "aqi_24h_max": 34,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.5,
-          "pm10": 7.7,
-          "ozone": 58.0,
-          "nitrogen_dioxide": 3.4,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.2,
+          "pm10": 0.2,
+          "ozone": 70.0,
+          "nitrogen_dioxide": 1.2,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3794,15 +4074,7 @@
       "name": "Union County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.0\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=40.9622&lon=-77.0555"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -3820,39 +4092,38 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.02,
-          "precip_probability_pct": 96,
-          "snow_in_24h": 0.9,
+          "precip_in_24h": 0.04,
+          "precip_probability_pct": 69,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 36.0,
-          "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 16.1,
-          "max_wind_gust_mph": 36.8,
-          "thunder_probability_pct": 1,
+          "high_temp_f": 42.0,
+          "low_temp_f": 35.0,
+          "high_apparent_temp_f": 41.0,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 11.5,
+          "max_wind_gust_mph": 29.9,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "moderate snow",
-            "light snow showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 52,
-          "category": "Moderate",
-          "aqi_24h_max": 52,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 8.0,
-          "pm10": 10.0,
-          "ozone": 51.0,
-          "nitrogen_dioxide": 6.1,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 27,
+          "category": "Good",
+          "aqi_24h_max": 42,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 0.5,
+          "pm10": 0.5,
+          "ozone": 65.0,
+          "nitrogen_dioxide": 1.7,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3883,35 +4154,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.02,
-          "precip_probability_pct": 55,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 13,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
-          "low_temp_f": 32.0,
+          "high_temp_f": 38.0,
+          "low_temp_f": 30.0,
           "high_apparent_temp_f": 34.0,
           "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 27.6,
-          "thunder_probability_pct": 1,
+          "max_wind_mph": 5.8,
+          "max_wind_gust_mph": 15.0,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light snow"
+            "light snow",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 42,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 44,
+          "aqi_24h_max": 32,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.7,
-          "pm10": 8.1,
-          "ozone": 55.0,
-          "nitrogen_dioxide": 3.2,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 5.1,
+          "pm10": 6.7,
+          "ozone": 59.0,
+          "nitrogen_dioxide": 5.1,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -3942,17 +4213,17 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.02,
-          "precip_probability_pct": 30,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 12,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 37.0,
-          "low_temp_f": 31.0,
+          "high_temp_f": 36.0,
+          "low_temp_f": 29.0,
           "high_apparent_temp_f": 32.0,
-          "low_apparent_temp_f": 25.0,
-          "max_wind_mph": 9.2,
+          "low_apparent_temp_f": 23.0,
+          "max_wind_mph": 6.9,
           "max_wind_gust_mph": 20.7,
-          "thunder_probability_pct": 1,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
             "light snow showers",
@@ -3962,15 +4233,15 @@
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 40,
+          "us_aqi": 27,
           "category": "Good",
-          "aqi_24h_max": 40,
+          "aqi_24h_max": 31,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 6.6,
-          "pm10": 7.9,
-          "ozone": 52.0,
-          "nitrogen_dioxide": 4.8,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 4.1,
+          "pm10": 5.3,
+          "ozone": 60.0,
+          "nitrogen_dioxide": 5.8,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -4001,35 +4272,36 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 66,
-          "snow_in_24h": 0.01,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 29,
+          "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 44.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 42.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 27.6,
+          "high_temp_f": 39.0,
+          "low_temp_f": 28.0,
+          "high_apparent_temp_f": 34.0,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 6.9,
+          "max_wind_gust_mph": 15.0,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light snow"
+            "light rain showers",
+            "light snow showers",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 56,
-          "category": "Moderate",
-          "aqi_24h_max": 60,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 1.3,
-          "pm10": 1.3,
-          "ozone": 33.0,
-          "nitrogen_dioxide": 11.5,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 37,
+          "category": "Good",
+          "aqi_24h_max": 40,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 8.4,
+          "pm10": 9.2,
+          "ozone": 39.0,
+          "nitrogen_dioxide": 15.4,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -4039,15 +4311,7 @@
       "name": "Wayne County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.5\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=41.6466&lon=-75.2925"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -4065,39 +4329,41 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.47,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.38,
+          "precip_probability_pct": 96,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 38.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 33.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 18.4,
+          "high_temp_f": 37.0,
+          "low_temp_f": 31.0,
+          "high_apparent_temp_f": 28.0,
+          "low_apparent_temp_f": 20.0,
+          "max_wind_mph": 20.7,
           "max_wind_gust_mph": 35.7,
-          "thunder_probability_pct": 2,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light snow",
             "light rain",
-            "moderate rain"
+            "light snow",
+            "moderate rain showers",
+            "light rain showers",
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 24,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 30,
+          "aqi_24h_max": 34,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 7.3,
-          "pm10": 9.2,
-          "ozone": 56.0,
-          "nitrogen_dioxide": 6.2,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.3,
+          "pm10": 0.4,
+          "ozone": 68.0,
+          "nitrogen_dioxide": 2.1,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -4128,35 +4394,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.17,
-          "precip_probability_pct": 82,
-          "snow_in_24h": 0.23,
+          "precip_in_24h": 0.03,
+          "precip_probability_pct": 59,
+          "snow_in_24h": 0.39,
           "ice_in_24h": 0.0,
-          "high_temp_f": 42.0,
+          "high_temp_f": 38.0,
           "low_temp_f": 32.0,
-          "high_apparent_temp_f": 37.0,
+          "high_apparent_temp_f": 35.0,
           "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 25.3,
+          "max_wind_mph": 6.9,
+          "max_wind_gust_mph": 13.8,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "light snow"
+            "light snow showers",
+            "light rain showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 41,
+          "us_aqi": 37,
           "category": "Good",
-          "aqi_24h_max": 54,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 2.5,
-          "pm10": 2.7,
-          "ozone": 45.0,
-          "nitrogen_dioxide": 9.2,
-          "observed_at": "2026-12-28T11:00",
+          "aqi_24h_max": 40,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 9.9,
+          "pm10": 11.1,
+          "ozone": 36.0,
+          "nitrogen_dioxide": 17.6,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -4166,22 +4432,7 @@
       "name": "Wyoming County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Winter Storm Watch",
-            "headline": "The Winter Storm Watch has been replaced. Please see the latest information from NWS Binghamton NY on this developing situation.",
-            "severity": "Severe",
-            "urgency": "Past",
-            "effective": "2026-12-27T13:53:00-05:00",
-            "expires": "2026-12-27T14:08:37-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.af7f52b9a9d23e532d64003978651eb7e38db534.003.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.af7f52b9a9d23e532d64003978651eb7e38db534.003.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -4199,38 +4450,40 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.75,
-          "precip_probability_pct": 99,
+          "precip_in_24h": 0.1,
+          "precip_probability_pct": 100,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 39.0,
+          "high_temp_f": 38.0,
           "low_temp_f": 34.0,
-          "high_apparent_temp_f": 39.0,
-          "low_apparent_temp_f": 26.0,
-          "max_wind_mph": 18.4,
-          "max_wind_gust_mph": 36.8,
+          "high_apparent_temp_f": 32.0,
+          "low_apparent_temp_f": 23.0,
+          "max_wind_mph": 17.3,
+          "max_wind_gust_mph": 33.4,
           "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "light snow"
+            "light snow",
+            "light rain showers",
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 29,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 31,
+          "aqi_24h_max": 34,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 4.2,
-          "pm10": 5.2,
-          "ozone": 52.0,
-          "nitrogen_dioxide": 4.9,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 0.3,
+          "pm10": 0.4,
+          "ozone": 69.0,
+          "nitrogen_dioxide": 1.8,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -4240,15 +4493,7 @@
       "name": "York County",
       "state": "PA",
       "alerts": {
-        "weather": [
-          {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.8\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=39.9218&lon=-76.7289"
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -4266,38 +4511,38 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.83,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.06,
+          "precip_probability_pct": 90,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 42.0,
-          "low_temp_f": 37.0,
-          "high_apparent_temp_f": 33.0,
+          "high_temp_f": 45.0,
+          "low_temp_f": 36.0,
+          "high_apparent_temp_f": 41.0,
           "low_apparent_temp_f": 27.0,
-          "max_wind_mph": 23.0,
-          "max_wind_gust_mph": 48.3,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 27.6,
           "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light rain showers",
-            "moderate rain showers"
+            "light rain",
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 67,
-          "category": "Moderate",
-          "aqi_24h_max": 68,
+          "us_aqi": 25,
+          "category": "Good",
+          "aqi_24h_max": 53,
           "aqi_24h_max_category": "Moderate",
-          "pm2_5": 9.4,
-          "pm10": 11.2,
-          "ozone": 38.0,
-          "nitrogen_dioxide": 16.5,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 2.0,
+          "pm10": 2.1,
+          "ozone": 55.0,
+          "nitrogen_dioxide": 5.4,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }

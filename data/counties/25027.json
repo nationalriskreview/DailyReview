@@ -11,22 +11,77 @@
     "weather": [
       {
         "event": "Flood Warning",
-        "headline": "Flood Warning issued December 27 at 10:01PM EST until December 29 at 7:00PM EST by NWS Boston/Norton MA",
+        "headline": "Flood Warning issued December 29 at 8:18AM EST until December 29 at 5:15PM EST by NWS Boston/Norton MA",
         "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-27T22:01:00-05:00",
-        "expires": "2026-12-28T11:00:00-05:00",
+        "urgency": "Immediate",
+        "effective": "2026-12-29T07:48:00-05:00",
+        "expires": "2026-12-29T20:00:00-05:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a0c47e2d524690b5b3e1ad26b304b8f0ba4728d7.003.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c3ef0de1a53d5c357152be881c616799cd20733.001.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a0c47e2d524690b5b3e1ad26b304b8f0ba4728d7.003.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c3ef0de1a53d5c357152be881c616799cd20733.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.002.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.004.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.015.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b19b5e23f41bbb573e25f8de22fec7515bc01443.001.1"
         ],
-        "count": 1
+        "count": 6
       }
     ],
     "protest": [],
-    "utility_outage": [],
-    "transit_disruption": [],
+    "utility_outage": [
+      {
+        "title": "National Grid power outage: 91,699 out in Massachusetts, tracker",
+        "url": "https://www.el-balad.com/17080610",
+        "domain": "el-balad.com",
+        "seendate": "20261228224500",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://www.el-balad.com/17080610",
+            "domain": "el-balad.com"
+          }
+        ],
+        "llm_verified": false,
+        "subtype": null,
+        "target_type": "unknown",
+        "financial_institution": false,
+        "violent": null,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": null
+      }
+    ],
+    "transit_disruption": [
+      {
+        "title": "Taking the T in January? Here's Where the MBTA Is Shutting Down Service",
+        "url": "https://wror.com/2026/12/28/taking-the-t-in-january-heres-where-the-mbta-is-shutting-down-service/",
+        "domain": "wror.com",
+        "seendate": "20261228194500",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://wror.com/2026/12/28/taking-the-t-in-january-heres-where-the-mbta-is-shutting-down-service/",
+            "domain": "wror.com"
+          },
+          {
+            "url": "https://hot969boston.com/2026/12/28/taking-the-t-in-january-heres-where-the-mbta-is-shutting-down-service/",
+            "domain": "hot969boston.com"
+          }
+        ],
+        "llm_verified": false,
+        "subtype": null,
+        "target_type": "unknown",
+        "financial_institution": false,
+        "violent": null,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": null
+      }
+    ],
     "service_provider_outage": [],
     "hazmat_incident": [],
     "road_closure": [],
@@ -41,42 +96,42 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 2.87,
+      "precip_in_24h": 0.28,
       "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 44.0,
-      "low_temp_f": 35.0,
-      "high_apparent_temp_f": 36.0,
-      "low_apparent_temp_f": 28.0,
-      "max_wind_mph": 27.6,
-      "max_wind_gust_mph": 54.1,
+      "high_temp_f": 40.0,
+      "low_temp_f": 30.0,
+      "high_apparent_temp_f": 39.0,
+      "low_apparent_temp_f": 25.0,
+      "max_wind_mph": 15.0,
+      "max_wind_gust_mph": 32.2,
       "thunder_probability_pct": 9,
       "lightning_activity_level": null,
       "weather": [
         "light rain",
-        "moderate rain",
-        "heavy rain"
+        "fog",
+        "moderate rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 54,
-      "category": "Moderate",
-      "aqi_24h_max": 54,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 7.7,
-      "pm10": 9.5,
-      "ozone": 39.0,
-      "nitrogen_dioxide": 10.4,
-      "observed_at": "2026-12-28T11:00",
+      "us_aqi": 31,
+      "category": "Good",
+      "aqi_24h_max": 48,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 0.8,
+      "pm10": 0.8,
+      "ozone": 67.0,
+      "nitrogen_dioxide": 4.1,
+      "observed_at": "2026-12-29T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-28",
-  "generated_at": "2026-12-28T12:13:03.826290+00:00"
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T14:40:27.165514+00:00"
 }

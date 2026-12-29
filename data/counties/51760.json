@@ -10,15 +10,113 @@
   "alerts": {
     "weather": [
       {
-        "event": "Heavy Precipitation Forecast",
-        "headline": "~3.0\" rain expected in next 24h",
-        "severity": "Moderate",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=37.5314&lon=-77.4760"
+        "event": "Flood Warning",
+        "headline": "Flood Warning issued December 29 at 8:30AM EST until December 30 at 2:42PM EST by NWS Wakefield VA",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "effective": "2026-12-29T08:30:00-05:00",
+        "expires": "2026-12-29T20:30:00-05:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2ca7e1a806c52e5cf70c9114c892a87facde1fe0.002.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2ca7e1a806c52e5cf70c9114c892a87facde1fe0.002.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cac64f1bae5760cb0ceab61eeaf1b5e5e7213e58.001.1"
+        ],
+        "count": 2
       }
     ],
-    "protest": [],
-    "utility_outage": [],
+    "protest": [
+      {
+        "title": "DSA calls for protests within minutes of US strike on Port of Havana",
+        "url": "https://www.foxnews.com/politics/us-strikes-havana-dsa-singham-funded-network-activate-hands-off-cuba-protest",
+        "domain": "foxnews.com",
+        "seendate": "20261228164500",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://www.foxnews.com/politics/us-strikes-havana-dsa-singham-funded-network-activate-hands-off-cuba-protest",
+            "domain": "foxnews.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "demonstration",
+        "target_type": "government",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-28"
+      }
+    ],
+    "utility_outage": [
+      {
+        "title": "Downed trees, power outages and messy roads across DMV due to Nor'easter",
+        "url": "https://www.fox5dc.com/news/downed-trees-power-outages-messy-roads-across-dmv-due-noreaster",
+        "domain": "fox5dc.com",
+        "seendate": "20261229020000",
+        "is_new": true,
+        "sources": [
+          {
+            "url": "https://www.fox5dc.com/news/downed-trees-power-outages-messy-roads-across-dmv-due-noreaster",
+            "domain": "fox5dc.com"
+          }
+        ],
+        "llm_verified": false,
+        "subtype": null,
+        "target_type": "unknown",
+        "financial_institution": false,
+        "violent": null,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": null
+      },
+      {
+        "title": "Storms bring flooding, downed trees and power outages across Central Virginia",
+        "url": "https://www.wtvr.com/news/local-news/storm-updates-road-closures-power-outages-dec-28-2026",
+        "domain": "wtvr.com",
+        "seendate": "20261228164500",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://www.wtvr.com/news/local-news/storm-updates-road-closures-power-outages-dec-28-2026",
+            "domain": "wtvr.com"
+          }
+        ],
+        "llm_verified": false,
+        "subtype": null,
+        "target_type": "unknown",
+        "financial_institution": false,
+        "violent": null,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": null
+      },
+      {
+        "title": "Virginia state of emergency: 240,000 without power, restoration tracker",
+        "url": "https://www.el-balad.com/17080844",
+        "domain": "el-balad.com",
+        "seendate": "20261229111500",
+        "is_new": true,
+        "sources": [
+          {
+            "url": "https://www.el-balad.com/17080844",
+            "domain": "el-balad.com"
+          }
+        ],
+        "llm_verified": false,
+        "subtype": null,
+        "target_type": "unknown",
+        "financial_institution": false,
+        "violent": null,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": null
+      }
+    ],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
@@ -34,41 +132,40 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 5,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 2.95,
-      "precip_probability_pct": 99,
+      "precip_in_24h": 0.06,
+      "precip_probability_pct": 53,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 46.0,
-      "low_temp_f": 39.0,
-      "high_apparent_temp_f": 40.0,
-      "low_apparent_temp_f": 28.0,
-      "max_wind_mph": 28.8,
-      "max_wind_gust_mph": 48.3,
+      "high_temp_f": 51.0,
+      "low_temp_f": 35.0,
+      "high_apparent_temp_f": 48.0,
+      "low_apparent_temp_f": 32.0,
+      "max_wind_mph": 6.9,
+      "max_wind_gust_mph": 11.5,
       "thunder_probability_pct": null,
       "lightning_activity_level": null,
       "weather": [
-        "moderate rain showers",
-        "light rain showers"
+        "light rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 52,
-      "category": "Moderate",
-      "aqi_24h_max": 54,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 3.4,
-      "pm10": 3.5,
-      "ozone": 41.0,
-      "nitrogen_dioxide": 19.9,
-      "observed_at": "2026-12-28T11:00",
+      "us_aqi": 21,
+      "category": "Good",
+      "aqi_24h_max": 35,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 9.0,
+      "pm10": 9.3,
+      "ozone": 32.0,
+      "nitrogen_dioxide": 15.1,
+      "observed_at": "2026-12-29T13:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-28",
-  "generated_at": "2026-12-28T12:13:03.826290+00:00"
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T14:40:27.165514+00:00"
 }

@@ -1,32 +1,17 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-28T12:13:03.826290+00:00",
-  "date": "2026-12-28",
+  "generated_at": "2026-12-29T14:40:27.165514+00:00",
+  "date": "2026-12-29",
   "state": "DE",
   "counties_total": 3,
-  "counties_with_alerts": 3,
+  "counties_with_alerts": 1,
   "counties": {
     "10001": {
       "fips": "10001",
       "name": "Kent County",
       "state": "DE",
       "alerts": {
-        "weather": [
-          {
-            "event": "Coastal Flood Warning",
-            "headline": "Coastal Flood Warning issued December 28 at 4:10AM EST until December 28 at 5:00PM EST by NWS Mount Holly NJ",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-28T04:10:00-05:00",
-            "expires": "2026-12-28T17:00:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.004.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.004.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -44,39 +29,37 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 2.55,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.03,
+          "precip_probability_pct": 72,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 50.0,
-          "low_temp_f": 44.0,
+          "high_temp_f": 48.0,
+          "low_temp_f": 37.0,
           "high_apparent_temp_f": 43.0,
-          "low_apparent_temp_f": 36.0,
-          "max_wind_mph": 28.8,
-          "max_wind_gust_mph": 51.8,
-          "thunder_probability_pct": 6,
+          "low_apparent_temp_f": 28.0,
+          "max_wind_mph": 17.3,
+          "max_wind_gust_mph": 32.2,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "moderate rain",
-            "heavy rain"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 47,
+          "us_aqi": 25,
           "category": "Good",
-          "aqi_24h_max": 51,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 3.7,
-          "pm10": 4.7,
-          "ozone": 57.0,
-          "nitrogen_dioxide": 11.3,
-          "observed_at": "2026-12-28T11:00",
+          "aqi_24h_max": 29,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 1.6,
+          "pm10": 1.7,
+          "ozone": 51.0,
+          "nitrogen_dioxide": 5.0,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -86,17 +69,32 @@
       "name": "New Castle County",
       "state": "DE",
       "alerts": {
-        "weather": [
+        "weather": [],
+        "protest": [],
+        "utility_outage": [
           {
-            "event": "Heavy Precipitation Forecast",
-            "headline": "~1.6\" rain expected in next 24h",
-            "severity": "Moderate",
-            "source": "nws_forecast",
-            "url": "https://forecast.weather.gov/MapClick.php?lat=39.5759&lon=-75.6441"
+            "title": "Nor'easter leaves damage, flooding and power outages across Philadelphia, Pa., NJ, Del.",
+            "url": "https://6abc.com/post/noreaster-leaves-damage-flooding-power-outages-philadelphia-pa-nj-del/20203382/",
+            "domain": "6abc.com",
+            "seendate": "20261229090000",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://6abc.com/post/noreaster-leaves-damage-flooding-power-outages-philadelphia-pa-nj-del/20203382/",
+                "domain": "6abc.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
           }
         ],
-        "protest": [],
-        "utility_outage": [],
         "transit_disruption": [],
         "service_provider_outage": [],
         "hazmat_incident": [],
@@ -115,36 +113,34 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 1.58,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.02,
+          "precip_probability_pct": 71,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
           "high_temp_f": 48.0,
-          "low_temp_f": 43.0,
-          "high_apparent_temp_f": 42.0,
-          "low_apparent_temp_f": 35.0,
-          "max_wind_mph": 26.5,
-          "max_wind_gust_mph": 49.5,
-          "thunder_probability_pct": 3,
+          "low_temp_f": 37.0,
+          "high_apparent_temp_f": 44.0,
+          "low_apparent_temp_f": 29.0,
+          "max_wind_mph": 16.1,
+          "max_wind_gust_mph": 28.8,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "moderate rain",
-            "heavy rain"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 55,
-          "category": "Moderate",
-          "aqi_24h_max": 57,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 4.8,
-          "pm10": 5.4,
-          "ozone": 42.0,
-          "nitrogen_dioxide": 18.3,
-          "observed_at": "2026-12-28T11:00",
+          "us_aqi": 24,
+          "category": "Good",
+          "aqi_24h_max": 41,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 2.1,
+          "pm10": 2.2,
+          "ozone": 49.0,
+          "nitrogen_dioxide": 7.1,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -154,36 +150,7 @@
       "name": "Sussex County",
       "state": "DE",
       "alerts": {
-        "weather": [
-          {
-            "event": "High Wind Warning",
-            "headline": "High Wind Warning issued December 28 at 6:03AM EST until December 28 at 7:00PM EST by NWS Mount Holly NJ",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-28T06:03:00-05:00",
-            "expires": "2026-12-28T19:00:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82be612fc2516dd811edc7595dcaf8ec88142438.001.2",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82be612fc2516dd811edc7595dcaf8ec88142438.001.2"
-            ],
-            "count": 1
-          },
-          {
-            "event": "Coastal Flood Warning",
-            "headline": "Coastal Flood Warning issued December 28 at 4:10AM EST until December 28 at 5:00PM EST by NWS Mount Holly NJ",
-            "severity": "Severe",
-            "urgency": "Expected",
-            "effective": "2026-12-28T04:10:00-05:00",
-            "expires": "2026-12-28T17:00:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.004.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.026c086e996e0925da1caf489ab5772793755010.004.1"
-            ],
-            "count": 1
-          }
-        ],
+        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -201,39 +168,37 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 2,
+      "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 2.96,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.01,
+          "precip_probability_pct": 66,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 52.0,
-          "low_temp_f": 43.0,
-          "high_apparent_temp_f": 52.0,
-          "low_apparent_temp_f": 35.0,
-          "max_wind_mph": 28.8,
-          "max_wind_gust_mph": 52.9,
-          "thunder_probability_pct": 10,
+          "high_temp_f": 48.0,
+          "low_temp_f": 37.0,
+          "high_apparent_temp_f": 44.0,
+          "low_apparent_temp_f": 29.0,
+          "max_wind_mph": 17.3,
+          "max_wind_gust_mph": 34.5,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "moderate rain",
-            "heavy rain"
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 45,
+          "us_aqi": 26,
           "category": "Good",
-          "aqi_24h_max": 49,
+          "aqi_24h_max": 31,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 3.7,
-          "pm10": 5.7,
-          "ozone": 86.0,
-          "nitrogen_dioxide": 1.3,
-          "observed_at": "2026-12-28T11:00",
+          "pm2_5": 1.2,
+          "pm10": 1.3,
+          "ozone": 54.0,
+          "nitrogen_dioxide": 4.3,
+          "observed_at": "2026-12-29T13:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
