@@ -9,31 +9,35 @@
   },
   "alerts": {
     "weather": [],
-    "protest": [],
-    "utility_outage": [
+    "protest": [
       {
-        "title": "JCP&L power outage: 55,467 out in New Jersey, restoration tracker",
-        "url": "https://www.el-balad.com/17080616",
-        "domain": "el-balad.com",
-        "seendate": "20261228224500",
+        "title": "US strikes on Cuba draw mixed reactions in NJ and spark protest march in Times Square",
+        "url": "https://www.fox29.com/news/us-strikes-cuba-draw-mixed-reactions-nj-spark-protest-march-times-square",
+        "domain": "fox29.com",
+        "seendate": "20261229194500",
         "is_new": false,
         "sources": [
           {
-            "url": "https://www.el-balad.com/17080616",
-            "domain": "el-balad.com"
+            "url": "https://www.fox29.com/news/us-strikes-cuba-draw-mixed-reactions-nj-spark-protest-march-times-square",
+            "domain": "fox29.com"
+          },
+          {
+            "url": "https://www.fox5ny.com/news/us-strikes-cuba-draw-mixed-reactions-nj-spark-protest-march-times-square",
+            "domain": "fox5ny.com"
           }
         ],
-        "llm_verified": false,
-        "subtype": null,
-        "target_type": "unknown",
+        "llm_verified": true,
+        "subtype": "march",
+        "target_type": "public_space",
         "financial_institution": false,
-        "violent": null,
+        "violent": false,
         "fatalities": null,
         "injuries": null,
         "arrest": null,
-        "event_date": null
+        "event_date": "2026-12-29"
       }
     ],
+    "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
@@ -45,45 +49,39 @@
     "wildfires": [],
     "transit": [],
     "amtrak": [],
-    "aviation": [],
+    "aviation": [
+      {
+        "kind": "airport_closure",
+        "code": "LGA",
+        "name": "LaGuardia",
+        "city": "New York",
+        "state": "NY",
+        "reason": "!LGA 12/393 LGA AD AP CLSD 2612300656-2612301100",
+        "start": "Dec 30 at 06:56 UTC.",
+        "reopen": "Dec 30 at 11:00 UTC.",
+        "source": "FAA NAS Status",
+        "url": "https://nasstatus.faa.gov/"
+      }
+    ],
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 2,
   "conditions": {
-    "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 71,
-      "snow_in_24h": 0.0,
-      "ice_in_24h": 0.0,
-      "high_temp_f": 46.0,
-      "low_temp_f": 39.0,
-      "high_apparent_temp_f": 41.0,
-      "low_apparent_temp_f": 33.0,
-      "max_wind_mph": 15.0,
-      "max_wind_gust_mph": 27.6,
-      "thunder_probability_pct": 1,
-      "lightning_activity_level": null,
-      "weather": [
-        "light rain",
-        "light snow"
-      ],
-      "window": "next 24h",
-      "source": "nws_gridpoint"
-    },
+    "forecast": null,
     "air_quality": {
-      "us_aqi": 23,
+      "us_aqi": 30,
       "category": "Good",
-      "aqi_24h_max": 52,
-      "aqi_24h_max_category": "Moderate",
-      "pm2_5": 4.0,
+      "aqi_24h_max": 35,
+      "aqi_24h_max_category": "Good",
+      "pm2_5": 3.8,
       "pm10": 4.0,
-      "ozone": 32.0,
-      "nitrogen_dioxide": 29.5,
-      "observed_at": "2026-12-29T13:00",
+      "ozone": 30.0,
+      "nitrogen_dioxide": 30.9,
+      "observed_at": "2026-12-30T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T14:40:27.165514+00:00"
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T10:08:01.432085+00:00"
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-29T14:40:27.165514+00:00",
-  "date": "2026-12-29",
+  "generated_at": "2026-12-30T10:08:01.432085+00:00",
+  "date": "2026-12-30",
   "borough": "Staten Island",
   "slug": "staten-island",
   "fips": "36085",
@@ -21,42 +21,36 @@
     "wildfires": [],
     "transit": [],
     "amtrak": [],
-    "aviation": [],
+    "aviation": [
+      {
+        "kind": "airport_closure",
+        "code": "LGA",
+        "name": "LaGuardia",
+        "city": "New York",
+        "state": "NY",
+        "reason": "!LGA 12/393 LGA AD AP CLSD 2612300656-2612301100",
+        "start": "Dec 30 at 06:56 UTC.",
+        "reopen": "Dec 30 at 11:00 UTC.",
+        "source": "FAA NAS Status",
+        "url": "https://nasstatus.faa.gov/"
+      }
+    ],
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
-    "forecast": {
-      "precip_in_24h": 0.01,
-      "precip_probability_pct": 72,
-      "snow_in_24h": 0.02,
-      "ice_in_24h": 0.0,
-      "high_temp_f": 47.0,
-      "low_temp_f": 38.0,
-      "high_apparent_temp_f": 41.0,
-      "low_apparent_temp_f": 32.0,
-      "max_wind_mph": 16.1,
-      "max_wind_gust_mph": 28.8,
-      "thunder_probability_pct": 1,
-      "lightning_activity_level": null,
-      "weather": [
-        "light rain",
-        "light snow"
-      ],
-      "window": "next 24h",
-      "source": "nws_gridpoint"
-    },
+    "forecast": null,
     "air_quality": {
-      "us_aqi": 24,
+      "us_aqi": 27,
       "category": "Good",
-      "aqi_24h_max": 43,
+      "aqi_24h_max": 31,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 3.3,
-      "pm10": 3.3,
-      "ozone": 38.0,
-      "nitrogen_dioxide": 21.7,
-      "observed_at": "2026-12-29T13:00",
+      "pm2_5": 3.8,
+      "pm10": 3.9,
+      "ozone": 39.0,
+      "nitrogen_dioxide": 23.2,
+      "observed_at": "2026-12-30T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },

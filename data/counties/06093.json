@@ -10,59 +10,96 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 29 at 2:51AM PST until January 1 at 4:00AM PST by NWS Medford OR",
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 29 at 6:57PM PST until December 30 at 7:00AM PST by NWS Medford OR",
         "severity": "Severe",
         "urgency": "Expected",
-        "effective": "2026-12-29T02:51:00-08:00",
-        "expires": "2026-12-29T15:00:00-08:00",
+        "effective": "2026-12-29T18:57:00-08:00",
+        "expires": "2026-12-30T05:00:00-08:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.948bb47ea254758ee5d1de47e96d570c23de376b.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2e431ff78ec86cd45f3ec33cffaf6fd5e30e0edf.002.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.948bb47ea254758ee5d1de47e96d570c23de376b.001.1",
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.948bb47ea254758ee5d1de47e96d570c23de376b.002.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2e431ff78ec86cd45f3ec33cffaf6fd5e30e0edf.002.1"
+        ],
+        "count": 1
+      },
+      {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 29 at 10:26AM PST until January 1 at 4:00AM PST by NWS Medford OR",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-29T10:26:00-08:00",
+        "expires": "2026-12-30T04:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a78dcf2ee869e73befc7b41b1ae67e3869a247bc.002.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a78dcf2ee869e73befc7b41b1ae67e3869a247bc.002.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a78dcf2ee869e73befc7b41b1ae67e3869a247bc.001.1"
         ],
         "count": 2
       },
       {
-        "event": "High Wind Warning",
-        "headline": "High Wind Warning issued December 29 at 2:07AM PST until December 30 at 7:00AM PST by NWS Medford OR",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-29T02:07:00-08:00",
-        "expires": "2026-12-29T11:00:00-08:00",
+        "event": "Avalanche Warning",
+        "headline": "Avalanche Warning issued December 29 at 6:00AM PST by NWS Medford OR",
+        "severity": "Unknown",
+        "urgency": "Unknown",
+        "effective": "2026-12-29T06:00:00-08:00",
+        "expires": "2026-12-30T06:00:00-08:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.833e0c2920e329479dd8b6a0bae4e660784ba4a4.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.17c899ac0535450c21ab195afa913d2ece26c497.001.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.833e0c2920e329479dd8b6a0bae4e660784ba4a4.001.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.17c899ac0535450c21ab195afa913d2ece26c497.001.1"
         ],
         "count": 1
       }
     ],
     "protest": [],
-    "utility_outage": [],
+    "utility_outage": [
+      {
+        "title": "PG&E warns of power outages in Sacramento and Central Coast",
+        "url": "https://nypost.com/2026/12/29/us-news/pge-warns-of-power-outages-in-sacramento-and-central-coast/",
+        "domain": "nypost.com",
+        "seendate": "20261229203000",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://nypost.com/2026/12/29/us-news/pge-warns-of-power-outages-in-sacramento-and-central-coast/",
+            "domain": "nypost.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "power_outage",
+        "target_type": "other",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-29"
+      }
+    ],
     "transit_disruption": [
       {
         "title": "Train derailed in California wind: 12 cars blown off Hotlum Trestle",
         "url": "https://www.el-balad.com/17080846",
         "domain": "el-balad.com",
         "seendate": "20261229111500",
-        "is_new": true,
+        "is_new": false,
         "sources": [
           {
             "url": "https://www.el-balad.com/17080846",
             "domain": "el-balad.com"
           }
         ],
-        "llm_verified": false,
-        "subtype": null,
-        "target_type": "unknown",
+        "llm_verified": true,
+        "subtype": "derailment",
+        "target_type": "transportation",
         "financial_institution": false,
-        "violent": null,
+        "violent": false,
         "fatalities": null,
         "injuries": null,
         "arrest": null,
-        "event_date": null
+        "event_date": "2026-12-29"
       }
     ],
     "service_provider_outage": [],
@@ -79,46 +116,45 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 3,
+  "alert_count": 5,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 2.85,
+      "precip_in_24h": 1.36,
       "precip_probability_pct": 100,
-      "snow_in_24h": 27.73,
+      "snow_in_24h": 13.4,
       "ice_in_24h": 0.0,
       "high_temp_f": 41.0,
-      "low_temp_f": 24.0,
-      "high_apparent_temp_f": 31.0,
-      "low_apparent_temp_f": 10.0,
-      "max_wind_mph": 39.1,
-      "max_wind_gust_mph": 61.0,
-      "thunder_probability_pct": 10,
+      "low_temp_f": 22.0,
+      "high_apparent_temp_f": 33.0,
+      "low_apparent_temp_f": 7.0,
+      "max_wind_mph": 29.9,
+      "max_wind_gust_mph": 55.2,
+      "thunder_probability_pct": 15,
       "lightning_activity_level": null,
       "weather": [
         "light rain",
-        "moderate rain",
         "light snow",
+        "heavy snow",
         "moderate snow",
-        "light snow showers",
         "moderate snow showers",
-        "heavy snow showers"
+        "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 37,
+      "us_aqi": 36,
       "category": "Good",
-      "aqi_24h_max": 38,
+      "aqi_24h_max": 39,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.1,
-      "pm10": 0.1,
-      "ozone": 80.0,
-      "nitrogen_dioxide": 2.1,
-      "observed_at": "2026-12-29T13:00",
+      "pm2_5": 0.6,
+      "pm10": 0.6,
+      "ozone": 70.0,
+      "nitrogen_dioxide": 4.7,
+      "observed_at": "2026-12-30T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T14:40:27.165514+00:00"
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T10:08:01.432085+00:00"
 }

@@ -1,10 +1,10 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-29T14:40:27.165514+00:00",
-  "date": "2026-12-29",
+  "generated_at": "2026-12-30T10:08:01.432085+00:00",
+  "date": "2026-12-30",
   "state": "MA",
   "counties_total": 14,
-  "counties_with_alerts": 10,
+  "counties_with_alerts": 12,
   "counties": {
     "25001": {
       "fips": "25001",
@@ -19,22 +19,22 @@
             "url": "https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-leaving-at-least-3-dead-and-700000-without-power-104220702.html",
             "domain": "yahoo.com",
             "seendate": "20261229133000",
-            "is_new": true,
+            "is_new": false,
             "sources": [
               {
                 "url": "https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-leaving-at-least-3-dead-and-700000-without-power-104220702.html",
                 "domain": "yahoo.com"
               }
             ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
             "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
+            "violent": false,
+            "fatalities": 3,
             "injuries": null,
             "arrest": null,
-            "event_date": null
+            "event_date": "2026-12-29"
           }
         ],
         "transit_disruption": [],
@@ -55,35 +55,35 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.07,
-          "precip_probability_pct": 61,
+          "precip_in_24h": 0.03,
+          "precip_probability_pct": 62,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 52.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 52.0,
-          "low_apparent_temp_f": 29.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 27.6,
-          "thunder_probability_pct": 8,
+          "high_temp_f": 40.0,
+          "low_temp_f": 25.0,
+          "high_apparent_temp_f": 40.0,
+          "low_apparent_temp_f": 18.0,
+          "max_wind_mph": 11.5,
+          "max_wind_gust_mph": 21.9,
+          "thunder_probability_pct": 5,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "fog"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 35,
+          "us_aqi": 29,
           "category": "Good",
-          "aqi_24h_max": 51,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 1.9,
-          "pm10": 2.6,
-          "ozone": 61.0,
-          "nitrogen_dioxide": 5.8,
-          "observed_at": "2026-12-29T13:00",
+          "aqi_24h_max": 31,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 2.5,
+          "pm10": 3.0,
+          "ozone": 62.0,
+          "nitrogen_dioxide": 5.4,
+          "observed_at": "2026-12-30T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -96,26 +96,48 @@
         "weather": [],
         "protest": [
           {
-            "title": "As Cuban Americans process U.S. strikes, Pittsfielders organize vigil",
-            "url": "https://www.wamc.org/news/2026-12-28/as-cuban-americans-process-u-s-strikes-pittsfielders-organize-vigil",
-            "domain": "wamc.org",
-            "seendate": "20261228223000",
+            "title": "'This is not a surprise, it is a pattern': protesters speak out against US strikes on Cuba",
+            "url": "https://atholdailynews.com/2026/12/29/this-is-not-a-surprise-it-is-a-pattern-protesters-speak-out-against-us-strikes-on-cuba/",
+            "domain": "atholdailynews.com",
+            "seendate": "20261229211500",
             "is_new": false,
             "sources": [
               {
-                "url": "https://www.wamc.org/news/2026-12-28/as-cuban-americans-process-u-s-strikes-pittsfielders-organize-vigil",
-                "domain": "wamc.org"
+                "url": "https://atholdailynews.com/2026/12/29/this-is-not-a-surprise-it-is-a-pattern-protesters-speak-out-against-us-strikes-on-cuba/",
+                "domain": "atholdailynews.com"
               }
             ],
             "llm_verified": true,
-            "subtype": "vigil",
-            "target_type": "public_space",
+            "subtype": "demonstration",
+            "target_type": "government",
             "financial_institution": false,
             "violent": false,
             "fatalities": null,
             "injuries": null,
             "arrest": null,
-            "event_date": "2026-12-28"
+            "event_date": "2026-12-29"
+          },
+          {
+            "title": "'This is not a surprise, it is a pattern': Greenfield protesters speak out against US strikes on Cuba",
+            "url": "https://recorder.com/2026/12/29/greenfield-protest-cuba-strikes/",
+            "domain": "recorder.com",
+            "seendate": "20261230004500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://recorder.com/2026/12/29/greenfield-protest-cuba-strikes/",
+                "domain": "recorder.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "government",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
           }
         ],
         "utility_outage": [],
@@ -134,38 +156,38 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 1,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.14,
-          "precip_probability_pct": 83,
-          "snow_in_24h": 0.6,
+          "precip_in_24h": 0.06,
+          "precip_probability_pct": 53,
+          "snow_in_24h": 0.8,
           "ice_in_24h": 0.0,
-          "high_temp_f": 32.0,
-          "low_temp_f": 28.0,
-          "high_apparent_temp_f": 22.0,
-          "low_apparent_temp_f": 19.0,
-          "max_wind_mph": 17.3,
-          "max_wind_gust_mph": 31.1,
-          "thunder_probability_pct": 1,
+          "high_temp_f": 29.0,
+          "low_temp_f": 24.0,
+          "high_apparent_temp_f": 20.0,
+          "low_apparent_temp_f": 11.0,
+          "max_wind_mph": 16.1,
+          "max_wind_gust_mph": 29.9,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
             "light snow",
-            "light rain"
+            "light snow showers"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 32,
+          "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 34,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.8,
-          "pm10": 0.8,
-          "ozone": 68.0,
-          "nitrogen_dioxide": 3.0,
-          "observed_at": "2026-12-29T13:00",
+          "pm2_5": 1.2,
+          "pm10": 1.3,
+          "ozone": 69.0,
+          "nitrogen_dioxide": 2.5,
+          "observed_at": "2026-12-30T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -178,18 +200,17 @@
         "weather": [
           {
             "event": "Flood Warning",
-            "headline": "Flood Warning issued December 29 at 8:18AM EST until December 29 at 5:15PM EST by NWS Boston/Norton MA",
+            "headline": "Flood Warning issued December 29 at 11:33PM EST by NWS Boston/Norton MA",
             "severity": "Severe",
             "urgency": "Immediate",
-            "effective": "2026-12-29T07:48:00-05:00",
-            "expires": "2026-12-29T20:00:00-05:00",
+            "effective": "2026-12-29T23:33:00-05:00",
+            "expires": "2026-12-30T14:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c3ef0de1a53d5c357152be881c616799cd20733.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99caf46be2dc9525cf0e951d1ea7d4dd145813ab.003.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c3ef0de1a53d5c357152be881c616799cd20733.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.010.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99caf46be2dc9525cf0e951d1ea7d4dd145813ab.003.1"
             ],
-            "count": 2
+            "count": 1
           }
         ],
         "protest": [],
@@ -212,35 +233,35 @@
       "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.13,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
+          "precip_in_24h": 0.04,
+          "precip_probability_pct": 56,
+          "snow_in_24h": 0.4,
           "ice_in_24h": 0.0,
-          "high_temp_f": 51.0,
-          "low_temp_f": 35.0,
-          "high_apparent_temp_f": 51.0,
-          "low_apparent_temp_f": 32.0,
-          "max_wind_mph": 12.7,
-          "max_wind_gust_mph": 24.2,
-          "thunder_probability_pct": 10,
+          "high_temp_f": 38.0,
+          "low_temp_f": 28.0,
+          "high_apparent_temp_f": 35.0,
+          "low_apparent_temp_f": 23.0,
+          "max_wind_mph": 11.5,
+          "max_wind_gust_mph": 20.7,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "fog"
+            "light snow",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 26,
+          "us_aqi": 19,
           "category": "Good",
-          "aqi_24h_max": 43,
+          "aqi_24h_max": 31,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.8,
-          "pm10": 1.9,
-          "ozone": 55.0,
-          "nitrogen_dioxide": 9.1,
-          "observed_at": "2026-12-29T13:00",
+          "pm2_5": 4.7,
+          "pm10": 4.8,
+          "ozone": 44.0,
+          "nitrogen_dioxide": 15.4,
+          "observed_at": "2026-12-30T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -271,35 +292,35 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.08,
-          "precip_probability_pct": 64,
-          "snow_in_24h": 0.0,
+          "precip_in_24h": 0.05,
+          "precip_probability_pct": 63,
+          "snow_in_24h": 0.2,
           "ice_in_24h": 0.0,
-          "high_temp_f": 51.0,
-          "low_temp_f": 40.0,
-          "high_apparent_temp_f": 51.0,
-          "low_apparent_temp_f": 33.0,
-          "max_wind_mph": 19.6,
-          "max_wind_gust_mph": 29.9,
-          "thunder_probability_pct": 9,
+          "high_temp_f": 40.0,
+          "low_temp_f": 30.0,
+          "high_apparent_temp_f": 40.0,
+          "low_apparent_temp_f": 21.0,
+          "max_wind_mph": 15.0,
+          "max_wind_gust_mph": 21.9,
+          "thunder_probability_pct": 4,
           "lightning_activity_level": null,
           "weather": [
             "light rain",
-            "fog"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 36,
+          "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 48,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 1.3,
-          "pm10": 2.0,
-          "ozone": 64.0,
-          "nitrogen_dioxide": 2.3,
-          "observed_at": "2026-12-29T13:00",
+          "pm2_5": 2.8,
+          "pm10": 3.2,
+          "ozone": 61.0,
+          "nitrogen_dioxide": 5.6,
+          "observed_at": "2026-12-30T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -312,227 +333,43 @@
         "weather": [
           {
             "event": "Flood Warning",
-            "headline": "Flood Warning issued December 29 at 7:48AM EST until December 31 at 7:00AM EST by NWS Boston/Norton MA",
+            "headline": "Flood Warning issued December 29 at 11:41PM EST until January 1 at 1:00AM EST by NWS Boston/Norton MA",
             "severity": "Severe",
             "urgency": "Immediate",
-            "effective": "2026-12-29T07:48:00-05:00",
-            "expires": "2026-12-29T20:00:00-05:00",
+            "effective": "2026-12-29T23:25:00-05:00",
+            "expires": "2026-12-30T14:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.003.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5ef98ca922ec1207beea88990228902134b95c97.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.003.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5ef98ca922ec1207beea88990228902134b95c97.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7f2e813eccaa0ba568b3ac07cb275bc2ae8beaec.001.1"
             ],
-            "count": 1
+            "count": 2
           }
         ],
         "protest": [],
         "utility_outage": [
           {
-            "title": "National Grid power outage: 91,699 out in Massachusetts, tracker",
-            "url": "https://www.el-balad.com/17080610",
-            "domain": "el-balad.com",
-            "seendate": "20261228224500",
+            "title": "Almost 100,000 Mass. customers without power as crews continue cleanup from massive storm",
+            "url": "https://www.boston.com/weather/local-news/2026/12/29/almost-100000-mass-customers-without-power-as-crews-continue-cleanup-from-massive-storm/",
+            "domain": "boston.com",
+            "seendate": "20261229180000",
             "is_new": false,
             "sources": [
               {
-                "url": "https://www.el-balad.com/17080610",
-                "domain": "el-balad.com"
+                "url": "https://www.boston.com/weather/local-news/2026/12/29/almost-100000-mass-customers-without-power-as-crews-continue-cleanup-from-massive-storm/",
+                "domain": "boston.com"
               }
             ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
             "financial_institution": false,
-            "violent": null,
+            "violent": false,
             "fatalities": null,
             "injuries": null,
             "arrest": null,
-            "event_date": null
-          },
-          {
-            "title": "JCP&L power outage: 55,467 out in New Jersey, restoration tracker",
-            "url": "https://www.el-balad.com/17080616",
-            "domain": "el-balad.com",
-            "seendate": "20261228224500",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://www.el-balad.com/17080616",
-                "domain": "el-balad.com"
-              }
-            ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
-            "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": null
-          }
-        ],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 3,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.32,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 50.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 48.0,
-          "low_apparent_temp_f": 28.0,
-          "max_wind_mph": 12.7,
-          "max_wind_gust_mph": 31.1,
-          "thunder_probability_pct": 13,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "fog"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 33,
-          "category": "Good",
-          "aqi_24h_max": 49,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 1.6,
-          "pm10": 1.6,
-          "ozone": 68.0,
-          "nitrogen_dioxide": 4.7,
-          "observed_at": "2026-12-29T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "25011": {
-      "fips": "25011",
-      "name": "Franklin County",
-      "state": "MA",
-      "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 0,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.13,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
-          "low_temp_f": 31.0,
-          "high_apparent_temp_f": 39.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 10.4,
-          "max_wind_gust_mph": 26.5,
-          "thunder_probability_pct": 3,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "fog"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 30,
-          "category": "Good",
-          "aqi_24h_max": 46,
-          "aqi_24h_max_category": "Good",
-          "pm2_5": 0.8,
-          "pm10": 0.8,
-          "ozone": 67.0,
-          "nitrogen_dioxide": 3.8,
-          "observed_at": "2026-12-29T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "25013": {
-      "fips": "25013",
-      "name": "Hampden County",
-      "state": "MA",
-      "alerts": {
-        "weather": [],
-        "protest": [],
-        "utility_outage": [
-          {
-            "title": "Thousands without power as Nor'easter brings wind, rain to Western Mass.",
-            "url": "https://www.westernmassnews.com/2026/12/28/thousands-without-power-noreaster-brings-wind-rain-western-mass/",
-            "domain": "westernmassnews.com",
-            "seendate": "20261228233000",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://www.westernmassnews.com/2026/12/28/thousands-without-power-noreaster-brings-wind-rain-western-mass/",
-                "domain": "westernmassnews.com"
-              }
-            ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
-            "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": null
-          },
-          {
-            "title": "National Grid power outage: 91,699 out in Massachusetts, tracker",
-            "url": "https://www.el-balad.com/17080610",
-            "domain": "el-balad.com",
-            "seendate": "20261228224500",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://www.el-balad.com/17080610",
-                "domain": "el-balad.com"
-              }
-            ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
-            "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": null
+            "event_date": "2026-12-29"
           }
         ],
         "transit_disruption": [],
@@ -553,42 +390,167 @@
       "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.06,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 42,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 42.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 40.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 17.3,
-          "max_wind_gust_mph": 32.2,
-          "thunder_probability_pct": 5,
+          "high_temp_f": 36.0,
+          "low_temp_f": 27.0,
+          "high_apparent_temp_f": 34.0,
+          "low_apparent_temp_f": 20.0,
+          "max_wind_mph": 12.7,
+          "max_wind_gust_mph": 23.0,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "fog"
+            "light snow",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 30,
+          "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 49,
+          "aqi_24h_max": 32,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.8,
-          "pm10": 0.8,
+          "pm2_5": 1.2,
+          "pm10": 1.2,
           "ozone": 66.0,
           "nitrogen_dioxide": 3.5,
-          "observed_at": "2026-12-29T13:00",
+          "observed_at": "2026-12-30T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
     },
-    "25015": {
-      "fips": "25015",
-      "name": "Hampshire County",
+    "25011": {
+      "fips": "25011",
+      "name": "Franklin County",
+      "state": "MA",
+      "alerts": {
+        "weather": [],
+        "protest": [
+          {
+            "title": "'This is not a surprise, it is a pattern': protesters speak out against US strikes on Cuba",
+            "url": "https://atholdailynews.com/2026/12/29/this-is-not-a-surprise-it-is-a-pattern-protesters-speak-out-against-us-strikes-on-cuba/",
+            "domain": "atholdailynews.com",
+            "seendate": "20261229211500",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://atholdailynews.com/2026/12/29/this-is-not-a-surprise-it-is-a-pattern-protesters-speak-out-against-us-strikes-on-cuba/",
+                "domain": "atholdailynews.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "government",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          },
+          {
+            "title": "'Hands off' Cuba, protesters at Northampton rally say - Daily Hampshire Gazette",
+            "url": "https://gazettenet.com/2026/12/29/hands-off-cuba-protesters-at-northampton-rally-say/",
+            "domain": "gazettenet.com",
+            "seendate": "20261229210000",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://gazettenet.com/2026/12/29/hands-off-cuba-protesters-at-northampton-rally-say/",
+                "domain": "gazettenet.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "rally",
+            "target_type": "public_space",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          },
+          {
+            "title": "'This is not a surprise, it is a pattern': Greenfield protesters speak out against US strikes on Cuba",
+            "url": "https://recorder.com/2026/12/29/greenfield-protest-cuba-strikes/",
+            "domain": "recorder.com",
+            "seendate": "20261230004500",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://recorder.com/2026/12/29/greenfield-protest-cuba-strikes/",
+                "domain": "recorder.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "government",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          }
+        ],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 3,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 0.02,
+          "precip_probability_pct": 52,
+          "snow_in_24h": 0.1,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 32.0,
+          "low_temp_f": 26.0,
+          "high_apparent_temp_f": 32.0,
+          "low_apparent_temp_f": 20.0,
+          "max_wind_mph": 8.1,
+          "max_wind_gust_mph": 17.3,
+          "thunder_probability_pct": 1,
+          "lightning_activity_level": null,
+          "weather": [
+            "light snow"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 29,
+          "category": "Good",
+          "aqi_24h_max": 33,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 1.0,
+          "pm10": 1.1,
+          "ozone": 68.0,
+          "nitrogen_dioxide": 3.1,
+          "observed_at": "2026-12-30T09:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "25013": {
+      "fips": "25013",
+      "name": "Hampden County",
       "state": "MA",
       "alerts": {
         "weather": [],
@@ -612,21 +574,101 @@
       "alert_count": 0,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.13,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 45,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 41.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 41.0,
-          "low_apparent_temp_f": 29.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 32.2,
-          "thunder_probability_pct": 4,
+          "high_temp_f": 36.0,
+          "low_temp_f": 27.0,
+          "high_apparent_temp_f": 31.0,
+          "low_apparent_temp_f": 21.0,
+          "max_wind_mph": 11.5,
+          "max_wind_gust_mph": 21.9,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "fog"
+            "light snow"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 27,
+          "category": "Good",
+          "aqi_24h_max": 32,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 1.7,
+          "pm10": 1.7,
+          "ozone": 65.0,
+          "nitrogen_dioxide": 3.7,
+          "observed_at": "2026-12-30T09:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "25015": {
+      "fips": "25015",
+      "name": "Hampshire County",
+      "state": "MA",
+      "alerts": {
+        "weather": [],
+        "protest": [
+          {
+            "title": "'Hands off' Cuba, protesters at Northampton rally say - Daily Hampshire Gazette",
+            "url": "https://gazettenet.com/2026/12/29/hands-off-cuba-protesters-at-northampton-rally-say/",
+            "domain": "gazettenet.com",
+            "seendate": "20261229210000",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://gazettenet.com/2026/12/29/hands-off-cuba-protesters-at-northampton-rally-say/",
+                "domain": "gazettenet.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "rally",
+            "target_type": "public_space",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          }
+        ],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 49,
+          "snow_in_24h": 0.1,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 35.0,
+          "low_temp_f": 27.0,
+          "high_apparent_temp_f": 31.0,
+          "low_apparent_temp_f": 22.0,
+          "max_wind_mph": 11.5,
+          "max_wind_gust_mph": 20.7,
+          "thunder_probability_pct": 1,
+          "lightning_activity_level": null,
+          "weather": [
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
@@ -634,13 +676,13 @@
         "air_quality": {
           "us_aqi": 31,
           "category": "Good",
-          "aqi_24h_max": 35,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.5,
-          "pm10": 0.5,
-          "ozone": 69.0,
-          "nitrogen_dioxide": 2.3,
-          "observed_at": "2026-12-29T13:00",
+          "pm2_5": 0.9,
+          "pm10": 1.0,
+          "ozone": 70.0,
+          "nitrogen_dioxide": 2.2,
+          "observed_at": "2026-12-30T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -653,128 +695,23 @@
         "weather": [
           {
             "event": "Flood Warning",
-            "headline": "Flood Warning issued December 29 at 8:18AM EST until December 29 at 5:15PM EST by NWS Boston/Norton MA",
+            "headline": "Flood Warning issued December 29 at 11:37PM EST by NWS Boston/Norton MA",
             "severity": "Severe",
             "urgency": "Immediate",
-            "effective": "2026-12-29T07:48:00-05:00",
-            "expires": "2026-12-29T20:00:00-05:00",
+            "effective": "2026-12-29T23:25:00-05:00",
+            "expires": "2026-12-30T14:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c3ef0de1a53d5c357152be881c616799cd20733.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e9fb0c97617e233940e4f292dbebd04ef541d1c7.002.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c3ef0de1a53d5c357152be881c616799cd20733.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.002.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.007.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.015.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.005.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e9fb0c97617e233940e4f292dbebd04ef541d1c7.002.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7f2e813eccaa0ba568b3ac07cb275bc2ae8beaec.002.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7f2e813eccaa0ba568b3ac07cb275bc2ae8beaec.003.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7f2e813eccaa0ba568b3ac07cb275bc2ae8beaec.004.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7f2e813eccaa0ba568b3ac07cb275bc2ae8beaec.001.1"
             ],
             "count": 5
           }
         ],
-        "protest": [],
-        "utility_outage": [
-          {
-            "title": "National Grid power outage: 91,699 out in Massachusetts, tracker",
-            "url": "https://www.el-balad.com/17080610",
-            "domain": "el-balad.com",
-            "seendate": "20261228224500",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://www.el-balad.com/17080610",
-                "domain": "el-balad.com"
-              }
-            ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
-            "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": null
-          },
-          {
-            "title": "US storm leaves 7,50,000 without power",
-            "url": "https://www.prokerala.com/news/articles/a1854727.html",
-            "domain": "prokerala.com",
-            "seendate": "20261229041500",
-            "is_new": true,
-            "sources": [
-              {
-                "url": "https://www.prokerala.com/news/articles/a1854727.html",
-                "domain": "prokerala.com"
-              }
-            ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
-            "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": null
-          }
-        ],
-        "transit_disruption": [],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 3,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.38,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 46.0,
-          "low_temp_f": 33.0,
-          "high_apparent_temp_f": 43.0,
-          "low_apparent_temp_f": 30.0,
-          "max_wind_mph": 10.4,
-          "max_wind_gust_mph": 24.2,
-          "thunder_probability_pct": 12,
-          "lightning_activity_level": null,
-          "weather": [
-            "moderate rain",
-            "fog",
-            "light rain"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 26,
-          "category": "Good",
-          "aqi_24h_max": 55,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 3.3,
-          "pm10": 3.3,
-          "ozone": 41.0,
-          "nitrogen_dioxide": 25.6,
-          "observed_at": "2026-12-29T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "25019": {
-      "fips": "25019",
-      "name": "Nantucket County",
-      "state": "MA",
-      "alerts": {
-        "weather": [],
         "protest": [],
         "utility_outage": [],
         "transit_disruption": [],
@@ -792,38 +729,118 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 0,
+      "alert_count": 1,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.01,
-          "precip_probability_pct": 48,
-          "snow_in_24h": 0.0,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 38,
+          "snow_in_24h": 0.2,
           "ice_in_24h": 0.0,
-          "high_temp_f": 53.0,
-          "low_temp_f": 43.0,
-          "high_apparent_temp_f": 53.0,
-          "low_apparent_temp_f": 35.0,
-          "max_wind_mph": 28.8,
-          "max_wind_gust_mph": 35.7,
-          "thunder_probability_pct": 7,
+          "high_temp_f": 35.0,
+          "low_temp_f": 27.0,
+          "high_apparent_temp_f": 32.0,
+          "low_apparent_temp_f": 22.0,
+          "max_wind_mph": 10.4,
+          "max_wind_gust_mph": 21.9,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "fog"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 46,
+          "us_aqi": 19,
           "category": "Good",
-          "aqi_24h_max": 53,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 3.4,
-          "pm10": 5.8,
-          "ozone": 64.0,
-          "nitrogen_dioxide": 2.0,
-          "observed_at": "2026-12-29T13:00",
+          "aqi_24h_max": 29,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 3.3,
+          "pm10": 3.4,
+          "ozone": 48.0,
+          "nitrogen_dioxide": 17.5,
+          "observed_at": "2026-12-30T09:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "25019": {
+      "fips": "25019",
+      "name": "Nantucket County",
+      "state": "MA",
+      "alerts": {
+        "weather": [],
+        "protest": [],
+        "utility_outage": [
+          {
+            "title": "Almost 100,000 Mass. customers without power as crews continue cleanup from massive storm",
+            "url": "https://www.boston.com/weather/local-news/2026/12/29/almost-100000-mass-customers-without-power-as-crews-continue-cleanup-from-massive-storm/",
+            "domain": "boston.com",
+            "seendate": "20261229180000",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.boston.com/weather/local-news/2026/12/29/almost-100000-mass-customers-without-power-as-crews-continue-cleanup-from-massive-storm/",
+                "domain": "boston.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          }
+        ],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 0.05,
+          "precip_probability_pct": 64,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 43.0,
+          "low_temp_f": 34.0,
+          "high_apparent_temp_f": 40.0,
+          "low_apparent_temp_f": 26.0,
+          "max_wind_mph": 18.4,
+          "max_wind_gust_mph": 23.0,
+          "thunder_probability_pct": 6,
+          "lightning_activity_level": null,
+          "weather": [
+            "light rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 31,
+          "category": "Good",
+          "aqi_24h_max": 35,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 2.1,
+          "pm10": 2.6,
+          "ozone": 63.0,
+          "nitrogen_dioxide": 3.9,
+          "observed_at": "2026-12-30T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -836,44 +853,117 @@
         "weather": [
           {
             "event": "Flood Warning",
-            "headline": "Flood Warning issued December 29 at 8:18AM EST until December 29 at 5:15PM EST by NWS Boston/Norton MA",
+            "headline": "Flood Warning issued December 29 at 11:37PM EST until December 31 at 1:00AM EST by NWS Boston/Norton MA",
             "severity": "Severe",
             "urgency": "Immediate",
-            "effective": "2026-12-29T07:48:00-05:00",
-            "expires": "2026-12-29T20:00:00-05:00",
+            "effective": "2026-12-29T23:37:00-05:00",
+            "expires": "2026-12-30T14:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c3ef0de1a53d5c357152be881c616799cd20733.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e9fb0c97617e233940e4f292dbebd04ef541d1c7.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c3ef0de1a53d5c357152be881c616799cd20733.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.006.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.007.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e9fb0c97617e233940e4f292dbebd04ef541d1c7.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e9fb0c97617e233940e4f292dbebd04ef541d1c7.002.1"
             ],
-            "count": 3
+            "count": 2
+          }
+        ],
+        "protest": [],
+        "utility_outage": [],
+        "transit_disruption": [],
+        "service_provider_outage": [],
+        "hazmat_incident": [],
+        "road_closure": [],
+        "bank_incident": [],
+        "workplace_violence": [],
+        "executive_threat": [],
+        "online_threat": [],
+        "wildfires": [],
+        "transit": [],
+        "amtrak": [],
+        "aviation": [],
+        "fema": [],
+        "disease": []
+      },
+      "alert_count": 1,
+      "conditions": {
+        "forecast": {
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 38,
+          "snow_in_24h": 0.0,
+          "ice_in_24h": 0.0,
+          "high_temp_f": 37.0,
+          "low_temp_f": 28.0,
+          "high_apparent_temp_f": 35.0,
+          "low_apparent_temp_f": 22.0,
+          "max_wind_mph": 10.4,
+          "max_wind_gust_mph": 20.7,
+          "thunder_probability_pct": 2,
+          "lightning_activity_level": null,
+          "weather": [
+            "light snow",
+            "light rain"
+          ],
+          "window": "next 24h",
+          "source": "nws_gridpoint"
+        },
+        "air_quality": {
+          "us_aqi": 19,
+          "category": "Good",
+          "aqi_24h_max": 30,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 5.2,
+          "pm10": 5.4,
+          "ozone": 45.0,
+          "nitrogen_dioxide": 19.9,
+          "observed_at": "2026-12-30T09:00",
+          "source": "Open-Meteo Air Quality (US EPA AQI)"
+        }
+      }
+    },
+    "25023": {
+      "fips": "25023",
+      "name": "Plymouth County",
+      "state": "MA",
+      "alerts": {
+        "weather": [
+          {
+            "event": "Flood Warning",
+            "headline": "Flood Warning issued December 29 at 11:33PM EST by NWS Boston/Norton MA",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "effective": "2026-12-29T23:33:00-05:00",
+            "expires": "2026-12-30T14:00:00-05:00",
+            "source": "nws_alert",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99caf46be2dc9525cf0e951d1ea7d4dd145813ab.003.1",
+            "urls": [
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99caf46be2dc9525cf0e951d1ea7d4dd145813ab.003.1"
+            ],
+            "count": 1
           }
         ],
         "protest": [],
         "utility_outage": [
           {
-            "title": "National Grid power outage: 91,699 out in Massachusetts, tracker",
-            "url": "https://www.el-balad.com/17080610",
-            "domain": "el-balad.com",
-            "seendate": "20261228224500",
+            "title": "Almost 100,000 Mass. customers without power as crews continue cleanup from massive storm",
+            "url": "https://www.boston.com/weather/local-news/2026/12/29/almost-100000-mass-customers-without-power-as-crews-continue-cleanup-from-massive-storm/",
+            "domain": "boston.com",
+            "seendate": "20261229180000",
             "is_new": false,
             "sources": [
               {
-                "url": "https://www.el-balad.com/17080610",
-                "domain": "el-balad.com"
+                "url": "https://www.boston.com/weather/local-news/2026/12/29/almost-100000-mass-customers-without-power-as-crews-continue-cleanup-from-massive-storm/",
+                "domain": "boston.com"
               }
             ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
             "financial_institution": false,
-            "violent": null,
+            "violent": false,
             "fatalities": null,
             "injuries": null,
             "arrest": null,
-            "event_date": null
+            "event_date": "2026-12-29"
           }
         ],
         "transit_disruption": [],
@@ -894,106 +984,238 @@
       "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.23,
-          "precip_probability_pct": 100,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 49,
           "snow_in_24h": 0.0,
           "ice_in_24h": 0.0,
-          "high_temp_f": 51.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 51.0,
-          "low_apparent_temp_f": 33.0,
+          "high_temp_f": 37.0,
+          "low_temp_f": 27.0,
+          "high_apparent_temp_f": 34.0,
+          "low_apparent_temp_f": 20.0,
           "max_wind_mph": 11.5,
-          "max_wind_gust_mph": 23.0,
-          "thunder_probability_pct": 12,
+          "max_wind_gust_mph": 20.7,
+          "thunder_probability_pct": 3,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "fog"
+            "light snow",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 28,
+          "us_aqi": 18,
           "category": "Good",
-          "aqi_24h_max": 55,
-          "aqi_24h_max_category": "Moderate",
-          "pm2_5": 3.1,
-          "pm10": 3.1,
-          "ozone": 51.0,
-          "nitrogen_dioxide": 14.9,
-          "observed_at": "2026-12-29T13:00",
+          "aqi_24h_max": 30,
+          "aqi_24h_max_category": "Good",
+          "pm2_5": 4.5,
+          "pm10": 4.7,
+          "ozone": 45.0,
+          "nitrogen_dioxide": 16.8,
+          "observed_at": "2026-12-30T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
     },
-    "25023": {
-      "fips": "25023",
-      "name": "Plymouth County",
+    "25025": {
+      "fips": "25025",
+      "name": "Suffolk County",
       "state": "MA",
       "alerts": {
         "weather": [
           {
             "event": "Flood Warning",
-            "headline": "Flood Warning issued December 29 at 8:18AM EST until December 29 at 5:15PM EST by NWS Boston/Norton MA",
+            "headline": "Flood Warning issued December 29 at 11:37PM EST until December 31 at 1:00AM EST by NWS Boston/Norton MA",
             "severity": "Severe",
             "urgency": "Immediate",
-            "effective": "2026-12-29T07:48:00-05:00",
-            "expires": "2026-12-29T20:00:00-05:00",
+            "effective": "2026-12-29T23:37:00-05:00",
+            "expires": "2026-12-30T14:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c3ef0de1a53d5c357152be881c616799cd20733.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e9fb0c97617e233940e4f292dbebd04ef541d1c7.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c3ef0de1a53d5c357152be881c616799cd20733.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.010.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e9fb0c97617e233940e4f292dbebd04ef541d1c7.001.1"
             ],
-            "count": 2
+            "count": 1
           }
         ],
-        "protest": [],
-        "utility_outage": [
+        "protest": [
           {
-            "title": "National Grid power outage: 91,699 out in Massachusetts, tracker",
-            "url": "https://www.el-balad.com/17080610",
-            "domain": "el-balad.com",
-            "seendate": "20261228224500",
+            "title": "'This is not a surprise, it is a pattern': protesters speak out against US strikes on Cuba",
+            "url": "https://atholdailynews.com/2026/12/29/this-is-not-a-surprise-it-is-a-pattern-protesters-speak-out-against-us-strikes-on-cuba/",
+            "domain": "atholdailynews.com",
+            "seendate": "20261229211500",
             "is_new": false,
             "sources": [
               {
-                "url": "https://www.el-balad.com/17080610",
-                "domain": "el-balad.com"
+                "url": "https://atholdailynews.com/2026/12/29/this-is-not-a-surprise-it-is-a-pattern-protesters-speak-out-against-us-strikes-on-cuba/",
+                "domain": "atholdailynews.com"
               }
             ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "government",
             "financial_institution": false,
-            "violent": null,
+            "violent": false,
             "fatalities": null,
             "injuries": null,
             "arrest": null,
-            "event_date": null
+            "event_date": "2026-12-29"
           },
           {
-            "title": "All of Ipswich without power due to disruption in transmission supply, town says",
-            "url": "https://www.wcvb.com/article/all-of-ipswich-without-power-storm/74806627",
-            "domain": "wcvb.com",
-            "seendate": "20261229011500",
-            "is_new": false,
+            "title": "'This is not a surprise, it is a pattern': Greenfield protesters speak out against US strikes on Cuba",
+            "url": "https://recorder.com/2026/12/29/greenfield-protest-cuba-strikes/",
+            "domain": "recorder.com",
+            "seendate": "20261230004500",
+            "is_new": true,
             "sources": [
               {
-                "url": "https://www.wcvb.com/article/all-of-ipswich-without-power-storm/74806627",
-                "domain": "wcvb.com"
+                "url": "https://recorder.com/2026/12/29/greenfield-protest-cuba-strikes/",
+                "domain": "recorder.com"
               }
             ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "government",
             "financial_institution": false,
-            "violent": null,
+            "violent": false,
             "fatalities": null,
             "injuries": null,
             "arrest": null,
-            "event_date": null
+            "event_date": "2026-12-29"
+          },
+          {
+            "title": "Where 'Hands Off Cuba' Protests Are Planned As Cuban Americans Celebrate",
+            "url": "https://www.newsweek.com/where-hands-off-cuba-protests-planned-cuban-americans-celebrate-12887813",
+            "domain": "newsweek.com",
+            "seendate": "20261229154500",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.newsweek.com/where-hands-off-cuba-protests-planned-cuban-americans-celebrate-12887813",
+                "domain": "newsweek.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "demonstration",
+            "target_type": "public_space",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          }
+        ],
+        "utility_outage": [
+          {
+            "title": "Thousands still without power after Nor'easter rips through Massachusetts",
+            "url": "https://www.wgbh.org/news/local/2026-12-29/thousands-still-without-power-after-noreaster-rips-through-massachusetts",
+            "domain": "wgbh.org",
+            "seendate": "20261229223000",
+            "is_new": true,
+            "sources": [
+              {
+                "url": "https://www.wgbh.org/news/local/2026-12-29/thousands-still-without-power-after-noreaster-rips-through-massachusetts",
+                "domain": "wgbh.org"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          },
+          {
+            "title": "Almost 100,000 Mass. customers without power as crews continue cleanup from massive storm",
+            "url": "https://www.boston.com/weather/local-news/2026/12/29/almost-100000-mass-customers-without-power-as-crews-continue-cleanup-from-massive-storm/",
+            "domain": "boston.com",
+            "seendate": "20261229180000",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.boston.com/weather/local-news/2026/12/29/almost-100000-mass-customers-without-power-as-crews-continue-cleanup-from-massive-storm/",
+                "domain": "boston.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          },
+          {
+            "title": "Bomb cyclone slams East Coast, leaving at least 3 dead and 700,000 without power",
+            "url": "https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-leaving-at-least-3-dead-and-700000-without-power-104220702.html",
+            "domain": "yahoo.com",
+            "seendate": "20261229133000",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-leaving-at-least-3-dead-and-700000-without-power-104220702.html",
+                "domain": "yahoo.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": 3,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          },
+          {
+            "title": "East Coast Bomb Cyclone Batters 14 States With Heavy Snow, Flooding Rain, and Massive Power Outages",
+            "url": "https://www.newstalkflorida.com/featured/east-coast-cyclone-batters-14-usa-states/",
+            "domain": "newstalkflorida.com",
+            "seendate": "20261229143000",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.newstalkflorida.com/featured/east-coast-cyclone-batters-14-usa-states/",
+                "domain": "newstalkflorida.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
+          },
+          {
+            "title": "Thousands without power as region hit by second big storm in a week",
+            "url": "https://www.concordmonitor.com/2026/12/29/thousands-without-power-as-region-hit-by-second-big-storm-in-a-week/",
+            "domain": "concordmonitor.com",
+            "seendate": "20261229161500",
+            "is_new": false,
+            "sources": [
+              {
+                "url": "https://www.concordmonitor.com/2026/12/29/thousands-without-power-as-region-hit-by-second-big-storm-in-a-week/",
+                "domain": "concordmonitor.com"
+              }
+            ],
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
+            "financial_institution": false,
+            "violent": false,
+            "fatalities": null,
+            "injuries": null,
+            "arrest": null,
+            "event_date": "2026-12-29"
           }
         ],
         "transit_disruption": [],
@@ -1011,368 +1233,38 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 3,
+      "alert_count": 9,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.14,
-          "precip_probability_pct": 81,
-          "snow_in_24h": 0.0,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 41,
+          "snow_in_24h": 0.3,
           "ice_in_24h": 0.0,
-          "high_temp_f": 53.0,
-          "low_temp_f": 34.0,
-          "high_apparent_temp_f": 53.0,
-          "low_apparent_temp_f": 31.0,
+          "high_temp_f": 38.0,
+          "low_temp_f": 32.0,
+          "high_apparent_temp_f": 31.0,
+          "low_apparent_temp_f": 23.0,
           "max_wind_mph": 12.7,
-          "max_wind_gust_mph": 24.2,
-          "thunder_probability_pct": 11,
+          "max_wind_gust_mph": 21.9,
+          "thunder_probability_pct": 2,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "fog"
+            "light snow",
+            "light rain"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 32,
+          "us_aqi": 19,
           "category": "Good",
-          "aqi_24h_max": 49,
+          "aqi_24h_max": 29,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 2.7,
-          "pm10": 2.8,
-          "ozone": 53.0,
-          "nitrogen_dioxide": 12.4,
-          "observed_at": "2026-12-29T13:00",
-          "source": "Open-Meteo Air Quality (US EPA AQI)"
-        }
-      }
-    },
-    "25025": {
-      "fips": "25025",
-      "name": "Suffolk County",
-      "state": "MA",
-      "alerts": {
-        "weather": [
-          {
-            "event": "Flood Warning",
-            "headline": "Flood Warning issued December 29 at 7:48AM EST until December 31 at 1:00AM EST by NWS Boston/Norton MA",
-            "severity": "Severe",
-            "urgency": "Immediate",
-            "effective": "2026-12-29T07:48:00-05:00",
-            "expires": "2026-12-29T20:00:00-05:00",
-            "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.006.1",
-            "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.006.1"
-            ],
-            "count": 1
-          }
-        ],
-        "protest": [
-          {
-            "title": "\"Hands off Cuba\" rallies sweep over 80 US cities; protestors demand prosecution over strikes on Cuba",
-            "url": "http://www.newyorkstatesman.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
-            "domain": "newyorkstatesman.com",
-            "seendate": "20261229064500",
-            "is_new": true,
-            "sources": [
-              {
-                "url": "http://www.newyorkstatesman.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
-                "domain": "newyorkstatesman.com"
-              },
-              {
-                "url": "http://www.caribbeanherald.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
-                "domain": "caribbeanherald.com"
-              },
-              {
-                "url": "http://www.newyorktelegraph.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
-                "domain": "newyorktelegraph.com"
-              },
-              {
-                "url": "http://www.heraldglobe.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
-                "domain": "heraldglobe.com"
-              },
-              {
-                "url": "http://www.bignewsnetwork.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
-                "domain": "bignewsnetwork.com"
-              },
-              {
-                "url": "http://www.russiaherald.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
-                "domain": "russiaherald.com"
-              },
-              {
-                "url": "http://www.floridastatesman.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
-                "domain": "floridastatesman.com"
-              },
-              {
-                "url": "http://www.orlandoecho.com/news/279531001/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba",
-                "domain": "orlandoecho.com"
-              }
-            ],
-            "llm_verified": true,
-            "subtype": "rally",
-            "target_type": "government",
-            "financial_institution": false,
-            "violent": false,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": "2026-12-29"
-          },
-          {
-            "title": "\"Hands Off Cuba\" Rallies Sweep Over 80 US Cities; Protestors Demand Prosecution Over Strikes On Cuba » IndiaPost NewsPaper",
-            "url": "https://indiapost.com/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba/",
-            "domain": "indiapost.com",
-            "seendate": "20261229061500",
-            "is_new": true,
-            "sources": [
-              {
-                "url": "https://indiapost.com/hands-off-cuba-rallies-sweep-over-80-us-cities-protestors-demand-prosecution-over-strikes-on-cuba/",
-                "domain": "indiapost.com"
-              }
-            ],
-            "llm_verified": true,
-            "subtype": "rally",
-            "target_type": "government",
-            "financial_institution": false,
-            "violent": false,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": "2026-12-29"
-          },
-          {
-            "title": "DSA calls for protests within minutes of US strike on Port of Havana",
-            "url": "https://www.foxnews.com/politics/us-strikes-havana-dsa-singham-funded-network-activate-hands-off-cuba-protest",
-            "domain": "foxnews.com",
-            "seendate": "20261228164500",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://www.foxnews.com/politics/us-strikes-havana-dsa-singham-funded-network-activate-hands-off-cuba-protest",
-                "domain": "foxnews.com"
-              }
-            ],
-            "llm_verified": true,
-            "subtype": "demonstration",
-            "target_type": "government",
-            "financial_institution": false,
-            "violent": false,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": "2026-12-28"
-          }
-        ],
-        "utility_outage": [
-          {
-            "title": "Nor'easter rocks East Coast; more than 600,000 without power",
-            "url": "https://www.breitbart.com/news/noreaster-rocks-east-coast-more-than-600000-without-power/",
-            "domain": "breitbart.com",
-            "seendate": "20261228220000",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://www.breitbart.com/news/noreaster-rocks-east-coast-more-than-600000-without-power/",
-                "domain": "breitbart.com"
-              }
-            ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
-            "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": null
-          },
-          {
-            "title": "National Grid power outage: 91,699 out in Massachusetts, tracker",
-            "url": "https://www.el-balad.com/17080610",
-            "domain": "el-balad.com",
-            "seendate": "20261228224500",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://www.el-balad.com/17080610",
-                "domain": "el-balad.com"
-              }
-            ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
-            "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": null
-          },
-          {
-            "title": "US storm leaves 7,50,000 without power",
-            "url": "https://www.prokerala.com/news/articles/a1854727.html",
-            "domain": "prokerala.com",
-            "seendate": "20261229041500",
-            "is_new": true,
-            "sources": [
-              {
-                "url": "https://www.prokerala.com/news/articles/a1854727.html",
-                "domain": "prokerala.com"
-              }
-            ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
-            "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": null
-          },
-          {
-            "title": "Northeast power outages: 750,827 out in nor'easter bomb cyclone",
-            "url": "https://www.el-balad.com/17080660",
-            "domain": "el-balad.com",
-            "seendate": "20261229010000",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://www.el-balad.com/17080660",
-                "domain": "el-balad.com"
-              }
-            ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
-            "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": null
-          },
-          {
-            "title": "Bomb cyclone slams East Coast, leaving at least 3 dead and 700,000 without power",
-            "url": "https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-leaving-at-least-3-dead-and-700000-without-power-104220702.html",
-            "domain": "yahoo.com",
-            "seendate": "20261229133000",
-            "is_new": true,
-            "sources": [
-              {
-                "url": "https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-leaving-at-least-3-dead-and-700000-without-power-104220702.html",
-                "domain": "yahoo.com"
-              }
-            ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
-            "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": null
-          }
-        ],
-        "transit_disruption": [
-          {
-            "title": "Taking the T in January? Here's Where the MBTA Is Shutting Down Service",
-            "url": "https://wror.com/2026/12/28/taking-the-t-in-january-heres-where-the-mbta-is-shutting-down-service/",
-            "domain": "wror.com",
-            "seendate": "20261228194500",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://wror.com/2026/12/28/taking-the-t-in-january-heres-where-the-mbta-is-shutting-down-service/",
-                "domain": "wror.com"
-              },
-              {
-                "url": "https://hot969boston.com/2026/12/28/taking-the-t-in-january-heres-where-the-mbta-is-shutting-down-service/",
-                "domain": "hot969boston.com"
-              }
-            ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
-            "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": null
-          }
-        ],
-        "service_provider_outage": [],
-        "hazmat_incident": [],
-        "road_closure": [
-          {
-            "title": "अटल टनल और रोहतांग पास बंद... हिमाचल में बर्फबारी से थमी रफ्तार, 2 नेशनल हाईवे सहित 201 सड़कें ठप - himachal snowfall atal tunnel and rohtang pass closed 201 roads blocked including 2 national highways",
-            "url": "https://www.jagran.com/himachal-pradesh/shimla-himachal-snowfall-atal-tunnel-and-rohtang-pass-closed-201-roads-blocked-including-2-national-highways-40484967.html",
-            "domain": "jagran.com",
-            "seendate": "20261229093000",
-            "is_new": true,
-            "sources": [
-              {
-                "url": "https://www.jagran.com/himachal-pradesh/shimla-himachal-snowfall-atal-tunnel-and-rohtang-pass-closed-201-roads-blocked-including-2-national-highways-40484967.html",
-                "domain": "jagran.com"
-              }
-            ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
-            "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": null
-          }
-        ],
-        "bank_incident": [],
-        "workplace_violence": [],
-        "executive_threat": [],
-        "online_threat": [],
-        "wildfires": [],
-        "transit": [],
-        "amtrak": [],
-        "aviation": [],
-        "fema": [],
-        "disease": []
-      },
-      "alert_count": 11,
-      "conditions": {
-        "forecast": {
-          "precip_in_24h": 0.17,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
-          "ice_in_24h": 0.0,
-          "high_temp_f": 50.0,
-          "low_temp_f": 39.0,
-          "high_apparent_temp_f": 49.0,
-          "low_apparent_temp_f": 35.0,
-          "max_wind_mph": 13.8,
-          "max_wind_gust_mph": 24.2,
-          "thunder_probability_pct": 12,
-          "lightning_activity_level": null,
-          "weather": [
-            "light rain",
-            "fog"
-          ],
-          "window": "next 24h",
-          "source": "nws_gridpoint"
-        },
-        "air_quality": {
-          "us_aqi": 26,
-          "category": "Good",
-          "aqi_24h_max": 55,
-          "aqi_24h_max_category": "Moderate",
           "pm2_5": 3.3,
-          "pm10": 3.3,
-          "ozone": 41.0,
-          "nitrogen_dioxide": 25.6,
-          "observed_at": "2026-12-29T13:00",
+          "pm10": 3.4,
+          "ozone": 48.0,
+          "nitrogen_dioxide": 17.5,
+          "observed_at": "2026-12-30T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }
@@ -1385,77 +1277,47 @@
         "weather": [
           {
             "event": "Flood Warning",
-            "headline": "Flood Warning issued December 29 at 8:18AM EST until December 29 at 5:15PM EST by NWS Boston/Norton MA",
+            "headline": "Flood Warning issued December 29 at 11:33PM EST until December 30 at 10:00PM EST by NWS Boston/Norton MA",
             "severity": "Severe",
             "urgency": "Immediate",
-            "effective": "2026-12-29T07:48:00-05:00",
-            "expires": "2026-12-29T20:00:00-05:00",
+            "effective": "2026-12-29T23:25:00-05:00",
+            "expires": "2026-12-30T14:00:00-05:00",
             "source": "nws_alert",
-            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c3ef0de1a53d5c357152be881c616799cd20733.001.1",
+            "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99caf46be2dc9525cf0e951d1ea7d4dd145813ab.001.1",
             "urls": [
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1c3ef0de1a53d5c357152be881c616799cd20733.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.001.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.002.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.004.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7dbb306bae02cf2944bc3825dddbb2e6f1d34fc9.015.1",
-              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b19b5e23f41bbb573e25f8de22fec7515bc01443.001.1"
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.99caf46be2dc9525cf0e951d1ea7d4dd145813ab.001.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7f2e813eccaa0ba568b3ac07cb275bc2ae8beaec.002.1",
+              "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7f2e813eccaa0ba568b3ac07cb275bc2ae8beaec.004.1"
             ],
-            "count": 6
+            "count": 3
           }
         ],
         "protest": [],
         "utility_outage": [
           {
-            "title": "National Grid power outage: 91,699 out in Massachusetts, tracker",
-            "url": "https://www.el-balad.com/17080610",
-            "domain": "el-balad.com",
-            "seendate": "20261228224500",
-            "is_new": false,
+            "title": "Thousands still without power after Nor'easter rips through Massachusetts",
+            "url": "https://www.wgbh.org/news/local/2026-12-29/thousands-still-without-power-after-noreaster-rips-through-massachusetts",
+            "domain": "wgbh.org",
+            "seendate": "20261229223000",
+            "is_new": true,
             "sources": [
               {
-                "url": "https://www.el-balad.com/17080610",
-                "domain": "el-balad.com"
+                "url": "https://www.wgbh.org/news/local/2026-12-29/thousands-still-without-power-after-noreaster-rips-through-massachusetts",
+                "domain": "wgbh.org"
               }
             ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
+            "llm_verified": true,
+            "subtype": "power_outage",
+            "target_type": "other",
             "financial_institution": false,
-            "violent": null,
+            "violent": false,
             "fatalities": null,
             "injuries": null,
             "arrest": null,
-            "event_date": null
+            "event_date": "2026-12-29"
           }
         ],
-        "transit_disruption": [
-          {
-            "title": "Taking the T in January? Here's Where the MBTA Is Shutting Down Service",
-            "url": "https://wror.com/2026/12/28/taking-the-t-in-january-heres-where-the-mbta-is-shutting-down-service/",
-            "domain": "wror.com",
-            "seendate": "20261228194500",
-            "is_new": false,
-            "sources": [
-              {
-                "url": "https://wror.com/2026/12/28/taking-the-t-in-january-heres-where-the-mbta-is-shutting-down-service/",
-                "domain": "wror.com"
-              },
-              {
-                "url": "https://hot969boston.com/2026/12/28/taking-the-t-in-january-heres-where-the-mbta-is-shutting-down-service/",
-                "domain": "hot969boston.com"
-              }
-            ],
-            "llm_verified": false,
-            "subtype": null,
-            "target_type": "unknown",
-            "financial_institution": false,
-            "violent": null,
-            "fatalities": null,
-            "injuries": null,
-            "arrest": null,
-            "event_date": null
-          }
-        ],
+        "transit_disruption": [],
         "service_provider_outage": [],
         "hazmat_incident": [],
         "road_closure": [],
@@ -1470,39 +1332,37 @@
         "fema": [],
         "disease": []
       },
-      "alert_count": 3,
+      "alert_count": 2,
       "conditions": {
         "forecast": {
-          "precip_in_24h": 0.28,
-          "precip_probability_pct": 100,
-          "snow_in_24h": 0.0,
+          "precip_in_24h": 0.0,
+          "precip_probability_pct": 43,
+          "snow_in_24h": 0.4,
           "ice_in_24h": 0.0,
-          "high_temp_f": 40.0,
-          "low_temp_f": 30.0,
-          "high_apparent_temp_f": 39.0,
-          "low_apparent_temp_f": 25.0,
-          "max_wind_mph": 15.0,
-          "max_wind_gust_mph": 32.2,
-          "thunder_probability_pct": 9,
+          "high_temp_f": 30.0,
+          "low_temp_f": 25.0,
+          "high_apparent_temp_f": 29.0,
+          "low_apparent_temp_f": 15.0,
+          "max_wind_mph": 12.7,
+          "max_wind_gust_mph": 25.3,
+          "thunder_probability_pct": 1,
           "lightning_activity_level": null,
           "weather": [
-            "light rain",
-            "fog",
-            "moderate rain"
+            "light snow"
           ],
           "window": "next 24h",
           "source": "nws_gridpoint"
         },
         "air_quality": {
-          "us_aqi": 31,
+          "us_aqi": 28,
           "category": "Good",
-          "aqi_24h_max": 48,
+          "aqi_24h_max": 33,
           "aqi_24h_max_category": "Good",
-          "pm2_5": 0.8,
-          "pm10": 0.8,
-          "ozone": 67.0,
-          "nitrogen_dioxide": 4.1,
-          "observed_at": "2026-12-29T13:00",
+          "pm2_5": 1.1,
+          "pm10": 1.1,
+          "ozone": 68.0,
+          "nitrogen_dioxide": 3.3,
+          "observed_at": "2026-12-30T09:00",
           "source": "Open-Meteo Air Quality (US EPA AQI)"
         }
       }

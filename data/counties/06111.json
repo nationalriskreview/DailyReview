@@ -11,17 +11,32 @@
     "weather": [
       {
         "event": "Winter Storm Watch",
-        "headline": "Winter Storm Watch issued December 29 at 12:15AM PST until January 2 at 10:00AM PST by NWS Los Angeles/Oxnard CA",
+        "headline": "Winter Storm Watch issued December 29 at 11:52PM PST until January 2 at 10:00AM PST by NWS Los Angeles/Oxnard CA",
         "severity": "Severe",
         "urgency": "Future",
-        "effective": "2026-12-29T00:15:00-08:00",
-        "expires": "2026-12-29T14:00:00-08:00",
+        "effective": "2026-12-29T23:52:00-08:00",
+        "expires": "2026-12-30T15:00:00-08:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.219ead265bc4a3275156fc5945f4c121e0213f4e.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.15ed933978fbbc8d6f41db3634ab01ef5e2a8807.001.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.219ead265bc4a3275156fc5945f4c121e0213f4e.001.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.15ed933978fbbc8d6f41db3634ab01ef5e2a8807.001.1"
         ],
         "count": 1
+      },
+      {
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued December 29 at 11:48PM PST until December 31 at 10:00AM PST by NWS Los Angeles/Oxnard CA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-29T23:48:00-08:00",
+        "expires": "2026-12-30T12:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.88e66e3455c81d6ebb876b07138fea4cc819b202.006.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.88e66e3455c81d6ebb876b07138fea4cc819b202.006.2",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.88e66e3455c81d6ebb876b07138fea4cc819b202.001.1"
+        ],
+        "count": 2
       }
     ],
     "protest": [],
@@ -37,44 +52,59 @@
     "wildfires": [],
     "transit": [],
     "amtrak": [],
-    "aviation": [],
+    "aviation": [
+      {
+        "kind": "airport_closure",
+        "code": "SNA",
+        "name": "John Wayne / Orange County",
+        "city": "Santa Ana",
+        "state": "CA",
+        "reason": "!SNA 12/069 SNA AD AP CLSD 2612300700-2612301415",
+        "start": "Dec 30 at 07:00 UTC.",
+        "reopen": "Dec 30 at 14:15 UTC.",
+        "source": "FAA NAS Status",
+        "url": "https://nasstatus.faa.gov/"
+      }
+    ],
     "fema": [],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.1,
-      "precip_probability_pct": 93,
+      "precip_in_24h": 0.72,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 61.0,
-      "low_temp_f": 45.0,
-      "high_apparent_temp_f": 61.0,
+      "high_temp_f": 60.0,
+      "low_temp_f": 48.0,
+      "high_apparent_temp_f": 60.0,
       "low_apparent_temp_f": 44.0,
-      "max_wind_mph": 9.2,
-      "max_wind_gust_mph": 12.7,
-      "thunder_probability_pct": 10,
+      "max_wind_mph": 19.6,
+      "max_wind_gust_mph": 27.6,
+      "thunder_probability_pct": 16,
       "lightning_activity_level": null,
       "weather": [
-        "light rain"
+        "light rain",
+        "thunderstorms",
+        "moderate rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 41,
+      "us_aqi": 49,
       "category": "Good",
-      "aqi_24h_max": 49,
+      "aqi_24h_max": 50,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 10.5,
-      "pm10": 11.6,
-      "ozone": 35.0,
-      "nitrogen_dioxide": 15.3,
-      "observed_at": "2026-12-29T13:00",
+      "pm2_5": 7.0,
+      "pm10": 8.9,
+      "ozone": 48.0,
+      "nitrogen_dioxide": 14.5,
+      "observed_at": "2026-12-30T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T14:40:27.165514+00:00"
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T10:08:01.432085+00:00"
 }

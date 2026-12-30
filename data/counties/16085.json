@@ -10,18 +10,11 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Watch",
-        "headline": "Winter Storm Watch issued December 28 at 12:52PM MST until December 31 at 11:00PM MST by NWS Boise ID",
-        "severity": "Severe",
-        "urgency": "Future",
-        "effective": "2026-12-28T12:52:00-07:00",
-        "expires": "2026-12-29T15:00:00-07:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.01c6c2b7522012e72a54bce008c71d6a817e3b3e.001.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.01c6c2b7522012e72a54bce008c71d6a817e3b3e.001.1"
-        ],
-        "count": 1
+        "event": "Heavy Snow Forecast",
+        "headline": "~6.9\" snow expected in next 24h",
+        "severity": "Moderate",
+        "source": "nws_forecast",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=44.8560&lon=-115.6181"
       }
     ],
     "protest": [],
@@ -44,37 +37,39 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.0,
-      "precip_probability_pct": 18,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 0.67,
+      "precip_probability_pct": 100,
+      "snow_in_24h": 6.9,
       "ice_in_24h": 0.0,
-      "high_temp_f": 29.0,
-      "low_temp_f": 20.0,
-      "high_apparent_temp_f": 18.0,
-      "low_apparent_temp_f": 6.0,
-      "max_wind_mph": 17.3,
-      "max_wind_gust_mph": 29.9,
+      "high_temp_f": 31.0,
+      "low_temp_f": 23.0,
+      "high_apparent_temp_f": 19.0,
+      "low_apparent_temp_f": 10.0,
+      "max_wind_mph": 20.7,
+      "max_wind_gust_mph": 40.3,
       "thunder_probability_pct": 7,
       "lightning_activity_level": null,
       "weather": [
-        "light snow showers"
+        "light snow showers",
+        "moderate snow showers",
+        "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 35,
+      "us_aqi": 44,
       "category": "Good",
-      "aqi_24h_max": 42,
+      "aqi_24h_max": 45,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 4.3,
-      "pm10": 6.1,
-      "ozone": 84.0,
-      "nitrogen_dioxide": 0.6,
-      "observed_at": "2026-12-29T13:00",
+      "pm2_5": 3.4,
+      "pm10": 5.0,
+      "ozone": 96.0,
+      "nitrogen_dioxide": 0.5,
+      "observed_at": "2026-12-30T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T14:40:27.165514+00:00"
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T10:08:01.432085+00:00"
 }

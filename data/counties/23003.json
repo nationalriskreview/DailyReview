@@ -8,24 +8,32 @@
     "lon": -68.612409
   },
   "alerts": {
-    "weather": [
+    "weather": [],
+    "protest": [],
+    "utility_outage": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 29 at 6:07AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-29T06:07:00-05:00",
-        "expires": "2026-12-29T13:00:00-05:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.deae6d53b5b7d017cf6756c23dcb6839ce131b03.002.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.deae6d53b5b7d017cf6756c23dcb6839ce131b03.002.1"
+        "title": "County Power Outages Could Last Multiple Days",
+        "url": "https://www.wagmtv.com/2026/12/29/county-power-outages-could-last-multiple-days/",
+        "domain": "wagmtv.com",
+        "seendate": "20261229223000",
+        "is_new": true,
+        "sources": [
+          {
+            "url": "https://www.wagmtv.com/2026/12/29/county-power-outages-could-last-multiple-days/",
+            "domain": "wagmtv.com"
+          }
         ],
-        "count": 1
+        "llm_verified": true,
+        "subtype": "power_outage",
+        "target_type": "residential",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-29"
       }
     ],
-    "protest": [],
-    "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
@@ -44,27 +52,22 @@
   "alert_count": 1,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 1.29,
-      "precip_probability_pct": 100,
-      "snow_in_24h": 7.78,
-      "ice_in_24h": 0.01,
-      "high_temp_f": 37.0,
-      "low_temp_f": 25.0,
-      "high_apparent_temp_f": 31.0,
-      "low_apparent_temp_f": 17.0,
-      "max_wind_mph": 21.9,
-      "max_wind_gust_mph": 38.0,
-      "thunder_probability_pct": 4,
+      "precip_in_24h": 0.04,
+      "precip_probability_pct": 27,
+      "snow_in_24h": 0.3,
+      "ice_in_24h": 0.0,
+      "high_temp_f": 30.0,
+      "low_temp_f": 18.0,
+      "high_apparent_temp_f": 25.0,
+      "low_apparent_temp_f": 7.0,
+      "max_wind_mph": 15.0,
+      "max_wind_gust_mph": 26.5,
+      "thunder_probability_pct": 1,
       "lightning_activity_level": null,
       "weather": [
+        "light snow showers",
         "light snow",
-        "light sleet",
-        "moderate snow",
-        "blowing snow",
-        "moderate rain",
-        "heavy snow",
-        "light rain",
-        "light freezing rain"
+        "light freezing drizzle"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
@@ -72,16 +75,16 @@
     "air_quality": {
       "us_aqi": 35,
       "category": "Good",
-      "aqi_24h_max": 35,
+      "aqi_24h_max": 37,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.5,
-      "pm10": 0.8,
-      "ozone": 73.0,
+      "pm2_5": 0.4,
+      "pm10": 0.5,
+      "ozone": 74.0,
       "nitrogen_dioxide": 0.6,
-      "observed_at": "2026-12-29T13:00",
+      "observed_at": "2026-12-30T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T14:40:27.165514+00:00"
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T10:08:01.432085+00:00"
 }

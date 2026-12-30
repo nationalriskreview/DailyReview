@@ -11,15 +11,15 @@
     "weather": [
       {
         "event": "Blizzard Warning",
-        "headline": "Blizzard Warning issued December 29 at 1:22AM PST until January 2 at 4:00AM PST by NWS Reno NV",
+        "headline": "Blizzard Warning issued December 29 at 11:06AM PST until January 2 at 4:00AM PST by NWS Reno NV",
         "severity": "Extreme",
         "urgency": "Expected",
-        "effective": "2026-12-29T01:22:00-08:00",
-        "expires": "2026-12-30T01:30:00-08:00",
+        "effective": "2026-12-29T11:06:00-08:00",
+        "expires": "2026-12-30T16:00:00-08:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4098c125dcc08ade8bfc907cac1577959bd3a809.002.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.35e2f6a0b44171397009a7cd72fa24b927614b59.004.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4098c125dcc08ade8bfc907cac1577959bd3a809.002.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.35e2f6a0b44171397009a7cd72fa24b927614b59.004.1"
         ],
         "count": 1
       }
@@ -31,22 +31,22 @@
         "url": "https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-leaving-at-least-3-dead-and-700000-without-power-104220702.html",
         "domain": "yahoo.com",
         "seendate": "20261229133000",
-        "is_new": true,
+        "is_new": false,
         "sources": [
           {
             "url": "https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-leaving-at-least-3-dead-and-700000-without-power-104220702.html",
             "domain": "yahoo.com"
           }
         ],
-        "llm_verified": false,
-        "subtype": null,
-        "target_type": "unknown",
+        "llm_verified": true,
+        "subtype": "power_outage",
+        "target_type": "other",
         "financial_institution": false,
-        "violent": null,
-        "fatalities": null,
+        "violent": false,
+        "fatalities": 3,
         "injuries": null,
         "arrest": null,
-        "event_date": null
+        "event_date": "2026-12-29"
       }
     ],
     "transit_disruption": [],
@@ -67,20 +67,24 @@
   "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.01,
-      "precip_probability_pct": 50,
-      "snow_in_24h": 0.0,
+      "precip_in_24h": 1.98,
+      "precip_probability_pct": 96,
+      "snow_in_24h": 12.4,
       "ice_in_24h": 0.0,
-      "high_temp_f": 35.0,
-      "low_temp_f": 22.0,
+      "high_temp_f": 38.0,
+      "low_temp_f": 31.0,
       "high_apparent_temp_f": 26.0,
-      "low_apparent_temp_f": 10.0,
-      "max_wind_mph": 27.6,
-      "max_wind_gust_mph": 48.3,
-      "thunder_probability_pct": 15,
+      "low_apparent_temp_f": 16.0,
+      "max_wind_mph": 31.1,
+      "max_wind_gust_mph": 52.9,
+      "thunder_probability_pct": 21,
       "lightning_activity_level": null,
       "weather": [
-        "light snow"
+        "light snow",
+        "heavy snow",
+        "moderate snow showers",
+        "thunderstorms",
+        "light snow showers"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
@@ -88,16 +92,16 @@
     "air_quality": {
       "us_aqi": 42,
       "category": "Good",
-      "aqi_24h_max": 46,
+      "aqi_24h_max": 48,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 3.0,
-      "pm10": 5.1,
-      "ozone": 89.0,
-      "nitrogen_dioxide": 1.6,
-      "observed_at": "2026-12-29T13:00",
+      "pm2_5": 0.1,
+      "pm10": 0.1,
+      "ozone": 87.0,
+      "nitrogen_dioxide": 0.7,
+      "observed_at": "2026-12-30T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T14:40:27.165514+00:00"
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T10:08:01.432085+00:00"
 }

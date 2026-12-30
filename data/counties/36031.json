@@ -8,28 +8,36 @@
     "lon": -73.778431
   },
   "alerts": {
-    "weather": [
-      {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 29 at 1:29AM EST until December 29 at 7:00PM EST by NWS Burlington VT",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "effective": "2026-12-29T01:29:00-05:00",
-        "expires": "2026-12-29T19:00:00-05:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.523ddf97cf94fb2d6a780461c5714544c9685490.001.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.523ddf97cf94fb2d6a780461c5714544c9685490.001.1"
-        ],
-        "count": 1
-      }
-    ],
+    "weather": [],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
-    "road_closure": [],
+    "road_closure": [
+      {
+        "title": "Multiple crashes shut down I-87 and NY-73 in New York",
+        "url": "https://www.mynbc5.com/article/crashes-reported-new-york-snow/74809700",
+        "domain": "mynbc5.com",
+        "seendate": "20261229164500",
+        "is_new": false,
+        "sources": [
+          {
+            "url": "https://www.mynbc5.com/article/crashes-reported-new-york-snow/74809700",
+            "domain": "mynbc5.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "crash",
+        "target_type": "transportation",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-29"
+      }
+    ],
     "bank_incident": [],
     "workplace_violence": [],
     "executive_threat": [],
@@ -43,38 +51,20 @@
   },
   "alert_count": 1,
   "conditions": {
-    "forecast": {
-      "precip_in_24h": 0.86,
-      "precip_probability_pct": 100,
-      "snow_in_24h": 8.27,
-      "ice_in_24h": 0.0,
-      "high_temp_f": 27.0,
-      "low_temp_f": 22.0,
-      "high_apparent_temp_f": 19.0,
-      "low_apparent_temp_f": 9.0,
-      "max_wind_mph": 21.9,
-      "max_wind_gust_mph": 42.6,
-      "thunder_probability_pct": 1,
-      "lightning_activity_level": null,
-      "weather": [
-        "light snow"
-      ],
-      "window": "next 24h",
-      "source": "nws_gridpoint"
-    },
+    "forecast": null,
     "air_quality": {
-      "us_aqi": 32,
+      "us_aqi": 35,
       "category": "Good",
       "aqi_24h_max": 35,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.4,
-      "pm10": 0.4,
-      "ozone": 74.0,
-      "nitrogen_dioxide": 2.3,
-      "observed_at": "2026-12-29T13:00",
+      "pm2_5": 0.8,
+      "pm10": 1.1,
+      "ozone": 76.0,
+      "nitrogen_dioxide": 0.7,
+      "observed_at": "2026-12-30T09:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T14:40:27.165514+00:00"
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T10:08:01.432085+00:00"
 }
