@@ -303,3 +303,59 @@ class Concurrency(unittest.TestCase):
         self.assertEqual(st["unverified_articles"], 1)
         self.assertEqual(st["rejected_articles"], 1)
         self.assertEqual(st["concurrency"], 4)
+
+
+class Placement(unittest.TestCase):
+    def test_context_state_dropped_city_picks_county(self):
+        art = lambda place: {"url": "u", "title": "t", "gdelt_place": place}
+        by_key = {"06073": art("San Diego, California, United States"),
+                  "41051": art("Portland, Oregon, United States"),
+                  "41027": art("Hood River, Oregon, United States"),
+                  "11001": art("White House, District of Columbia, United States")}
+        v = {"event_locations": ["Portland, OR"]}
+        self.assertEqual(sorted(L.place_keys(v, by_key)), ["41051"])
+        # State named but no county of it tagged: kept at state level.
+        v = {"event_locations": ["Boston, MA", "NY"]}
+        self.assertEqual(sorted(L.place_keys(v, by_key)), ["ST:MA", "ST:NY"])
+        # Outside the US: nowhere. No list (old verdict): unchanged.
+        self.assertEqual(L.place_keys({"event_locations": []}, by_key), {})
+        self.assertEqual(L.place_keys({}, by_key), by_key)
+
+    def test_opt_locations(self):
+        self.assertEqual(L._opt_locations(["Portland, or", "XX", "Havana, Cuba", "TX", 3]),
+                         ["Portland, OR", "TX"])
+        self.assertIsNone(L._opt_locations(None))
+
+    def test_dedupe(self):
+        a = lambda t, u: {"title": t, "url": u, "domain": u}
+        arts = [a("5 dead, more than 570,000 without power in Northeast as storm hits", "x.com"),
+                a("5 dead, more than 570,000 without power in Northeast", "y.com"),
+                a("More than 500,000 without power in Northeast as storm hits", "z.com"),
+                a("Bank robbed on Main Street", "w.com")]
+        out, n = L.dedupe_articles(arts)
+        self.assertEqual(n, 2)
+        self.assertEqual(len(out), 2)
+        self.assertEqual([s["url"] for s in out[0]["sources"]], ["x.com", "y.com", "z.com"])
+
+    def test_filter_places_and_merges(self):
+        art = lambda u, t, place: {"url": u, "title": t, "domain": u, "seendate": "20261229000000",
+                                   "gdelt_place": place}
+        data = {
+            "06073": {"utility_outage": [art("a", "570,000 without power in Northeast as California braces", "San Diego, California")]},
+            "36061": {"utility_outage": [art("a", "570,000 without power in Northeast as California braces", "New York, New York"),
+                                         art("b", "More than 570,000 without power in Northeast", "New York, New York")]},
+        }
+
+        def fake(prompt):
+            return json.dumps({"match": True, "subtype": "power_outage", "target_type": "other",
+                               "event_locations": ["New York, NY", "Boston, MA"]})
+        with mock.patch.object(L, "API_KEY", "k"), \
+             mock.patch.object(L, "DELAY_BETWEEN_CALLS", 0), \
+             mock.patch.object(L, "_call_gemini_once", side_effect=fake):
+            out, st = L.filter_gdelt_results(data)
+        self.assertNotIn("06073", out)                       # California was context only
+        self.assertEqual(len(out["36061"]["utility_outage"]), 1)   # two reports, one entry
+        self.assertIn("ST:MA", out)
+        self.assertEqual(st["duplicates_merged"], 2)        # in 36061 and in ST:MA
+        self.assertEqual(out["36061"]["utility_outage"][0]["event_locations"],
+                         ["New York, NY", "Boston, MA"])

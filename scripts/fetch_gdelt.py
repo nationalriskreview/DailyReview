@@ -255,6 +255,20 @@ def _extract_counties_from_locations(locations: str) -> set[str]:
     return found
 
 
+US_ADM2_NAMED = re.compile(r"[1-5]#([^#]*)#US#US[A-Z]{2}#([A-Z]{2})(\d{3})#")
+
+
+def _county_places(locations: str) -> dict[str, str]:
+    """County FIPS -> the place names GDELT resolved to it ("Portland, Oregon,
+    United States"), so a later step can tell which county a named city is in."""
+    out: dict[str, set[str]] = {}
+    for m in US_ADM2_NAMED.finditer(locations or ""):
+        fips = _county_fips(m.group(2), m.group(3))
+        if fips:
+            out.setdefault(LEGACY_FIPS.get(fips, fips), set()).add(m.group(1))
+    return {k: "; ".join(sorted(v)) for k, v in out.items()}
+
+
 def _extract_states_from_locations(locations: str) -> set[str]:
     """US state postal codes named anywhere in GKG V2Locations."""
     if not locations:
@@ -885,11 +899,15 @@ def collect_gdelt_by_county(
                 continue
             article = _shape_article(row, title, now)
             url = article["url"]
+            places = _county_places(row.locations or "")
             for fips in keys:
                 if url and url in seen[(cat, fips)]:
                     continue
                 seen[(cat, fips)].add(url)
-                per_cat[cat][fips].append(dict(article))
+                a = dict(article)
+                if fips in places:
+                    a["gdelt_place"] = places[fips]
+                per_cat[cat][fips].append(a)
 
     by_county: dict[str, dict[str, list[dict]]] = defaultdict(
         lambda: {cat: [] for cat in GDELT_CATEGORIES}

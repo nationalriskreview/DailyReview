@@ -176,9 +176,11 @@ RESPONSE_SCHEMA = {
         "injuries": {"type": "INTEGER", "nullable": True},
         "arrest": {"type": "BOOLEAN", "nullable": True},
         "event_date": {"type": "STRING", "nullable": True},
+        "event_locations": {"type": "ARRAY", "items": {"type": "STRING"}},
     },
     "required": ["match", "subtype", "target_type", "financial_institution",
-                 "violent", "fatalities", "injuries", "arrest", "event_date"],
+                 "violent", "fatalities", "injuries", "arrest", "event_date",
+                 "event_locations"],
 }
 BATCH_RESPONSE_SCHEMA = {
     "type": "OBJECT",
@@ -200,7 +202,8 @@ _use_schema = True
 
 # Fields added to every article that leaves this filter.
 ANNOTATION_FIELDS = ("llm_verified", "subtype", "target_type", "financial_institution",
-                     "violent", "fatalities", "injuries", "arrest", "event_date")
+                     "violent", "fatalities", "injuries", "arrest", "event_date",
+                     "event_locations")
 
 # Classification order when the per-run cap may be reached: the threat
 # categories feed monthly reporting, so they are classified first.
@@ -261,10 +264,21 @@ def _build_prompt(category: str, article: dict) -> str:
         "scheduled), as YYYY-MM-DD, if it can be determined — for arrests or "
         "court news, the date of the original incident, not of the arrest or "
         "hearing; else null\n"
+        + LOCATION_SPEC +
         "Base every field only on the title, domain, and URL; use null rather "
         "than guessing."
     )
 
+
+LOCATION_SPEC = (
+    '  "event_locations": where in the United States the incident physically '
+    'happens or happened, as a list of "City, ST" (or "ST" when no city is '
+    "named) with two-letter state codes, at most 5. NOT places only mentioned "
+    "for context: other regions affected by something else, places bracing "
+    "for a different event, where reactions or comments came from. [] when "
+    "the incident is outside the United States or no US place can be "
+    "determined\n"
+)
 
 _FIELDS_SPEC = (
     '  "target_type": one of [{targets}]\n'
@@ -280,7 +294,7 @@ _FIELDS_SPEC = (
     "scheduled), as YYYY-MM-DD, if it can be determined — for arrests or "
     "court news, the date of the original incident, not of the arrest or "
     "hearing; else null\n"
-)
+) + LOCATION_SPEC
 
 
 def _build_batch_prompt(category: str, articles: list[dict]) -> str:
@@ -506,7 +520,132 @@ def _normalize(category: str, obj: dict) -> dict:
         "injuries": _opt_count(obj.get("injuries")),
         "arrest": _opt_bool(obj.get("arrest")),
         "event_date": _opt_date(obj.get("event_date")),
+        "event_locations": _opt_locations(obj.get("event_locations")),
     }
+
+
+_US_STATES = frozenset(
+    "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO "
+    "MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY "
+    "PR GU VI AS MP".split())
+
+
+def _opt_locations(v):
+    """["City, ST" | "ST", ...] with valid state codes; None when the model gave
+    no list (then no location filtering applies)."""
+    if not isinstance(v, list):
+        return None
+    out = []
+    for item in v[:5]:
+        if not isinstance(item, str):
+            continue
+        parts = [p.strip() for p in item.split(",") if p.strip()]
+        if not parts:
+            continue
+        st = parts[-1].upper()
+        if st not in _US_STATES:
+            continue
+        city = ", ".join(parts[:-1])
+        loc = f"{city}, {st}" if city else st
+        if loc not in out:
+            out.append(loc)
+    return out
+
+
+def _states_and_cities(locs: list[str]) -> tuple[set[str], dict[str, list[str]]]:
+    states, cities = set(), {}
+    for loc in locs:
+        city, _, st = loc.rpartition(", ")
+        st = st or loc
+        states.add(st)
+        if city:
+            cities.setdefault(st, []).append(city.lower())
+    return states, cities
+
+
+def _key_state(key: str) -> str | None:
+    from fetch_gdelt import STATE_KEY_PREFIX, STATE_POSTAL_TO_FIPS
+    if key.startswith(STATE_KEY_PREFIX):
+        return key[len(STATE_KEY_PREFIX):]
+    if not hasattr(_key_state, "_fips"):
+        _key_state._fips = {v: k for k, v in STATE_POSTAL_TO_FIPS.items()}
+    return _key_state._fips.get(key[:2])
+
+
+def place_keys(verdict: dict, arts_by_key: dict[str, dict]) -> dict[str, dict]:
+    """The county (or ST:) keys an article belongs to, given where the model
+    says the incident happened. GDELT tags every place an article mentions
+    ("outages in the Northeast as California braces for floods" lands in
+    California), so a key is kept only in a state the model names, and, when
+    it names a city there, only counties whose GDELT place matches that city
+    (if any does). A named state with no kept key gets a state-level key.
+    An empty list (outside the US / no place) keeps nothing; no list keeps all."""
+    locs = verdict.get("event_locations")
+    if locs is None:
+        return arts_by_key
+    from fetch_gdelt import STATE_KEY_PREFIX
+    states, cities = _states_and_cities(locs)
+    keep: dict[str, dict] = {}
+    for st in states:
+        in_state = {k: a for k, a in arts_by_key.items() if _key_state(k) == st}
+        named = cities.get(st) or []
+        if named:
+            hit = {k: a for k, a in in_state.items()
+                   if any(c in (a.get("gdelt_place") or "").lower() for c in named)}
+            if hit:
+                in_state = hit
+        if not in_state and arts_by_key:
+            any_art = next(iter(arts_by_key.values()))
+            in_state = {STATE_KEY_PREFIX + st: {k: v for k, v in any_art.items()
+                                                if k != "gdelt_place"}}
+        keep.update(in_state)
+    return keep
+
+
+def dedupe_articles(articles: list[dict]) -> tuple[list[dict], int]:
+    """Collapse differently-worded reports of one story (same rule as the
+    incident log: >= 3 shared title words and overlap >= 50%%, compatible
+    subtype and event date) into the first, merging `sources`."""
+    from event_log import MIN_SHARED_TOKENS, SIMILARITY_MIN, _tokens
+    out: list[dict] = []
+    toks: list[frozenset] = []
+    merged = 0
+    for a in articles:
+        ta = _tokens(a.get("title", ""))
+        hit = None
+        for i, b in enumerate(out):
+            tb = toks[i]
+            if not ta or not tb:
+                continue
+            shared = len(ta & tb)
+            if shared < MIN_SHARED_TOKENS or shared / min(len(ta), len(tb)) < SIMILARITY_MIN:
+                continue
+            sa, sb = a.get("subtype"), b.get("subtype")
+            if sa and sb and sa != sb and "other" not in (sa, sb):
+                continue
+            da, db = a.get("event_date"), b.get("event_date")
+            if da and db and da != db:
+                try:
+                    if abs((date.fromisoformat(da) - date.fromisoformat(db)).days) > 1:
+                        continue
+                except ValueError:
+                    continue
+            hit = b
+            break
+        if hit is None:
+            out.append({**a, "sources": list(a.get("sources") or (
+                [{"url": a["url"], "domain": a.get("domain", "")}] if a.get("url") else []))})
+            toks.append(ta)
+            continue
+        merged += 1
+        have = {s.get("url") for s in hit["sources"]}
+        for s in (a.get("sources") or [{"url": a.get("url"), "domain": a.get("domain", "")}]):
+            if s.get("url") and s["url"] not in have:
+                hit["sources"].append(s)
+                have.add(s["url"])
+        if a.get("is_new"):
+            hit["is_new"] = True
+    return out, merged
 
 
 def _published_date(article: dict):
@@ -539,6 +678,7 @@ def unverified_annotation(category: str) -> dict:
         "injuries": None,
         "arrest": None,
         "event_date": None,
+        "event_locations": None,
     }
 
 
@@ -715,26 +855,45 @@ def filter_gdelt_results(
                      {k: v[k] for k in ("subtype", "target_type", "financial_institution",
                                         "violent", "fatalities", "event_date")})
 
-    # 3. Rebuild the per-county structure, applying and annotating verdicts.
-    filtered: dict[str, dict[str, list[dict]]] = {}
-    total_in = 0
-    total_kept = 0
+    # 3. Place each verified article where the incident happened (see
+    #    place_keys), then rebuild the per-county structure with annotations.
+    arts_by_akey: dict[tuple[str, str], dict[str, dict]] = {}
     for fips, buckets in gdelt_by_fips.items():
+        for category, articles in buckets.items():
+            for art in articles:
+                arts_by_akey.setdefault(_article_key(category, art), {})[fips] = art
+    placed: dict[str, dict[str, list[dict]]] = {}
+    total_in = sum(len(v) for v in arts_by_akey.values())
+    relocated = 0
+    for akey, by_key in arts_by_akey.items():
+        category = akey[0]
+        v = verdicts.get(akey)
+        if v is None:
+            keep = {k: {**a, **unverified_annotation(category)} for k, a in by_key.items()}
+        elif not v["match"]:
+            continue
+        else:
+            ann = {k: v[k] for k in ANNOTATION_FIELDS if k != "llm_verified"}
+            where = place_keys(v, by_key)
+            relocated += len(set(by_key) ^ set(where))
+            keep = {k: {**a, "llm_verified": True, **ann} for k, a in where.items()}
+        for k, a in keep.items():
+            placed.setdefault(k, {}).setdefault(category, []).append(a)
+    filtered: dict[str, dict[str, list[dict]]] = {}
+    total_kept = 0
+    duplicates = 0
+    for fips, buckets in placed.items():
         new_buckets: dict[str, list[dict]] = {}
         for category, articles in buckets.items():
-            kept = []
-            for art in articles:
-                total_in += 1
-                v = verdicts.get(_article_key(category, art))
-                if v is None:
-                    kept.append({**art, **unverified_annotation(category)})
-                elif v["match"]:
-                    ann = {k: v[k] for k in ANNOTATION_FIELDS if k != "llm_verified"}
-                    kept.append({**art, "llm_verified": True, **ann})
+            kept, n = dedupe_articles(articles)
+            duplicates += n
             new_buckets[category] = kept
             total_kept += len(kept)
         if any(new_buckets.values()):
             filtered[fips] = new_buckets
+    if relocated or duplicates:
+        log.info("LLM filter: %d county placements changed by event location, "
+                 "%d near-duplicate reports merged", relocated, duplicates)
 
     unverified = sum(s["unverified"] for s in by_cat.values())
     pass_rate = (100 * total_kept / total_in) if total_in else 0
@@ -765,6 +924,8 @@ def filter_gdelt_results(
         "model": MODEL,
         "batch_size": BATCH_SIZE,
         "concurrency": CONCURRENCY,
+        "placements_changed": relocated,
+        "duplicates_merged": duplicates,
     }
     if skipped_reason:
         stats["skipped_reason"] = skipped_reason

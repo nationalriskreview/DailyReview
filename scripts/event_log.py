@@ -252,6 +252,7 @@ def _incident_row(category: str, art: dict, keys: set[str], collected_at: str,
         "injuries": art.get("injuries"),
         "arrest": art.get("arrest"),
         "event_date": art.get("event_date"),
+        "event_locations": art.get("event_locations"),
         "llm_verified": art.get("llm_verified"),
         "title": art.get("title", ""),
         "url": art.get("url", ""),
@@ -334,7 +335,7 @@ def _similar(a: dict, b: dict) -> bool:
 
 
 _ANNOTATIONS = ("subtype", "target_type", "financial_institution", "violent",
-                "fatalities", "injuries", "arrest", "event_date")
+                "fatalities", "injuries", "arrest", "event_date", "event_locations")
 
 
 def _merge(into: dict, new: dict, how: str) -> None:
