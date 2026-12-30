@@ -150,6 +150,16 @@ class Incidents(unittest.TestCase):
         E.merge_into_log(self._rows({"08005": {"bank_incident": [c]}}), self.dir)
         self.assertEqual(len(E.load_month("2026-12", self.dir)), 3)
 
+    def test_state_level_report_merges_with_county_in_same_state(self):
+        a = _art("u1", "Bradley Airport confirms power outage amid long lines", self.t)
+        b = _art("u2", "Power outage amid long lines confirmed by Bradley Airport", self.t)
+        c = _art("u3", "Power outage amid long lines confirmed by Bradley Airport", self.t)
+        E.merge_into_log(self._rows({"09110": {"utility_outage": [a]}}), self.dir)
+        st = E.merge_into_log(self._rows({"ST:CT": {"utility_outage": [b]}}), self.dir)
+        self.assertEqual(st["merged_similar"], 1)
+        E.merge_into_log(self._rows({"ST:MA": {"utility_outage": [c]}}), self.dir)
+        self.assertEqual(len(E.load_month("2026-12", self.dir)), 2)  # other state: separate
+
     def test_no_similar_merge_different_subtype_or_category(self):
         a = _art("u1", "Bank robbery suspect arrested in Aurora shooting", self.t)
         b = _art("u2", "Bank robbery suspect arrested in Aurora shooting", self.t,

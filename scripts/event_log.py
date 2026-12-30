@@ -313,7 +313,11 @@ def _similar(a: dict, b: dict) -> bool:
     if a["category"] != b["category"]:
         return False
     if not set(a["counties"]) & set(b["counties"]):
-        return False
+        # A state-level report (no county) can match a county report in the
+        # same state: the same story, one outlet's location just less precise.
+        if (a["counties"] and b["counties"]) or not (
+                set(a.get("states") or ()) & set(b.get("states") or ())):
+            return False
     ta, tb = parse_iso(a.get("seen_at")), parse_iso(b.get("seen_at"))
     if not ta or not tb or abs(ta - tb) > timedelta(hours=SIMILAR_WINDOW_HOURS):
         return False
