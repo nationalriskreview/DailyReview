@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-30T10:08:01.432085+00:00",
-  "date": "2026-12-30",
+  "generated_at": "2026-12-31T16:06:30.786165+00:00",
+  "date": "2026-12-31",
   "data_windows": {
     "national.cdc_han": "7d",
     "national.cdc_outbreaks": "active (CDC US-based outbreaks, workplace-relevant)",
@@ -13,20 +13,19 @@
   "data_sources": {
     "weather_nws_alerts": {
       "status": "ok",
-      "counties_with_alerts": 305
+      "counties_with_alerts": 262
     },
     "weather_nws_forecast": {
-      "status": "partial",
+      "status": "ok",
       "counties_queried": 3222,
-      "counties_with_conditions": 1158,
-      "counties_over_threshold": 35,
-      "retries_used": 1000,
-      "retry_budget_exhausted": true,
+      "counties_with_conditions": 3222,
+      "counties_over_threshold": 26,
+      "retries_used": 0,
+      "retry_budget_exhausted": false,
       "first_pass_errors": {
-        "http_404": 2,
-        "http_403": 2327
+        "http_404": 2
       },
-      "second_pass_counties": 2064,
+      "second_pass_counties": 0,
       "second_pass_recovered": 0
     },
     "air_quality_open_meteo": {
@@ -36,142 +35,114 @@
     },
     "gdelt": {
       "status": "ok",
-      "counties_with_matches": 156,
+      "counties_with_matches": 129,
       "items_pre_llm": {
-        "protest": 190,
-        "utility_outage": 154,
-        "transit_disruption": 7,
+        "protest": 152,
+        "utility_outage": 86,
+        "transit_disruption": 6,
         "service_provider_outage": 1,
-        "hazmat_incident": 3,
-        "road_closure": 16,
-        "bank_incident": 3,
-        "workplace_violence": 37,
-        "executive_threat": 2,
-        "online_threat": 5
+        "hazmat_incident": 8,
+        "road_closure": 38,
+        "bank_incident": 8,
+        "workplace_violence": 41,
+        "executive_threat": 3,
+        "online_threat": 1
       },
-      "window_start": "2026-12-29T09:39:00+00:00",
-      "window_end": "2026-12-30T09:39:00+00:00",
-      "rows": 2986,
+      "window_start": "2026-12-30T09:39:00+00:00",
+      "window_end": "2026-12-31T15:32:00+00:00",
+      "rows": 1879,
       "row_limit_hit": false,
-      "bytes_processed": 800647673,
+      "bytes_processed": 958309299,
       "titles_passed": {
-        "protest": 698,
-        "utility_outage": 80,
+        "protest": 451,
+        "utility_outage": 69,
         "transit_disruption": 5,
         "service_provider_outage": 1,
-        "hazmat_incident": 4,
-        "road_closure": 14,
-        "bank_incident": 6,
-        "workplace_violence": 32,
-        "executive_threat": 2,
-        "online_threat": 9
+        "hazmat_incident": 27,
+        "road_closure": 31,
+        "bank_incident": 10,
+        "workplace_violence": 100,
+        "executive_threat": 4,
+        "online_threat": 6
       },
       "counties_by_category": {
-        "protest": 62,
-        "utility_outage": 68,
-        "transit_disruption": 6,
-        "service_provider_outage": 0,
-        "hazmat_incident": 1,
-        "road_closure": 11,
-        "bank_incident": 2,
-        "workplace_violence": 29,
+        "protest": 47,
+        "utility_outage": 41,
+        "transit_disruption": 4,
+        "service_provider_outage": 1,
+        "hazmat_incident": 6,
+        "road_closure": 25,
+        "bank_incident": 6,
+        "workplace_violence": 31,
         "executive_threat": 2,
-        "online_threat": 5
+        "online_threat": 0
       },
       "state_only_by_category": {
-        "protest": 7,
-        "utility_outage": 12,
-        "transit_disruption": 1,
-        "service_provider_outage": 1,
-        "hazmat_incident": 2,
-        "road_closure": 4,
-        "bank_incident": 1,
-        "workplace_violence": 1,
-        "executive_threat": 0,
-        "online_threat": 0
-      },
-      "no_us_location": {
-        "protest": 220,
-        "utility_outage": 1,
-        "transit_disruption": 1,
+        "protest": 10,
+        "utility_outage": 9,
+        "transit_disruption": 2,
         "service_provider_outage": 0,
         "hazmat_incident": 1,
+        "road_closure": 5,
+        "bank_incident": 1,
+        "workplace_violence": 6,
+        "executive_threat": 1,
+        "online_threat": 1
+      },
+      "no_us_location": {
+        "protest": 81,
+        "utility_outage": 7,
+        "transit_disruption": 0,
+        "service_provider_outage": 0,
+        "hazmat_incident": 20,
         "road_closure": 0,
-        "bank_incident": 3,
-        "workplace_violence": 5,
-        "executive_threat": 0,
-        "online_threat": 0
+        "bank_incident": 1,
+        "workplace_violence": 1,
+        "executive_threat": 1,
+        "online_threat": 5
       },
       "unknown_fips": [],
       "gap_before_window": null
     },
     "llm_filter_gemini": {
       "status": "ok",
-      "counties_with_matches": 106,
+      "counties_with_matches": 41,
       "items_post_llm": {
-        "protest": 79,
-        "utility_outage": 132,
-        "transit_disruption": 6,
+        "protest": 25,
+        "utility_outage": 18,
+        "transit_disruption": 5,
         "service_provider_outage": 0,
-        "hazmat_incident": 1,
-        "road_closure": 6,
-        "bank_incident": 0,
-        "workplace_violence": 4,
+        "hazmat_incident": 3,
+        "road_closure": 12,
+        "bank_incident": 2,
+        "workplace_violence": 5,
         "executive_threat": 0,
-        "online_threat": 2
+        "online_threat": 0
       },
       "precedence_removed": 0,
-      "unique_articles": 238,
-      "calls_used": 238,
+      "unique_articles": 225,
+      "calls_used": 225,
       "cap": 300,
       "cap_hit": false,
       "errors": 0,
       "error_kinds": {},
       "aborted_after_consecutive_errors": false,
       "unverified_articles": 0,
-      "verified_articles": 238,
-      "rejected_articles": 128,
+      "verified_articles": 225,
+      "rejected_articles": 131,
       "rejected_stale": 0,
       "by_category": {
         "protest": {
-          "unique": 119,
-          "verified_kept": 43,
-          "rejected": 76,
+          "unique": 100,
+          "verified_kept": 27,
+          "rejected": 73,
           "rejected_stale": 0,
           "unverified": 0
         },
         "utility_outage": {
-          "unique": 68,
-          "verified_kept": 55,
-          "rejected": 13,
-          "rejected_stale": 0,
-          "unverified": 0
-        },
-        "workplace_violence": {
-          "unique": 23,
-          "verified_kept": 2,
-          "rejected": 21,
-          "rejected_stale": 0,
-          "unverified": 0
-        },
-        "executive_threat": {
-          "unique": 2,
-          "verified_kept": 0,
-          "rejected": 2,
-          "rejected_stale": 0,
-          "unverified": 0
-        },
-        "online_threat": {
-          "unique": 3,
-          "verified_kept": 1,
-          "rejected": 2,
-          "rejected_stale": 0,
-          "unverified": 0
-        },
-        "transit_disruption": {
-          "unique": 4,
-          "verified_kept": 3,
-          "rejected": 1,
+          "unique": 51,
+          "verified_kept": 42,
+          "rejected": 9,
           "rejected_stale": 0,
           "unverified": 0
         },
@@ -183,52 +154,83 @@
           "unverified": 0
         },
         "hazmat_incident": {
-          "unique": 2,
-          "verified_kept": 1,
-          "rejected": 1,
+          "unique": 7,
+          "verified_kept": 3,
+          "rejected": 4,
           "rejected_stale": 0,
           "unverified": 0
         },
         "road_closure": {
-          "unique": 14,
+          "unique": 27,
+          "verified_kept": 10,
+          "rejected": 17,
+          "rejected_stale": 0,
+          "unverified": 0
+        },
+        "workplace_violence": {
+          "unique": 24,
           "verified_kept": 5,
-          "rejected": 9,
+          "rejected": 19,
+          "rejected_stale": 0,
+          "unverified": 0
+        },
+        "executive_threat": {
+          "unique": 3,
+          "verified_kept": 0,
+          "rejected": 3,
+          "rejected_stale": 0,
+          "unverified": 0
+        },
+        "transit_disruption": {
+          "unique": 5,
+          "verified_kept": 4,
+          "rejected": 1,
           "rejected_stale": 0,
           "unverified": 0
         },
         "bank_incident": {
-          "unique": 2,
+          "unique": 6,
+          "verified_kept": 3,
+          "rejected": 3,
+          "rejected_stale": 0,
+          "unverified": 0
+        },
+        "online_threat": {
+          "unique": 1,
           "verified_kept": 0,
-          "rejected": 2,
+          "rejected": 1,
           "rejected_stale": 0,
           "unverified": 0
         }
       },
       "model": "gemini-3.1-flash-lite",
       "batch_size": 1,
-      "concurrency": 1
+      "concurrency": 1,
+      "placements_changed": 65,
+      "duplicates_merged": 27
     },
     "event_log": {
       "status": "ok",
-      "incidents_in": 110,
-      "new": 74,
+      "incidents_in": 61,
+      "new": 48,
       "new_by_category": {
-        "utility_outage": 39,
-        "road_closure": 5,
-        "protest": 25,
-        "workplace_violence": 2,
-        "online_threat": 1,
-        "transit_disruption": 2
+        "protest": 21,
+        "utility_outage": 7,
+        "bank_incident": 2,
+        "road_closure": 9,
+        "workplace_violence": 3,
+        "transit_disruption": 3,
+        "hazmat_incident": 3
       },
-      "merged_url": 16,
-      "merged_similar": 20,
+      "merged_url": 1,
+      "merged_similar": 12,
       "months_written": [
         "2026-12"
       ]
     },
     "wildfires_nifc": {
       "status": "ok",
-      "counties_with_alerts": 36
+      "counties_with_alerts": 30
     },
     "transit": {
       "status": "ok",
@@ -308,7 +310,7 @@
     },
     "fema": {
       "status": "ok",
-      "counties_with_alerts": 71
+      "counties_with_alerts": 72
     },
     "disease_cdc_han": {
       "status": "disabled",
@@ -324,11 +326,11 @@
       "counties_with_detections": 13,
       "data_through": "2026-12-22",
       "window_start": "2026-12-08",
-      "lag_days": 8
+      "lag_days": 9
     },
     "nndss_notifiable": {
       "status": "ok",
-      "alerts": 20
+      "alerts": 23
     },
     "amtrak": {
       "status": "disabled",
@@ -336,12 +338,12 @@
     },
     "aviation_faa": {
       "status": "ok",
-      "national_items": 2,
-      "counties_with_alerts": 21
+      "national_items": 0,
+      "counties_with_alerts": 0
     },
     "service_status": {
       "status": "ok",
-      "active_incidents": 3,
+      "active_incidents": 2,
       "providers_ok": 27,
       "providers_total": 27,
       "providers": [
@@ -409,7 +411,7 @@
           "key": "slack",
           "name": "Slack",
           "status": "ok",
-          "items": 1
+          "items": 0
         },
         {
           "key": "dropbox",
@@ -511,18 +513,16 @@
     }
   },
   "run_health": {
-    "overall": "degraded",
+    "overall": "ok",
     "counts": {
-      "ok": 13,
-      "partial": 1,
+      "ok": 14,
+      "partial": 0,
       "failed": 0,
       "skipped": 0,
       "disabled": 2
     },
     "failed": [],
-    "partial": [
-      "weather_nws_forecast"
-    ],
+    "partial": [],
     "skipped": [],
     "disabled": [
       "amtrak",
@@ -541,11 +541,11 @@
       ],
       "this_week": 0,
       "prev_52wk_max": 3,
-      "ytd": 25,
+      "ytd": 26,
       "ytd_last_year": 11,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Maine%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Legionellosis%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Maine%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Legionellosis%27%29"
     },
     {
       "state": "Puerto Rico",
@@ -558,9 +558,9 @@
       "prev_52wk_max": 2,
       "ytd": 11,
       "ytd_last_year": 4,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Puerto+Rico%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Legionellosis%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Puerto+Rico%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Legionellosis%27%29"
     },
     {
       "state": "Wisconsin",
@@ -569,13 +569,13 @@
       "reasons": [
         "elevated_vs_last_year"
       ],
-      "this_week": 77,
-      "prev_52wk_max": 513,
-      "ytd": 2360,
+      "this_week": 1,
+      "prev_52wk_max": 525,
+      "ytd": 2409,
       "ytd_last_year": 36,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Wisconsin%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Wisconsin%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "Pennsylvania",
@@ -584,13 +584,13 @@
       "reasons": [
         "elevated_vs_last_year"
       ],
-      "this_week": 49,
+      "this_week": 51,
       "prev_52wk_max": 171,
-      "ytd": 1965,
+      "ytd": 2024,
       "ytd_last_year": 16,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Pennsylvania%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Pennsylvania%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "South Carolina",
@@ -602,10 +602,10 @@
       "this_week": 0,
       "prev_52wk_max": 213,
       "ytd": 687,
-      "ytd_last_year": 172,
-      "mmwr_week": "2026-W50",
+      "ytd_last_year": 202,
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27South+Carolina%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27South+Carolina%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "Utah",
@@ -617,10 +617,10 @@
       "this_week": 0,
       "prev_52wk_max": 57,
       "ytd": 534,
-      "ytd_last_year": 135,
-      "mmwr_week": "2026-W50",
+      "ytd_last_year": 155,
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Utah%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Utah%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "New York",
@@ -629,43 +629,29 @@
       "reasons": [
         "elevated_vs_last_year"
       ],
-      "this_week": 57,
+      "this_week": 8,
       "prev_52wk_max": 82,
-      "ytd": 500,
-      "ytd_last_year": 21,
-      "mmwr_week": "2026-W50",
+      "ytd": 508,
+      "ytd_last_year": 28,
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27New+York%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27New+York%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "Ohio",
       "state_abbr": "OH",
       "disease": "Measles",
       "reasons": [
+        "spike_above_52wk_max",
         "elevated_vs_last_year"
       ],
-      "this_week": 30,
+      "this_week": 49,
       "prev_52wk_max": 42,
-      "ytd": 385,
+      "ytd": 433,
       "ytd_last_year": 39,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Ohio%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
-    },
-    {
-      "state": "Kentucky",
-      "state_abbr": "KY",
-      "disease": "Measles",
-      "reasons": [
-        "elevated_vs_last_year"
-      ],
-      "this_week": 5,
-      "prev_52wk_max": 43,
-      "ytd": 330,
-      "ytd_last_year": 13,
-      "mmwr_week": "2026-W50",
-      "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Kentucky%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Ohio%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "Minnesota",
@@ -674,13 +660,28 @@
       "reasons": [
         "elevated_vs_last_year"
       ],
-      "this_week": 3,
-      "prev_52wk_max": 47,
-      "ytd": 329,
+      "this_week": 9,
+      "prev_52wk_max": 64,
+      "ytd": 406,
       "ytd_last_year": 26,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Minnesota%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Minnesota%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+    },
+    {
+      "state": "Kentucky",
+      "state_abbr": "KY",
+      "disease": "Measles",
+      "reasons": [
+        "elevated_vs_last_year"
+      ],
+      "this_week": 2,
+      "prev_52wk_max": 43,
+      "ytd": 332,
+      "ytd_last_year": 13,
+      "mmwr_week": "2026-W51",
+      "source": "CDC NNDSS Weekly Data",
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Kentucky%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "Indiana",
@@ -689,13 +690,13 @@
       "reasons": [
         "elevated_vs_last_year"
       ],
-      "this_week": 3,
+      "this_week": 1,
       "prev_52wk_max": 59,
-      "ytd": 306,
+      "ytd": 315,
       "ytd_last_year": 12,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Indiana%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Indiana%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "Virginia",
@@ -704,13 +705,13 @@
       "reasons": [
         "elevated_vs_last_year"
       ],
-      "this_week": 3,
+      "this_week": 6,
       "prev_52wk_max": 40,
-      "ytd": 257,
+      "ytd": 264,
       "ytd_last_year": 4,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Virginia%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Virginia%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "Florida",
@@ -723,9 +724,9 @@
       "prev_52wk_max": 51,
       "ytd": 150,
       "ytd_last_year": 7,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Florida%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Florida%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "Maryland",
@@ -734,13 +735,13 @@
       "reasons": [
         "elevated_vs_last_year"
       ],
-      "this_week": 1,
+      "this_week": 0,
       "prev_52wk_max": 12,
       "ytd": 66,
       "ytd_last_year": 3,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Maryland%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Maryland%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "California",
@@ -752,10 +753,10 @@
       "this_week": 0,
       "prev_52wk_max": 10,
       "ytd": 62,
-      "ytd_last_year": 24,
-      "mmwr_week": "2026-W50",
+      "ytd_last_year": 25,
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27California%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27California%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "Michigan",
@@ -764,13 +765,13 @@
       "reasons": [
         "elevated_vs_last_year"
       ],
-      "this_week": 2,
+      "this_week": 0,
       "prev_52wk_max": 12,
       "ytd": 61,
       "ytd_last_year": 30,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Michigan%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Michigan%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "Oregon",
@@ -783,9 +784,9 @@
       "prev_52wk_max": 8,
       "ytd": 60,
       "ytd_last_year": 1,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Oregon%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Oregon%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "Washington",
@@ -798,9 +799,9 @@
       "prev_52wk_max": 10,
       "ytd": 58,
       "ytd_last_year": 12,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Washington%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Washington%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "North Carolina",
@@ -813,9 +814,9 @@
       "prev_52wk_max": 6,
       "ytd": 20,
       "ytd_last_year": 0,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27North+Carolina%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27North+Carolina%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
     },
     {
       "state": "Vermont",
@@ -828,59 +829,69 @@
       "prev_52wk_max": 12,
       "ytd": 16,
       "ytd_last_year": 2,
-      "mmwr_week": "2026-W50",
+      "mmwr_week": "2026-W51",
       "source": "CDC NNDSS Weekly Data",
-      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Vermont%27+AND+year%3D%272026%27+AND+week%3D%2750%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Vermont%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+    },
+    {
+      "state": "Tennessee",
+      "state_abbr": "TN",
+      "disease": "Measles",
+      "reasons": [
+        "spike_above_52wk_max",
+        "elevated_vs_last_year"
+      ],
+      "this_week": 4,
+      "prev_52wk_max": 3,
+      "ytd": 16,
+      "ytd_last_year": 7,
+      "mmwr_week": "2026-W51",
+      "source": "CDC NNDSS Weekly Data",
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Tennessee%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Measles%2C+Imported%27%2C%27Measles%2C+Indigenous%27%29"
+    },
+    {
+      "state": "Oklahoma",
+      "state_abbr": "OK",
+      "disease": "Meningococcal disease",
+      "reasons": [
+        "spike_above_52wk_max"
+      ],
+      "this_week": 2,
+      "prev_52wk_max": 1,
+      "ytd": 4,
+      "ytd_last_year": 4,
+      "mmwr_week": "2026-W51",
+      "source": "CDC NNDSS Weekly Data",
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Oklahoma%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Meningococcal+disease%2C+All+serogroups%27%29"
+    },
+    {
+      "state": "Connecticut",
+      "state_abbr": "CT",
+      "disease": "Tuberculosis",
+      "reasons": [
+        "spike_above_52wk_max"
+      ],
+      "this_week": 6,
+      "prev_52wk_max": 5,
+      "ytd": 70,
+      "ytd_last_year": 100,
+      "mmwr_week": "2026-W51",
+      "source": "CDC NNDSS Weekly Data",
+      "url": "https://data.cdc.gov/resource/x9gk-5huc.json?%24where=states%3D%27Connecticut%27+AND+year%3D%272026%27+AND+week%3D%2751%27+AND+label+in+%28%27Tuberculosis%27%29"
     }
   ],
   "amtrak_advisories": [],
-  "faa_advisories": [
-    {
-      "kind": "airport_closure",
-      "code": "SNA",
-      "name": "John Wayne / Orange County",
-      "city": "Santa Ana",
-      "state": "CA",
-      "reason": "!SNA 12/069 SNA AD AP CLSD 2612300700-2612301415",
-      "start": "Dec 30 at 07:00 UTC.",
-      "reopen": "Dec 30 at 14:15 UTC.",
-      "source": "FAA NAS Status",
-      "url": "https://nasstatus.faa.gov/"
-    },
-    {
-      "kind": "airport_closure",
-      "code": "LGA",
-      "name": "LaGuardia",
-      "city": "New York",
-      "state": "NY",
-      "reason": "!LGA 12/393 LGA AD AP CLSD 2612300656-2612301100",
-      "start": "Dec 30 at 06:56 UTC.",
-      "reopen": "Dec 30 at 11:00 UTC.",
-      "source": "FAA NAS Status",
-      "url": "https://nasstatus.faa.gov/"
-    }
-  ],
+  "faa_advisories": [],
   "service_outages": [
     {
       "provider": "Cloudflare",
       "key": "cloudflare",
-      "title": "Network Interconnect issues in Phoenix",
+      "title": "Partially Degraded Service",
       "impact": "minor",
-      "status": "identified",
-      "started": "2026-12-30T08:49:56.447Z",
-      "updated": "2026-12-30T10:01:58.466Z",
-      "url": "https://www.cloudflarestatus.com/incidents/0cff0oosv7m5",
-      "source": "provider status page"
-    },
-    {
-      "provider": "Slack",
-      "key": "slack",
-      "title": "Some users seeing outdated information in Slack",
-      "impact": "incident",
       "status": "active",
-      "started": "2026-12-29T07:40:12-08:00",
-      "updated": "2026-12-30T01:52:28-08:00",
-      "url": "https://slack-status.com/2026-12/87c8bc26cc93e861",
+      "started": "",
+      "updated": "",
+      "url": "https://www.cloudflarestatus.com",
       "source": "provider status page"
     },
     {

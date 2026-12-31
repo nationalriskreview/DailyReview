@@ -8,7 +8,22 @@
     "lon": -105.638878
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Winter Storm Watch",
+        "headline": "Winter Storm Watch issued December 30 at 11:19PM MST until January 3 at 8:00AM MST by NWS Albuquerque NM",
+        "severity": "Severe",
+        "urgency": "Future",
+        "effective": "2026-12-30T23:19:00-07:00",
+        "expires": "2026-12-31T10:15:00-07:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bbb5dbb6becc24ce97f0f3959a788acf49f6bcad.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bbb5dbb6becc24ce97f0f3959a788acf49f6bcad.001.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -26,22 +41,41 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
-    "forecast": null,
+    "forecast": {
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 96,
+      "snow_in_24h": 0.0,
+      "ice_in_24h": 0.0,
+      "high_temp_f": 48.0,
+      "low_temp_f": 24.0,
+      "high_apparent_temp_f": 45.0,
+      "low_apparent_temp_f": 19.0,
+      "max_wind_mph": 8.1,
+      "max_wind_gust_mph": 11.5,
+      "thunder_probability_pct": 6,
+      "lightning_activity_level": null,
+      "weather": [
+        "light snow showers",
+        "light rain showers"
+      ],
+      "window": "next 24h",
+      "source": "nws_gridpoint"
+    },
     "air_quality": {
-      "us_aqi": 40,
+      "us_aqi": 39,
       "category": "Good",
-      "aqi_24h_max": 47,
+      "aqi_24h_max": 44,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 7.9,
-      "pm10": 10.3,
-      "ozone": 80.0,
+      "pm2_5": 3.1,
+      "pm10": 4.3,
+      "ozone": 82.0,
       "nitrogen_dioxide": 4.4,
-      "observed_at": "2026-12-30T09:00",
+      "observed_at": "2026-12-31T15:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-30",
-  "generated_at": "2026-12-30T10:08:01.432085+00:00"
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T16:06:30.786165+00:00"
 }

@@ -8,46 +8,34 @@
     "lon": -77.476009
   },
   "alerts": {
-    "weather": [
-      {
-        "event": "Flood Warning",
-        "headline": "Flood Warning issued December 29 at 8:21PM EST until December 30 at 7:15PM EST by NWS Wakefield VA",
-        "severity": "Severe",
-        "urgency": "Immediate",
-        "effective": "2026-12-29T20:21:00-05:00",
-        "expires": "2026-12-30T10:00:00-05:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f49a48ddbf602a08330ee727e9dc7032c98e689.002.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f49a48ddbf602a08330ee727e9dc7032c98e689.002.1",
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4f49a48ddbf602a08330ee727e9dc7032c98e689.003.1"
-        ],
-        "count": 2
-      }
-    ],
+    "weather": [],
     "protest": [],
     "utility_outage": [
       {
-        "title": "Virginia state of emergency: 240,000 without power, restoration tracker",
-        "url": "https://www.el-balad.com/17080844",
+        "title": "Richmond Boil Water Advisory: all city residents affected",
+        "url": "https://www.el-balad.com/17081694",
         "domain": "el-balad.com",
-        "seendate": "20261229111500",
-        "is_new": false,
+        "seendate": "20261231123000",
+        "is_new": true,
+        "gdelt_place": "City Of Richmond, Virginia, United States; Richmond, Virginia, United States",
         "sources": [
           {
-            "url": "https://www.el-balad.com/17080844",
+            "url": "https://www.el-balad.com/17081694",
             "domain": "el-balad.com"
           }
         ],
         "llm_verified": true,
-        "subtype": "power_outage",
-        "target_type": "other",
+        "subtype": "boil_water_advisory",
+        "target_type": "residential",
         "financial_institution": false,
         "violent": false,
         "fatalities": null,
         "injuries": null,
         "arrest": null,
-        "event_date": "2026-12-29"
+        "event_date": "2026-12-31",
+        "event_locations": [
+          "Richmond, VA"
+        ]
       }
     ],
     "transit_disruption": [],
@@ -65,22 +53,40 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 1,
   "conditions": {
-    "forecast": null,
+    "forecast": {
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 12,
+      "snow_in_24h": 0.0,
+      "ice_in_24h": 0.0,
+      "high_temp_f": 47.0,
+      "low_temp_f": 28.0,
+      "high_apparent_temp_f": 43.0,
+      "low_apparent_temp_f": 23.0,
+      "max_wind_mph": 6.9,
+      "max_wind_gust_mph": 11.5,
+      "thunder_probability_pct": null,
+      "lightning_activity_level": null,
+      "weather": [
+        "light rain showers"
+      ],
+      "window": "next 24h",
+      "source": "nws_gridpoint"
+    },
     "air_quality": {
-      "us_aqi": 49,
+      "us_aqi": 37,
       "category": "Good",
-      "aqi_24h_max": 50,
+      "aqi_24h_max": 41,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 7.3,
-      "pm10": 7.4,
-      "ozone": 43.0,
-      "nitrogen_dioxide": 8.6,
-      "observed_at": "2026-12-30T09:00",
+      "pm2_5": 7.2,
+      "pm10": 7.6,
+      "ozone": 46.0,
+      "nitrogen_dioxide": 10.7,
+      "observed_at": "2026-12-31T15:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-30",
-  "generated_at": "2026-12-30T10:08:01.432085+00:00"
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T16:06:30.786165+00:00"
 }

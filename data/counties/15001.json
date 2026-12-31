@@ -8,7 +8,22 @@
     "lon": -155.502443
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Red Flag Warning",
+        "headline": "Red Flag Warning issued December 31 at 3:46AM HST until December 31 at 6:00PM HST by NWS Honolulu HI",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-31T03:46:00-10:00",
+        "expires": "2026-12-31T18:00:00-10:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e7e80867e375f38ea9feab5cbcc15c42b3388011.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e7e80867e375f38ea9feab5cbcc15c42b3388011.001.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -43,22 +58,37 @@
     "transit": [],
     "amtrak": [],
     "aviation": [],
-    "fema": [],
+    "fema": [
+      {
+        "disaster_number": "5680",
+        "declaration_type": "FM",
+        "declaration_title": "KONA FIRE",
+        "incident_type": "Fire",
+        "declared_at": "2026-12-29T00:00:00.000Z",
+        "is_new_today": false,
+        "incident_begin": "2026-12-28T00:00:00.000Z",
+        "incident_end": null,
+        "designated_area": "Hawaii County",
+        "fema_declaration_string": "FM-5680-HI",
+        "source": "https://www.fema.gov/disaster/5680",
+        "url": "https://www.fema.gov/disaster/5680"
+      }
+    ],
     "disease": []
   },
-  "alert_count": 1,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.19,
-      "precip_probability_pct": 57,
+      "precip_probability_pct": 62,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
       "high_temp_f": 70.0,
-      "low_temp_f": 44.0,
+      "low_temp_f": 41.0,
       "high_apparent_temp_f": 70.0,
-      "low_apparent_temp_f": 41.0,
-      "max_wind_mph": 15.0,
-      "max_wind_gust_mph": 20.7,
+      "low_apparent_temp_f": 33.0,
+      "max_wind_mph": 21.9,
+      "max_wind_gust_mph": 31.1,
       "thunder_probability_pct": null,
       "lightning_activity_level": null,
       "weather": [
@@ -68,18 +98,18 @@
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 35,
+      "us_aqi": 33,
       "category": "Good",
-      "aqi_24h_max": 40,
+      "aqi_24h_max": 41,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 1.9,
+      "pm2_5": 1.6,
       "pm10": 2.7,
-      "ozone": 62.0,
-      "nitrogen_dioxide": 1.2,
-      "observed_at": "2026-12-30T09:00",
+      "ozone": 77.0,
+      "nitrogen_dioxide": 0.9,
+      "observed_at": "2026-12-31T15:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-30",
-  "generated_at": "2026-12-30T10:08:01.432085+00:00"
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T16:06:30.786165+00:00"
 }

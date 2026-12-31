@@ -10,11 +10,18 @@
   "alerts": {
     "weather": [
       {
-        "event": "Extreme Cold Forecast",
-        "headline": "Apparent temperature expected to drop to -3.0°F in next 24h",
+        "event": "Winter Storm Watch",
+        "headline": "Winter Storm Watch issued December 31 at 7:39AM MST until January 3 at 8:00AM MST by NWS Pueblo CO",
         "severity": "Severe",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=37.2134&lon=-106.1764"
+        "urgency": "Future",
+        "effective": "2026-12-31T07:39:00-07:00",
+        "expires": "2026-12-31T15:45:00-07:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fbc73afb90debb4c970eb95b3b469ac2a7b59e31.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fbc73afb90debb4c970eb95b3b469ac2a7b59e31.001.1"
+        ],
+        "count": 1
       }
     ],
     "protest": [],
@@ -53,36 +60,37 @@
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 95,
+      "precip_probability_pct": 93,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 41.0,
-      "low_temp_f": 8.0,
-      "high_apparent_temp_f": 36.0,
-      "low_apparent_temp_f": -3.0,
-      "max_wind_mph": 8.1,
+      "high_temp_f": 45.0,
+      "low_temp_f": 20.0,
+      "high_apparent_temp_f": 41.0,
+      "low_apparent_temp_f": 12.0,
+      "max_wind_mph": 9.2,
       "max_wind_gust_mph": 13.8,
       "thunder_probability_pct": 6,
       "lightning_activity_level": null,
       "weather": [
-        "light snow showers"
+        "light snow showers",
+        "blowing snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 35,
+      "us_aqi": 33,
       "category": "Good",
       "aqi_24h_max": 42,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 5.3,
-      "pm10": 6.8,
+      "pm2_5": 1.8,
+      "pm10": 2.7,
       "ozone": 68.0,
-      "nitrogen_dioxide": 3.1,
-      "observed_at": "2026-12-30T09:00",
+      "nitrogen_dioxide": 2.8,
+      "observed_at": "2026-12-31T15:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-30",
-  "generated_at": "2026-12-30T10:08:01.432085+00:00"
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T16:06:30.786165+00:00"
 }

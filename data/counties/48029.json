@@ -9,58 +9,52 @@
   },
   "alerts": {
     "weather": [],
-    "protest": [
-      {
-        "title": "Everything we saw as San Antonio residents protested against Trump's attack on Cuba",
-        "url": "https://www.sacurrent.com/news/san-antonio-news/everything-we-saw-as-san-antonio-residents-protested-against-trumps-attack-on-cuba/",
-        "domain": "sacurrent.com",
-        "seendate": "20261229181500",
-        "is_new": false,
-        "sources": [
-          {
-            "url": "https://www.sacurrent.com/news/san-antonio-news/everything-we-saw-as-san-antonio-residents-protested-against-trumps-attack-on-cuba/",
-            "domain": "sacurrent.com"
-          }
-        ],
-        "llm_verified": true,
-        "subtype": "demonstration",
-        "target_type": "government",
-        "financial_institution": false,
-        "violent": false,
-        "fatalities": null,
-        "injuries": null,
-        "arrest": null,
-        "event_date": "2026-12-29"
-      },
-      {
-        "title": "San Antonio Socialists Protest U.S. Military Action in Cuba",
-        "url": "https://www.breitbart.com/border/2026/12/29/san-antonio-socialists-protest-u-s-military-action-in-cuba/",
-        "domain": "breitbart.com",
-        "seendate": "20261229174500",
-        "is_new": false,
-        "sources": [
-          {
-            "url": "https://www.breitbart.com/border/2026/12/29/san-antonio-socialists-protest-u-s-military-action-in-cuba/",
-            "domain": "breitbart.com"
-          }
-        ],
-        "llm_verified": true,
-        "subtype": "demonstration",
-        "target_type": "government",
-        "financial_institution": false,
-        "violent": false,
-        "fatalities": null,
-        "injuries": null,
-        "arrest": null,
-        "event_date": "2026-12-29"
-      }
-    ],
+    "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
     "road_closure": [],
-    "bank_incident": [],
+    "bank_incident": [
+      {
+        "title": "Police: Man shot by armed guard in San Antonio during ATM robbery",
+        "url": "https://www.fox26houston.com/news/san-antonio-armed-guard-atm-bank-robbery",
+        "domain": "fox26houston.com",
+        "seendate": "20261230214500",
+        "is_new": false,
+        "gdelt_place": "Bexar County, Texas, United States; San Antonio, Texas, United States",
+        "sources": [
+          {
+            "url": "https://www.fox26houston.com/news/san-antonio-armed-guard-atm-bank-robbery",
+            "domain": "fox26houston.com"
+          },
+          {
+            "url": "https://www.fox7austin.com/news/san-antonio-armed-guard-atm-bank-robbery",
+            "domain": "fox7austin.com"
+          },
+          {
+            "url": "https://www.fox4news.com/news/san-antonio-armed-guard-atm-bank-robbery",
+            "domain": "fox4news.com"
+          },
+          {
+            "url": "https://www.ksat.com/news/local/2026/12/30/watch-live-san-antonio-police-to-give-details-on-west-side-incident/",
+            "domain": "ksat.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "atm_attack",
+        "target_type": "financial_institution",
+        "financial_institution": true,
+        "violent": true,
+        "fatalities": null,
+        "injuries": 1,
+        "arrest": null,
+        "event_date": "2026-12-30",
+        "event_locations": [
+          "San Antonio, TX"
+        ]
+      }
+    ],
     "workplace_violence": [],
     "executive_threat": [],
     "online_threat": [],
@@ -71,22 +65,41 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 1,
   "conditions": {
-    "forecast": null,
+    "forecast": {
+      "precip_in_24h": 0.0,
+      "precip_probability_pct": 5,
+      "snow_in_24h": 0.0,
+      "ice_in_24h": 0.0,
+      "high_temp_f": 72.0,
+      "low_temp_f": 48.0,
+      "high_apparent_temp_f": 72.0,
+      "low_apparent_temp_f": 48.0,
+      "max_wind_mph": 8.1,
+      "max_wind_gust_mph": 15.0,
+      "thunder_probability_pct": 18,
+      "lightning_activity_level": null,
+      "weather": [
+        "fog",
+        "heavy fog"
+      ],
+      "window": "next 24h",
+      "source": "nws_gridpoint"
+    },
     "air_quality": {
-      "us_aqi": 36,
-      "category": "Good",
-      "aqi_24h_max": 57,
+      "us_aqi": 59,
+      "category": "Moderate",
+      "aqi_24h_max": 59,
       "aqi_24h_max_category": "Moderate",
-      "pm2_5": 11.4,
-      "pm10": 13.3,
-      "ozone": 39.0,
-      "nitrogen_dioxide": 12.9,
-      "observed_at": "2026-12-30T09:00",
+      "pm2_5": 17.5,
+      "pm10": 21.0,
+      "ozone": 38.0,
+      "nitrogen_dioxide": 20.3,
+      "observed_at": "2026-12-31T15:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-30",
-  "generated_at": "2026-12-30T10:08:01.432085+00:00"
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T16:06:30.786165+00:00"
 }

@@ -8,7 +8,22 @@
     "lon": -117.632382
   },
   "alerts": {
-    "weather": [],
+    "weather": [
+      {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 31 at 3:40AM PST until January 2 at 4:00AM PST by NWS Las Vegas NV",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-31T03:40:00-08:00",
+        "expires": "2026-12-31T15:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5d1d942e08d37cc9669d81c915ea909d6aa3e506.003.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5d1d942e08d37cc9669d81c915ea909d6aa3e506.003.1"
+        ],
+        "count": 1
+      }
+    ],
     "protest": [],
     "utility_outage": [],
     "transit_disruption": [],
@@ -26,22 +41,41 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 0,
+  "alert_count": 1,
   "conditions": {
-    "forecast": null,
+    "forecast": {
+      "precip_in_24h": 0.1,
+      "precip_probability_pct": 83,
+      "snow_in_24h": 0.0,
+      "ice_in_24h": 0.0,
+      "high_temp_f": 50.0,
+      "low_temp_f": 42.0,
+      "high_apparent_temp_f": 46.0,
+      "low_apparent_temp_f": 35.0,
+      "max_wind_mph": 21.9,
+      "max_wind_gust_mph": 35.7,
+      "thunder_probability_pct": 8,
+      "lightning_activity_level": null,
+      "weather": [
+        "light rain showers",
+        "blowing dust"
+      ],
+      "window": "next 24h",
+      "source": "nws_gridpoint"
+    },
     "air_quality": {
-      "us_aqi": 31,
+      "us_aqi": 29,
       "category": "Good",
-      "aqi_24h_max": 37,
+      "aqi_24h_max": 34,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 2.9,
-      "pm10": 3.8,
-      "ozone": 63.0,
-      "nitrogen_dioxide": 1.1,
-      "observed_at": "2026-12-30T09:00",
+      "pm2_5": 0.0,
+      "pm10": 0.1,
+      "ozone": 57.0,
+      "nitrogen_dioxide": 0.9,
+      "observed_at": "2026-12-31T15:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-30",
-  "generated_at": "2026-12-30T10:08:01.432085+00:00"
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T16:06:30.786165+00:00"
 }
