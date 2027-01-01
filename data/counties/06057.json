@@ -10,33 +10,35 @@
   "alerts": {
     "weather": [
       {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued January 1 at 12:19AM PST until January 2 at 4:00AM PST by NWS Reno NV",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-31T23:56:00-08:00",
+        "expires": "2027-01-02T04:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.685ab93f6ad55ae2c5aa8b70c30fba987643e555.001.2",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.685ab93f6ad55ae2c5aa8b70c30fba987643e555.001.2",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.11200b0cad0492cdf0f52f2b260db7033fbda2e3.001.2"
+        ],
+        "count": 2
+      },
+      {
         "event": "Avalanche Warning",
         "headline": "Avalanche Warning issued December 31 at 7:09AM PST by NWS Reno NV",
         "severity": "Unknown",
         "urgency": "Unknown",
         "effective": "2026-12-31T07:09:00-08:00",
-        "expires": "2027-01-01T04:00:00-08:00",
+        "expires": "2027-01-01T07:00:00-08:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6de0d8040005d793b1d9679c63cb4c234507edb2.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6e2dd5672b915556e48fa570d7d4f8ca3f34e6ae.001.1",
         "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6e2dd5672b915556e48fa570d7d4f8ca3f34e6ae.001.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3708767c1ced301884fa039e9010b8327cd2c69d.001.1",
           "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6de0d8040005d793b1d9679c63cb4c234507edb2.001.1"
         ],
-        "count": 1
-      },
-      {
-        "event": "Blizzard Warning",
-        "headline": "Blizzard Warning issued December 30 at 3:48PM PST until January 2 at 4:00AM PST by NWS Sacramento CA",
-        "severity": "Extreme",
-        "urgency": "Expected",
-        "effective": "2026-12-30T14:44:00-08:00",
-        "expires": "2026-12-31T17:00:00-08:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.28bbeb8de660566c6c65461ffd5cafa151f91ea4.001.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.28bbeb8de660566c6c65461ffd5cafa151f91ea4.001.1",
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fd6e73cd4833487e5e174808490e7863596e48d8.001.1"
-        ],
-        "count": 2
+        "count": 3
       }
     ],
     "protest": [],
@@ -59,40 +61,38 @@
   "alert_count": 2,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 1.94,
-      "precip_probability_pct": 100,
-      "snow_in_24h": 2.15,
+      "precip_in_24h": 0.25,
+      "precip_probability_pct": 88,
+      "snow_in_24h": 0.3,
       "ice_in_24h": 0.0,
-      "high_temp_f": 39.0,
-      "low_temp_f": 33.0,
-      "high_apparent_temp_f": 32.0,
-      "low_apparent_temp_f": 25.0,
-      "max_wind_mph": 12.7,
-      "max_wind_gust_mph": 31.1,
-      "thunder_probability_pct": 12,
+      "high_temp_f": 36.0,
+      "low_temp_f": 31.0,
+      "high_apparent_temp_f": 36.0,
+      "low_apparent_temp_f": 26.0,
+      "max_wind_mph": 5.8,
+      "max_wind_gust_mph": 18.4,
+      "thunder_probability_pct": 3,
       "lightning_activity_level": null,
       "weather": [
-        "light rain",
         "light snow",
-        "moderate rain",
-        "moderate snow"
+        "light rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 43,
+      "us_aqi": 36,
       "category": "Good",
-      "aqi_24h_max": 44,
+      "aqi_24h_max": 38,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.2,
-      "pm10": 0.2,
-      "ozone": 80.0,
-      "nitrogen_dioxide": 1.4,
-      "observed_at": "2026-12-31T15:00",
+      "pm2_5": 1.1,
+      "pm10": 1.3,
+      "ozone": 72.0,
+      "nitrogen_dioxide": 4.4,
+      "observed_at": "2027-01-01T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T16:06:30.786165+00:00"
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T11:37:14.540541+00:00"
 }

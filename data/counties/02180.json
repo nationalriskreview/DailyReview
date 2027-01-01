@@ -10,11 +10,20 @@
   "alerts": {
     "weather": [
       {
-        "event": "Extreme Cold Forecast",
-        "headline": "Apparent temperature expected to drop to -41.0°F in next 24h",
+        "event": "Winter Storm Watch",
+        "headline": "Winter Storm Watch issued December 31 at 12:32PM AKST until January 4 at 3:00AM AKST by NWS Fairbanks AK",
         "severity": "Severe",
-        "source": "nws_forecast",
-        "url": "https://forecast.weather.gov/MapClick.php?lat=64.7837&lon=-164.1889"
+        "urgency": "Future",
+        "effective": "2026-12-31T12:32:00-09:00",
+        "expires": "2027-01-01T07:00:00-09:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ffcb89b90e943e51bdcc4c212a1100d08679894e.007.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ffcb89b90e943e51bdcc4c212a1100d08679894e.007.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ffcb89b90e943e51bdcc4c212a1100d08679894e.004.1",
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ffcb89b90e943e51bdcc4c212a1100d08679894e.006.1"
+        ],
+        "count": 3
       }
     ],
     "protest": [],
@@ -38,21 +47,20 @@
   "conditions": {
     "forecast": {
       "precip_in_24h": 0.0,
-      "precip_probability_pct": 29,
+      "precip_probability_pct": 40,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": -6.0,
-      "low_temp_f": -25.0,
-      "high_apparent_temp_f": -16.0,
-      "low_apparent_temp_f": -41.0,
-      "max_wind_mph": 9.2,
-      "max_wind_gust_mph": 15.0,
+      "high_temp_f": -2.0,
+      "low_temp_f": -24.0,
+      "high_apparent_temp_f": -15.0,
+      "low_apparent_temp_f": -45.0,
+      "max_wind_mph": 27.6,
+      "max_wind_gust_mph": 38.0,
       "thunder_probability_pct": null,
       "lightning_activity_level": null,
       "weather": [
         "light snow",
-        "blowing snow",
-        "very_light snow"
+        "blowing snow"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
@@ -62,14 +70,14 @@
       "category": "Good",
       "aqi_24h_max": 29,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.9,
-      "pm10": 1.2,
-      "ozone": 58.0,
-      "nitrogen_dioxide": 0.1,
-      "observed_at": "2026-12-31T15:00",
+      "pm2_5": 0.6,
+      "pm10": 0.9,
+      "ozone": 59.0,
+      "nitrogen_dioxide": 0.2,
+      "observed_at": "2027-01-01T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T16:06:30.786165+00:00"
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T11:37:14.540541+00:00"
 }

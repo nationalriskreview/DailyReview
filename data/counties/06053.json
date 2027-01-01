@@ -10,31 +10,16 @@
   "alerts": {
     "weather": [
       {
-        "event": "Flash Flood Warning",
-        "headline": "Flash Flood Warning issued December 31 at 4:53AM PST until December 31 at 9:00AM PST by NWS San Francisco CA",
-        "severity": "Severe",
-        "urgency": "Immediate",
-        "effective": "2026-12-31T04:51:00-08:00",
-        "expires": "2026-12-31T09:00:00-08:00",
-        "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d71d357403acb9040aa6aa032022c8c96a1ed9cb.001.1",
-        "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d71d357403acb9040aa6aa032022c8c96a1ed9cb.001.1",
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9b4cffe057e9b6bd3a26b339d6d537338fac653e.001.1"
-        ],
-        "count": 2
-      },
-      {
         "event": "High Surf Warning",
-        "headline": "High Surf Warning issued December 30 at 11:52PM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
+        "headline": "High Surf Warning issued December 31 at 10:56AM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
         "severity": "Moderate",
         "urgency": "Expected",
-        "effective": "2026-12-30T23:52:00-08:00",
-        "expires": "2026-12-31T10:00:00-08:00",
+        "effective": "2026-12-31T10:56:00-08:00",
+        "expires": "2027-01-01T10:00:00-08:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.55a9e9f08ad6b530050b5f7b0c8b3f32a0af738a.001.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0154e40a58b6261472489507b5bec0fa5ffba0cf.001.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.55a9e9f08ad6b530050b5f7b0c8b3f32a0af738a.001.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0154e40a58b6261472489507b5bec0fa5ffba0cf.001.1"
         ],
         "count": 1
       }
@@ -42,36 +27,64 @@
     "protest": [],
     "utility_outage": [
       {
-        "title": "Power outage affects 1,301 customers in MONTEREY County, California",
-        "url": "https://cedarnews.net/newstasks/1374472/power-outage-affects-1301-customers-in-monterey-county-california-2026-12-30/",
-        "domain": "cedarnews.net",
-        "seendate": "20261230171500",
-        "is_new": false,
-        "gdelt_place": "Monterey, California, United States",
+        "title": "Carmel-by-the-Sea power outages persist as storm damage slows repairs",
+        "url": "https://www.ksbw.com/article/carmel-by-the-sea-power-outages-persist/74825808",
+        "domain": "ksbw.com",
+        "seendate": "20270101043000",
+        "is_new": true,
+        "gdelt_place": "Carmel-By-The-Sea, California, United States; Monterey County, California, United States",
         "sources": [
           {
-            "url": "https://cedarnews.net/newstasks/1374472/power-outage-affects-1301-customers-in-monterey-county-california-2026-12-30/",
-            "domain": "cedarnews.net"
+            "url": "https://www.ksbw.com/article/carmel-by-the-sea-power-outages-persist/74825808",
+            "domain": "ksbw.com"
           }
         ],
         "llm_verified": true,
         "subtype": "power_outage",
-        "target_type": "residential",
+        "target_type": "other",
         "financial_institution": false,
         "violent": false,
         "fatalities": null,
         "injuries": null,
         "arrest": null,
-        "event_date": "2026-12-30",
+        "event_date": "2027-01-01",
         "event_locations": [
-          "Monterey County, CA"
+          "Carmel-by-the-Sea, CA"
         ]
       }
     ],
     "transit_disruption": [],
     "service_provider_outage": [],
     "hazmat_incident": [],
-    "road_closure": [],
+    "road_closure": [
+      {
+        "title": "Sinkhole opens in Pebble Beach; Highway 1 near Big Sur remains closed in wake of storm",
+        "url": "https://www.montereyherald.com/2026/12/31/highway-1-near-big-sur-remains-closed-sinkhole-opens-in-pebble-beach-in-wake-of-storm/",
+        "domain": "montereyherald.com",
+        "seendate": "20270101004500",
+        "is_new": true,
+        "gdelt_place": "Monterey, California, United States; Pacific Grove, California, United States; Pebble Beach, California, United States; Spanish Bay, California, United States",
+        "sources": [
+          {
+            "url": "https://www.montereyherald.com/2026/12/31/highway-1-near-big-sur-remains-closed-sinkhole-opens-in-pebble-beach-in-wake-of-storm/",
+            "domain": "montereyherald.com"
+          }
+        ],
+        "llm_verified": true,
+        "subtype": "damage",
+        "target_type": "transportation",
+        "financial_institution": false,
+        "violent": false,
+        "fatalities": null,
+        "injuries": null,
+        "arrest": null,
+        "event_date": "2026-12-31",
+        "event_locations": [
+          "Big Sur, CA",
+          "Pebble Beach, CA"
+        ]
+      }
+    ],
     "bank_incident": [],
     "workplace_violence": [],
     "executive_threat": [],
@@ -86,39 +99,39 @@
   "alert_count": 3,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.63,
-      "precip_probability_pct": 99,
+      "precip_in_24h": 0.73,
+      "precip_probability_pct": 93,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 53.0,
-      "low_temp_f": 46.0,
-      "high_apparent_temp_f": 53.0,
-      "low_apparent_temp_f": 44.0,
+      "high_temp_f": 49.0,
+      "low_temp_f": 41.0,
+      "high_apparent_temp_f": 47.0,
+      "low_apparent_temp_f": 39.0,
       "max_wind_mph": 5.8,
-      "max_wind_gust_mph": 11.5,
-      "thunder_probability_pct": 11,
+      "max_wind_gust_mph": 15.0,
+      "thunder_probability_pct": 6,
       "lightning_activity_level": null,
       "weather": [
         "light rain",
-        "moderate rain",
-        "fog"
+        "fog",
+        "moderate rain"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 24,
+      "us_aqi": 20,
       "category": "Good",
-      "aqi_24h_max": 36,
+      "aqi_24h_max": 35,
       "aqi_24h_max_category": "Good",
-      "pm2_5": 0.5,
-      "pm10": 0.7,
-      "ozone": 56.0,
-      "nitrogen_dioxide": 2.3,
-      "observed_at": "2026-12-31T15:00",
+      "pm2_5": 1.0,
+      "pm10": 1.2,
+      "ozone": 64.0,
+      "nitrogen_dioxide": 2.2,
+      "observed_at": "2027-01-01T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T16:06:30.786165+00:00"
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T11:37:14.540541+00:00"
 }

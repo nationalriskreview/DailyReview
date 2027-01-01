@@ -10,16 +10,30 @@
   "alerts": {
     "weather": [
       {
-        "event": "Winter Storm Warning",
-        "headline": "Winter Storm Warning issued December 31 at 1:11AM PST until January 2 at 4:00AM PST by NWS San Diego CA",
+        "event": "High Wind Warning",
+        "headline": "High Wind Warning issued January 1 at 12:15AM MST until January 1 at 11:00PM MST by NWS Phoenix AZ",
         "severity": "Severe",
         "urgency": "Expected",
-        "effective": "2026-12-31T01:11:00-08:00",
-        "expires": "2026-12-31T14:30:00-08:00",
+        "effective": "2027-01-01T00:15:00-07:00",
+        "expires": "2027-01-01T16:00:00-07:00",
         "source": "nws_alert",
-        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5e5c347ee72b6d18bc3217791962070974c4917a.002.1",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ec3165c661ee41c71828a733d5b442496abdc051.001.1",
         "urls": [
-          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5e5c347ee72b6d18bc3217791962070974c4917a.002.1"
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ec3165c661ee41c71828a733d5b442496abdc051.001.1"
+        ],
+        "count": 1
+      },
+      {
+        "event": "Winter Storm Warning",
+        "headline": "Winter Storm Warning issued December 31 at 9:28PM PST until January 2 at 4:00AM PST by NWS San Diego CA",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "effective": "2026-12-31T21:28:00-08:00",
+        "expires": "2027-01-01T10:00:00-08:00",
+        "source": "nws_alert",
+        "url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3e3da53f7be3de06566cddac9a2ca543c4400038.001.1",
+        "urls": [
+          "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3e3da53f7be3de06566cddac9a2ca543c4400038.001.1"
         ],
         "count": 1
       },
@@ -55,42 +69,43 @@
     "fema": [],
     "disease": []
   },
-  "alert_count": 2,
+  "alert_count": 3,
   "conditions": {
     "forecast": {
-      "precip_in_24h": 0.11,
-      "precip_probability_pct": 58,
+      "precip_in_24h": 0.94,
+      "precip_probability_pct": 100,
       "snow_in_24h": 0.0,
       "ice_in_24h": 0.0,
-      "high_temp_f": 70.0,
-      "low_temp_f": 45.0,
-      "high_apparent_temp_f": 70.0,
+      "high_temp_f": 66.0,
+      "low_temp_f": 48.0,
+      "high_apparent_temp_f": 66.0,
       "low_apparent_temp_f": 42.0,
-      "max_wind_mph": 18.4,
-      "max_wind_gust_mph": 28.8,
-      "thunder_probability_pct": 17,
+      "max_wind_mph": 28.8,
+      "max_wind_gust_mph": 40.3,
+      "thunder_probability_pct": 22,
       "lightning_activity_level": null,
       "weather": [
         "light rain showers",
         "moderate rain showers",
+        "blowing dust",
         "thunderstorms"
       ],
       "window": "next 24h",
       "source": "nws_gridpoint"
     },
     "air_quality": {
-      "us_aqi": 64,
+      "us_aqi": 73,
       "category": "Moderate",
-      "aqi_24h_max": 69,
+      "aqi_24h_max": 73,
       "aqi_24h_max_category": "Moderate",
-      "pm2_5": 20.3,
-      "pm10": 44.0,
-      "ozone": 55.0,
-      "nitrogen_dioxide": 6.0,
-      "observed_at": "2026-12-31T15:00",
+      "pm2_5": 26.0,
+      "pm10": 99.4,
+      "ozone": 48.0,
+      "nitrogen_dioxide": 7.8,
+      "observed_at": "2027-01-01T11:00",
       "source": "Open-Meteo Air Quality (US EPA AQI)"
     }
   },
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T16:06:30.786165+00:00"
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T11:37:14.540541+00:00"
 }
